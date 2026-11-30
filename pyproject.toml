@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "open-astro-cps"
-version = "0.1.0"
+version = "0.3.0"
 description = "Open-source codeplug management and serial programming tools for Motorola ASTRO 25 radios (XTS 2500, PRC-153, XTS 5000, XTL 5000)"
 readme = "README.md"
 requires-python = ">=3.9"

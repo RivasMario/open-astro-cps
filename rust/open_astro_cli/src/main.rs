@@ -28,6 +28,7 @@ mod hdlc;
 mod ppp_ipcp;
 mod relay;
 mod web_ui;
+mod desktop_ui;
 mod serial_ppp;
 use serde::Serialize;
 use std::net::SocketAddr;
@@ -68,6 +69,8 @@ enum Commands {
         file_a: String,
         file_b: String,
     },
+    /// Launch the native cross-platform desktop GUI (default when double-clicked).
+    Gui {},
     /// Launch the embedded pure-Rust local Web UI (default http://127.0.0.1:8766).
     Web {
         #[arg(long, default_value_t = 8766)]
@@ -298,32 +301,30 @@ async fn diff_files(a: &str, b: &str) -> Result<()> {
     Ok(())
 }
 
-#[tokio::main]
-async fn main() -> Result<()> {
+fn main() -> Result<()> {
     let cli = Cli::parse();
     let cmd = match cli.command {
         Some(c) => c,
-        None => {
-            #[cfg(target_os = "windows")]
-            let _ = std::process::Command::new("cmd")
-                .args(["/C", "start", "", "http://127.0.0.1:8766"])
-                .spawn();
-            #[cfg(target_os = "linux")]
-            let _ = std::process::Command::new("xdg-open")
-                .arg("http://127.0.0.1:8766")
-                .spawn();
-            Commands::Web { port: 8766 }
-        }
+        None => Commands::Gui {},
     };
+    if matches!(cmd, Commands::Gui {}) {
+        return desktop_ui::run_desktop_gui();
+    }
+    let rt = tokio::runtime::Runtime::new()?;
+    rt.block_on(async_main(cli.host, cli.port, cmd))
+}
+
+async fn async_main(host: String, port: u16, cmd: Commands) -> Result<()> {
     match cmd {
+        Commands::Gui {} => unreachable!(),
         Commands::Flash {
             expect_serial,
             unlock_81,
             flashcode,
         } => {
             flash_routine(
-                &cli.host,
-                cli.port,
+                &host,
+                port,
                 expect_serial.as_deref(),
                 unlock_81,
                 &flashcode,
@@ -332,7 +333,7 @@ async fn main() -> Result<()> {
             eprintln!("✅ Flash completed ({}).", flashcode);
         }
         Commands::Read {} => {
-            read_codeplug(&cli.host, cli.port).await?;
+            read_codeplug(&host, port).await?;
         }
         Commands::Diff { file_a, file_b } => {
             diff_files(&file_a, &file_b).await?;

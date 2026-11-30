@@ -16,11 +16,11 @@
 
 ## 2. Roadmap Epics
 
-### Epic 1: Native Cross-Platform Desktop App (`egui` / `eframe`) — **[NEXT MAJOR UI]**
+### Epic 1: Native Cross-Platform Desktop App (`egui` / `eframe`) — **[IMPLEMENTED]**
 *Why: Most radio users expect a real desktop window, not a browser tab. `egui` is 100% pure Rust with zero OS browser/WebKitGTK dependencies, ensuring long-term stability on Windows 11, Fedora/Linux (X11 & Wayland), and macOS.*
-- [ ] **1.1** Scaffold `eframe` / `egui` native window in `rust/open_astro_cli` as the default GUI when double-clicked (keeping `open_astro_cli web` for headless/SSH use).
-- [ ] **1.2** Port sidebar CPS tree, inline channel/zone editor, live search filter, FLASHcode decoder, `0x82` read-only banner, and Portable/Mobile cross-flash lock.
-- [ ] **1.3** Native OS file-open / save dialogs (`.json` / `.cpg`) and sync `Cargo.toml` + `pyproject.toml` versions with GitHub Release tags (`v0.3.0+`) + optional PyPI Trusted Publishing.
+- [x] **1.1** Scaffold `eframe` / `egui` native window in `rust/open_astro_cli` (`desktop_ui.rs`) as the default GUI when double-clicked (`gui` subcommand; keeping `open_astro_cli web` for headless/SSH use).
+- [x] **1.2** Port sidebar CPS tree, inline channel/zone editor, live search filter, FLASHcode decoder, `0x82` read-only banner, and Portable/Mobile cross-flash lock.
+- [x] **1.3** Native OS file-open / save dialogs (`rfd` `.json`) and sync `Cargo.toml` + `pyproject.toml` versions (`0.3.0`). *(Optional PyPI Trusted Publishing remains future release polish.)*
 
 ### Epic 2: Mobile (`XTL 1500/2500/5000`, `PM 1500`) & Entry Portable (`XTS 1500 / MT 1500 / PR 1500`)
 *See full details in [docs/RADIO_EXPANSION_PLAN.md](docs/RADIO_EXPANSION_PLAN.md). No physical Mobile unit on the bench yet.*
