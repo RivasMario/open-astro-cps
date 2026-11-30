@@ -308,7 +308,44 @@ fn main() -> Result<()> {
         None => Commands::Gui {},
     };
     if matches!(cmd, Commands::Gui {}) {
-        return desktop_ui::run_desktop_gui();
+        match desktop_ui::run_desktop_gui() {
+            Ok(()) => return Ok(()),
+            Err(err) => {
+                eprintln!(
+                    "Native GPU GUI unavailable on this display ({}). Falling back to standalone app window...",
+                    err
+                );
+                #[cfg(target_os = "windows")]
+                {
+                    let edge_launched = [
+                        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+                        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+                    ]
+                    .iter()
+                    .find(|p| std::path::Path::new(p).exists())
+                    .and_then(|edge| {
+                        std::process::Command::new(edge)
+                            .arg("--app=http://127.0.0.1:8766")
+                            .spawn()
+                            .ok()
+                    })
+                    .is_some();
+                    if !edge_launched {
+                        let _ = std::process::Command::new("cmd")
+                            .args(["/C", "start", "", "http://127.0.0.1:8766"])
+                            .spawn();
+                    }
+                }
+                #[cfg(target_os = "linux")]
+                {
+                    let _ = std::process::Command::new("xdg-open")
+                        .arg("http://127.0.0.1:8766")
+                        .spawn();
+                }
+                let rt = tokio::runtime::Runtime::new()?;
+                return rt.block_on(async_main(cli.host, cli.port, Commands::Web { port: 8766 }));
+            }
+        }
     }
     let rt = tokio::runtime::Runtime::new()?;
     rt.block_on(async_main(cli.host, cli.port, cmd))
