@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 pub fn render_http_response(status: &str, content_type: &str, body: &str) -> Vec<u8> {
     format!(
-        "HTTP/1.1 {}\r\nContent-Type: {}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+        "HTTP/1.1 {}\r\nContent-Type: {}\r\nContent-Length: {}\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n{}",
         status,
         content_type,
         body.len(),
@@ -86,6 +86,20 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
     }
     let method = parts[0];
     let uri = parts[1];
+
+    // Block cross-site browser CSRF against localhost POST endpoints.
+    if method == "POST" {
+        for hline in &lines[1..] {
+            if let Some((k, v)) = hline.split_once(':') {
+                if k.trim().eq_ignore_ascii_case("Origin") {
+                    let orig = v.trim();
+                    if !orig.starts_with("http://127.0.0.1") && !orig.starts_with("http://localhost") {
+                        return render_http_response("403 Forbidden", "application/json", r#"{"error":"Cross-origin POST blocked"}"#);
+                    }
+                }
+            }
+        }
+    }
 
     if method == "POST" && uri == "/api/add-nas-channel" {
         let Ok(payload) = serde_json::from_str::<Value>(body.trim()) else {
@@ -321,7 +335,13 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
     <span title="Blocks writes to factory RF tuning memory (Partition 0x82)">[RF Tuning Write-Protect: ON]</span>
   </div>
   <div class="menubar">
-    <span>File</span><span>Edit</span><span>View</span><span>Device</span><span>Tools</span><span>Help</span>
+    <span onclick="showPane('info')" style="cursor:pointer;">Radio Info</span>
+    <span onclick="filterZone(null)" style="cursor:pointer;">Channels</span>
+    <span onclick="showPane('pers')" style="cursor:pointer;">Trunking</span>
+    <span onclick="showPane('adp')" style="cursor:pointer;">ADP Keys</span>
+    <span onclick="showPane('stash')" style="cursor:pointer;">Memory Map</span>
+    <span onclick="showPane('mobile')" style="cursor:pointer;">Mobile XTL</span>
+    <span onclick="showPane('custom')" style="cursor:pointer;">Tools &amp; Export</span>
   </div>
   <header>
     <div><span class="pill okpill" id="healthBadge">Rust Engine</span></div>
@@ -394,6 +414,10 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
       <div id="pane-zones" class="pane hidden">
         <div class="card">
           <h2>Zones &amp; Channels (Live JSON Inspector / Inline Editor)</h2>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+            <input id="chanSearch" placeholder="Filter by zone, channel name, or frequency (e.g. 851.5)..." oninput="renderChannels(activeCp, activeZoneFilter)" style="flex:1;" />
+            <button onclick="document.getElementById('chanSearch').value='';filterZone(null);">Show All</button>
+          </div>
           <pre id="editStatus" style="margin-bottom:10px;">Edit any channel name/RX/TX and click Save to update the codeplug JSON.</pre>
           <table><thead><tr><th>Zone</th><th>Channel</th><th>RX (MHz)</th><th>TX (MHz)</th><th>Mode / NAC / PL</th><th>Action</th></tr></thead><tbody id="chanBody"></tbody></table>
         </div>
@@ -492,7 +516,9 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
         if (btn) btn.textContent = opening ? '[-]' : '[+]';
       }
     }
+    let activeZoneFilter = null;
     function filterZone(zoneIdx) {
+      activeZoneFilter = zoneIdx;
       showPane('zones');
       if (!activeCp) return;
       renderChannels(activeCp, zoneIdx);
@@ -500,17 +526,58 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
     function renderChannels(cp, onlyZoneIdx) {
       const b = document.getElementById('chanBody');
       b.innerHTML = '';
+      if (!cp) return;
+      const q = (document.getElementById('chanSearch')?.value || '').trim().toLowerCase();
       (cp.zones || []).forEach((z, zi) => {
         if (onlyZoneIdx !== null && onlyZoneIdx !== undefined && zi !== onlyZoneIdx) return;
         (z.channels || []).forEach((c, ci) => {
+          const zLabel = String(z.name || z.zone_number || '');
+          const cName = String(c.name || '');
+          const rxStr = c.rx_frequency ?? '';
+          const txStr = c.tx_frequency ?? '';
+          const mode = `${c.voice_type || ''} ${c.rx_nac || ''} ${c.rx_pl_tone ? 'PL ' + c.rx_pl_tone : ''} ${c.rx_only ? '[RX-ONLY]' : ''}`.trim();
+          if (q && !`${zLabel} ${cName} ${rxStr} ${txStr} ${mode}`.toLowerCase().includes(q)) return;
+
           const tr = document.createElement('tr');
-          const mode = `${c.voice_type || ''} ${c.rx_nac || ''} ${c.rx_pl_tone ? 'PL ' + c.rx_pl_tone : ''} ${c.rx_only ? '[RX-ONLY]' : ''}`;
-          tr.innerHTML = `<td>${z.name || z.zone_number}</td>
-            <td><input id="n_${zi}_${ci}" value="${c.name || ''}" style="width:130px"/></td>
-            <td><input id="rx_${zi}_${ci}" value="${c.rx_frequency ?? ''}" style="width:95px"/></td>
-            <td><input id="tx_${zi}_${ci}" value="${c.tx_frequency ?? ''}" style="width:95px"/></td>
-            <td>${mode} <label style="margin-left:6px;"><input type="checkbox" id="rxo_${zi}_${ci}" ${c.rx_only ? 'checked' : ''}/> RX-Only</label></td>
-            <td><button onclick="saveChan(${zi},${ci})">Save</button></td>`;
+          const tdZone = document.createElement('td');
+          tdZone.textContent = zLabel;
+
+          const makeInput = (id, val, width) => {
+            const inp = document.createElement('input');
+            inp.id = id;
+            inp.value = String(val);
+            inp.style.width = width;
+            return inp;
+          };
+
+          const tdName = document.createElement('td');
+          tdName.appendChild(makeInput(`n_${zi}_${ci}`, cName, '130px'));
+
+          const tdRx = document.createElement('td');
+          tdRx.appendChild(makeInput(`rx_${zi}_${ci}`, rxStr, '95px'));
+
+          const tdTx = document.createElement('td');
+          tdTx.appendChild(makeInput(`tx_${zi}_${ci}`, txStr, '95px'));
+
+          const tdMode = document.createElement('td');
+          tdMode.appendChild(document.createTextNode(mode + ' '));
+          const lbl = document.createElement('label');
+          lbl.style.marginLeft = '6px';
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.id = `rxo_${zi}_${ci}`;
+          chk.checked = !!c.rx_only;
+          lbl.appendChild(chk);
+          lbl.appendChild(document.createTextNode(' RX-Only'));
+          tdMode.appendChild(lbl);
+
+          const tdAct = document.createElement('td');
+          const btn = document.createElement('button');
+          btn.textContent = 'Save';
+          btn.onclick = () => saveChan(zi, ci);
+          tdAct.appendChild(btn);
+
+          tr.append(tdZone, tdName, tdRx, tdTx, tdMode, tdAct);
           b.appendChild(tr);
         });
       });
@@ -751,24 +818,61 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
 }
 
 pub async fn run_web_server(port: u16) -> anyhow::Result<()> {
+    const MAX_REQ_BYTES: usize = 1_048_576;
     let listener = TcpListener::bind(format!("127.0.0.1:{}", port)).await?;
     println!("Listening on 127.0.0.1:{}", port);
 
     loop {
         let (mut socket, _) = listener.accept().await?;
         tokio::spawn(async move {
-            let mut buffer = [0; 8192];
-            if let Ok(Ok(n)) = tokio::time::timeout(
-                std::time::Duration::from_secs(5),
-                socket.read(&mut buffer),
-            )
-            .await
-            {
-                if n > 0 {
-                    let request = String::from_utf8_lossy(&buffer[..n]);
-                    let response = handle_http_request(&request);
-                    let _ = socket.write_all(&response).await;
+            let mut buf = Vec::with_capacity(4096);
+            let mut chunk = [0u8; 4096];
+            let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(5);
+            let mut expected_total: Option<usize> = None;
+
+            loop {
+                let Ok(Ok(n)) = tokio::time::timeout_at(deadline, socket.read(&mut chunk)).await else {
+                    break;
+                };
+                if n == 0 {
+                    break;
                 }
+                if buf.len() + n > MAX_REQ_BYTES {
+                    let resp = render_http_response("413 Payload Too Large", "text/plain", "Request too large");
+                    let _ = socket.write_all(&resp).await;
+                    return;
+                }
+                buf.extend_from_slice(&chunk[..n]);
+
+                if expected_total.is_none() {
+                    if let Some(pos) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+                        let header_end = pos + 4;
+                        let headers_str = String::from_utf8_lossy(&buf[..pos]);
+                        let content_len = headers_str
+                            .lines()
+                            .find_map(|l| {
+                                let (k, v) = l.split_once(':')?;
+                                if k.trim().eq_ignore_ascii_case("Content-Length") {
+                                    v.trim().parse::<usize>().ok()
+                                } else {
+                                    None
+                                }
+                            })
+                            .unwrap_or(0);
+                        expected_total = Some(header_end + content_len);
+                    }
+                }
+                if let Some(total) = expected_total {
+                    if buf.len() >= total {
+                        break;
+                    }
+                }
+            }
+
+            if !buf.is_empty() {
+                let request = String::from_utf8_lossy(&buf);
+                let response = handle_http_request(&request);
+                let _ = socket.write_all(&response).await;
             }
         });
     }
@@ -828,6 +932,16 @@ mod tests {
     fn test_handle_http_request_missing() {
         let request = "GET /missing HTTP/1.1\r\nHost: localhost\r\n\r\n";
         let response = handle_http_request(request);
+        let resp_str = String::from_utf8_lossy(&response);
         assert!(response.starts_with(b"HTTP/1.1 404 Not Found"));
+        assert!(resp_str.contains("X-Content-Type-Options: nosniff"));
+    }
+
+    #[test]
+    fn test_cross_origin_post_blocked() {
+        let req = "POST /api/save-channel HTTP/1.1\r\nHost: 127.0.0.1:8766\r\nOrigin: https://evil.example\r\n\r\n{}";
+        let resp = String::from_utf8_lossy(&handle_http_request(req)).to_string();
+        assert!(resp.contains("403 Forbidden"));
+        assert!(resp.contains("Cross-origin POST blocked"));
     }
 }
