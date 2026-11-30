@@ -210,11 +210,23 @@ open_astro_cli check-partition --partition 0x80
 
 ---
 
+## 🗺️ What's Next (Roadmap Highlights)
+
+Full details in [**ROADMAP.md**](ROADMAP.md):
+* **Native Cross-Platform Desktop App (`egui` / `eframe`):** Pure-Rust standalone desktop window on Windows, Fedora/Linux, and macOS (zero browser or WebKitGTK dependency), keeping `open_astro_cli web` for headless/SSH use.
+* **Mobile (`XTL 1500/2500/5000`, `PM 1500`) & Entry Portable (`XTS 1500 / MT 1500 / PR 1500`):** Mobile `--xtl` virtual radio simulator, control-head (`O5`/`M5`/`W3`–`W9`) & Siren/DEK schemas, and first physical Mobile bench bring-up.
+* **Add-Ons & Tactical Bridges:** **Meshtastic / LoRa** off-grid telemetry/text/APRS bridge, **Non-Affiliate Scan (NAS)** RX-only generator, **SDR** (`DSD-FME` / `SDRTrunk` / RTL-SDR / HackRF), **Remote TCP/Serial Relay**, **MMDVM / LibreP25**, and **FlashZap / OMAP IPL** read-only recovery diagnostics.
+
+---
+
 ## 📚 Documentation
 
 Start with the [**docs index**](docs/README.md). Key interactive guides and technical references:
 
-* [**Tactical Hardware Controls & Screen Icon Guide**](docs/radio_controls_guide.html) -- interactive visual chassis, button functions, and LCD symbol decoder
+* [**Master Project Roadmap (`ROADMAP.md`)**](ROADMAP.md) -- upcoming **native `egui` desktop app**, **Mobile `XTL` expansion**, and **add-ons (Meshtastic/LoRa bridge, NAS, SDR, Relay, MMDVM)**
+* [**Radio Expansion Plan (`docs/RADIO_EXPANSION_PLAN.md`)**](docs/RADIO_EXPANSION_PLAN.md) -- Mobile `XTL/PM` & `XTS 1500` roadmap (including simulator testing before hardware arrives)
+* [**Clean-Room Compliance (`docs/CLEAN_ROOM_COMPLIANCE.md`)**](docs/CLEAN_ROOM_COMPLIANCE.md) -- white-room policy and repository audit
+* [**Interactive Controls & Screen Icon Guide**](docs/radio_controls_guide.html) -- interactive visual chassis, button functions, and LCD symbol decoder
 * [**Reverse Engineering Dashboard & Stash View**](docs/re/astro25_re_dashboard.html) -- full EEPROM/partition architecture, 169 ISH block catalog, and flasher status
 * [**Handoff: live RCMP read/write status**](docs/HANDOFF_RCMP_LIVE.md) -- state, how-to, open work
 * [**RCMP wire protocol**](docs/RCMP_WIRE_PROTOCOL.md) -- records, opcodes, CRC, session shape
