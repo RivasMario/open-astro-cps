@@ -32,11 +32,11 @@
 
 ### Visual Hardware & UI Examples
 
-| Portable Family (`XTS 1500 / 2500 / 5000 / PRC-153`) | Mobile Family (`XTL 1500 / 2500 / 5000 / PM 1500`) |
+| Real Motorola XTS 5000 Portable | OpenAstro Dark-Mode CPS Web UI |
 |---|---|
-| ![Portable ASTRO 25 Radio Family](docs/images/xts_portable_family.jpg) | ![Mobile ASTRO 25 Radio Setup](docs/images/xtl_mobile_family.jpg) |
+| ![Motorola XTS 5000 Portable Radio](docs/images/xts5000_real.jpg) | ![OpenAstro Dark-Mode CPS Web UI](docs/images/openastro_webui_dark.png) |
 
-*See also: [Interactive Controls & Screen Icon Guide](docs/radio_controls_guide.html) ([visual card](docs/xts_radio_controls_guide.jpg)).*
+*XTS 5000 photo: [Zapacit](https://commons.wikimedia.org/wiki/File:XTS_5000_Motorola_Radio_used_by_Victoria_Police.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) via Wikimedia Commons. See also: [Interactive Controls & Screen Icon Guide](docs/radio_controls_guide.html) ([visual card](docs/xts_radio_controls_guide.jpg)).*
 
 ---
 

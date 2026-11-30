@@ -6,9 +6,11 @@ This roadmap covers expanding OpenAstro CPS beyond the currently hardware-verifi
 
 ## 1. Current Coverage vs. Expansion Targets
 
-| Portable Family (`XTS / PRC-153`) | Mobile Family (`XTL / PM` Target) |
+| Verified Portable Hardware (`XTS 5000`) | Interactive Controls Reference |
 |---|---|
-| ![Portable ASTRO 25 Radio Family](images/xts_portable_family.jpg) | ![Mobile ASTRO 25 Radio Setup](images/xtl_mobile_family.jpg) |
+| ![Motorola XTS 5000 Portable Radio](images/xts5000_real.jpg) | ![XTS Controls Guide](xts_radio_controls_guide.jpg) |
+
+*(Photo: [Zapacit](https://commons.wikimedia.org/wiki/File:XTS_5000_Motorola_Radio_used_by_Victoria_Police.jpg), CC BY-SA 4.0 via Wikimedia Commons. Mobile `XTL 2500/5000` photo will be added once a physical bench unit is acquired.)*
 
 | Radio Family | Models | Transport | Schema / RE Status | Physical Bench Status |
 |---|---|---|---|---|
