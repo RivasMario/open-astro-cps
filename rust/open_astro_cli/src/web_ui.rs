@@ -288,16 +288,18 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
   <style>
     :root { --bg:#181a1f; --panel:#20232a; --well:#121418; --tree:#17191e; --hi:#3d4452; --lo:#0a0b0e; --text:#e2e6ed; --muted:#9aa3b2; --sel:#0b4f8c; --green:#3fb950; --red:#f85149; }
     * { box-sizing:border-box; border-radius:0 !important; }
-    body { margin:0; font-family:Tahoma,"MS Sans Serif","Segoe UI",sans-serif; font-size:12px; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; }
-    .titlebar { padding:4px 8px; background:linear-gradient(90deg,#0a246a,#1f4e8c); color:#fff; font-weight:700; font-size:12px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--lo); }
-    .menubar { padding:2px 6px; background:var(--panel); border-bottom:1px solid var(--lo); display:flex; gap:14px; font-size:11px; color:var(--text); }
-    .menubar span { padding:2px 5px; cursor:default; }
+    body { margin:0; font-family:Tahoma,"MS Sans Serif","Segoe UI",sans-serif; font-size:12px; background:var(--bg); color:var(--text); min-height:100vh; height:100vh; display:flex; flex-direction:column; overflow-x:hidden; }
+    .titlebar { padding:4px 8px; background:linear-gradient(90deg,#0a246a,#1f4e8c); color:#fff; font-weight:700; font-size:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 10px; border-bottom:1px solid var(--lo); }
+    .menubar { padding:2px 6px; background:var(--panel); border-bottom:1px solid var(--lo); display:flex; flex-wrap:wrap; gap:4px 12px; font-size:11px; color:var(--text); }
+    .menubar span { padding:2px 5px; cursor:pointer; white-space:nowrap; }
     .menubar span:hover { background:var(--sel); color:#fff; }
-    header { padding:5px 8px; background:var(--panel); border-top:1px solid var(--hi); border-bottom:1px solid var(--lo); display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .pill { padding:2px 6px; font-size:11px; font-weight:700; background:#2b1416; color:var(--red); border:1px inset var(--lo); }
+    header { padding:6px 8px; background:var(--panel); border-top:1px solid var(--hi); border-bottom:1px solid var(--lo); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 10px; }
+    .hdr-controls { display:flex; flex-wrap:wrap; align-items:center; gap:6px; flex:1 1 auto; justify-content:flex-end; min-width:0; }
+    #cpSelect { min-width:140px; max-width:100%; flex:1 1 200px; }
+    .pill { padding:2px 6px; font-size:11px; font-weight:700; background:#2b1416; color:var(--red); border:1px inset var(--lo); white-space:nowrap; }
     .okpill { background:#13291b; color:var(--green); }
-    .main { display:flex; flex:1; overflow:hidden; }
-    aside { width:245px; background:var(--tree); border-right:2px groove var(--hi); padding:6px; overflow-y:auto; }
+    .main { display:flex; flex:1; min-height:0; overflow:hidden; }
+    aside { width:235px; flex-shrink:0; background:var(--tree); border-right:2px groove var(--hi); padding:6px; overflow-y:auto; }
     .tree-grp { font-size:11px; font-weight:700; color:var(--muted); margin:8px 0 3px; padding:2px 4px; border-bottom:1px solid #2a2e38; }
     .tree-item { padding:4px 8px; cursor:pointer; font-size:12px; margin-bottom:1px; border:1px solid transparent; display:flex; align-items:center; gap:5px; user-select:none; }
     .tree-item:hover { background:#242934; border-color:#343b49; }
@@ -306,27 +308,38 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
     .tree-leaf { padding:3px 6px; font-size:11px; color:var(--muted); cursor:pointer; }
     .tree-leaf:hover { background:#242934; color:var(--text); }
     .tbtn { font-family:Consolas,monospace; font-size:11px; color:#9aa3b2; }
-    section { flex:1; padding:10px; overflow-y:auto; background:var(--bg); }
+    section { flex:1; min-width:0; padding:10px; overflow-y:auto; background:var(--bg); }
     .card { background:var(--panel); border-top:1px solid var(--hi); border-left:1px solid var(--hi); border-right:1px solid var(--lo); border-bottom:1px solid var(--lo); padding:10px; margin-bottom:10px; }
     h2 { margin:0 0 8px; font-size:12px; color:#c8d6eb; background:#282d37; padding:4px 8px; border-left:3px solid #3a7bd5; text-transform:none; }
+    .table-wrap { width:100%; overflow-x:auto; }
     table { width:100%; border-collapse:collapse; font-size:12px; background:var(--well); }
     th, td { text-align:left; padding:4px 6px; border:1px solid #2b303c; }
     th { background:#252933; color:#cbd3e0; font-weight:700; }
-    input, select { background:var(--well); color:var(--text); border-top:1px solid var(--lo); border-left:1px solid var(--lo); border-right:1px solid var(--hi); border-bottom:1px solid var(--hi); padding:3px 6px; font-size:12px; font-family:Tahoma,sans-serif; }
-    button { background:#2b303b; color:var(--text); border-top:1px solid #4e5668; border-left:1px solid #4e5668; border-right:1px solid #0b0c0f; border-bottom:1px solid #0b0c0f; padding:3px 10px; font-size:12px; font-family:Tahoma,sans-serif; cursor:pointer; }
+    input, select { max-width:100%; background:var(--well); color:var(--text); border-top:1px solid var(--lo); border-left:1px solid var(--lo); border-right:1px solid var(--hi); border-bottom:1px solid var(--hi); padding:3px 6px; font-size:12px; font-family:Tahoma,sans-serif; }
+    button { background:#2b303b; color:var(--text); border-top:1px solid #4e5668; border-left:1px solid #4e5668; border-right:1px solid #0b0c0f; border-bottom:1px solid #0b0c0f; padding:3px 10px; font-size:12px; font-family:Tahoma,sans-serif; cursor:pointer; white-space:nowrap; }
     button:active { border-top:1px solid #0b0c0f; border-left:1px solid #0b0c0f; border-right:1px solid #4e5668; border-bottom:1px solid #4e5668; }
-    pre { background:var(--well); border:1px inset var(--lo); padding:8px; font-family:Consolas,monospace; font-size:12px; overflow:auto; margin:0; }
-    .stash { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+    pre { background:var(--well); border:1px inset var(--lo); padding:8px; font-family:Consolas,monospace; font-size:12px; overflow:auto; max-width:100%; margin:0; }
+    .stash { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:6px; }
     .slot { padding:8px; border:1px solid var(--hi); font-size:12px; }
     .c80 { background:#162b44; border-color:#2f6aa8; }
     .c81 { background:#3a2b12; border-color:#9e7423; }
     .c82 { background:#3a1619; border-color:#9e3138; }
-    .statusbar { padding:3px 8px; background:var(--panel); border-top:1px solid var(--hi); display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
-    .fam-bar { padding:6px 10px; margin-bottom:10px; border:1px solid var(--hi); display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+    .statusbar { padding:3px 8px; background:var(--panel); border-top:1px solid var(--hi); display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; font-size:11px; color:var(--muted); }
+    .fam-bar { padding:6px 10px; margin-bottom:10px; border:1px solid var(--hi); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 10px; font-weight:700; }
     .fam-port { background:#10253a; border-left:4px solid #388bfd; color:#a5d6ff; }
     .fam-mob { background:#2d210e; border-left:4px solid #d29922; color:#f2cc60; }
     .fam-err { background:#3a1619; border-left:4px solid #f85149; color:#ffa198; }
     .hidden { display:none; }
+    @media (max-width: 900px) {
+      .hdr-controls { justify-content:flex-start; }
+      aside { width:195px; }
+    }
+    @media (max-width: 680px) {
+      body { height:auto; }
+      .main { flex-direction:column; overflow:visible; }
+      aside { width:100%; max-height:220px; border-right:none; border-bottom:2px groove var(--hi); }
+      section { overflow-y:visible; }
+    }
   </style>
 </head>
 <body>
@@ -345,9 +358,9 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
   </div>
   <header>
     <div><span class="pill okpill" id="healthBadge">Rust Engine</span></div>
-    <div style="display:flex;align-items:center;gap:6px;">
+    <div class="hdr-controls">
       <span>Archive:</span>
-      <select id="cpSelect" style="min-width:240px;"></select>
+      <select id="cpSelect"></select>
       <button onclick="loadCodeplug()">Open / Load</button>
       <button onclick="newCp('portable')" title="Create a blank XTS Portable codeplug">+ New XTS</button>
       <button onclick="newCp('mobile')" title="Create a blank XTL Mobile codeplug">+ New XTL</button>
@@ -419,7 +432,7 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
             <button onclick="document.getElementById('chanSearch').value='';filterZone(null);">Show All</button>
           </div>
           <pre id="editStatus" style="margin-bottom:10px;">Edit any channel name/RX/TX and click Save to update the codeplug JSON.</pre>
-          <table><thead><tr><th>Zone</th><th>Channel</th><th>RX (MHz)</th><th>TX (MHz)</th><th>Mode / NAC / PL</th><th>Action</th></tr></thead><tbody id="chanBody"></tbody></table>
+          <div class="table-wrap"><table><thead><tr><th>Zone</th><th>Channel</th><th>RX (MHz)</th><th>TX (MHz)</th><th>Mode / NAC / PL</th><th>Action</th></tr></thead><tbody id="chanBody"></tbody></table></div>
         </div>
       </div>
 
