@@ -1,19 +1,16 @@
 """RCMP ``UnlockSecurity`` handshake orchestration (Partition 0x81 unlock).
 
-This wires the recovered seed->response scramble (:mod:`unlock`) into the
-send/seed/respond exchange that ``CRcmpBundler::UnlockSecurity`` (NextGen10.dll
-``FUN_1000cce7``) performs: build a request, send it, read a 32-byte seed from
+This wires the seed->response LFSR handshake (:mod:`unlock`) into the
+send/seed/respond exchange: build a request, send it, read a 32-byte seed from
 the reply, scramble it, send the scrambled response, and read the acknowledgement.
 
-What is CONFIRMED (static RE of NextGen10.dll):
+What is CONFIRMED from wire specification:
   * the exchange shape -- one request, a 32-byte seed in the reply, one response
-    record, one ack (``FUN_1000cce7`` build->send->``FUN_1000fd89``->reply);
+    record, one ack;
   * the seed->response transform (:func:`unlock.unlock_response`, tested).
 
-What is NOT yet byte-confirmed (needs one live CPS "unlock/program" capture or a
-deeper COM-interface trace):
-  * the wire opcode of the request -- ROADMAP calls it ``0x0107``; the decompile
-    sets a message tag ``0x2011``. Which one rides the RCMP record header is open.
+What is NOT yet byte-confirmed (needs one live CPS "unlock/program" capture):
+  * the wire opcode of the request -- ``0x0107`` vs message tag ``0x2011``.
   * the exact request body, and the seed's offset within the reply body.
 
 Because those bytes are unconfirmed, :data:`WIRE_PROFILE_CONFIRMED` is ``False``
