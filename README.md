@@ -30,6 +30,14 @@
 * **Motorola XTS 1500 / MT1500 / PR1500**
 * **Motorola XTL 5000 / XTL 2500 Mobile Radios**
 
+### Visual Hardware & UI Examples
+
+| Portable Family (`XTS 1500 / 2500 / 5000 / PRC-153`) | Mobile Family (`XTL 1500 / 2500 / 5000 / PM 1500`) |
+|---|---|
+| ![Portable ASTRO 25 Radio Family](docs/images/xts_portable_family.jpg) | ![Mobile ASTRO 25 Radio Setup](docs/images/xtl_mobile_family.jpg) |
+
+*See also: [Interactive Controls & Screen Icon Guide](docs/radio_controls_guide.html) ([visual card](docs/xts_radio_controls_guide.jpg)).*
+
 ---
 
 ## 🎯 Motivation
@@ -197,6 +205,8 @@ open_astro_cli flashcode --start 000008002410
 open_astro_cli check-family --radio-model "Motorola XTS 5000 Model III"
 open_astro_cli check-partition --partition 0x80
 ```
+
+![OpenAstro Dark-Mode CPS Web UI](docs/images/openastro_webui_dark.png)
 
 ---
 

@@ -6,6 +6,10 @@ This roadmap covers expanding OpenAstro CPS beyond the currently hardware-verifi
 
 ## 1. Current Coverage vs. Expansion Targets
 
+| Portable Family (`XTS / PRC-153`) | Mobile Family (`XTL / PM` Target) |
+|---|---|
+| ![Portable ASTRO 25 Radio Family](images/xts_portable_family.jpg) | ![Mobile ASTRO 25 Radio Setup](images/xtl_mobile_family.jpg) |
+
 | Radio Family | Models | Transport | Schema / RE Status | Physical Bench Status |
 |---|---|---|---|---|
 | **ASTRO 25 Portable** | XTS 2500, XTS 5000, PRC-153 | USB CDC-ACM (`0cad:1001`) / USB-UART | 169 ISH blocks mapped; `Q`/`H` FLASHcode options | **Verified on 3 physical radios** |
