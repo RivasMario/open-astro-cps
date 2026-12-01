@@ -591,7 +591,9 @@ impl OpenAstroApp {
         ui.heading("Mobile XTL 1500 / 2500 / 5000 & PM 1500 (G* Options)");
         ui.label("Schema: schema/mobile_flashcode_options.json (73 Mobile G* options from PatMobDepot R15.00.00).");
         ui.label("Hardware Map: schema/mobile_hardware_map.json (60 mobile model & control-head strings).");
-        ui.label("Bench status: No physical XTL mobile unit connected yet; use + New XTL or virtual_radio.py.");
+        ui.label("Control Heads (schema/field_layouts.json): O5 (14-btn color), M5 (8-btn), W3 (HHCH), W4, W5, W7, W9.");
+        ui.label("Peripherals: Siren/PA (DEK), Dual-Radio/Dual-Head CAN/SB9600, Ignition Sense, 10-110W RF power tiers.");
+        ui.label("Simulator test (no physical XTL needed yet): python tools/virtual_radio.py --xtl");
     }
 
     fn render_tools_pane(&mut self, ui: &mut egui::Ui) {

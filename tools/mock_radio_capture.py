@@ -201,6 +201,7 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=8002)
     ap.add_argument("--cpg", type=Path, default=None, help="Optional .cpg backup to serve on 0x0100 reads")
     ap.add_argument("--out", type=Path, default=None, help="Optional JSONL capture log")
+    ap.add_argument("--xtl", action="store_true", help="Serve Mobile XTL 5000 0x81 identity (500XTL0001 / 500008-000400-0)")
     ap.add_argument("--self-test", action="store_true", help="Run offline loopback self-test and exit")
     args = ap.parse_args()
 
@@ -209,6 +210,9 @@ def main() -> None:
         return
 
     objs = _load_cpg_objects(args.cpg)
+    if args.xtl:
+        objs[(0x81, 0x1004, 0)] = b"500XTL0001"
+        objs[(0x81, 0x1006, 0)] = b"500008-000400-0"
     srv = MockRadioServer(args.host, args.port, objs, args.out)
     print(f"Listening on {args.host}:{srv.bound_port} (loaded {len(objs)} objects)...")
     try:

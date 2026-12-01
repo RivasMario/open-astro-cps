@@ -25,10 +25,10 @@
 ### Epic 2: Mobile (`XTL 1500/2500/5000`, `PM 1500`) & Entry Portable (`XTS 1500 / MT 1500 / PR 1500`)
 *See full details in [docs/RADIO_EXPANSION_PLAN.md](docs/RADIO_EXPANSION_PLAN.md). No physical Mobile unit on the bench yet.*
 - [x] **2.1** Extract `73` Mobile `G*` FLASHcode options (`schema/mobile_flashcode_options.json`) and `60` hardware strings (`schema/mobile_hardware_map.json`).
-- [ ] **2.2** Add `--xtl` Mobile profile to `tools/virtual_radio.py` & `tools/mock_radio_capture.py` to test Mobile RCMP read/write before physical hardware arrives.
-- [ ] **2.3** Map Mobile control heads (`O5`, `M5`, `W3`–`W9`), Dual-Radio, Siren/PA (`DEK`), and RF power tiers in `schema/field_layouts.json` and the `[XTL]` UI panel.
+- [x] **2.2** Add `--xtl` Mobile profile to `tools/virtual_radio.py` & `tools/mock_radio_capture.py` to test Mobile RCMP read/write before physical hardware arrives.
+- [x] **2.3** Map Mobile control heads (`O5`, `M5`, `W3`–`W9`), Dual-Radio, Siren/PA (`DEK`), and RF power tiers in `schema/field_layouts.json` and the `[XTL]` UI panel.
 - [ ] **2.4** First physical Mobile bench bring-up: read-only `probe` + full `0x80` / `0x81` / `0x82` (`.tun`) backup before any write.
-- [ ] **2.5** Verify **XTS 1500 / MT 1500 / PR 1500** model & button-count differences.
+- [x] **2.5** Verify **XTS 1500 / MT 1500 / PR 1500** model & button-count differences in `schema/field_layouts.json`.
 
 ### Epic 3: Add-Ons & Tactical Bridges (Meshtastic, NAS, SDR, Relay, MMDVM)
 - [ ] **3.1 Meshtastic / LoRa Bridge:** Off-grid companion bridge linking ASTRO 25 field kits with Meshtastic LoRa nodes (channel/zone status, GPS/APRS position beacons, callsign/text alerts, and ATAK/CoT feed bridging over USB/serial).

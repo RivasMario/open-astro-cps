@@ -53,5 +53,25 @@
       {"name": "count",      "offset": 6,  "length": 2,  "type": "u16be",  "confidence": "verified"},
       {"name": "records",    "offset": 8,  "length": 0,  "type": "zone_name[]", "confidence": "verified", "note": "count x 17 B: 16-byte ASCII name + 1 trailing byte"}
     ]
+  },
+  "mobile_control_heads": {
+    "O5": {"family": "XTL 5000 / XTL 2500", "display": "Full color/monochrome 4-line", "buttons": 14, "keypad": "Full DTMF + 4-way nav + 3 softkeys"},
+    "M5": {"family": "XTL 2500 / PM 1500", "display": "2-line alpha", "buttons": 8, "keypad": "Compact dash mount"},
+    "W3": {"family": "XTL 5000", "display": "Handheld control head (HHCH)", "buttons": 18, "keypad": "Full keypad on mic"},
+    "W4": {"family": "XTL 5000", "display": "1-line numeric/alpha", "buttons": 6, "keypad": "Rotary mode + basic buttons"},
+    "W5": {"family": "XTL 5000", "display": "1-line + 3 softkeys", "buttons": 9, "keypad": "Standard dash/remote"},
+    "W7": {"family": "XTL 5000", "display": "Dual-row", "buttons": 12, "keypad": "Extended buttons"},
+    "W9": {"family": "XTL 5000", "display": "2-line + DTMF", "buttons": 20, "keypad": "Full DTMF front panel"}
+  },
+  "mobile_peripherals": {
+    "siren_pa_dek": {"supported": ["XTL 5000", "XTL 2500"], "notes": "DEK 8/16 button box + Siren/PA AUX I/O"},
+    "dual_radio_dual_head": {"supported": ["XTL 5000"], "notes": "Dual-control-head / dual-RF-deck CAN/SB9600 bus"},
+    "ignition_sense": {"modes": ["Disabled", "TX Inhibit", "Soft Power Off", "Required"]},
+    "rf_power_tiers_watts": {"VHF": [10, 50, 110], "UHF": [10, 40, 110], "700_800": [10, 35]}
+  },
+  "entry_portable_models": {
+    "XTS_1500": {"model_prefix": "H66", "display": "Optional 2-line (Model 1.5)", "side_buttons": 3, "usb_pid": "0cad:1001"},
+    "MT_1500": {"model_prefix": "H67", "display": "Optional 2-line (Model 1.5)", "side_buttons": 3, "usb_pid": "0cad:1001"},
+    "PR_1500": {"model_prefix": "H68", "display": "Top/Front 2-line", "side_buttons": 3, "usb_pid": "0cad:1001"}
   }
 }

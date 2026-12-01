@@ -731,8 +731,23 @@ class SerialPppBridge:
         cpg = self.radio_server.cpg_data
         model = (self.radio_server.model_override or cpg.model or "H46UCF9PW6AN")
         serial = (cpg.serial or "UNKNOWN")
-        radio = self.radio_server.radio_name or (
-            "XTS 5000" if model[:3] in ("H18", "H98") else "XTS 2500")
+        if self.radio_server.radio_name:
+            radio = self.radio_server.radio_name
+        elif model.startswith("M20"):
+            radio = "XTL 5000"
+        elif model.startswith("M21"):
+            radio = "XTL 2500"
+        elif model.startswith("M30"):
+            radio = "XTL 1500 / PM 1500"
+        elif model[:3] in ("H18", "H98"):
+            radio = "XTS 5000"
+        else:
+            radio = "XTS 2500"
+        port_label = (
+            b"PORT:MOBILE CONTROL HEAD / USB"
+            if model.startswith("M") or "XTL" in radio or "PM" in radio
+            else b"PORT:SIDE CONNECTOR AS USB"
+        )
 
         def framed(body: bytes) -> bytes:
             return b"\r\n" + body + b"\r\n\r\nOK\r\n"
@@ -752,7 +767,7 @@ class SerialPppBridge:
                 b"RADIO:" + radio.encode("ascii"),
                 b"MODEL:" + model.encode("ascii"),
                 b"SERIAL:" + serial.encode("ascii"),
-                b"PORT:SIDE CONNECTOR AS USB", b"SECURE:R000000",
+                port_label, b"SECURE:R000000",
                 b"CPS:HARDWARE FLOW CONTROL",
             ]
             return b"\r\n" + b"\r\n\r\n".join(fields) + b"\r\n\r\nOK\r\n"
@@ -993,6 +1008,7 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     parser.add_argument("--dsp-version", help="Override radio DSP version string reported to CPS (ATI3 / 0x000F sub 0x10), e.g. R15.00.00")
     parser.add_argument("--model", help="Override model string reported to CPS (AT&V MODEL / 0x0010), e.g. H46KDF9PW6BN")
     parser.add_argument("--radio-name", help="Override radio family name reported to CPS (AT&V RADIO), e.g. 'XTS 2500'")
+    parser.add_argument("--xtl", action="store_true", help="Emulate an ASTRO 25 Mobile XTL 5000 (M20URS9PW1AN / 500XTL0001 / 500008-000400-0)")
     parser.add_argument("--uuid", help="Override authorization UUID reported to CPS (0x0012), 32 hex chars")
     parser.add_argument("--verbose", "-v", action="store_true", help="Log all RCMP requests and responses")
     parser.add_argument(
@@ -1026,6 +1042,11 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
 
 def main(argv: Optional[list[str]] = None) -> int:
     args = parse_args(argv)
+    if args.xtl:
+        args.serial = args.serial or "500XTL0001"
+        args.flashcode = args.flashcode or "500008-000400-0"
+        args.model = args.model or "M20URS9PW1AN"
+        args.radio_name = args.radio_name or "XTL 5000"
     try:
         cpg_data = load_codeplug(
             args.codeplug,
