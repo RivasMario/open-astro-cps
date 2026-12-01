@@ -373,3 +373,32 @@ def test_challenge_security_two_step_lfsr_unlock_and_captures(tmp_path):
     finally:
         sock.close()
         server.stop()
+
+
+def test_virtual_radio_xtl_mobile_profile():
+    """Verify --xtl Mobile profile serves XTL 5000 M20 model, serial, and G* FLASHcode over RCMP."""
+    cpg_data = load_codeplug(
+        DEFAULT_CPG,
+        serial_override="500XTL0001",
+        flashcode_override="500008-000400-0",
+    )
+    server = VirtualRadioServer(
+        cpg_data,
+        host="127.0.0.1",
+        port=0,
+        verbose=False,
+        model_override="M20URS9PW1AN",
+        radio_name="XTL 5000",
+    )
+    server.start()
+    client = RcmpReadClient.connect(host=server.host, port=server.port, src_port=0)
+    try:
+        ack = client.open_session()
+        assert ack.get("op") == "SESSION_ACK"
+        p1004 = client.read_object(PART_SECURITY, 0x1004, 0x0044, inst=0)
+        assert b"500XTL0001" in p1004
+        p1006 = client.read_object(PART_SECURITY, 0x1006, 0x0018, inst=0)
+        assert b"500008-000400-0" in p1006
+    finally:
+        client.close()
+        server.stop()

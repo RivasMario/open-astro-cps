@@ -29,6 +29,7 @@ mod ppp_ipcp;
 mod relay;
 mod web_ui;
 mod desktop_ui;
+mod recovery;
 mod serial_ppp;
 use serde::Serialize;
 use std::net::SocketAddr;
@@ -112,6 +113,13 @@ enum Commands {
         radio_model: String,
         #[arg(long)]
         codeplug_model: Option<String>,
+    },
+    /// Read-only USB VID/PID boot-mode & recovery triage (Normal / FlashZap / TI OMAP IPL).
+    TriageUsb {
+        #[arg(long)]
+        vid: String,
+        #[arg(long)]
+        pid: String,
     },
 }
 
@@ -418,6 +426,12 @@ async fn async_main(host: String, port: u16, cmd: Commands) -> Result<()> {
                 None => flashcode::detect_family_from_model(&radio_model),
             };
             println!("OK: {}", fam);
+        }
+        Commands::TriageUsb { vid, pid } => {
+            let rep = recovery::triage_usb_ids(&vid, &pid);
+            println!("USB {}:{} -> {:?}", rep.vid, rep.pid, rep.mode);
+            println!("  Mode: {}", rep.summary);
+            println!("  Next: {}", rep.next_step);
         }
     }
     Ok(())

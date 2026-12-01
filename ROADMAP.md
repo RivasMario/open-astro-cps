@@ -31,12 +31,12 @@
 - [x] **2.5** Verify **XTS 1500 / MT 1500 / PR 1500** model & button-count differences in `schema/field_layouts.json`.
 
 ### Epic 3: Add-Ons & Tactical Bridges (Meshtastic, NAS, SDR, Relay, MMDVM)
-- [ ] **3.1 Meshtastic / LoRa Bridge:** Off-grid companion bridge linking ASTRO 25 field kits with Meshtastic LoRa nodes (channel/zone status, GPS/APRS position beacons, callsign/text alerts, and ATAK/CoT feed bridging over USB/serial).
+- [x] **3.1a Meshtastic / LoRa Bridge (Virtual & Exporter):** Implemented `src/open_astro/exporters/meshtastic_bridge.py` + `tests/test_meshtastic_bridge.py` (Meshtastic text beacons, ATAK CoT XML, and virtual loopback framing). *(Live LoRa USB node test on standby for hardware.)*
 - [x] **3.2 Non-Affiliate Scan (NAS) Builder:** Safe `rx_only: true` channel/scan-list generator in both CLI and Web UI (guarantees zero accidental TX on trunked/public-safety systems).
-- [ ] **3.3 SDR Ecosystem (`DSD-FME`, `SDRTrunk`, RTL-SDR / HackRF):** Existing `export-sdr` CSV/XML exporter + live RTL-SDR/HackRF monitoring harness for bench-testing your own radios.
-- [ ] **3.4 Remote TCP / Serial Relay (`open_astro_cli relay`):** Program or monitor a radio plugged into a remote Raspberry Pi / Fedora box over LAN or Tailscale.
-- [ ] **3.5 MMDVM / LibreP25 / OP25 Homelab Station:** Raspberry Pi MMDVM P25 repeater & Phase 1 Control Channel testbed.
-- [ ] **3.6 Boot / Recovery Diagnostics:** Read-only triage for FlashZap (`0cad:1000`/`10f0`) and TI OMAP IPL (`0451:3f00`/`3f02`) recovery modes.
+- [ ] **3.3 SDR Ecosystem (`DSD-FME`, `SDRTrunk`, RTL-SDR / HackRF):** Existing `export-sdr` CSV/XML exporter; live RTL-SDR/HackRF harness on standby for hardware.
+- [ ] **3.4 Remote TCP / Serial Relay (`open_astro_cli relay`):** Implemented in `relay.rs`; live remote bench test on standby.
+- [ ] **3.5 MMDVM / LibreP25 / OP25 Homelab Station:** On standby for MMDVM/Pi hardware.
+- [x] **3.6 Boot / Recovery Diagnostics (Read-Only Triage):** Implemented `open_astro_cli triage-usb --vid ... --pid ...` (`recovery.rs`) classifying Normal CDC-ACM, Mobile XTL, FlashZap (`0cad:1000`/`10f0`), and TI OMAP IPL (`0451:3f00`/`3f02`).
 
 ### Epic 4: Remaining Portable Hardware & Protocol Polish
 - [ ] **4.1** Over-the-air ADP voice verification between programmed fleet portables (`852.0125 MHz`) using user-owned keys.
