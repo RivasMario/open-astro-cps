@@ -1,0 +1,60 @@
+# Session Log — 2026-12-14
+
+Agent: Claude Code (DeepSeek V4.1 Flash via `ccr`). Scope: UI/control audit of all three front ends
+(`rust/open_astro_cli` web + desktop, `src/open_astro/web`), fix dead buttons, add a working button
+editor, and record cross-project lessons in `decomp-kit/LESSONS.md` §15. Offline only — no radio writes.
+
+## Root cause summary
+
+The reported "buttons do nothing" was **not** styling. Four independent breaks, all reproduced live:
+
+1. Web `#pane-buttons` was wired to the JSON key `buttons`, which no decoder emits, to the element
+   `scanOut` (which lives in the ADP pane), under a `0x0020 / 0x003C` heading while the editable table
+   is `0x0016`/`0x0017`. Result: a blank pane that only ever showed scan lists.
+2. There was **no** button write path in any UI. The Python `/api/buttons` route existed with a passing
+   test but had zero callers, in any of the three front ends.
+3. `ButtonPatcher.from_file` could not read a real structural dump — it was built against a hand-made
+   `{"objects":[...]}` fixture. `open-astro buttons backups/205CFR2930_structural.json` failed outright.
+4. The Rust desktop `Buttons` pane was `render_json_field_pane(&["scan_lists","buttons"])` — read-only JSON.
+
+## Fixes
+
+- **New `rust/open_astro_cli/src/button_table.rs`**: parses `0x0016`/`0x0017` out of `streams[].decrypted_hex`
+  (`<tag><instance><len><payload><crc>`, `len` includes the CRC), rewrites tokens and re-frames the length
+  and CRC-16-CCITT. Carries the momentary token vocabulary **separately** from the switch tables
+  (Light `0x2c` vs `0x18`, Monitor `0x2b` vs `0x19`, Emergency `0x48` vs `0x1f`). Unit tests cover the
+  round-trip, aliases, and a short-token rejection.
+- **Web UI**: real button editor (short/long `select` per control, Save Short / Long / Both) backed by
+  `GET /api/buttons?file=` and `POST /api/save-buttons`. Pane heading corrected to `0x0016`/`0x0017`.
+- **HTTP fixes**: `query_param` helper (old `split('&')` truncated `+`-encoded values); bad FLASHcode now
+  renders a message instead of dumping the raw error; `activeCp` cleared when a load fails; save handlers
+  check `r.ok` before re-rendering; `+ New XTS/XTL` probes for a free filename instead of clobbering.
+- **ADP keys**: web/desktop saver normalises to bare uppercase hex in `key_data` (`parse_adp_key` result
+  re-encoded), so a pasted `0xA1B2C3D4E5` no longer persists with the `0X` prefix into the Python model;
+  renamed the desktop field from `key_hex` to `key_data`.
+- **Desktop**: real `Buttons` pane with staged per-(control, press) selection and a Save that re-frames
+  through `button_table` and writes the JSON.
+- **Rust CLI**: new `buttons <file> [--set BTN=FUNC] [--long] [--list] [--write]` mirroring the Python
+  `open-astro buttons` command, so the Rust binary is no longer missing a Python feature.
+- **Python**: `ButtonPatcher.from_file` accepts the structural `streams` shape and strips header+CRC;
+  `FUNCTION_TOKENS` extended (zone-select, channel-select, talkaround) with a comment that the two table
+  families use different bytes, plus a structural-load test.
+
+## Verification
+
+- `cargo test` 46 passed (was 41; +4 `button_table`, +5 `web_ui` button/handler, −4 removed nothing).
+- `pytest --ignore=tests/test_rcmp_and_kvl.py` 292 passed (kvl test aborts the run here because this box
+  has no `pyserial`; unchanged, not caused by this work).
+- Live smoke on `127.0.0.1:8811`: page serves 4 `saveButtons` hookups, `GET /api/buttons?file=zz_cli.json`
+  returns rows + the 17-function vocabulary, `?start=ZZZ` returns 400. CLI patched `side3` 0x36→monitor
+  with a valid rebuilt CRC.
+
+## Still open / next
+
+- `0x36` on `side3` decodes as unknown; real tables carry it (205CFR2930 short+long, 205CMB2249 both).
+  Tag it from the Depot dialog resource map before calling it.
+- Rust CLI has no `--edit` emitter; a confirmed button edit still needs the Python `buttons` command (or a
+  conversion step) to reach `rcmp_replay_write.py`.
+- Button editing is JSON-only. Writing it back into a `.cpg` needs a `CpgWriter` button patch (stream
+  `0x0016`/`0x0017` by tag, CRC via `_recompute_stream_crc`) — not implemented this session.
+- No on-hardware reflash of the button edits yet; screenshots of the new pane and a radio pass are owed.

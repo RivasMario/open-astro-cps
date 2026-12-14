@@ -24,6 +24,7 @@ mod serial_gate;
 mod cpg_codec;
 mod flashcode;
 mod channel_patch;
+mod button_table;
 mod hdlc;
 mod ppp_ipcp;
 mod relay;
@@ -90,6 +91,23 @@ enum Commands {
     Flashcode {
         #[arg(long, default_value = "000008002410")]
         start: String,
+    },
+    /// Show or patch conventional button assignments (0x0016 short / 0x0017 long).
+    Buttons {
+        /// Structural codeplug JSON dump (*_structural.json).
+        file: String,
+        /// Assignment as BUTTON=FUNCTION (e.g. orange=monitor); repeatable.
+        #[arg(long = "set", value_name = "BUTTON=FUNCTION")]
+        set: Vec<String>,
+        /// Target the long-press (0x0017) table instead of short-press (0x0016).
+        #[arg(long, default_value_t = false)]
+        long: bool,
+        /// List supported controls and function tokens, then exit.
+        #[arg(long, default_value_t = false)]
+        list: bool,
+        /// Write patched JSON in place (default is a dry-run summary).
+        #[arg(long, default_value_t = false)]
+        write: bool,
     },
     /// Verify PartitionPolicy against a target partition byte (e.g. 0x80, 0x81, 0x82).
     CheckPartition {
@@ -405,6 +423,65 @@ async fn async_main(host: String, port: u16, cmd: Commands) -> Result<()> {
         }
         Commands::Flashcode { start } => {
             println!("{}", flashcode::format_flashcode(&start)?);
+        }
+        Commands::Buttons { file, set, long, list, write } => {
+            if list {
+                println!("Controls:");
+                for (slug, idx, desc) in button_table::BUTTON_POSITIONS {
+                    println!("  {:<13} (index {}): {}", slug, idx, desc);
+                }
+                println!("\nFunctions:");
+                for (n, t) in button_table::FUNCTION_TOKENS {
+                    println!("  {:<20} : 0x{:02x}", n, t);
+                }
+                return Ok(());
+            }
+            let raw = std::fs::read_to_string(&file)?;
+            let mut doc: serde_json::Value = serde_json::from_str(&raw)?;
+            let (tables, _present) = button_table::parse_tables(&doc)?;
+            if set.is_empty() {
+                for (slug, idx, desc) in button_table::BUTTON_POSITIONS {
+                    let s = button_table::tokens_for(&tables, false).and_then(|t| t.tokens.get(*idx).copied());
+                    let l = button_table::tokens_for(&tables, true).and_then(|t| t.tokens.get(*idx).copied());
+                    if s.is_some() || l.is_some() {
+                        println!("{:<13} {:<26} short={:<18} long={}", slug, desc,
+                            s.map(button_table::function_name).unwrap_or_else(|| "-".into()),
+                            l.map(button_table::function_name).unwrap_or_else(|| "-".into()));
+                    }
+                }
+                return Ok(());
+            }
+            for item in &set {
+                let Some((slug, func)) = item.split_once('=') else {
+                    anyhow::bail!("bad --set '{}' (want BUTTON=FUNCTION)", item);
+                };
+                let idx = button_table::position_index(slug)
+                    .ok_or_else(|| anyhow!("unknown button '{}'", slug))?;
+                let token = button_table::function_token(func)
+                    .ok_or_else(|| anyhow!("unknown function '{}'", func))?;
+                let Some(tbl) = button_table::tokens_for(&tables, long).cloned() else {
+                    anyhow::bail!("no {}-press table in {}", if long { "long" } else { "short" }, file);
+                };
+                if idx >= tbl.tokens.len() {
+                    anyhow::bail!("{} is index {} but the table has {} entries", slug, idx, tbl.tokens.len());
+                }
+                let mut toks = tbl.tokens.clone();
+                let before = toks[idx];
+                toks[idx] = token;
+                let hexs = doc["streams"][tbl.stream_index]["decrypted_hex"]
+                    .as_str().ok_or_else(|| anyhow!("stream has no decrypted_hex"))?.to_string();
+                let new_hex = button_table::rewrite_stream_hex(&hexs, &toks)?;
+                doc["streams"][tbl.stream_index]["decrypted_hex"] = serde_json::json!(new_hex);
+                println!("{} ({}): {} -> {}", button_table::BUTTON_POSITIONS[idx].2,
+                    if long { "long" } else { "short" },
+                    button_table::function_name(before), button_table::function_name(token));
+            }
+            if write {
+                std::fs::write(&file, serde_json::to_string_pretty(&doc)?)?;
+                println!("[+] wrote {}", file);
+            } else {
+                println!("[dry-run] pass --write to persist");
+            }
         }
         Commands::CheckPartition { partition, unlock_81 } => {
             let p = u8::from_str_radix(partition.trim_start_matches("0x"), 16)?;

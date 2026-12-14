@@ -27,6 +27,10 @@ HEADER_LEN = 8  # u32 stride + u16 field-type + u16 count
 # (0x553800-0x554000 / 0x56d670-0x56da00); see docs/depot_controls_analysis.md.
 # These are the ON-WIRE byte values written into the token array (NOT the UI
 # dropdown ordinals an older roadmap note listed, e.g. "Light=6").
+#
+# The momentary (0x0016/0x0017) tables use a DIFFERENT vocabulary from the
+# switch tables (0x0020/0x0022): Light is 0x2c here but 0x18 there, Monitor
+# 0x2b vs 0x19, Emergency 0x48 vs 0x1f. Do not cross the two sets.
 FUNCTION_TOKENS: Dict[str, int] = {
     "unprogrammed": 0x26,
     "blank": 0x18,
@@ -37,8 +41,11 @@ FUNCTION_TOKENS: Dict[str, int] = {
     "scan": 0x1e,
     "zone-up": 0x01,
     "zone-down": 0x02,
+    "zone-select": 0x23,
+    "channel-select": 0x1d,
     "call-response": 0x1c,
     "cursor-right": 0x1a,
+    "talkaround": 0x21,
     "nuisance-delete": 0x8e,
     "scan-list-program": 0x37,
     "power-switch": 0x19,
@@ -112,7 +119,14 @@ class ButtonPatcher:
 
     @classmethod
     def from_file(cls, path: str) -> "ButtonPatcher":
-        """Load codeplug objects from a .cpg file or structural JSON dump."""
+        """Load codeplug objects from a .cpg file or structural JSON dump.
+
+        Accepts both structural-dump shapes: the flat ``{"objects": [...]}``
+        form and the ``*_structural.json`` form written by ``CpgParser`` (a
+        ``streams`` list whose entries carry ``decrypted_hex``). Each stream
+        payload is ``<tag:2><instance:2><len:2><payload><crc:2>`` with ``len``
+        covering the payload *and* the trailing CRC, so the CRC is stripped.
+        """
         import json
         import os
         from .cpg_parser import CpgParser
@@ -129,12 +143,30 @@ class ButtonPatcher:
         else:
             with open(path, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            objs = data.get("objects", data)
-            if not isinstance(objs, list):
-                raise ButtonPatchError("invalid JSON dump: expected 'objects' list")
-            for o in objs:
-                if isinstance(o.get("payload"), str):
-                    o["payload"] = bytes.fromhex(o["payload"])
+            if isinstance(data, dict) and isinstance(data.get("streams"), list):
+                objs = []
+                for s in data["streams"]:
+                    hexs = s.get("decrypted_hex")
+                    if not hexs:
+                        continue
+                    blob = bytes.fromhex(hexs)
+                    if len(blob) < 8:
+                        continue
+                    tag = int.from_bytes(blob[0:2], "big")
+                    inst = int.from_bytes(blob[2:4], "big")
+                    objs.append({
+                        "tag": tag,
+                        "instance": inst,
+                        "partition": 0x80,
+                        "payload": blob[6:-2],  # strip 8-byte-free header + CRC
+                    })
+            else:
+                objs = data.get("objects", data)
+                if not isinstance(objs, list):
+                    raise ButtonPatchError("invalid JSON dump: expected 'objects' list")
+                for o in objs:
+                    if isinstance(o.get("payload"), str):
+                        o["payload"] = bytes.fromhex(o["payload"])
 
         return cls(objs)
 

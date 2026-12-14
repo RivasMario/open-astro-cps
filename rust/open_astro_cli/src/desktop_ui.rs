@@ -1,3 +1,4 @@
+use crate::button_table;
 use crate::flashcode::{self, RadioFamily};
 use eframe::egui;
 use serde_json::{json, Value};
@@ -32,6 +33,7 @@ pub struct OpenAstroApp {
     nas_name: String,
     nas_rx: String,
     status_msg: String,
+    btn_sel: std::collections::HashMap<(String, usize, bool), u8>,
 }
 
 impl OpenAstroApp {
@@ -60,6 +62,7 @@ impl OpenAstroApp {
             nas_name: "NAS MONITOR".to_string(),
             nas_rx: "851.8875".to_string(),
             status_msg: "Ready · Partition 0x82 RF Tuning is Read-Only".to_string(),
+            btn_sel: std::collections::HashMap::new(),
         };
         app.recompute_flashcode();
         if let Some(name) = app.backup_files.get(app.selected_idx).cloned() {
@@ -386,7 +389,7 @@ impl eframe::App for OpenAstroApp {
                 Pane::Info => self.render_info_pane(ui),
                 Pane::Zones => self.render_zones_pane(ui),
                 Pane::Personalities => self.render_json_field_pane(ui, "Trunking Talkgroups & Systems", &["talkgroups", "sites", "systems"]),
-                Pane::Buttons => self.render_json_field_pane(ui, "Scan Lists & Controls (0x0FF1 / 0x0020)", &["scan_lists", "buttons"]),
+                Pane::Buttons => self.render_buttons_pane(ui),
                 Pane::Adp => self.render_adp_pane(ui),
                 Pane::FlashMap => self.render_flash_map_pane(ui),
                 Pane::Mobile => self.render_mobile_pane(ui),
@@ -540,6 +543,81 @@ impl OpenAstroApp {
         }
     }
 
+    fn render_buttons_pane(&mut self, ui: &mut egui::Ui) {
+        ui.heading("Button Assignments (0x0016 Short / 0x0017 Long Press)");
+        ui.label("Writes the conventional button token arrays. Save persists to the open JSON.");
+        ui.separator();
+
+        let Some(doc) = self.codeplug.clone() else {
+            ui.label("Load a codeplug first.");
+            return;
+        };
+        let (tables, _present) = match button_table::parse_tables(&doc) {
+            Ok(v) => v,
+            Err(e) => {
+                ui.label(format!("No button tables: {e} (use a *_structural.json dump)."));
+                return;
+            }
+        };
+        let short = button_table::tokens_for(&tables, false).map(|t| t.tokens.clone());
+        let long = button_table::tokens_for(&tables, true).map(|t| t.tokens.clone());
+        let names: Vec<&str> = button_table::FUNCTION_TOKENS.iter().map(|(n, _)| *n).collect();
+
+        // Stage edits per (slug, long) then commit on Save.
+        let mut staged: Vec<(usize, bool, u8)> = Vec::new();
+        egui::Grid::new("btn_grid").striped(true).num_columns(3).show(ui, |ui| {
+            ui.strong("Control");
+            ui.strong("Short Press");
+            ui.strong("Long Press");
+            ui.end_row();
+            for (slug, idx, desc) in button_table::BUTTON_POSITIONS {
+                ui.label(*desc);
+                for (long_press, tbl) in [(false, &short), (true, &long)] {
+                    match tbl.as_ref().and_then(|t| t.get(*idx).copied()) {
+                        None => { ui.label("-"); }
+                        Some(cur) => {
+                            let key = (slug.to_string(), *idx, long_press);
+                            let mut sel = self.btn_sel.get(&key).copied().unwrap_or(cur);
+                            egui::ComboBox::from_id_salt(format!("{}_{}", slug, long_press))
+                                .width(150.0)
+                                .selected_text(button_table::function_name(sel))
+                                .show_ui(ui, |ui| {
+                                    for n in &names {
+                                        if let Some(tok) = button_table::function_token(n) {
+                                            ui.selectable_value(&mut sel, tok, *n);
+                                        }
+                                    }
+                                });
+                            if sel != cur {
+                                staged.push((*idx, long_press, sel));
+                            }
+                            self.btn_sel.insert(key, sel);
+                        }
+                    }
+                }
+                ui.end_row();
+            }
+        });
+        if ui.button("Save Changes to JSON").clicked() {
+            for (idx, long_press, tok) in staged {
+                if let Some(doc) = self.codeplug.as_mut() {
+                    if let Some((tables, _)) = button_table::parse_tables(doc).ok() {
+                        if let Some(tbl) = button_table::tokens_for(&tables, long_press) {
+                            let (si, mut toks) = (tbl.stream_index, tbl.tokens.clone());
+                            toks[idx] = tok;
+                            if let Some(hexs) = doc["streams"][si]["decrypted_hex"].as_str() {
+                                if let Ok(new_hex) = button_table::rewrite_stream_hex(hexs, &toks) {
+                                    doc["streams"][si]["decrypted_hex"] = json!(new_hex);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            self.save_active();
+        }
+    }
+
     fn render_adp_pane(&mut self, ui: &mut egui::Ui) {
         ui.heading("Secure / ADP 40-bit RC4 Keys (0x80:0x005D)");
         ui.horizontal(|ui| {
@@ -560,10 +638,9 @@ impl OpenAstroApp {
                         let next_id = keys.len() + 1;
                         keys.push(json!({
                             "key_id": next_id,
-                            "ckr": next_id,
                             "name": self.adp_name,
                             "algorithm": "ADP",
-                            "key_hex": clean.to_uppercase()
+                            "key_data": clean.to_uppercase()
                         }));
                         self.save_active();
                     }

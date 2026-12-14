@@ -42,6 +42,19 @@ fn safe_backup_path(filename: &str) -> Option<PathBuf> {
     if full.is_file() { Some(full) } else { None }
 }
 
+/// Query-string value segments, avoiding `&` inside a `+`-encoded value (the
+/// old `split('&')` truncated anything after one).
+fn query_param(query: &str, key: &str) -> Option<String> {
+    for pair in query.split('&') {
+        if let Some((k, v)) = pair.split_once('=') {
+            if k == key {
+                return Some(url_decode(v));
+            }
+        }
+    }
+    None
+}
+
 fn url_decode(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let bytes = s.as_bytes();
@@ -149,9 +162,12 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
             return render_http_response("400 Bad Request", "application/json", r#"{"error":"Missing file"}"#);
         };
         let key_hex = payload.get("key_hex").and_then(|v| v.as_str()).unwrap_or("");
-        if let Err(e) = crate::channel_patch::parse_adp_key(key_hex) {
-            return render_http_response("400 Bad Request", "application/json", &json!({"error": e.to_string()}).to_string());
-        }
+        let parsed = match crate::channel_patch::parse_adp_key(key_hex) {
+            Ok(k) => k,
+            Err(e) => return render_http_response("400 Bad Request", "application/json", &json!({"error": e.to_string()}).to_string()),
+        };
+        // Store canonical bare hex (no `0x`), matching the Python model's key_data.
+        let canonical = hex::encode_upper(parsed);
         let Some(path) = safe_backup_path(file) else {
             return render_http_response("404 Not Found", "application/json", r#"{"error":"Backup file not found"}"#);
         };
@@ -167,7 +183,7 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
             o.get_mut("encryption_keys")
         }).and_then(|k| k.as_array_mut());
         if let Some(arr) = keys {
-            arr.push(json!({"key_id": arr.len() + 1, "name": key_name, "algorithm": "ADP", "key_data": key_hex.to_uppercase()}));
+            arr.push(json!({"key_id": arr.len() + 1, "name": key_name, "algorithm": "ADP", "key_data": canonical}));
         }
         if let Ok(pretty) = serde_json::to_string_pretty(&doc) {
             let _ = std::fs::write(&path, pretty);
@@ -181,10 +197,17 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
         };
         let is_mob = payload.get("family").and_then(|v| v.as_str()).unwrap_or("portable") == "mobile";
         let serial = payload.get("serial").and_then(|v| v.as_str()).filter(|s| !s.is_empty()).unwrap_or(if is_mob { "XTL0000001" } else { "XTS0000001" });
-        let fname = format!("{}_starter.json", serial.replace(|c: char| !c.is_ascii_alphanumeric(), "_"));
         let Ok(dir) = ensure_backups_dir() else {
             return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Cannot create backups dir"}"#);
         };
+        // Never clobber an existing starter file: bump the suffix instead.
+        let base = format!("{}_starter", serial.replace(|c: char| !c.is_ascii_alphanumeric(), "_"));
+        let mut fname = format!("{}.json", base);
+        let mut n = 1;
+        while dir.join(&fname).exists() {
+            fname = format!("{}_{}.json", base, n);
+            n += 1;
+        }
         let doc = json!({
             "radio_model": if is_mob { "Motorola XTL 5000 O5" } else { "Motorola XTS 5000 Model III" },
             "bandsplit": "700/800 MHz (764-870 MHz)",
@@ -216,6 +239,92 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
             return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Write failed"}"#);
         }
         return render_http_response("200 OK", "application/json", &json!({"status":"created","file":fname}).to_string());
+    }
+
+    if method == "POST" && uri == "/api/save-buttons" {
+        let Ok(payload) = serde_json::from_str::<Value>(body.trim()) else {
+            return render_http_response("400 Bad Request", "application/json", r#"{"error":"Invalid JSON"}"#);
+        };
+        let Some(file) = payload.get("file").and_then(|v| v.as_str()) else {
+            return render_http_response("400 Bad Request", "application/json", r#"{"error":"Missing file"}"#);
+        };
+        let Some(path) = safe_backup_path(file) else {
+            return render_http_response("404 Not Found", "application/json", r#"{"error":"Backup file not found"}"#);
+        };
+        let press = payload.get("press").and_then(|v| v.as_str()).unwrap_or("short");
+        if !matches!(press, "short" | "long" | "both") {
+            return render_http_response("400 Bad Request", "application/json", r#"{"error":"press must be short, long, or both"}"#);
+        }
+        let Some(sets) = payload.get("sets").and_then(|v| v.as_array()) else {
+            return render_http_response("400 Bad Request", "application/json", r#"{"error":"Missing sets"}"#);
+        };
+        let Ok(raw) = std::fs::read_to_string(&path) else {
+            return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Read failed"}"#);
+        };
+        let Ok(mut doc) = serde_json::from_str::<Value>(&raw) else {
+            return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Invalid JSON"}"#);
+        };
+        let (tables, _present) = match crate::button_table::parse_tables(&doc) {
+            Ok(v) => v,
+            Err(e) => return render_http_response("409 Conflict", "application/json", &json!({"error": e.to_string()}).to_string()),
+        };
+        let mut notes: Vec<String> = Vec::new();
+        let mut changed = 0usize;
+        for set in sets {
+            let Some(slug) = set.get("slug").and_then(|v| v.as_str()) else { continue };
+            let Some(idx) = crate::button_table::position_index(slug) else {
+                return render_http_response("400 Bad Request", "application/json", &json!({"error": format!("unknown button '{}'", slug)}).to_string());
+            };
+            let mut taps: Vec<bool> = Vec::new();
+            if press == "short" || press == "both" { taps.push(false); }
+            if press == "long" || press == "both" { taps.push(true); }
+            for long_press in taps {
+                let key = if long_press { "long" } else { "short" };
+                let Some(name) = set.get(key).and_then(|v| v.as_str()).map(|s| s.trim()).filter(|s| !s.is_empty()) else { continue };
+                let Some(token) = crate::button_table::function_token(name) else {
+                    return render_http_response("400 Bad Request", "application/json", &json!({"error": format!("unknown function '{}'", name)}).to_string());
+                };
+                let Some(tbl) = crate::button_table::tokens_for(&tables, long_press).cloned() else {
+                    notes.push(format!("no {}-press table in this codeplug", key));
+                    continue;
+                };
+                if idx >= tbl.tokens.len() {
+                    notes.push(format!("{} is index {} but the {}-press table has only {} entries", slug, idx, key, tbl.tokens.len()));
+                    continue;
+                }
+                if tbl.tokens[idx] == token { continue; }
+                let mut toks = tbl.tokens.clone();
+                toks[idx] = token;
+                let Some(hexs) = doc["streams"][tbl.stream_index]["decrypted_hex"].as_str() else { continue };
+                let Ok(new_hex) = crate::button_table::rewrite_stream_hex(hexs, &toks) else { continue };
+                doc["streams"][tbl.stream_index]["decrypted_hex"] = json!(new_hex);
+                let label = crate::button_table::BUTTON_POSITIONS[idx].2;
+                notes.push(format!("{} ({} press): {} -> {}", label, key,
+                    crate::button_table::function_name(tbl.tokens[idx]),
+                    crate::button_table::function_name(token)));
+                changed += 1;
+            }
+        }
+        if changed == 0 {
+            return render_http_response("200 OK", "application/json", &json!({"status":"unchanged","notes":notes}).to_string());
+        }
+        let _ = doc.as_object_mut().map(|o| o.insert("format".into(), json!("cpg/structural")));
+        let Ok(pretty) = serde_json::to_string_pretty(&doc) else {
+            return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Serialize failed"}"#);
+        };
+        if std::fs::write(&path, pretty).is_err() {
+            return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Write failed"}"#);
+        }
+        // Report the resulting table so the caller can re-render.
+        let after: Vec<Value> = crate::button_table::parse_tables(&doc)
+            .map(|(t, _)| t)
+            .unwrap_or_default()
+            .iter()
+            .map(|t| json!({"tag": t.tag, "tokens": t.tokens}))
+            .collect();
+        return render_http_response("200 OK", "application/json", &json!({
+            "status": "saved", "changed": changed, "notes": notes, "tables": after
+        }).to_string());
     }
 
     if method == "POST" && uri == "/api/save-channel" {
@@ -390,7 +499,7 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
       <div class="tree-item" onclick="toggleNode('sub-buttons','buttons',this)"><span class="tbtn" id="btn-sub-buttons">[+]</span> Buttons &amp; Scan Lists</div>
       <div class="tree-sub hidden" id="sub-buttons">
         <div class="tree-leaf" onclick="showPane('buttons')">Scan Lists (0x0FF1)</div>
-        <div class="tree-leaf" onclick="showPane('buttons')">Controls &amp; Switches (0x0020)</div>
+        <div class="tree-leaf" onclick="showPane('buttons')">Button Assignments (0x0016 / 0x0017)</div>
       </div>
 
       <div class="tree-item" onclick="toggleNode('sub-adp','adp',this)"><span class="tbtn" id="btn-sub-adp">[+]</span> Secure / ADP Keys</div>
@@ -445,7 +554,18 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
 
       <div id="pane-buttons" class="pane hidden">
         <div class="card">
-          <h2>Buttons, Switches &amp; Scan Lists (0x0020 / 0x003C / 0x0FF1)</h2>
+          <h2>Buttons &amp; Controls (0x0016 Short / 0x0017 Long Press)</h2>
+          <p style="margin:0 0 8px;color:var(--muted);">Each row writes one function token into the conventional button table. Changes are saved to the codeplug JSON and can be replayed to the radio.</p>
+          <div style="margin-bottom:8px;display:flex;gap:6px;align-items:center;">
+            <button onclick="saveButtons('short')">Save Short Press</button>
+            <button onclick="saveButtons('long')">Save Long Press</button>
+            <button onclick="saveButtons('both')">Save Both</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Control</th><th>Short Press</th><th>Long Press</th></tr></thead><tbody id="btnBody"></tbody></table></div>
+          <pre id="btnStatus" style="margin-top:8px;">Load a structural codeplug JSON (*_structural.json) to edit button assignments.</pre>
+        </div>
+        <div class="card">
+          <h2>Scan Lists (0x0FF1)</h2>
           <pre id="scanOut">Load a codeplug JSON to inspect scan lists...</pre>
         </div>
       </div>
@@ -601,7 +721,13 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
     async function calcFc() {
       const s = document.getElementById('fcStart').value;
       const r = await fetch('/api/flashcode?start=' + encodeURIComponent(s));
-      document.getElementById('fcOut').textContent = await r.text();
+      const out = document.getElementById('fcOut');
+      if (!r.ok) {
+        out.textContent = 'Invalid FLASHcode: need exactly 12 hex characters.';
+        return;
+      }
+      const d = await r.json();
+      out.textContent = d.flashcode || JSON.stringify(d);
     }
     async function initBackups() {
       const r = await fetch('/api/backups');
@@ -619,6 +745,12 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
       activeFile = document.getElementById('cpSelect').value;
       if (!activeFile) return;
       const r = await fetch('/api/codeplug?file=' + encodeURIComponent(activeFile));
+      if (!r.ok) {
+        activeCp = null;
+        document.getElementById('radioMeta').textContent = 'Could not load ' + activeFile;
+        renderChannels(null, null);
+        return;
+      }
       const cp = await r.json();
       activeCp = cp;
       const mdl = (cp.radio_model || cp.model || '').toUpperCase().trim();
@@ -662,6 +794,66 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
       }, null, 2);
       document.getElementById('scanOut').textContent = JSON.stringify(cp.scan_lists || [], null, 2);
       document.getElementById('adpOut').textContent = JSON.stringify(cp.encryption_keys || [], null, 2);
+      renderButtons();
+    }
+    let btnState = null;   // { tables:[{tag,tokens}], positions:[{slug,label}] }
+    function fillSelect(sel, current, names) {
+      sel.innerHTML = '';
+      names.forEach(n => {
+        const o = document.createElement('option');
+        o.value = n; o.textContent = n;
+        if (n === current) o.selected = true;
+        sel.appendChild(o);
+      });
+      if (!names.includes(current)) {
+        const o = document.createElement('option');
+        o.value = current; o.textContent = current + ' (custom)'; o.selected = true;
+        sel.appendChild(o);
+      }
+    }
+    async function renderButtons() {
+      const body = document.getElementById('btnBody');
+      const st = document.getElementById('btnStatus');
+      body.innerHTML = '';
+      btnState = null;
+      if (!activeFile) return;
+      const r = await fetch('/api/buttons?file=' + encodeURIComponent(activeFile));
+      const d = await r.json();
+      if (!r.ok) { st.textContent = d.error || 'Could not read button tables.'; return; }
+      btnState = d;
+      if (!d.buttons.length) {
+        st.textContent = 'No 0x0016/0x0017 button table in this file (use a *_structural.json dump).';
+        return;
+      }
+      d.buttons.forEach(b => {
+        const tr = document.createElement('tr');
+        const tdC = document.createElement('td');
+        tdC.textContent = b.description;
+        const mk = (press, cur) => {
+          const td = document.createElement('td');
+          const sel = document.createElement('select');
+          sel.id = `bt_${press}_${b.slug}`;
+          fillSelect(sel, cur, d.functions);
+          td.appendChild(sel);
+          return td;
+        };
+        tr.append(tdC, mk('short', b.short), mk('long', b.long));
+        body.appendChild(tr);
+      });
+      st.textContent = `Read ${d.buttons.length} control(s) from ${activeFile}. Choose a function, then Save.`;
+    }
+    async function saveButtons(press) {
+      if (!btnState) return;
+      const sets = btnState.buttons.map(b => ({
+        slug: b.slug,
+        short: document.getElementById(`bt_short_${b.slug}`)?.value,
+        long: document.getElementById(`bt_long_${b.slug}`)?.value
+      }));
+      const r = await fetch('/api/save-buttons', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+        file: activeFile, press, sets
+      })});
+      document.getElementById('btnStatus').textContent = await r.text();
+      renderButtons();
     }
     async function saveChan(zi, ci) {
       const body = {
@@ -674,6 +866,7 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
         rx_only: document.getElementById(`rxo_${zi}_${ci}`).checked
       };
       const r = await fetch('/api/save-channel', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      if (r.ok) { await loadCodeplug(); }
       document.getElementById('editStatus').textContent = await r.text();
     }
     async function addNas() {
@@ -683,32 +876,34 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
         rx_frequency: parseFloat(document.getElementById('nasRx').value)
       })});
       document.getElementById('nasStatus').textContent = await r.text();
-      loadCodeplug();
+      if (r.ok) { loadCodeplug(); }
     }
     async function saveAdp() {
       const r = await fetch('/api/save-adp-key', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
         file: activeFile,
         key_name: document.getElementById('adpName').value,
-        key_hex: document.getElementById('adpHex').value
+        key_hex: document.getElementById('adpHex').value.trim()
       })});
       document.getElementById('adpOut').textContent = await r.text();
-      loadCodeplug();
+      if (r.ok) { loadCodeplug(); }
     }
     async function newCp(family) {
       const r = await fetch('/api/new-codeplug', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ family }) });
+      if (!r.ok) { alert(await r.text()); return; }
       const d = await r.json();
       if (d.file) {
         const sel = document.getElementById('cpSelect');
         const opt = document.createElement('option');
         opt.value = d.file; opt.textContent = d.file; opt.selected = true;
         sel.appendChild(opt);
-        loadCodeplug();
+        await loadCodeplug();
       }
     }
     async function exportSdr() {
-      if (!activeFile) return;
+      const out = document.getElementById('sdrOut');
+      if (!activeFile) { out.textContent = 'Load a codeplug first.'; return; }
       const r = await fetch('/api/export-sdr?file=' + encodeURIComponent(activeFile));
-      document.getElementById('sdrOut').textContent = await r.text();
+      out.textContent = await r.text();
     }
     initBackups();
     fetch('/api/mobile-options').then(r=>r.text()).then(t=>{
@@ -777,6 +972,35 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
                 Some(raw) => render_http_response("200 OK", "application/json", &raw),
                 None => render_http_response("404 Not Found", "application/json", r#"{"error":"Codeplug not found"}"#),
             }
+        }
+        _ if uri.starts_with("/api/buttons") => {
+            let file = uri.splitn(2, '?').nth(1).and_then(|q| query_param(q, "file")).unwrap_or_default();
+            let Some(path) = safe_backup_path(&file) else {
+                return render_http_response("404 Not Found", "application/json", r#"{"error":"Codeplug not found"}"#);
+            };
+            let Ok(raw) = std::fs::read_to_string(path) else {
+                return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Read failed"}"#);
+            };
+            let Ok(doc) = serde_json::from_str::<Value>(&raw) else {
+                return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Invalid JSON"}"#);
+            };
+            let (tables, _present) = match crate::button_table::parse_tables(&doc) {
+                Ok(v) => v,
+                Err(e) => return render_http_response("409 Conflict", "application/json", &json!({"error": e.to_string()}).to_string()),
+            };
+            let short = crate::button_table::tokens_for(&tables, false).map(|t| t.tokens.clone());
+            let long = crate::button_table::tokens_for(&tables, true).map(|t| t.tokens.clone());
+            let mut rows = Vec::new();
+            for (slug, idx, desc) in crate::button_table::BUTTON_POSITIONS {
+                let s = short.as_ref().and_then(|t| t.get(*idx)).map(|x| crate::button_table::function_name(*x));
+                let l = long.as_ref().and_then(|t| t.get(*idx)).map(|x| crate::button_table::function_name(*x));
+                if s.is_none() && l.is_none() { continue; }
+                rows.push(json!({"slug": slug, "index": idx, "description": desc, "short": s, "long": l}));
+            }
+            let functions: Vec<&str> = crate::button_table::FUNCTION_TOKENS.iter().map(|(n, _)| *n).collect();
+            render_http_response("200 OK", "application/json", &json!({
+                "file": file, "buttons": rows, "functions": functions, "transmitted": false
+            }).to_string())
         }
         "/api/sample-channels" => {
             let sample = json!([
@@ -956,5 +1180,83 @@ mod tests {
         let resp = String::from_utf8_lossy(&handle_http_request(req)).to_string();
         assert!(resp.contains("403 Forbidden"));
         assert!(resp.contains("Cross-origin POST blocked"));
+    }
+
+    #[test]
+    fn test_buttons_get_lists_controls_and_functions() {
+        let req = "GET /api/buttons?file=205CFR2930_structural.json HTTP/1.1\r\nHost: localhost\r\n\r\n";
+        let resp = String::from_utf8_lossy(&handle_http_request(req)).to_string();
+        assert!(resp.starts_with("HTTP/1.1 200 OK"), "{}", resp);
+        assert!(resp.contains("\"slug\":\"orange\""));
+        assert!(resp.contains("\"monitor\""));
+    }
+
+    #[test]
+    fn test_buttons_get_missing_file_404() {
+        let req = "GET /api/buttons?file=nope_structural.json HTTP/1.1\r\nHost: localhost\r\n\r\n";
+        let resp = handle_http_request(req);
+        assert!(resp.starts_with(b"HTTP/1.1 404 Not Found"));
+    }
+
+    #[test]
+    fn test_buttons_get_on_plain_json_reports_no_streams() {
+        let req = "GET /api/buttons?file=Radio4_RedmondPD_721CLZ0655_codeplug.json HTTP/1.1\r\nHost: localhost\r\n\r\n";
+        let resp = String::from_utf8_lossy(&handle_http_request(req)).to_string();
+        assert!(resp.starts_with("HTTP/1.1 409 Conflict"), "{}", resp);
+        assert!(resp.contains("streams"));
+    }
+
+    #[test]
+    fn test_buttons_post_roundtrip_patches_and_keeps_crc() {
+        // Work on a scratch copy so the checked-in fixture is untouched.
+        let dir = find_backups_dir().unwrap();
+        let src = dir.join("205CFR2930_structural.json");
+        let copy = dir.join("zz_btn_test.json");
+        std::fs::copy(&src, &copy).unwrap();
+
+        let body = r#"{"file":"zz_btn_test.json","press":"short","sets":[{"slug":"side3","short":"scan"}]}"#;
+        let req = format!(
+            "POST /api/save-buttons HTTP/1.1\r\nHost: localhost\r\nOrigin: http://127.0.0.1:8766\r\nContent-Length: {}\r\n\r\n{}",
+            body.len(), body
+        );
+        let resp = String::from_utf8_lossy(&handle_http_request(&req)).to_string();
+        assert!(resp.starts_with("HTTP/1.1 200 OK"), "{}", resp);
+        assert!(resp.contains("\"status\":\"saved\""));
+
+        let doc: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(&copy).unwrap()).unwrap();
+        let (tables, _) = crate::button_table::parse_tables(&doc).unwrap();
+        assert_eq!(tables[0].tokens[2], 0x1e, "side3 short should now be scan");
+
+        // Every stream the handler rewrote must carry a valid CRC. (Some other
+        // streams in this fixture are already CRC-bad; only tables are touched.)
+        let mut checked = 0;
+        for s in doc["streams"].as_array().unwrap() {
+            let Some(h) = s.get("decrypted_hex").and_then(|v| v.as_str()) else { continue };
+            if !(h.starts_with("0016") || h.starts_with("0017")) { continue; }
+            let blob = hex::decode(h).unwrap();
+            let crc = u16::from_be_bytes([blob[blob.len() - 2], blob[blob.len() - 1]]);
+            assert_eq!(crate::rcmp_crc::crc16_ccitt(&blob[6..blob.len() - 2]), crc);
+            checked += 1;
+        }
+        assert!(checked >= 1);
+        let _ = std::fs::remove_file(copy);
+    }
+
+    #[test]
+    fn test_buttons_post_rejects_unknown_function() {
+        let dir = find_backups_dir().unwrap();
+        let src = dir.join("205CFR2930_structural.json");
+        let copy = dir.join("zz_btn_bad.json");
+        std::fs::copy(&src, &copy).unwrap();
+        let body = r#"{"file":"zz_btn_bad.json","press":"short","sets":[{"slug":"side3","short":"teleport"}]}"#;
+        let req = format!(
+            "POST /api/save-buttons HTTP/1.1\r\nHost: localhost\r\nOrigin: http://127.0.0.1:8766\r\nContent-Length: {}\r\n\r\n{}",
+            body.len(), body
+        );
+        let resp = String::from_utf8_lossy(&handle_http_request(&req)).to_string();
+        assert!(resp.starts_with("HTTP/1.1 400 Bad Request"), "{}", resp);
+        assert!(resp.contains("teleport"));
+        let _ = std::fs::remove_file(copy);
     }
 }

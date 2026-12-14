@@ -142,6 +142,26 @@ class TestButtonPatcher(unittest.TestCase):
             if os.path.exists(tf_path):
                 os.remove(tf_path)
 
+    def test_from_file_structural_dump_shape(self):
+        """The real `*_structural.json` shape (a `streams` list of decrypted_hex
+        records) must load, with header and CRC stripped."""
+        import json
+        import os
+        import tempfile
+
+        short = "00160000001100000001001000072c1e2b291c1a8e7ccf"
+        doc = {"streams": [{"name": "DataStg/Strm_45", "decrypted_hex": short}]}
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
+            json.dump(doc, tf)
+            path = tf.name
+        try:
+            p = ButtonPatcher.from_file(path)
+            self.assertEqual(p.button_count(), 7)
+            self.assertEqual(p.current_tokens("short")[3], 0x29)
+            self.assertEqual(p.generate_edits(), [])  # nothing changed yet
+        finally:
+            os.remove(path)
+
 
 if __name__ == "__main__":
     unittest.main()
