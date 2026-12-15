@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Original Feature Coverage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Two coverage charts and a per-feature ledger for an open-source Motorola ASTRO 25 toolkit: how much of the original CPS and Depot codeplug blocks and functions are decoded, and the state of every feature the original software offers. Rows carry a state chip and the file to verify against. Companion to the decode status board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f4f6f8; --panel: #ffffff; --panel-2: #eaeef2;
+  --ink: #17202a; --muted: #5d6b79; --rule: #ccd5dd; --rule-soft: #e2e8ed;
+  --accent: #b25f00; --accent-soft: #fdf0dc;
+  --ready: #1d6b3f; --ready-soft: #e2f3e8;
+  --partial: #8a5a00; --partial-soft: #fbf0d6;
+  --blocked: #97272d; --blocked-soft: #fbe4e4;
+  --track: #dfe5ea;
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Inter", -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171c; --panel: #1a2128; --panel-2: #212a33;
+    --ink: #e3e9ee; --muted: #97a5b2; --rule: #333f4b; --rule-soft: #27313b;
+    --accent: #e8a24a; --accent-soft: #33260f;
+    --ready: #6cc48d; --ready-soft: #15301f;
+    --partial: #e0b35c; --partial-soft: #2f2611;
+    --blocked: #ef8080; --blocked-soft: #331a1c;
+    --track: #2a343e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171c; --panel: #1a2128; --panel-2: #212a33;
+  --ink: #e3e9ee; --muted: #97a5b2; --rule: #333f4b; --rule-soft: #27313b;
+  --accent: #e8a24a; --accent-soft: #33260f;
+  --ready: #6cc48d; --ready-soft: #15301f;
+  --partial: #e0b35c; --partial-soft: #2f2611;
+  --blocked: #ef8080; --blocked-soft: #331a1c;
+  --track: #2a343e;
+  color-scheme: dark;
+}
+
+/* layout: ledger + two measured bars */
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.55;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+header.bench { border-bottom: 2px solid var(--ink); padding-block: 1.6rem 1.1rem; display: flex; flex-direction: column; gap: .5rem; }
+.eyebrow { font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.3rem); line-height: .95; margin: 0; text-wrap: balance; }
+.lede { max-width: 62ch; color: var(--muted); margin: 0; }
+.lede strong { color: var(--ink); font-weight: 600; }
+
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 1.5rem; margin: 2.6rem 0 .1rem; display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+h2 .code { font-family: var(--f-mono); font-size: 11px; color: var(--muted); letter-spacing: .1em; }
+.sub { color: var(--muted); margin: .1rem 0 1rem; max-width: 66ch; font-size: 14px; }
+
+.chart { background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: 1rem 1.1rem; }
+.bar-row { display: grid; grid-template-columns: 210px 1fr 92px; align-items: center; gap: .9rem; padding-block: .5rem; }
+.bar-row + .bar-row { border-top: 1px solid var(--rule-soft); }
+.bar-label { font-size: 13px; min-width: 0; }
+.bar-label .hint { display: block; font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); }
+.bar { height: 26px; display: flex; background: var(--track); min-width: 0; overflow: hidden; }
+.seg { height: 100%; }
+.seg.done { background: var(--ready); }
+.seg.part { background: var(--partial); }
+.seg.none { background: var(--blocked); }
+.seg.rest { background: transparent; flex: 1; }
+.bar-num { font-family: var(--f-mono); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.bar-num b { color: var(--ink); font-weight: 500; }
+
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .9rem; padding-top: .8rem; border-top: 1px solid var(--rule-soft); font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.dot { width: 9px; height: 9px; display: inline-block; border-radius: 2px; }
+
+.row { display: grid; grid-template-columns: 1fr 172px; gap: 1.2rem; padding-block: .6rem; border-top: 1px solid var(--rule-soft); border-left: 3px solid var(--rule); }
+.row[data-state="impl"] { border-left-color: var(--ready); }
+.row[data-state="part"] { border-left-color: var(--partial); }
+.row[data-state="blk"]  { border-left-color: var(--blocked); }
+.row > * { min-width: 0; }
+.feat { font-family: var(--f-display); font-size: 1.08rem; font-weight: 600; }
+.feat .who { display: block; font-family: var(--f-body); font-size: 12.5px; font-weight: 400; color: var(--muted); margin-top: .1rem; }
+.state { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: .12rem .4rem; display: inline-block; border: 1px solid currentColor; }
+.state.impl { color: var(--ready); background: var(--ready-soft); }
+.state.part { color: var(--partial); background: var(--partial-soft); }
+.state.blk  { color: var(--blocked); background: var(--blocked-soft); }
+.side { text-align: right; }
+.side .src { display: block; font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); margin-top: .35rem; word-break: break-word; }
+
+.group { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 1.7rem 0 .1rem; }
+
+.panel { background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: 1rem 1.1rem; margin-block: 1.3rem 0; }
+.panel h3 { font-family: var(--f-display); font-size: 1.15rem; margin: 0 0 .45rem; font-weight: 600; }
+.panel p, .panel li { font-size: 13.5px; }
+.panel ol { padding-left: 1.15rem; margin: .2rem 0 0; }
+code { font-family: var(--f-mono); font-size: .87em; background: var(--panel-2); padding: .05em .28em; border: 1px solid var(--rule-soft); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { margin-top: 3rem; border-top: 2px solid var(--ink); padding-top: .9rem; color: var(--muted); font-size: 12.5px; }
+
+@media (max-width: 780px) {
+  .bar-row { grid-template-columns: 1fr; gap: .3rem; }
+  .bar-num { text-align: left; }
+  .row { grid-template-columns: 1fr; gap: .4rem; }
+  .side { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bench">
+    <div class="eyebrow"><span>OpenAstro CPS</span><span>Coverage</span><span>2026-12-14</span></div>
+    <h1>Original Feature Coverage</h1>
+    <p class="lede">How much of the vendor software's codeplug and feature surface is decoded, and what is built against it. Counts are taken from the repo, not estimated. <strong>The Windows box is down, so nothing here was re-verified on a radio.</strong></p>
+  </header>
+
+  <h2>Decode coverage <span class="code">block types · functions</span></h2>
+  <p class="sub">Decoding means knowing what a field is, not just that an object exists. Every object tag in the backups already maps to a CPS block type, which is why objects survive a round-trip untouched; only four of them have a field layout, and those are the four that can be edited by name.</p>
+
+  <div class="chart">
+    <div class="bar-row">
+      <div class="bar-label">Object tags in the backups<span class="hint">153 distinct · all 153 mapped to a CPS block type</span></div>
+      <div class="bar" role="img" aria-label="4 of 153 object tags seen in the backups have a field layout, 149 do not">
+        <div class="seg done" style="width:2.6%"></div>
+        <div class="seg none" style="width:97.4%"></div>
+      </div>
+      <div class="bar-num"><b>4</b> / 153</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Blocks with a field layout<span class="hint">4 of the 169 mapped builders</span></div>
+      <div class="bar" role="img" aria-label="4 of 169 CPS block builders have a field layout, 165 do not">
+        <div class="seg done" style="width:2.4%"></div>
+        <div class="seg none" style="width:97.6%"></div>
+      </div>
+      <div class="bar-num"><b>4</b> / 169</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">NextGen10 functions analysed<span class="hint">1,373 non-thunk in the RCMP engine</span></div>
+      <div class="bar" role="img" aria-label="58 of 1373 functions analysed, 1315 remaining">
+        <div class="seg done" style="width:4.2%"></div>
+        <div class="seg none" style="width:95.8%"></div>
+      </div>
+      <div class="bar-num"><b>58</b> / 1,373</div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--ready)"></i>decoded</span>
+      <span><i class="dot" style="background:var(--blocked)"></i>not decoded</span>
+    </div>
+  </div>
+
+  <p class="sub" style="margin-top:.9rem">The four decoded blocks are <code>0x0FFB</code> personality, <code>0x0FFD</code> channel records, <code>0x0020</code> controls and <code>0x000D</code> zone names. They are the ones that matter for channel editing and button mapping — which is why those work and phone, signalling and alias tables do not.</p>
+
+  <h2>Feature surface <span class="code">48 menu leaves</span></h2>
+  <p class="sub">Every leaf under the original <code>Feature</code> and <code>Tools</code> menus, from its PE resources. Rows below carry the state and the file to check.</p>
+
+  <div class="chart">
+    <div class="bar-row">
+      <div class="bar-label">All original features<span class="hint">the full menu surface</span></div>
+      <div class="bar" role="img" aria-label="8 implemented, 18 partial, 22 not started, of 48">
+        <div class="seg done" style="width:16.7%"></div>
+        <div class="seg part" style="width:37.5%"></div>
+        <div class="seg none" style="width:45.8%"></div>
+      </div>
+      <div class="bar-num"><b>8</b> / 48</div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--ready)"></i>implemented</span>
+      <span><i class="dot" style="background:var(--partial)"></i>partial: read-only, or one field of many</span>
+      <span><i class="dot" style="background:var(--blocked)"></i>not started</span>
+    </div>
+  </div>
+
+  <div class="group">Channel and identity</div>
+  <div class="row" data-state="impl"><div class="feat">Conventional Personality<span class="who">RX/TX, NAC, squelch, strapping</span></div><div class="side"><span class="state impl">implemented</span><span class="src">parsers/cpg_decode.py</span></div></div>
+  <div class="row" data-state="impl"><div class="feat">Zone Channel Assignment<span class="who">zone, channel and name tables</span></div><div class="side"><span class="state impl">implemented</span><span class="src">parsers/cpg_writer.py</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Radio Information<span class="who">serial, model, bandsplit</span></div><div class="side"><span class="state part">partial</span><span class="src">cpg_decode.py · TAG_RADIO_ID</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Radio Wide<span class="who">header and radio-wide flags</span></div><div class="side"><span class="state part">partial</span><span class="src">cpg_writer.patch_identity</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Radio Wide DB<span class="who">Debug_Only · same object, no debug view</span></div><div class="side"><span class="state part">partial</span><span class="src">schema/field_layouts.json</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Conventional Configuration<span class="who">system-wide conventional setup</span></div><div class="side"><span class="state part">partial</span><span class="src">no dedicated fields</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Upgrade Codeplug Model Number<span class="who">model string rewrite</span></div><div class="side"><span class="state part">partial</span><span class="src">cpg_writer.patch_identity</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Data User List<span class="who">data-capable user roster</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Clock Shifts (DSP, Host, Secure)<span class="who">clock-shift per subsystem</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="group">Controls and display</div>
+  <div class="row" data-state="impl"><div class="feat">Buttons<span class="who">0x0016 short / 0x0017 long</span></div><div class="side"><span class="state impl">implemented</span><span class="src">parsers/button_edit.py</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Switches<span class="who">0x0020 / 0x0022 pair tables</span></div><div class="side"><span class="state part">partial</span><span class="src">tools/flash_radio_adp.py</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Display / Menus<span class="who">0x003E / 0x003F menu objects</span></div><div class="side"><span class="state part">partial</span><span class="src">menu_3e / menu_3f payloads</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Display & Menus DB<span class="who">same objects, no debug view</span></div><div class="side"><span class="state part">partial</span><span class="src">—</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Hand Held Control Head<span class="who">mobile head selection</span></div><div class="side"><span class="state part">partial</span><span class="src">schema/field_layouts.json</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">VIP/HW Lab Btn DB<span class="who">direct hardware button DB</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Cntrl Head RecSet / DEK DB<span class="who">head record sets, siren/PA</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="group">Security</div>
+  <div class="row" data-state="part"><div class="feat">Secure Configuration<span class="who">strapping and algorithm</span></div><div class="side"><span class="state part">partial</span><span class="src">cpg_decode.py:26-27</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Secure Multikey List<span class="who">CKR / key tables at 0x005D</span></div><div class="side"><span class="state part">partial</span><span class="src">encryption_keys_from_streams</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Program Auth Code<span class="who">0x0107 UnlockSecurity</span></div><div class="side"><span class="state blk">not started</span><span class="src">docs/re/RE_0107_UNLOCKSECURITY.md</span></div></div>
+  <div class="group">Signalling and telephony</div>
+  <div class="row" data-state="blk"><div class="feat">MDC<span class="who">call list, repeater ID, system</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Quik-Call II<span class="who">call list, system</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Singletone<span class="who">frequency list, system</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">DTMF Codes<span class="who">tone code table</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Phone Configuration<span class="who">phone interconnect setup</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Phone Number<span class="who">dialled number</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Message Alias List<span class="who">text label list</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Status Alias List<span class="who">status label list</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Quick Text Message<span class="who">canned text list</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">NAT<span class="who">network access translation</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="group">Trunking</div>
+  <div class="row" data-state="part"><div class="feat">Trunking System<span class="who">0x0FD0–0x0FDF system parameters</span></div><div class="side"><span class="state part">partial</span><span class="src">parsers/trunking_decode.py</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Trunking Personality<span class="who">trunked personality records</span></div><div class="side"><span class="state part">partial</span><span class="src">parsers/trunking_decode.py</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Trunking Configuration<span class="who">system-wide trunking setup</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Call Lists (ASTRO 25 & Type II)<span class="who">call list tables</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="group">Scan</div>
+  <div class="row" data-state="impl"><div class="feat">Scan List<span class="who">members, cursor, list pointer</span></div><div class="side"><span class="state impl">implemented</span><span class="src">parsers/scan_linkage.py</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Scan Configuration<span class="who">priority sample, talkback, hangtime</span></div><div class="side"><span class="state part">partial</span><span class="src">0x004A carried untouched</span></div></div>
+  <div class="group">File, device and tools</div>
+  <div class="row" data-state="impl"><div class="feat">Create Codeplug<span class="who">blank starter</span></div><div class="side"><span class="state impl">implemented</span><span class="src">open-astro new</span></div></div>
+  <div class="row" data-state="impl"><div class="feat">Read Codeplug<span class="who">dump over RCMP</span></div><div class="side"><span class="state impl">implemented</span><span class="src">open-astro rcmp-dump</span></div></div>
+  <div class="row" data-state="impl"><div class="feat">Update Codeplug<span class="who">channel, button and scan editors</span></div><div class="side"><span class="state impl">implemented</span><span class="src">web + desktop + CLI</span></div></div>
+  <div class="row" data-state="impl"><div class="feat">Write Codeplug<span class="who">0x80 session, never 0x82</span></div><div class="side"><span class="state impl">implemented</span><span class="src">rcmp_replay_write.py</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Upgrade Tuning Partition<span class="who">0x82 soft-pots, read-only by design</span></div><div class="side"><span class="state part">partial</span><span class="src">tools/tun_decode.py</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Blast Radio<span class="who">Debug_Only · every object in one session</span></div><div class="side"><span class="state part">partial</span><span class="src">write_codeplug_full.py</span></div></div>
+  <div class="row" data-state="part"><div class="feat">Show DB<span class="who">Debug_Only · codeplug JSON view, not a debugger</span></div><div class="side"><span class="state part">partial</span><span class="src">web UI</span></div></div>
+  <div class="row" data-state="part"><div class="feat">User Settings<span class="who">per-user UI prefs, not persisted</span></div><div class="side"><span class="state part">partial</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Flash Radio<span class="who">host/DSP firmware, FlashZap</span></div><div class="side"><span class="state blk">not started</span><span class="src">recovery.rs triage only</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Upgrade UCM<span class="who">hardware encryption module</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">CBI Program<span class="who">circuit board identification</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Frequency Picklists / Channel Picklist<span class="who">frequency and channel pickers</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+  <div class="row" data-state="blk"><div class="feat">Voice Files<span class="who">compression, usage report</span></div><div class="side"><span class="state blk">not started</span><span class="src">—</span></div></div>
+
+  <div class="panel">
+    <h3>What the shape says</h3>
+    <p>The implemented set is almost exactly the four blocks with field layouts. Everything else is either carried byte-for-byte or absent, so the ceiling on this feature list is the field-layout backlog — extracting the remaining builders is what unlocks the other 136 blocks at once, in dependency order rather than menu order.</p>
+    <ol>
+      <li>Start with the 16 mapped builders that never appear in a backup, then the smallest of the remaining 149 tags; every one only needs field offsets now that it is addressed.</li>
+      <li>Take MDC, DTMF and the alias lists next — signalling is self-contained and needs no radio.</li>
+      <li>Leave Flash Radio, UCM and Auth Code until the Windows box runs; all three need the vendor stack or hardware.</li>
+    </ol>
+  </div>
+
+  <footer>
+    Counts from <code>docs/CPS_ISH_SCHEMA.md</code>, <code>schema/block_type_map.json</code> and <code>docs/depot_menu_map.md</code> at commit <code>b1fe515</code>. Companion board: <a href="decode_status_report.html">decode status</a>.
+  </footer>
+</div>
+</body>
+</html>
