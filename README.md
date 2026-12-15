@@ -57,10 +57,15 @@ each block builder and reads all **5,904 `AddField` calls across all 169 builder
 first and abandoned after it died on the SEH prologue, on `__chkstk` moving ESP, and on an object slot that
 reads back as a size; the static sweep needs none of that.
 
-**What that does and does not give yet:** the offsets are into each builder's in-memory struct, not the wire
-record, so they carry field order and grouping but still need mapping onto wire bytes before an editor can
-use them. The four decoded tags are still the only four an editor can name a field in. Signalling tables
-(MDC, Quik-Call, Singletone, DTMF, aliases) and the firmware paths have no layout work started.
+**What that does and does not give yet:** the constants turn out to be bitstream **field ids**, not byte
+offsets — a 35-byte record's ids run past 14,000. `tools/build_field_ids.py` splits them: 1,955 belong to a
+single block (that object's own fields), 104 low ids are boilerplate shared across many blocks. That gives
+every block's field order and list, which is the reference an editor and the byte-mapping pass both need, but
+not the bytes themselves: the lengths are register expressions, so a live layout table has to supply them.
+`tools/layout_sheet.py 0x<tag>` prints a block's ids beside real payloads to work one out by hand.
+
+The four decoded tags are still the only four an editor can name a field in. Signalling tables (MDC,
+Quik-Call, Singletone, DTMF, aliases) and the firmware paths have no field work started.
 
 > **Offline `.cpg` Decode & Tooling:** 169 ISH codeplug block types mapped across Portable (`Q`/`H` options)
 > and Mobile (`73` `G*` options), roundtripping to JSON, YAML, and CSV.
