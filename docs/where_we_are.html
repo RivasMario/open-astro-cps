@@ -84,24 +84,24 @@ td.m{font-family:var(--f-m);font-size:12px;font-variant-numeric:tabular-nums}
 <body>
 <div class="wrap">
 <header>
-  <div class="eyebrow"><span>OpenAstro CPS</span><span>Where this stands</span><span>2026-12-14</span></div>
+  <div class="eyebrow"><span>OpenAstro CPS</span><span>Where this stands</span><span>2026-12-15</span></div>
   <h1>Where This Stands</h1>
-  <p class="lede">The blocker is not effort, it is one missing reference file. Everything downstream of it is queued and waiting; <b>nothing has met hardware since 2026-12-02</b>, so every claim here is offline.</p>
+  <p class="lede">Field layouts are recovered for every block; naming the fields is next. <b>Nothing has met hardware since 2026-12-02</b>, so every claim here is offline.</p>
 </header>
 
 <h2>Numbers <span class="c">measured, not estimated</span></h2>
 <div class="tiles">
   <div class="tile ok"><div class="n">39</div><div class="k">object tags referenced in code</div></div>
   <div class="tile ok"><div class="n">169</div><div class="k">block builders extracted</div></div>
-  <div class="tile warn"><div class="n">5,904</div><div class="k">AddField calls read</div></div>
-  <div class="tile warn"><div class="n">2,059</div><div class="k">distinct field ids</div></div>
+  <div class="tile"><div class="n">1,932</div><div class="k">fields laid out</div></div>
+  <div class="tile"><div class="n">1,821</div><div class="k">distinct field ids</div></div>
   <div class="tile stop"><div class="n">4</div><div class="k">tags an editor can name a field in</div></div>
   <div class="tile stop"><div class="n">8 / 48</div><div class="k">original features implemented</div></div>
 </div>
 <p class="sub">The 39/169 and 0-of-130 split is the real shape of the job: everything touched so far, and nothing else, is exactly what has a field layout.</p>
 
 <h2>The chain <span class="c">gate cleared</span></h2>
-<p class="sub">Each step needs the one above it. Step 3 stopped on a missing file for a while; unpacking it cleared the gate, so the chain is now open to step 4.</p>
+<p class="sub">Each step needs the one above it. Steps 1–4 are done; step 5 builds editors on the recovered layouts.</p>
 
 <div class="chain">
   <div class="link s-done"><div class="num">1</div><div>
@@ -110,7 +110,7 @@ td.m{font-family:var(--f-m);font-size:12px;font-variant-numeric:tabular-nums}
   </div></div>
 
   <div class="link s-done"><div class="num">2</div><div>
-    <div class="t">Every builder's AddField calls read<span class="w">5,904 sites over all 169 blocks, each keeping its call site</span></div>
+    <div class="t">Every block builder emulated<span class="w">169 blocks, 1,932 fields, 0 emulation errors (<code>tools/patport_field_emu.py</code>)</span></div>
     <span class="chip done">done</span>
   </div></div>
 
@@ -119,19 +119,17 @@ td.m{font-family:var(--f-m);font-size:12px;font-variant-numeric:tabular-nums}
     <span class="chip done">done</span>
     <div class="panel" style="margin-top:.7rem;border-top-width:1px">
       <h3>What the answer was</h3>
-      <p><code>cgIsh10c.dll</code> was recovered by building <code>unshield</code> and unpacking the Depot
-      installer. <code>CcgIshDataLayout::AddField</code> (export <code>0x6640</code>) does <code>shr id,4</code>
-      then a hash lookup, and keeps the length on the field object at <code>+0xc</code>. So the id is a
-      <strong>global counter in 16-bit groups</strong> — ids are shared across blocks, and a bit position is
-      <code>(id - 3176) × 8</code>. Successive ids land one bit apart, with gaps where space is reserved.</p>
-      <p><code>schema/block_field_layouts.json</code> now carries <code>id</code> and <code>bit</code> per field.
-      Widths are still register expressions at the call site, so they are not in the output yet.</p>
+      <p><code>CcgIshDataLayout::AddField</code> (<code>cgIsh10c.dll</code> export <code>0x6640</code>) only files
+      a field into lookup maps keyed by id; <code>shr id,4</code> is the standard MFC hash bucket. The layout is in
+      the field constructor arguments: byte offset, MSB start and width in bits. An earlier reading of ids as bit
+      positions was wrong and is kept under <code>deprecated/</code>.</p>
+      <p><code>schema/block_fields.json</code> carries byte offset, MSB and width for every field.</p>
     </div>
   </div></div>
 
-  <div class="link s-next"><div class="num">4</div><div>
-    <div class="t">Field widths, then per-block schema<span class="w">Field offsets and widths per object, written into <code>schema/</code></span></div>
-    <span class="chip next">queued</span>
+  <div class="link s-done"><div class="num">4</div><div>
+    <div class="t">Field widths, then per-block schema<span class="w">Offsets and widths in <code>schema/block_fields.json</code>; no overlaps, all 122 blocks in the backups fit their payload</span></div>
+    <span class="chip done">done</span>
   </div></div>
 
   <div class="link s-next"><div class="num">5</div><div>
@@ -148,15 +146,15 @@ td.m{font-family:var(--f-m);font-size:12px;font-variant-numeric:tabular-nums}
 <tr><td>Write session + read-back verify</td><td><span class="chip done">works</span></td><td class="m">tools/virtual_flash.py</td></tr>
 <tr><td>Safety locks (0x82, 0x81, cross-flash, serial)</td><td><span class="chip done">works</span></td><td class="m">tests/test_e2e_flash.py</td></tr>
 <tr><td>ADP decode + audit + rig gate</td><td><span class="chip done">works</span></td><td class="m">tests/test_adp_audit.py</td></tr>
-<tr><td>Block map, field extraction, id map</td><td><span class="chip done">works</span></td><td class="m">schema/field_ids.json</td></tr>
+<tr><td>Block map and per-field layouts</td><td><span class="chip done">works</span></td><td class="m">schema/block_fields.json · tests/test_block_fields.py</td></tr>
 </tbody></table></div>
 
 <h2>What is left to understand <span class="c">by area</span></h2>
 <div class="scroll"><table>
 <thead><tr><th>Area</th><th>Blocks</th><th>What is unknown</th></tr></thead>
 <tbody>
-<tr><td>Signalling — MDC, Quik-Call II, Singletone, DTMF</td><td class="m">ids extracted</td><td>Every field's bytes; system vs call-list split</td></tr>
-<tr><td>Aliases, Quick Text, NAT, Phone</td><td class="m">ids extracted</td><td>All layout; whether NAT is stored or derived</td></tr>
+<tr><td>Signalling — MDC, Quik-Call II, Singletone, DTMF</td><td class="m">layouts recovered</td><td>Field names; system vs call-list split</td></tr>
+<tr><td>Aliases, Quick Text, NAT, Phone</td><td class="m">layouts recovered</td><td>Field names; whether NAT is stored or derived</td></tr>
 <tr><td>Scan configuration</td><td class="m">0x004A, 0x004B</td><td>Timing semantics; today the payload is carried untouched</td></tr>
 <tr><td>Trunking call lists</td><td class="m">0x0FD0–0x0FDF</td><td>Read-only decode exists; write path and call lists do not</td></tr>
 <tr><td>Firmware — Flash Radio, UCM, CBI, Auth Code</td><td class="m">0x0107</td><td>UnlockSecurity wire profile unconfirmed; needs a CPS 0x81 write capture</td></tr>
@@ -167,12 +165,12 @@ td.m{font-family:var(--f-m);font-size:12px;font-variant-numeric:tabular-nums}
 <div class="panel">
   <ul>
     <li><strong>Schema naming from the Depot strings.</strong> The Depot binary carries every field label as an RT_STRING resource. Pairing a label's resource id with a field id in one block gives a working hypothesis per field, which the DLL later confirms or corrects.</li>
-    <li><strong>Wire-shape by hand on one block.</strong> Pick one signalling block, take a real payload and a known-good sample, and lay the ids against it with <code>tools/layout_sheet.py 0x&hellip;</code>. Even partial, it gives the first signalling editor and proves the method.</li>
+    <li><strong>Wire-shape by hand on one block.</strong> Pick one signalling block, take a real payload and a known-good sample, and read its fields against it with <code>tools/layout_sheet.py 0x&hellip;</code>. Even partial, it gives the first signalling editor and proves the method.</li>
   </ul>
 </div>
 
 <footer>
-Counts from <code>schema/field_ids.json</code> and a tag cross-reference against <code>src/</code> and <code>rust/</code>, at <code>359e07a</code>. Boards: <a href="decode_status_report.html">decode</a> · <a href="feature_coverage_report.html">feature coverage</a>.
+Counts from <code>schema/block_fields.json</code> and a tag cross-reference against <code>src/</code> and <code>rust/</code>, updated 2026-12-15. Boards: <a href="decode_status_report.html">decode</a> · <a href="feature_coverage_report.html">feature coverage</a>.
 </footer>
 </div>
 </body>

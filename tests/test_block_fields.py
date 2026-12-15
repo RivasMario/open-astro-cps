@@ -1,0 +1,61 @@
+"""Gates on schema/block_fields.json (emulated PatPort block builders)."""
+import json
+import os
+import sys
+
+import pytest
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "tools"))
+
+import check_block_fields as cbf  # noqa: E402
+
+DOC = json.load(open(cbf.SCHEMA, encoding="utf-8"))
+BLOCKS = DOC["blocks"]
+
+
+def test_shape():
+    assert len(BLOCKS) == 169
+    assert DOC["problems"] == []
+    assert sum(len(b["fields"]) for b in BLOCKS.values()) == 1932
+
+
+@pytest.mark.parametrize("key", sorted(BLOCKS))
+def test_no_bit_overlap(key):
+    assert cbf.overlaps(BLOCKS[key]) == []
+
+
+def test_0ffb_byte20_tiles():
+    """0x0FFB byte 20: seven fields, 1+1+1+1+1+2+1 bits, MSB 7 down to 0 (hand-checked)."""
+    fs = [f for f in BLOCKS["0x0ffb"]["fields"] if f.get("top") and f["byte_off"] == 20]
+    got = [(f["id"], f["nbits"], f["msb"]) for f in sorted(fs, key=lambda f: f["ordinal"])]
+    assert got == [(4541, 1, 7), (4723, 1, 6), (4692, 1, 5), (4693, 1, 4),
+                   (4694, 1, 3), (4607, 2, 2), (4552, 1, 0)]
+    bits = sorted(b for f in fs for b in cbf.bits_of(f))
+    assert bits == list(range(160, 168))
+
+
+def test_0ffb_byte21_is_16bit():
+    f = next(f for f in BLOCKS["0x0ffb"]["fields"] if f["id"] == 4724)
+    assert (f["byte_off"], f["nbits"], f["msb"], f["kind"]) == (21, 16, 7, "num")
+
+
+def test_0049_head():
+    """0x0049: an 8-bit number at byte 0, then a string (char_type 4, a5=36) at byte 1."""
+    a, b = BLOCKS["0x0049"]["fields"][:2]
+    assert (a["id"], a["kind"], a["byte_off"], a["nbits"], a["msb"]) == (8803, "num", 0, 8, 7)
+    assert (b["id"], b["kind"], b["byte_off"], b["char_type"], b["a5"]) == (8908, "str", 1, 4, 36)
+
+
+def test_extent_fits_fleet_payloads():
+    paths = [os.path.join(REPO, "backups", f) for f in cbf.FLEET]
+    paths = [p for p in paths if os.path.exists(p)]
+    if not paths:
+        pytest.skip("fleet backups not present")
+    lens = cbf.payload_lengths(paths)
+    too_long = {}
+    for key, blk in BLOCKS.items():
+        seen = lens.get(int(key, 16))
+        if blk["fields"] and seen and cbf.extent_bytes(blk) > min(seen):
+            too_long[key] = (cbf.extent_bytes(blk), sorted(seen))
+    assert too_long == {}

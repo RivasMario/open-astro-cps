@@ -52,17 +52,15 @@
 > whose bytes are carried untouched is only *known by tag*, which is the four-versus-153 number above.
 >
 > Full capability parity is the goal, so the decomp has to cover everything — not a subset. Field layouts are
-what break the tag-only ceiling, and that extractor now works: `tools/patport_field_layouts.py` disassembles
-each block builder and reads all **5,904 `AddField` calls across all 169 builders**. An emulator was tried
-first and abandoned after it died on the SEH prologue, on `__chkstk` moving ESP, and on an object slot that
-reads back as a size; the static sweep needs none of that.
+what break the tag-only ceiling, and they are now recovered: `tools/patport_field_emu.py` runs each of the
+**169 block builders** in `PatPort.exe` under emulation and records every field it defines — **1,932 fields**
+with byte offset, MSB start and width in bits, in `schema/block_fields.json`. `tools/check_block_fields.py`
+(and `tests/test_block_fields.py`) check that no two fields claim the same bit and that every block fits the
+real payload size in the fleet backups. About 35 blocks define no fields in PatPort and are marked raw.
+`tools/layout_sheet.py 0x<tag>` prints a block's fields beside real payloads to name them.
 
-**What that does and does not give yet:** the constants turn out to be bitstream **field ids**, not byte
-offsets — a 35-byte record's ids run past 14,000. `tools/build_field_ids.py` splits them: 1,955 belong to a
-single block (that object's own fields), 104 low ids are boilerplate shared across many blocks. That gives
-every block's field order and list, which is the reference an editor and the byte-mapping pass both need, but
-not the bytes themselves: the lengths are register expressions, so a live layout table has to supply them.
-`tools/layout_sheet.py 0x<tag>` prints a block's ids beside real payloads to work one out by hand.
+An earlier static sweep read the field ids as bit positions; that reading was wrong and its files are kept
+under `deprecated/` with an explanation.
 
 The four decoded tags are still the only four an editor can name a field in. Signalling tables (MDC,
 Quik-Call, Singletone, DTMF, aliases) and the firmware paths have no field work started.

@@ -1,15 +1,9 @@
-"""Printer-view of extracted block layouts, for working a block out by hand.
+"""Printer-view of a block's recovered field layout, for working a block out by hand.
 
-`tools/patport_field_layouts.py` gives one row per `AddField` call: the offset
-constant (a bitstream field id, not a byte offset), the compiler's length
-expression, and the call site. That is not a usable schema on its own -- the
-lengths are register loads, so neither column is a byte layout.
-
-What it is good for is a worksheet. This prints a block's calls in address order
-next to the wire payload of a real object of that tag from the backups, so the
-field ids can be matched to an observed layout a block at a time, and any pattern
-that falls out can be written down. Signalling blocks (MDC, DTMF, Quik-Call,
-Singletone, aliases) have no field work done at all and are the intended targets.
+Reads `schema/block_fields.json` (from `tools/patport_field_emu.py`): one row per
+field with its byte offset, MSB start and width in bits. This prints a block's
+fields in builder order next to the wire payload of a real object of that tag
+from the backups, so each field can be read off real bytes while it is named.
 
     python tools/layout_sheet.py 0x0049
     python tools/layout_sheet.py 0x0016 --wire 0x0016
@@ -20,7 +14,7 @@ import os
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCHEMA = os.path.join(REPO, "schema", "block_field_layouts.json")
+SCHEMA = os.path.join(REPO, "schema", "block_fields.json")
 
 
 def wire_samples(tag, limit=3):
@@ -57,22 +51,20 @@ def main():
         with open(SCHEMA, encoding="utf-8") as f:
             doc = json.load(f)
     except FileNotFoundError:
-        raise SystemExit("run tools/patport_field_layouts.py first")
+        raise SystemExit("run tools/patport_field_emu.py first")
 
-    rows = doc["blocks"].get(f"0x{tag:04x}")
-    if not rows:
-        print(f"no layout extracted for 0x{tag:04x}")
+    blk = doc["blocks"].get(f"0x{tag:04x}")
+    if not blk or not blk["fields"]:
+        print(f"no fields for 0x{tag:04x}" + (f" ({blk['note']})" if blk and blk.get("note") else ""))
         return 1
 
-    rows = sorted(rows, key=lambda r: int(r["site"], 16))
-    print(f"0x{tag:04x}: {len(rows)} AddField calls")
-    print("field id  length  site")
-    for r in rows:
-        print(f"  {r['offset']:<7} {r['length']:<7} {r['site']}")
-
-    ids = [r["offset"] for r in rows]
-    print(f"\nfield ids {min(ids)}-{max(ids)}; "
-          f"{'contiguous' if max(ids)-min(ids)+1 == len(set(ids)) else 'sparse'}")
+    fields = sorted(blk["fields"], key=lambda f: (f["layout"], f["ordinal"]))
+    print(f"0x{tag:04x}: {len(fields)} fields")
+    print("layout  byte  msb  bits  kind   id")
+    for f in fields:
+        bits = f.get("nbits", "")
+        top = "" if f.get("top") else "  (nested)"
+        print(f"  {f['layout']:<5} {f['byte_off']:<5} {f['msb']:<4} {bits!s:<5} {f['kind']:<6} {f['id']}{top}")
 
     samples = wire_samples(int(args.wire, 0) if args.wire else tag)
     if samples:

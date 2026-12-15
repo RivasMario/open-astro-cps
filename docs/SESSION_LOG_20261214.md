@@ -212,3 +212,15 @@ Builder code is the schema reference only.
    (built on the bogus semantics), repoint `layout_sheet.py` + `where_we_are.html` to `block_fields.json`.
 3. Add a pytest on `block_fields.json` (tiling + 0x0FFB spot values).
 4. Name fields: ids → CPS dialog/string resources.
+
+## Seventh addendum (2026-12-15) — Claude Code (Opus): old field-id files retired
+
+- Moved `patport_field_layouts.py`, `build_field_ids.py`, `block_field_layouts.json`, `field_ids.json` and
+  `test_field_ids.py` to `deprecated/field_ids_bit_reading/`, with `deprecated/README.md` explaining why.
+- `tools/layout_sheet.py`, `README.md` and `docs/where_we_are.html` now read `schema/block_fields.json`.
+- New `tests/test_block_fields.py`: shape (169 blocks / 1932 fields / 0 problems), no bit overlap per block,
+  0x0FFB byte 20 + byte 21 spot values, 0x0049 head, extent fits fleet payloads.
+- `pip install pyserial` on this box lets `tests/test_rcmp_and_kvl.py` run (it `sys.exit`s on import otherwise).
+- `pytest`: 518 passed, 19 subtests.
+
+Next: name fields (ids → CPS dialog/string resources).
