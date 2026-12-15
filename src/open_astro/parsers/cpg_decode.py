@@ -81,6 +81,14 @@ TAG_CONV_PERS = 0x0FFB        # conventional personality owner tag in 0x0FFD rec
 TAG_PERSONALITY_REC = 0x0FFB  # conventional personality record tag (in 0x0FFD tables)
 TAG_TRUNK_TG_HDR = 0x0FD5     # trunked personality talkgroup header (slot 1 default TG + 0x0FD4 pointer)
 TAG_TRUNK_TG_TBL = 0x0FD4     # trunked personality talkgroup table (slots 2..N, 11B records)
+TAG_ENCRYPTION_KEYS = 0x005D  # ADP/RC4 key table (CKR index + 10-char key body)
+# Security strapping inside a 0x0FFB record (verified 2026-12-14 against real
+# records): key id (CKR) at 26, 0 = none; algorithm at 27 -- 0x40 ADP key,
+# 0x48 ADP secure, 0x80 AES key, 0x88 AES secure. The fleet has no AES, and
+# every AES record here also carries an ADP key at 26, so AES is flagged only.
+STRAP_KEY_ID = 26
+STRAP_ALGORITHM = 27
+_ALGORITHMS = {0x40, 0x48, 0x80, 0x88}
 TAG_TALKGROUPS = 0x0FF8       # ISH name list, entries like "TG 00002"
 TAG_SITES = 0x0FDC            # ISH name list, trunking system/site aliases
 TAG_SCAN_LISTS = (0x004C, 0x004D, 0x004F, 0x006C, 0x006E)  # "LIST N" tables
@@ -827,40 +835,53 @@ class CpgDecoder:
 
         # Also keep raw 0x0FFD record slices per instance for consecutive fallback
         raw_ffd_tables: Dict[int, List[bytes]] = {}
-        best_conv_recs: List[PersonalityRecord] = []
+        # (decoded, raw) pairs -- the raw bytes carry the security strapping that
+        # the schema decoder does not expose, so both must travel together.
+        best_conv_recs: List[Tuple[PersonalityRecord, bytes]] = []
         for tag, inst, payload in streams:
             if tag != TAG_CHANNEL_FREQS:
                 continue
             raw_list = cls._freq_records(payload)
             raw_ffd_tables[inst] = raw_list
-            decoded = [d for d in (cls._decode_freq_rec(r) for r in raw_list) if d]
+            decoded = [(d, r) for d, r in ((cls._decode_freq_rec(r), r) for r in raw_list) if d]
             if len(decoded) > len(best_conv_recs):
                 best_conv_recs = decoded
 
-        def _zone_raw_records(zi: int, orig_inst: int, needed: int) -> List[bytes]:
+        def _zone_records(zi: int, orig_inst: int, needed: int) -> Tuple[List[bytes], int]:
+            """(records, number owned by this zone's head table).
+
+            The head table's own count is authoritative: records a zone actually
+            owns can never exceed it, and walking past it borrows the *next*
+            personality's records (that is what made trailing channels report the
+            blob owner's strapping). Chain extra instances only to satisfy the
+            name count.
+            """
             ref = channel_refs.get(orig_inst)
             if ref and ref["ref_tag"] == TAG_CHANNEL_FREQS:
-                chained = cls._follow_ffd_chain(ref["ref_inst"], by_tag_inst)
+                head_inst = ref["ref_inst"]
+                chained = cls._follow_ffd_chain(head_inst, by_tag_inst)
                 if len(chained) >= needed:
-                    return chained
-                # If payload[0:4] didn't have a next pointer, walk consecutive instances
+                    return chained, len(chained)
                 out = list(chained)
-                inst = ref["ref_inst"] + 1
-                while len(out) < needed and inst in raw_ffd_tables:
+                for inst in range(head_inst + 1, head_inst + 32):
+                    if len(out) >= needed or inst not in raw_ffd_tables:
+                        continue
                     out.extend(raw_ffd_tables[inst])
-                    inst += 1
-                return out
-            # Fallback when no 0x0FFC reference record exists for this zone
-            out = []
+                return out, len(chained)
             inst = orig_inst if orig_inst in raw_ffd_tables else zi
+            out: List[bytes] = []
+            owned = 0
             while len(out) < needed and inst in raw_ffd_tables:
-                out.extend(raw_ffd_tables[inst])
+                block = raw_ffd_tables[inst]
+                if not out:
+                    owned = len(block)
+                out.extend(block)
                 inst += 1
-            return out
+            return out, owned
 
         zones: List[Zone] = []
         for zi, (orig_inst, names) in enumerate(zone_entries):
-            raw_recs = _zone_raw_records(zi, orig_inst, len(names))
+            raw_recs, own_count = _zone_records(zi, orig_inst, len(names))
 
             # Check if this zone has no conventional frequency records of its
             # own; for zone 0, fall back to the highest-count conventional
@@ -870,6 +891,7 @@ class CpgDecoder:
                 zi == 0
                 and bool(best_conv_recs)
                 and not any(cls._decode_freq_rec(r) for r in raw_recs)
+                and any(r for r in raw_recs)
             )
 
             channels: List[Channel] = []
@@ -880,11 +902,11 @@ class CpgDecoder:
                     continue
                 cn += 1
                 raw_rec = raw_recs[si] if si < len(raw_recs) else None
-                conv_rec = (
-                    best_conv_recs[si]
-                    if (use_fallback_conv and si < len(best_conv_recs))
-                    else (cls._decode_freq_rec(raw_rec) if raw_rec else None)
-                )
+                if use_fallback_conv and si < len(best_conv_recs):
+                    conv_rec, strap_rec = best_conv_recs[si]
+                else:
+                    conv_rec = cls._decode_freq_rec(raw_rec) if raw_rec else None
+                    strap_rec = raw_rec
 
                 tg_id = 1
                 if raw_rec is not None and len(raw_rec) >= OFF_TG_SLOT + 2:
@@ -895,6 +917,13 @@ class CpgDecoder:
                         tgs = trunk_tg_tables[link]
                         if 1 <= slot <= len(tgs):
                             tg_id = tgs[slot - 1]
+
+                # Only the zone's own records carry its strapping; borrowed
+                # records belong to another personality.
+                strapping, key_id = (
+                    cls.singleton_strapping(strap_rec)
+                    if (conv_rec and strap_rec and si < own_count)
+                    else ("Clear", None))
 
                 channels.append(Channel(
                     channel_number=cn,
@@ -909,6 +938,9 @@ class CpgDecoder:
                     rx_nac=conv_rec["rx_nac"] if conv_rec else "$293",
                     tx_nac=conv_rec["tx_nac"] if conv_rec else "$293",
                     talkgroup_id=tg_id,
+                    secure_strapping=strapping,
+                    key_id=key_id,
+                    key_name=(f"CKR {key_id}" if key_id else None),
                 ))
             if channels:
                 zlabel = (
@@ -970,7 +1002,48 @@ class CpgDecoder:
             talkgroups=talkgroups,
             sites=sites,
             scan_lists=scan_lists,
+            encryption_keys=cls.encryption_keys_from_streams(streams),
         )
+
+    @classmethod
+    def encryption_keys_from_streams(cls, streams) -> List:
+        """Decode the 0x005D key table into EncryptionKey records.
+
+        Layout (from the real 205CMB2249_ADP record): 8-byte header, then
+        ``n`` 14-byte entries of ``<index:4 ascii> <body:10 ascii>``. The index
+        is the CKR ("0001") and equals the 1-based key id personality records
+        use. ``*`` padding marks an empty slot.
+        """
+        from ..models.codeplug import EncryptionKey
+
+        out: List = []
+        for tag, _inst, payload in streams:
+            if tag != TAG_ENCRYPTION_KEYS or len(payload) < 9:
+                continue
+            pos = 8
+            slot = 0
+            while pos + 14 <= len(payload):
+                index, body = payload[pos:pos + 4], payload[pos + 4:pos + 14]
+                pos += 14
+                slot += 1
+                if not all(32 <= b < 127 for b in body) or 0x2A in body:
+                    continue  # unset slot (`*` padding)
+                text = index.decode("ascii", "ignore").strip()
+                kid = int(text) if text.isdigit() else slot
+                out.append(EncryptionKey(key_id=kid, name="CKR %d" % kid,
+                                         algorithm="ADP", key_data=body.decode("ascii")))
+        return out
+
+    @staticmethod
+    def singleton_strapping(record: bytes):
+        """(strapping, key_id) for a 0x0FFB record, or ("Clear", None)."""
+        if len(record) <= STRAP_ALGORITHM:
+            return "Clear", None
+        kid = record[STRAP_KEY_ID]
+        alg = record[STRAP_ALGORITHM]
+        if alg not in _ALGORITHMS or kid == 0:
+            return "Clear", None
+        return ("Secure", kid) if alg in (0x48, 0x88) else ("Selectable", kid)
 
     # -- conventional personalities (ALL 0x0FFD instances) ---------------
     @classmethod

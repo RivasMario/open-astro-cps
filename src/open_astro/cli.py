@@ -898,17 +898,40 @@ def cmd_buttons(args):
 
 
 def cmd_scan_link(args):
-    """Populate scan list 1 and point personalities at it (the Scan key fix)."""
+    """Populate scan list 1 and point personalities at it (the Scan key fix).
+
+    Accepts a structural JSON dump or a real ``.cpg``. A ``.cpg`` needs ``-t``
+    (the template to copy structural data from, normally the same file) and
+    ``-o`` (new output path) because the writer patches an OLE container by
+    stream and will not resize it in place.
+    """
     import json
 
     from .parsers.scan_linkage import ScanLinkError, link_scan, scan_state
 
-    try:
-        with open(args.input, "r", encoding="utf-8") as f:
-            doc = json.load(f)
-    except Exception as e:
-        print(f"[-] Could not read {args.input}: {e}")
-        sys.exit(1)
+    is_cpg = args.input.lower().endswith(".cpg")
+    if is_cpg:
+        from .parsers.cpg_parser import CpgParser
+
+        if not args.template or not args.output:
+            print("[-] .cpg input needs -t TEMPLATE and -o OUTPUT (the writer will not patch in place)")
+            sys.exit(1)
+        try:
+            parser = CpgParser(args.input)
+            try:
+                doc = parser.parse()
+            finally:
+                parser.close()
+        except Exception as e:
+            print(f"[-] Could not read {args.input}: {e}")
+            sys.exit(1)
+    else:
+        try:
+            with open(args.input, "r", encoding="utf-8") as f:
+                doc = json.load(f)
+        except Exception as e:
+            print(f"[-] Could not read {args.input}: {e}")
+            sys.exit(1)
 
     state = scan_state(doc)
     print(f"[*] Members: {state['member_count']}  ·  personalities linked: "
@@ -932,6 +955,37 @@ def cmd_scan_link(args):
         return
     print(f"[+] personalities linked: {report['personalities_linked']}")
     print(f"[+] scan list members: {report['members']} (0-based)")
+    if is_cpg:
+        # Patch by tag/instance so the writer keeps the exact stream sizes, then
+        # emit a real .cpg the flasher can consume.
+        from .parsers.cpg_writer import CpgWriter
+        from .parsers.scan_linkage import _payload
+
+        writer = CpgWriter(args.template)
+        applied = 0
+        for tag in (0x0049, 0x0FF0, 0x0FF1, 0x0FFB):
+            for s in [x for x in doc["streams"] if x.get("decrypted_hex")]:
+                if int.from_bytes(bytes.fromhex(s["decrypted_hex"][:4]), "big") != tag:
+                    continue
+                payload = _payload(s)
+                snames = [n for (t, i), n in writer._tag_map.items()
+                          if t == tag and i == s.get("instance", 0)]
+                if not snames:
+                    continue
+                sname = snames[0]
+                if len(writer.streams[sname][6:-2]) != len(payload):
+                    print(f"[-] {sname} payload size changed; writer cannot resize")
+                    sys.exit(1)
+                writer.streams[sname][6:-2] = payload
+                writer._recompute_stream_crc(sname)
+                applied += 1
+        if not args.write:
+            print(f"[dry-run] {applied} stream(s) would be patched; pass --write to emit {args.output}")
+            return
+        writer.write(args.output)
+        print(f"[+] wrote {args.output} ({applied} stream(s) patched)")
+        return
+
     if not args.write:
         print("[dry-run] pass --write to persist, then flash partition 0x80")
         return
@@ -1455,12 +1509,14 @@ def main():
     # scan-link
     p_scan = subparsers.add_parser("scan-link",
         help="Populate a scan list and wire personalities to it so the Scan key works")
-    p_scan.add_argument("input", help="Path to a structural JSON dump (*_structural.json)")
+    p_scan.add_argument("input", help="Structural JSON dump (*_structural.json) or .cpg")
     p_scan.add_argument("--zone", type=int, default=0, help="1-based zone to scan (default 1)")
     p_scan.add_argument("--channels",
                         help="1-based channels to seat in the list (default: the whole zone)")
     p_scan.add_argument("--status", action="store_true", help="Only report why scan does not work")
-    p_scan.add_argument("--write", action="store_true", help="Write the patched JSON in place")
+    p_scan.add_argument("-t", "--template", help="Template .cpg to copy structure from (with a .cpg input)")
+    p_scan.add_argument("-o", "--output", help="Output .cpg (with a .cpg input)")
+    p_scan.add_argument("--write", action="store_true", help="Persist the change")
     p_scan.set_defaults(func=cmd_scan_link)
 
     # trunking-dump

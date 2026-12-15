@@ -41,6 +41,61 @@ fn clean_key(key: &str) -> Result<String, String> {
     Ok(k)
 }
 
+
+/// Decrypted payload of every stream with `tag`, in file order.
+fn streams_with_tag(doc: &Value, tag: u16) -> Vec<Vec<u8>> {
+    let Some(arr) = doc.get("streams").and_then(|v| v.as_array()) else { return Vec::new() };
+    let mut out = Vec::new();
+    for s in arr {
+        let Some(h) = s.get("decrypted_hex").and_then(|v| v.as_str()) else { continue };
+        let Ok(b) = hex::decode(h) else { continue };
+        if b.len() < 8 || u16::from_be_bytes([b[0], b[1]]) != tag {
+            continue;
+        }
+        out.push(b[6..b.len() - 2].to_vec());
+    }
+    out
+}
+
+/// 0x005D carries `<index:u16> 0000 <body:10>` entries; `*` pads empty slots.
+fn keys_from_streams(doc: &Value) -> Vec<u64> {
+    let mut ids = Vec::new();
+    for p in streams_with_tag(doc, 0x005D) {
+        let mut pos = 8;
+        let mut slot = 0u64;
+        while pos + 14 <= p.len() {
+            let body = &p[pos + 4..pos + 14];
+            pos += 14;
+            slot += 1;
+            if body.contains(&0x2A) || !body.iter().all(|b| (32..127).contains(b)) {
+                continue;
+            }
+            ids.push(slot);
+        }
+    }
+    ids
+}
+
+/// (strapping, key id) per 0x0FFB record: key id at 26, algorithm at 27.
+/// 0x40 ADP / 0x48 secure-ADP -> Selectable/Secure; 0x80/0x88 AES (the fleet has
+/// none, and every such record also carries an ADP key, so treat as encrypted).
+fn strapping_from_streams(doc: &Value) -> Vec<(&'static str, u64)> {
+    let mut out = Vec::new();
+    for p in streams_with_tag(doc, 0x0FFB) {
+        if p.len() <= 27 {
+            continue;
+        }
+        let (kid, alg) = (p[26] as u64, p[27]);
+        let strap = match alg {
+            0x48 | 0x88 if kid > 0 => "Secure",
+            0x40 | 0x80 if kid > 0 => "Selectable",
+            _ => "Clear",
+        };
+        out.push((strap, kid));
+    }
+    out
+}
+
 /// Audit a codeplug JSON document. Returns the report the UI renders.
 pub fn audit(doc: &Value, rig_key: &str) -> Value {
     let mut errors: Vec<String> = Vec::new();
@@ -73,6 +128,9 @@ pub fn audit(doc: &Value, rig_key: &str) -> Value {
             errors.push(format!("key {kid} ({name}) is not 5 bytes / 10 hex chars"));
         }
     }
+    for id in keys_from_streams(doc) {
+        known.insert(id);
+    }
     let key_count = known.len();
 
     let mut encrypted: Vec<String> = Vec::new();
@@ -100,6 +158,22 @@ pub fn audit(doc: &Value, rig_key: &str) -> Value {
                 }
                 other => warnings.push(format!("{label}: unknown strapping {other:?}")),
             }
+        }
+    }
+
+    // Structural dumps have no `zones`; classify their personality records.
+    let stream_channels = strapping_from_streams(doc);
+    for (n, (strap, kid)) in stream_channels.iter().enumerate() {
+        let label = format!("personality {n}");
+        match *strap {
+            "Clear" => clear.push(label),
+            "Secure" => {
+                encrypted.push(label.clone());
+                if *kid == 0 || !known.contains(kid) {
+                    errors.push(format!("{label}: strapped Secure to a key that is not defined ({kid})"));
+                }
+            }
+            _ => encrypted.push(label),
         }
     }
 
@@ -133,6 +207,7 @@ pub fn audit(doc: &Value, rig_key: &str) -> Value {
         "key_count": key_count,
         "rig_key_supplied": key.is_some(),
         "rig_ready": rig_ready,
+        "channels_from": if doc.get("zones").is_some() { "zones" } else { "streams" },
         "command": command,
     })
 }

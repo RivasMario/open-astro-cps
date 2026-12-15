@@ -28,6 +28,9 @@ BACKUP_RADIO1 = os.path.join(
 BACKUP_407 = os.path.join(
     os.path.dirname(__file__), "..", "backups", "407CHT0214.cpg"
 )
+BACKUP_ADP = os.path.join(
+    os.path.dirname(__file__), "..", "backups", "205CMB2249_ADP.cpg"
+)
 
 
 def _name_table(names):
@@ -247,3 +250,69 @@ def test_decode_all_channels_407():
     # Carrier-squelch channels: no tone, modulation left Unknown (not "digital").
     assert by_name["MRA"].rx_pl_tone is None and by_name["MRA"].voice_type == "Unknown"
     assert by_name["V TAC 11"].voice_type == "Analog"
+
+
+# --- encryption keys & strapping (2026-12-14) ------------------------------
+
+def test_adp_backup_decodes_key_body():
+    """The 0x005D key table holds the 10-char body; it must survive decoding."""
+    cp = CpgDecoder(BACKUP_ADP).decode()
+    assert [k.key_data for k in cp.encryption_keys] == ["A1B2C3D4E5"]
+    assert [k.key_id for k in cp.encryption_keys] == [1]
+    assert cp.encryption_keys[0].algorithm == "ADP"
+
+
+def test_adp_backup_channel_is_strapped_to_the_key():
+    """rec[26]=key id, rec[27]=0x40 ADP: Selectable, key 1 (audit must pass)."""
+    cp = CpgDecoder(BACKUP_ADP).decode()
+    ch = [c for z in cp.zones for c in z.channels][0]
+    assert ch.secure_strapping == "Selectable"
+    assert ch.key_id == 1
+    assert ch.key_name == "CKR 1"
+
+
+def test_clear_codeplug_has_no_strapping():
+    cp = CpgDecoder(BACKUP).decode()
+    assert cp.encryption_keys == []
+    assert all(c.secure_strapping == "Clear" and c.key_id is None
+               for z in cp.zones for c in z.channels)
+
+
+def test_singleton_strapping_byte_alone_is_not_enough():
+    rec = bytearray(35)
+    rec[26] = 0            # key id 0 -> clear even with an algorithm byte
+    rec[27] = 0x40
+    assert CpgDecoder.singleton_strapping(bytes(rec)) == ("Clear", None)
+    rec[26] = 2            # 0x40 is ADP -> Selectable
+    assert CpgDecoder.singleton_strapping(bytes(rec)) == ("Selectable", 2)
+    rec[27] = 0x88         # 0x88 is AES secure
+    assert CpgDecoder.singleton_strapping(bytes(rec)) == ("Secure", 2)
+    rec[27] = 0x11         # unknown algorithm -> clear
+    assert CpgDecoder.singleton_strapping(bytes(rec)) == ("Clear", None)
+
+
+def test_secure_radio_straps_only_its_own_records():
+    """Records owned by a zone's head table carry its strapping; records borrowed
+    from the next personality do not (regression: zone 12 re-read zone 4's)."""
+    cp = CpgDecoder(os.path.join(os.path.dirname(__file__), "..", "backups",
+                                 "721CLZ0655.cpg")).decode()
+    by_zone = {z.name: z for z in cp.zones}
+    # ZL is the first all-secure zone on this radio.
+    assert all(c.secure_strapping != "Clear" for c in by_zone["ZL"].channels)
+    # ZR is the last zone and re-uses earlier records for its trailing channels;
+    # only the record it actually owns may report the strapping.
+    zr = by_zone["ZR"].channels
+    assert zr[-1].secure_strapping != "Clear"
+    assert sum(1 for c in zr if c.secure_strapping != "Clear") < len(zr)
+
+
+def test_secure_radio_without_key_table_fails_the_audit():
+    """721CLZ0655 straps 55 channels but its backup carries no 0x005D."""
+    from open_astro.exporters.sdr_export import audit_encryption
+
+    cp = CpgDecoder(os.path.join(os.path.dirname(__file__), "..", "backups",
+                                 "721CLZ0655.cpg")).decode()
+    assert cp.encryption_keys == []
+    report = audit_encryption(cp)
+    assert report["ok"] is False
+    assert any("defines no keys" in e for e in report["errors"])

@@ -109,3 +109,31 @@ fine; what was missing was a way to *check* it. Added:
 
 **Still unproven:** whether the radio decrypts these channels, and whether RSM on the speaker grille is
 reachable. Both need the bench.
+
+## Third addendum — virtual bench only (no radio connected)
+
+Everything below was proven against `tools/virtual_radio.py`, not hardware.
+
+Built the missing last mile: `scan-link` now takes a `.cpg` (plus `-t`/`-o`) and patches it through
+`CpgWriter` by tag, asserting each payload keeps its size (all three do — 31/51/30 B). Emitted
+`scratch/linked.cpg`, verified 148/148 CRCs clean, then added `tools/virtual_flash.py` (write session →
+commit → read-back compare) and proved it: 146/146 objects match, 0 differ.
+
+Read-back fidelity lesson: the mock caps a read-ack at the real 248-byte record MTU and truncates while
+advertising the full length. That is faithful emulation, so the harness compares oversized objects on their
+prefix only (`8 verified on prefix only, MTU-capped`) rather than treating the cap as a failure.
+
+Secured path also proven end to end on `205CMB2249_ADP`: link → flash → read-back 152/152 → decode shows
+key `A1B2C3D4E5`, channel Selectable key 1, audit clean, rig command emitted.
+
+**ADP decode was broken and is fixed.** `cpg_decode.py` never read `0x005D` (so `encryption_keys` was always
+empty) and never set strapping. Both added: key table is 14-byte entries of `<index:4 ascii> <body:10 ascii>`
+after an 8-byte header, and strapping is key id at 26 / algorithm at 27 in a `0x0FFB` record.
+
+**Real finding:** `721CLZ0655` straps 55 channels and `407CHT0214` straps 32, but neither backup carries a
+`0x005D` key table — so those two radios cannot decrypt until a key is loaded and the audit now fails loudly
+on them. Also fixed: zone decoding borrowed the next personality's records for trailing channels and inherited
+its strapping (zone 12 reported zone 4's); ownership is now bounded by the head table's own count.
+
+**Still needs the bench:** the physical Scan press, LED/button behaviour, and whether DSD-FME actually decodes
+the ADP frames.
