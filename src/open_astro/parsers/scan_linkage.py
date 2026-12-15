@@ -35,6 +35,7 @@ TAG_PERSONALITY = 0x0FFB
 TAG_SCAN_MEMBERS = 0x0049
 TAG_SCAN_ZONE_CURSOR = 0x0FF0
 TAG_SCAN_LIST = 0x0FF1
+TAG_CHANNEL_NAMES = 0x0FFF
 
 SCAN_LIST_INSTANCE = 0
 REF_OFFSET = 11            # (tag:2, instance:2) inside a 0x0FFB record
@@ -97,6 +98,29 @@ def references_scan_list(personality: bytes) -> bool:
 
 def personality_instances(doc: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [s for s in _objects(doc) if _tag_of(s) == TAG_PERSONALITY]
+
+
+def zone_channel_counts(doc: Dict[str, Any]) -> List[int]:
+    """Channel count per zone, read from the ``0x0FFF`` name tables (index = zone)."""
+    counts: Dict[int, int] = {}
+    for s in _objects(doc):
+        if _tag_of(s) != TAG_CHANNEL_NAMES:
+            continue
+        body = _payload(s)
+        if len(body) < 6:
+            continue
+        counts[int(s.get("instance", 0))] = int.from_bytes(body[4:6], "big")
+    return [counts[i] for i in sorted(counts)]
+
+
+def members_for_zone(doc: Dict[str, Any], zone_index: int) -> List[int]:
+    """Every channel in the zone (0-based), capped at one rotary revolution."""
+    counts = zone_channel_counts(doc)
+    if zone_index >= len(counts) or counts[zone_index] <= 0:
+        raise ScanLinkError(
+            f"zone {zone_index + 1} has no readable channel count "
+            f"(found {len(counts)} zone name tables)")
+    return list(range(min(counts[zone_index], MAX_MEMBERS)))
 
 
 def link_personalities(doc: Dict[str, Any]) -> int:
@@ -165,7 +189,7 @@ def _write_cursor(doc: Dict[str, Any], zone_index: int, channel_indexes: Sequenc
     return True
 
 
-def _write_list_header(doc: Dict[str, Any], members: Sequence[int]) -> bool:
+def _write_list_header(doc: Dict[str, Any], count: int) -> bool:
     """Record the member count in ``0x0FF1:0`` (offset 21).
 
     Ground truth: Radio 4 has three members and ``03`` at offset 21; the VHF radio
@@ -176,9 +200,9 @@ def _write_list_header(doc: Dict[str, Any], members: Sequence[int]) -> bool:
     if stream is None:
         raise ScanLinkError("codeplug has no scan list (0x0FF1:0)")
     payload = bytearray(_payload(stream))
-    if len(payload) <= LIST_COUNT_OFFSET:
-        raise ScanLinkError("scan list is too short")
-    count = len(members) & 0xFF
+    while len(payload) <= LIST_COUNT_OFFSET:      # truncated dumps stop early
+        payload.append(0)
+    count &= 0xFF
     if payload[LIST_COUNT_OFFSET] == count:
         return False
     payload[LIST_COUNT_OFFSET] = count
@@ -186,20 +210,33 @@ def _write_list_header(doc: Dict[str, Any], members: Sequence[int]) -> bool:
     return True
 
 
-def link_scan(doc: Dict[str, Any], zone_index: int = 0, channel_indexes: Sequence[int] = (0, 1)) -> Dict[str, Any]:
+def link_scan(doc: Dict[str, Any], zone_index: int = 0, channel_indexes: Optional[Sequence[int]] = None) -> Dict[str, Any]:
     """Populate scan list 1 for one zone and wire personalities to it.
 
-    ``channel_indexes`` are 0-based channel positions within ``zone_index``; they
-    become the member bytes and the cursor slots. Returns a report dict.
+    ``channel_indexes`` are 0-based channel positions within ``zone_index``. When
+    omitted, the whole zone is used -- the usual "scan everything on this zone".
+
+    Note the two different counts that are written. The *member* slots hold one
+    byte per channel and stop at 16 (a rotary revolution); a wider zone still
+    records its true size in the ``0x0FF1`` count so the scheduler walks all of
+    them. Returns a report dict.
     """
-    if not channel_indexes:
-        raise ScanLinkError("at least one channel is required")
+    counts = zone_channel_counts(doc)
+    if zone_index >= len(counts) or counts[zone_index] <= 0:
+        raise ScanLinkError(f"zone {zone_index + 1} has no readable channel count")
+    zone_size = counts[zone_index]
+    if channel_indexes is None:
+        channel_indexes = range(min(zone_size, MAX_MEMBERS))
     members = list(channel_indexes)
+    if not members:
+        raise ScanLinkError("at least one channel is required")
+    if len(members) > MAX_MEMBERS:
+        raise ScanLinkError(f"at most {MAX_MEMBERS} member slots, got {len(members)}")
     report = {
         "personalities_linked": link_personalities(doc),
         "members_written": _write_member_table(doc, members),
         "cursor_written": _write_cursor(doc, zone_index, members),
-        "header_written": _write_list_header(doc, members),
+        "header_written": _write_list_header(doc, zone_size),
         "zone_index": zone_index,
         "members": members,
     }
@@ -234,7 +271,7 @@ def scan_state(doc: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def edit_json_file(path: str, zone_index: int = 0, channel_indexes: Sequence[int] = (0, 1),
+def edit_json_file(path: str, zone_index: int = 0, channel_indexes: Optional[Sequence[int]] = None,
                    write: bool = False) -> Dict[str, Any]:
     with open(path, "r", encoding="utf-8") as f:
         doc = json.load(f)

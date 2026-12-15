@@ -86,3 +86,26 @@ panes populate the member list, write the zone cursor, set the list count, and p
 clears them, every rewritten stream keeps a valid length+CRC, and the derived bytes match
 Radio 4's working shapes. **Not yet proven on hardware** — needs a `0x80` write of a
 linked dump to 205CFR2930 and a physical Scan press.
+
+## Second addendum — whole-zone scan + ADP verification
+
+**Scan is now per zone, not a hand-typed channel list.** The user's ask is "sit on a zone and let it walk
+every channel". `link_scan`/`scan_link::link` treat an absent channel list as "the whole zone", reading the
+zone size from its `0x0FFF` name table (count at `[4:6]`). Member slots still cap at 16 (one rotary
+revolution) but the recorded `0x0FF1[21]` count is the true zone size, so a wider zone still schedules every
+channel. CLI: omit `--channels`. Web/desktop: leave the box blank ("Scan Whole Zone").
+
+**ADP: strapping was already correct, verification was missing.** `ch3_z1` in `flash_radio_adp.py` already
+carries `01 40` at record offsets 26/27 (key id 1, secure) — matching the confirmed secure record
+`0x0FFB:1` in `205CMB2249_ADP` (`…00 00 01 40…`, off 16–27 = `02 00 01 00 0a 00 00 10 00 03 88`). An earlier
+edit of mine that assumed "empty" bytes and inserted a longer strapping block was reverted. So the data was
+fine; what was missing was a way to *check* it. Added:
+
+- `audit_encryption` / `adp_audit::audit`: Secure with no key id, unknown key id, empty or short key body,
+  Secure channels with no keys defined at all. Warns on unknown strapping and missing NAC.
+- `dsd_fme_command` / the audit's `command`: a DSD-FME `-K <key>` invocation over the encrypted frequencies —
+  the actual rig decrypt test. Refused unless the audit is clean.
+- CLI `export-sdr --audit-adp [--key HEX]`, web `POST /api/audit-adp` + audit card.
+
+**Still unproven:** whether the radio decrypts these channels, and whether RSM on the speaker grille is
+reachable. Both need the bench.

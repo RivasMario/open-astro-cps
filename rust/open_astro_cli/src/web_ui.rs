@@ -364,6 +364,26 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
         return render_http_response("200 OK", "application/json", &report.to_string());
     }
 
+    if method == "POST" && uri == "/api/audit-adp" {
+        let Ok(payload) = serde_json::from_str::<Value>(body.trim()) else {
+            return render_http_response("400 Bad Request", "application/json", r#"{"error":"Invalid JSON"}"#);
+        };
+        let Some(file) = payload.get("file").and_then(|v| v.as_str()) else {
+            return render_http_response("400 Bad Request", "application/json", r#"{"error":"Missing file"}"#);
+        };
+        let Some(path) = safe_backup_path(file) else {
+            return render_http_response("404 Not Found", "application/json", r#"{"error":"Backup file not found"}"#);
+        };
+        let key = payload.get("key").and_then(|v| v.as_str()).unwrap_or("").trim().to_string();
+        let Ok(raw) = std::fs::read_to_string(&path) else {
+            return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Read failed"}"#);
+        };
+        let Ok(doc) = serde_json::from_str::<Value>(&raw) else {
+            return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Invalid JSON"}"#);
+        };
+        return render_http_response("200 OK", "application/json", &crate::adp_audit::audit(&doc, &key).to_string());
+    }
+
     if method == "POST" && uri == "/api/save-channel" {
         let Ok(payload) = serde_json::from_str::<Value>(body.trim()) else {
             return render_http_response("400 Bad Request", "application/json", r#"{"error":"Invalid JSON body"}"#);
@@ -606,8 +626,8 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
           <p style="margin:0 0 8px;color:var(--muted);">A Scan-keyed button bonks unless a list has members and the personality points at it. This wires both.</p>
           <div style="margin-bottom:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
             <label>Zone <input id="scanZone" value="1" style="width:50px" /></label>
-            <input id="scanChans" value="1,2" placeholder="channels, e.g. 1,2" style="width:120px" />
-            <button onclick="saveScan()">Populate Scan List 1</button>
+            <input id="scanChans" value="" placeholder="blank = whole zone" style="width:140px" />
+            <button onclick="saveScan()">Scan Whole Zone</button>
           </div>
           <pre id="scanState">Load a structural codeplug JSON to check scan readiness.</pre>
         </div>
@@ -654,6 +674,15 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
             <button onclick="addNas()">Add NAS Channel to Loaded Codeplug</button>
           </div>
           <pre id="nasStatus">Enforces tx_frequency=0.0 and rx_only=true (never affiliates).</pre>
+        </div>
+        <div class="card">
+          <h2>ADP Security Audit</h2>
+          <p style="margin:0 0 8px;color:var(--muted);">Catches Secure channels with no key, unknown key ids, and malformed keys. If clean, it prints the DSD-FME command that verifies decryption on a receiver.</p>
+          <div style="margin-bottom:8px;display:flex;gap:6px;align-items:center;">
+            <input id="adpAuditKey" placeholder="10-hex ADP key (optional)" style="width:200px;font-family:Consolas,monospace;" />
+            <button onclick="auditAdp()">Audit Loaded Codeplug</button>
+          </div>
+          <pre id="adpAuditOut">Load a codeplug JSON to audit its encryption setup.</pre>
         </div>
         <div class="card">
           <h2>Custom OpenAstro CLI Tools (NAS / SDR / Relay)</h2>
@@ -963,6 +992,22 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
         sel.appendChild(opt);
         await loadCodeplug();
       }
+    }
+    async function auditAdp() {
+      const out = document.getElementById('adpAuditOut');
+      if (!activeCp) { out.textContent = 'Load a codeplug first.'; return; }
+      const r = await fetch('/api/audit-adp', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+        file: activeFile, key: document.getElementById('adpAuditKey').value.trim()
+      })});
+      const d = await r.json();
+      if (!r.ok) { out.textContent = d.error || 'Audit failed.'; return; }
+      const lines = [];
+      d.errors.forEach(e => lines.push('[X] ' + e));
+      d.warnings.forEach(w => lines.push('[!] ' + w));
+      lines.push(`secure channels: ${d.encrypted_count}  clear: ${d.clear_count}  keys: ${d.key_count}`);
+      lines.push(d.ok ? (d.rig_ready ? '=> OK. On the rig:\n' + d.command : '=> structure OK; supply a key for the rig command.')
+                       : '=> NOT rig-verifiable; fix the errors above.');
+      out.textContent = lines.join('\n');
     }
     async function exportSdr() {
       const out = document.getElementById('sdrOut');
@@ -1319,6 +1364,19 @@ mod tests {
         }
         assert!(checked >= 1);
         let _ = std::fs::remove_file(copy);
+    }
+
+    #[test]
+    fn test_audit_adp_post_runs_audit() {
+        let body = r#"{"file":"Radio4_RedmondPD_721CLZ0655_codeplug.json","key":"A1B2C3D4E5"}"#;
+        let req = format!(
+            "POST /api/audit-adp HTTP/1.1\r\nHost: localhost\r\nOrigin: http://127.0.0.1:8766\r\nContent-Length: {}\r\n\r\n{}",
+            body.len(), body
+        );
+        let resp = String::from_utf8_lossy(&handle_http_request(&req)).to_string();
+        assert!(resp.starts_with("HTTP/1.1 200 OK"), "{}", resp);
+        assert!(resp.contains("\"ok\":"));
+        assert!(resp.contains("\"encrypted_count\""));
     }
 
     #[test]

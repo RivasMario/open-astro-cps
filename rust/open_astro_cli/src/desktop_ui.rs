@@ -67,7 +67,7 @@ impl OpenAstroApp {
             status_msg: "Ready · Partition 0x82 RF Tuning is Read-Only".to_string(),
             btn_sel: std::collections::HashMap::new(),
             scan_zone: "1".to_string(),
-            scan_chans: "1,2".to_string(),
+            scan_chans: String::new(),
         };
         app.recompute_flashcode();
         if let Some(name) = app.backup_files.get(app.selected_idx).cloned() {
@@ -645,9 +645,9 @@ impl OpenAstroApp {
         ui.horizontal(|ui| {
             ui.label("Zone:");
             ui.text_edit_singleline(&mut self.scan_zone);
-            ui.label("Channels:");
+            ui.label("Channels (blank = whole zone):");
             ui.text_edit_singleline(&mut self.scan_chans);
-            if ui.button("Populate Scan List 1").clicked() {
+            if ui.button("Scan Whole Zone").clicked() {
                 let zone: usize = self.scan_zone.trim().parse().unwrap_or(1);
                 let chans: Vec<u8> = self.scan_chans.split(',')
                     .filter_map(|c| c.trim().parse::<u64>().ok())

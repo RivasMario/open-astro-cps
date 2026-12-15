@@ -20,6 +20,8 @@ from .exporters.sdr_export import (
     export_dsdfme,
     export_sdrtrunk,
     export_dsdfme_launch,
+    audit_encryption,
+    dsd_fme_command,
     SDRTRUNK_KEY_NOTE,
 )
 from .protocol import RadioSerialLink, AstroFlasher
@@ -774,6 +776,24 @@ def cmd_export_sdr(args):
         path = export_sdrtrunk(codeplug, args.output_dir)
         print(f"[+] Exported SDRTrunk playlist: {path}")
 
+    if getattr(args, "audit_adp", False):
+        report = audit_encryption(codeplug, getattr(args, "key", None))
+        print("\n[ADP security audit]")
+        for e in report["errors"]:
+            print(f"  [-] {e}")
+        for w in report["warnings"]:
+            print(f"  [!] {w}")
+        print(f"  secure channels: {report['encrypted_count']}  clear: {report['clear_count']}"
+              f"  keys: {report['key_count']}")
+        if not report["ok"]:
+            print("  => NOT rig-verifiable; fix the errors above.")
+            sys.exit(1)
+        if report["rig_ready"]:
+            print("  => OK to try on the rig:")
+            print("     " + dsd_fme_command(codeplug, args.output_dir, args.key))
+        else:
+            print("  => pass --key <10-hex> to generate the rig command.")
+
     if getattr(args, "emit_launch", False):
         try:
             launch_path = export_dsdfme_launch(codeplug, args.output_dir, key=args.key)
@@ -900,7 +920,8 @@ def cmd_scan_link(args):
         return
 
     try:
-        channels = [int(c) - 1 for c in args.channels.split(",") if c.strip()]
+        # No --channels means "scan the whole zone", the usual ask.
+        channels = [int(c) - 1 for c in args.channels.split(",") if c.strip()] if args.channels else None
         report = link_scan(doc, zone_index=max(0, args.zone - 1), channel_indexes=channels)
     except (ValueError, ScanLinkError) as e:
         print(f"[-] scan-link failed: {e}")
@@ -1407,6 +1428,9 @@ def main():
     p_sdr.add_argument("--format", choices=["dsdfme", "sdrtrunk", "both"], default="both",
                        help="Export format (default: both)")
     p_sdr.add_argument("-o", "--output-dir", default=".", help="Output directory for generated files (default: .)")
+    p_sdr.add_argument("--audit-adp", action="store_true",
+                       help="Check that Secure channels have keys and emit a DSD-FME -K "
+                            "command to verify decryption on a receiver")
     p_sdr.add_argument("--key", metavar="HEX",
                        help="ADP/RC4 key (hex, e.g. A1B2C3D4E5) passed to the emitted DSD-FME "
                             "launch command via -K. Only used with --emit-launch.")
@@ -1433,8 +1457,8 @@ def main():
         help="Populate a scan list and wire personalities to it so the Scan key works")
     p_scan.add_argument("input", help="Path to a structural JSON dump (*_structural.json)")
     p_scan.add_argument("--zone", type=int, default=0, help="1-based zone to scan (default 1)")
-    p_scan.add_argument("--channels", default="1,2",
-                        help="1-based channels within the zone to put in the list (default 1,2)")
+    p_scan.add_argument("--channels",
+                        help="1-based channels to seat in the list (default: the whole zone)")
     p_scan.add_argument("--status", action="store_true", help="Only report why scan does not work")
     p_scan.add_argument("--write", action="store_true", help="Write the patched JSON in place")
     p_scan.set_defaults(func=cmd_scan_link)

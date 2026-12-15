@@ -54,6 +54,104 @@ def _csv_safe(text: str) -> str:
     return (text or "").replace(",", " ").replace("\n", " ").replace("\r", " ").strip()
 
 
+def audit_encryption(codeplug, key: str = None) -> Dict[str, object]:
+    """Check that the ADP/security configuration is consistent and decodable.
+
+    Advisory only -- it cannot prove a radio decrypts, but it catches the
+    mistakes that make an encrypted channel silently mute on the air: a channel
+    strapped Secure with no key assigned, an unknown key id, a missing/wrong-length
+    key body, or channels that look clear but are really strapped.
+    """
+    errors: List[str] = []
+    warnings: List[str] = []
+    clean_key = None
+    if key is not None:
+        try:
+            clean_key = _validate_key(key)
+        except ValueError as exc:
+            errors.append(f"supplied rig key: {exc}")
+        if clean_key is not None and len(clean_key) != 10:
+            errors.append(f"rig key must be 10 hex chars (40-bit RC4-ADP), got {len(clean_key)}")
+            clean_key = None
+
+    known = {}
+    for k in getattr(codeplug, "encryption_keys", []) or []:
+        kid = getattr(k, "key_id", None)
+        if kid is None:
+            continue
+        known[kid] = k
+        body = (getattr(k, "key_data", "") or "").strip()
+        if not body:
+            errors.append(f"key {kid} ({getattr(k, 'name', '?')}) has an empty key body")
+        elif len(body.replace("0x", "").replace("0X", "")) != 10:
+            errors.append(f"key {kid} ({getattr(k, 'name', '?')}) is not 5 bytes / 10 hex chars")
+
+    encrypted, clear, bad = [], [], []
+    for idx, zone, ch in _iter_channels(codeplug):
+        strapping = (ch.secure_strapping or "Clear").strip().lower()
+        label = f"{zone.name}/{ch.name}"
+        if strapping not in ("secure", "clear", "selectable"):
+            warnings.append(f"{label}: unknown strapping {ch.secure_strapping!r}")
+            bad.append(label)
+            continue
+        if strapping == "clear":
+            clear.append(label)
+            continue
+        encrypted.append(label)
+        if not getattr(ch, "key_id", None):
+            errors.append(f"{label}: strapped Secure with no key assigned (mutes / KEY FAIL)")
+            bad.append(label)
+        elif ch.key_id not in known:
+            errors.append(f"{label}: references unknown key id {ch.key_id}")
+            bad.append(label)
+        elif _is_digital(ch) and not (ch.rx_nac or "").strip():
+            warnings.append(f"{label}: P25 encrypted channel has no NAC")
+
+    if not getattr(codeplug, "encryption_keys", None):
+        if encrypted:
+            errors.append("channels are strapped Secure but the codeplug defines no keys")
+        else:
+            warnings.append("codeplug defines no ADP keys and no Secure channels")
+
+    rig_ok = clean_key is not None and not errors and len(clean_key) == 10
+    return {
+        "ok": not errors,
+        "errors": errors,
+        "warnings": warnings,
+        "encrypted_channels": encrypted,
+        "clear_channels": clear,
+        "encrypted_count": len(encrypted),
+        "clear_count": len(clear),
+        "bad_channels": bad,
+        "key_count": len(known),
+        "rig_key_supplied": clean_key is not None,
+        "rig_ready": rig_ok,
+    }
+
+
+def dsd_fme_command(codeplug, out_dir: str, key: str) -> str:
+    """The command that actually exercises ADP: tune the rig and run DSD-FME with -K.
+
+    Tests decryption rather than cleartext -- DSD-FME only needs the frequencies
+    and the key, so the channel map is regenerated without stripping encrypted
+    channels. Refuses if the security audit is not clean.
+    """
+    report = audit_encryption(codeplug, key)
+    if not report["ok"]:
+        raise ValueError("security audit failed: " + "; ".join(report["errors"]))
+    hex_key = _validate_key(key)
+    os.makedirs(out_dir, exist_ok=True)
+    base = _slug(codeplug.serial_number or codeplug.radio_model)
+    chan_path = os.path.join(out_dir, f"{base}_adp_chan_map.csv")
+    with open(chan_path, "w", newline="", encoding="utf-8") as f:
+        f.write("Channel,Frequency\n")
+        for idx, _zone, ch in _iter_channels(codeplug):
+            f.write(f"{idx},{_hz(ch.rx_frequency)}\n")
+    wav = os.path.join(out_dir, f"{base}_adp_decode.wav")
+    return (f"dsd-fme -fp -C {chan_path} -K {hex_key} -o {wav}"
+            f"   # tune the rig to each listed frequency; ADP frames decode as voice")
+
+
 def export_dsdfme(codeplug, out_dir: str) -> Dict[str, str]:
     """Write `<base>_dsdfme_channel_map.csv` and `<base>_dsdfme_group.csv`.
 

@@ -34,12 +34,20 @@ LIST_EMPTY = "00010003000f000f0ff0000000ffffff000fe7000000000000000000000a"
 LIST_WORKING = "00010003000f000f0ff000001601ff00000fe7000003000000000000000a"
 CURSOR_WORKING = "00000000000f010001000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
 
+# 0x0FFF channel-name table: 4 reserved, u16 count at [4:6], then count * 17 ASCII slots.
+def names(count):
+    return (bytes(4) + count.to_bytes(2, "big")).hex() + ("4f50454e20415354524f00" * count)
 
-def make_doc(pers=("null", ), members=MEMBERS_EMPTY, cursor=CURSOR_EMPTY, lst=LIST_EMPTY):
+
+def make_doc(pers=("null", ), members=MEMBERS_EMPTY, cursor=CURSOR_EMPTY, lst=LIST_EMPTY,
+             zone_counts=(2,)):
+    """Build a document with `zone_counts` channels per zone (0x0FFF tables)."""
     pers_payload = {
         "null": PERS_NULL, "linked": PERS_LINKED,
     }
     streams = [stream(0x0049, 0, members), stream(0x0FF0, 0, cursor), stream(0x0FF1, 0, lst)]
+    for zi, n in enumerate(zone_counts):
+        streams.append(stream(0x0FFF, zi, names(n)))
     for i, kind in enumerate(pers):
         streams.append(stream(0x0FFB, i, pers_payload[kind]))
     return {"format": "cpg/structural", "streams": streams}
@@ -69,7 +77,7 @@ class TestLinking(unittest.TestCase):
     def test_link_personality_plants_the_ref(self):
         doc = make_doc()
         self.assertEqual(link_personalities(doc), 1)
-        self.assertEqual(_payload(doc["streams"][3])[REF_OFFSET:REF_OFFSET + 4].hex(), "0ff10000")
+        self.assertEqual(_payload(find_stream(doc, 0x0FFB))[REF_OFFSET:REF_OFFSET + 4].hex(), "0ff10000")
 
     def test_link_is_idempotent(self):
         doc = make_doc()
@@ -91,13 +99,31 @@ class TestLinking(unittest.TestCase):
 
         self.assertEqual(_payload(find_stream(doc, 0x0FF1))[21], 2)
 
-    def test_list_header_matches_radio4_count_width(self):
-        doc = make_doc(pers=("linked",))
-        link_scan(doc, 0, (0, 1, 2))
+    def test_list_header_records_the_whole_zone(self):
+        # Zone is 3 channels wide but only 2 are seated in member slots: the
+        # count must still be the zone size so the scheduler walks all 3.
+        doc = make_doc(pers=("linked",), zone_counts=(3,))
+        link_scan(doc, 0, (0, 1))
         body = _payload(find_stream(doc, 0x0FF1))
-        self.assertEqual(body[21], 3)       # Radio 4 records a bare u8 count here
+        self.assertEqual(body[21], 3)
         self.assertEqual(body[8:10].hex(), "0ff0")   # neighbouring ref preserved
         self.assertEqual(body[29], 0x0A)             # trailer preserved
+
+    def test_whole_zone_is_scanned_by_default(self):
+        doc = make_doc(pers=("linked",), zone_counts=(4,))
+        report = link_scan(doc, 0)
+        self.assertEqual(report["members"], [0, 1, 2, 3])
+        self.assertEqual(_payload(find_stream(doc, 0x0049))[13:17].hex(), "00010203")
+
+    def test_wide_zone_caps_member_slots_but_not_the_count(self):
+        doc = make_doc(pers=("linked",), zone_counts=(30,))
+        report = link_scan(doc, 0)
+        self.assertEqual(len(report["members"]), 16)          # one rotary revolution
+        self.assertEqual(_payload(find_stream(doc, 0x0FF1))[21], 30)  # true zone size
+
+    def test_unknown_zone_is_rejected(self):
+        with self.assertRaises(ScanLinkError):
+            link_scan(make_doc(pers=("linked",)), 3)
 
     def test_linked_streams_keep_a_valid_crc(self):
         from open_astro.parsers.cpg_parser import crc16_ccitt

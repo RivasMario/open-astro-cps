@@ -18,6 +18,7 @@ pub const TAG_PERSONALITY: u16 = 0x0FFB;
 pub const TAG_MEMBERS: u16 = 0x0049;
 pub const TAG_CURSOR: u16 = 0x0FF0;
 pub const TAG_LIST: u16 = 0x0FF1;
+pub const TAG_CHANNEL_NAMES: u16 = 0x0FFF;
 
 pub const REF_OFFSET: usize = 11;
 pub const LIST_COUNT_OFFSET: usize = 21;
@@ -49,6 +50,25 @@ fn find(doc: &Value, tag: u16, inst: usize) -> Option<usize> {
 fn personality_indexes(doc: &Value) -> Vec<usize> {
     let Some(arr) = doc.get("streams").and_then(|s| s.as_array()) else { return Vec::new() };
     (0..arr.len()).filter(|&i| tag_of(doc, i) == Some(TAG_PERSONALITY)).collect()
+}
+
+/// Channel count per zone, read from the `0x0FFF` name tables (index = zone).
+pub fn zone_channel_counts(doc: &Value) -> Vec<usize> {
+    let mut by_zone: std::collections::BTreeMap<usize, usize> = std::collections::BTreeMap::new();
+    let Some(arr) = doc.get("streams").and_then(|s| s.as_array()) else { return Vec::new() };
+    for i in 0..arr.len() {
+        if tag_of(doc, i) != Some(TAG_CHANNEL_NAMES) {
+            continue;
+        }
+        let Some(h) = arr[i].get("decrypted_hex").and_then(|v| v.as_str()) else { continue };
+        let Ok(p) = payload(h) else { continue };
+        if p.len() < 6 {
+            continue;
+        }
+        let inst = arr[i].get("instance").and_then(|v| v.as_u64()).unwrap_or(0) as usize;
+        by_zone.insert(inst, u16::from_be_bytes([p[4], p[5]]) as usize);
+    }
+    by_zone.into_values().collect()
 }
 
 /// True when the record already points at scan list 0.
@@ -193,23 +213,39 @@ pub fn state(doc: &Value) -> Value {
     })
 }
 
-/// Populate the list and wire personalities. `channels` are 0-based.
+/// Populate the list and wire personalities.
+///
+/// `channels` are 0-based member slots; when empty the whole zone is used. The
+/// member slots stop at 16 (one rotary revolution) but the recorded count is the
+/// zone size, so a wider zone still schedules every channel.
 pub fn link(doc: &mut Value, zone_index: usize, channels: &[u8]) -> Result<Value> {
-    if channels.is_empty() {
-        bail!("at least one channel is required");
+    let counts = zone_channel_counts(doc);
+    let zone_size = *counts.get(zone_index).ok_or_else(|| anyhow::anyhow!(
+        "zone {} has no readable channel count (found {} zone name tables)", zone_index + 1, counts.len()))?;
+    if zone_size == 0 {
+        bail!("zone {} has zero channels", zone_index + 1);
+    }
+    let members: Vec<u8> = if channels.is_empty() {
+        (0..zone_size.min(MAX_MEMBERS)).map(|n| n as u8).collect()
+    } else {
+        channels.to_vec()
+    };
+    if members.len() > MAX_MEMBERS {
+        bail!("at most {} member slots, got {}", MAX_MEMBERS, members.len());
     }
     let linked = link_personalities(doc)?;
-    let members = write_members(doc, channels)?;
+    let members_changed = write_members(doc, &members)?;
     let cursor = write_cursor(doc, zone_index)?;
-    let header = write_list_count(doc, channels.len())?;
+    let header = write_list_count(doc, zone_size)?;
     Ok(serde_json::json!({
         "personalities_linked": linked,
-        "members_written": members,
+        "members_written": members_changed,
         "cursor_written": cursor,
         "header_written": header,
         "zone_index": zone_index,
-        "members": channels,
-        "changed": linked + members as usize + cursor as usize + header as usize > 0,
+        "zone_size": zone_size,
+        "members": members,
+        "changed": linked + members_changed as usize + cursor as usize + header as usize > 0,
     }))
 }
 
@@ -236,11 +272,24 @@ mod tests {
         serde_json::json!({"instance": inst, "decrypted_hex": hex::encode(f)})
     }
 
+    /// 0x0FFF name table: 4 reserved, u16 count, then count * 17 ASCII slots.
+    fn names(count: u16) -> String {
+        let mut v = vec![0u8; 4];
+        v.extend_from_slice(&count.to_be_bytes());
+        v.extend(std::iter::repeat(b'X').take(count as usize * 17));
+        hex::encode(v)
+    }
+
     fn doc(pers: &str) -> Value {
+        doc_zone(pers, 2)
+    }
+
+    fn doc_zone(pers: &str, zone_count: u16) -> Value {
         serde_json::json!({"streams": [
             s(TAG_MEMBERS, 0, MEMBERS_EMPTY),
             s(TAG_CURSOR, 0, CURSOR_EMPTY),
             s(TAG_LIST, 0, LIST_EMPTY),
+            s(TAG_CHANNEL_NAMES, 0, &names(zone_count)),
             s(TAG_PERSONALITY, 0, pers),
         ]})
     }
@@ -263,7 +312,8 @@ mod tests {
         let mut d = doc(PERS_NULL);
         assert_eq!(link_personalities(&mut d).unwrap(), 1);
         assert_eq!(link_personalities(&mut d).unwrap(), 0);
-        let p = payload(d["streams"][3]["decrypted_hex"].as_str().unwrap()).unwrap();
+        let i = personality_indexes(&d)[0];
+        let p = payload(d["streams"][i]["decrypted_hex"].as_str().unwrap()).unwrap();
         assert_eq!(&p[REF_OFFSET..REF_OFFSET + 4], &[0x0F, 0xF1, 0, 0]);
     }
 
@@ -278,7 +328,7 @@ mod tests {
         assert_eq!(&c[6..10], &[0, 1, 1, 0]);
         let l = payload(d["streams"][2]["decrypted_hex"].as_str().unwrap()).unwrap();
         assert_eq!(l[LIST_COUNT_OFFSET], 2);
-        for i in 0..d["streams"].as_array().unwrap().len() {
+        for i in [0usize, 1, 2, 4] {
             let b = hex::decode(d["streams"][i]["decrypted_hex"].as_str().unwrap()).unwrap();
             let crc = u16::from_be_bytes([b[b.len() - 2], b[b.len() - 1]]);
             assert_eq!(crc16_ccitt(&b[6..b.len() - 2]), crc, "stream {i} CRC");
@@ -286,10 +336,29 @@ mod tests {
     }
 
     #[test]
-    fn test_rejects_empty_and_oversized() {
+    fn test_whole_zone_by_default_and_oversized_rejected() {
+        // Empty channel list means "the whole zone" now.
+        let mut d = doc(PERS_LINKED);
+        let r = link(&mut d, 0, &[]).unwrap();
+        assert_eq!(r["members"], serde_json::json!([0, 1]));
+
         let big: Vec<u8> = (0..17).collect();
-        assert!(link(&mut doc(PERS_LINKED), 0, &[]).is_err());
         assert!(link(&mut doc(PERS_LINKED), 0, &big).is_err());
+    }
+
+    #[test]
+    fn test_wide_zone_caps_slots_but_records_true_size() {
+        let mut d = doc_zone(PERS_LINKED, 30);
+        let r = link(&mut d, 0, &[]).unwrap();
+        assert_eq!(r["members"].as_array().unwrap().len(), 16);
+        assert_eq!(r["zone_size"], 30);
+        let l = payload(d["streams"][2]["decrypted_hex"].as_str().unwrap()).unwrap();
+        assert_eq!(l[LIST_COUNT_OFFSET], 30);
+    }
+
+    #[test]
+    fn test_unknown_zone_rejected() {
+        assert!(link(&mut doc(PERS_LINKED), 5, &[]).is_err());
     }
 
     #[allow(dead_code)]
