@@ -25,6 +25,7 @@ mod cpg_codec;
 mod flashcode;
 mod channel_patch;
 mod button_table;
+mod scan_link;
 mod hdlc;
 mod ppp_ipcp;
 mod relay;

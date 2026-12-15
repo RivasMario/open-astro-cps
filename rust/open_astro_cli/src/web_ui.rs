@@ -327,6 +327,43 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
         }).to_string());
     }
 
+    if method == "POST" && uri == "/api/link-scan" {
+        let Ok(payload) = serde_json::from_str::<Value>(body.trim()) else {
+            return render_http_response("400 Bad Request", "application/json", r#"{"error":"Invalid JSON"}"#);
+        };
+        let Some(file) = payload.get("file").and_then(|v| v.as_str()) else {
+            return render_http_response("400 Bad Request", "application/json", r#"{"error":"Missing file"}"#);
+        };
+        let Some(path) = safe_backup_path(file) else {
+            return render_http_response("404 Not Found", "application/json", r#"{"error":"Backup file not found"}"#);
+        };
+        let zone = payload.get("zone").and_then(|v| v.as_u64()).unwrap_or(1).max(1) as usize - 1;
+        // Accept 1-based channel numbers (as the UI sends them, as strings), store 0-based.
+        let channels: Vec<u8> = payload.get("channels").and_then(|v| v.as_array())
+            .map(|a| a.iter().filter_map(|c| {
+                let n = c.as_u64().or_else(|| c.as_str().and_then(|s| s.trim().parse::<u64>().ok()))?;
+                if n >= 1 { Some((n - 1) as u8) } else { None }
+            }).collect())
+            .unwrap_or_default();
+        let Ok(raw) = std::fs::read_to_string(&path) else {
+            return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Read failed"}"#);
+        };
+        let Ok(mut doc) = serde_json::from_str::<Value>(&raw) else {
+            return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Invalid JSON"}"#);
+        };
+        let report = match crate::scan_link::link(&mut doc, zone, &channels) {
+            Ok(r) => r,
+            Err(e) => return render_http_response("409 Conflict", "application/json", &json!({"error": e.to_string()}).to_string()),
+        };
+        let Ok(pretty) = serde_json::to_string_pretty(&doc) else {
+            return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Serialize failed"}"#);
+        };
+        if std::fs::write(&path, pretty).is_err() {
+            return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Write failed"}"#);
+        }
+        return render_http_response("200 OK", "application/json", &report.to_string());
+    }
+
     if method == "POST" && uri == "/api/save-channel" {
         let Ok(payload) = serde_json::from_str::<Value>(body.trim()) else {
             return render_http_response("400 Bad Request", "application/json", r#"{"error":"Invalid JSON body"}"#);
@@ -565,8 +602,14 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
           <pre id="btnStatus" style="margin-top:8px;">Load a structural codeplug JSON (*_structural.json) to edit button assignments.</pre>
         </div>
         <div class="card">
-          <h2>Scan Lists (0x0FF1)</h2>
-          <pre id="scanOut">Load a codeplug JSON to inspect scan lists...</pre>
+          <h2>Scan List (0x0049 / 0x0FF1)</h2>
+          <p style="margin:0 0 8px;color:var(--muted);">A Scan-keyed button bonks unless a list has members and the personality points at it. This wires both.</p>
+          <div style="margin-bottom:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <label>Zone <input id="scanZone" value="1" style="width:50px" /></label>
+            <input id="scanChans" value="1,2" placeholder="channels, e.g. 1,2" style="width:120px" />
+            <button onclick="saveScan()">Populate Scan List 1</button>
+          </div>
+          <pre id="scanState">Load a structural codeplug JSON to check scan readiness.</pre>
         </div>
       </div>
 
@@ -792,7 +835,6 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
         sites: cp.sites || [],
         systems: cp.systems || []
       }, null, 2);
-      document.getElementById('scanOut').textContent = JSON.stringify(cp.scan_lists || [], null, 2);
       document.getElementById('adpOut').textContent = JSON.stringify(cp.encryption_keys || [], null, 2);
       renderButtons();
     }
@@ -841,6 +883,29 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
         body.appendChild(tr);
       });
       st.textContent = `Read ${d.buttons.length} control(s) from ${activeFile}. Choose a function, then Save.`;
+      renderScanState();
+    }
+    async function renderScanState() {
+      const el = document.getElementById('scanState');
+      if (!activeFile) { el.textContent = 'Load a structural codeplug JSON to check scan readiness.'; return; }
+      const r = await fetch('/api/scan-state?file=' + encodeURIComponent(activeFile));
+      const d = await r.json();
+      if (!r.ok) { el.textContent = d.error || 'Could not read scan state.'; return; }
+      const lines = [`members: ${d.members.length} (${d.members.join(', ') || 'none'})`,
+                     `personalities linked: ${d.personalities_linked.join(', ') || 'none'} of ${d.personalities_total}`];
+      d.problems.forEach(p => lines.push('  [!] ' + p));
+      lines.push(d.scan_ready ? '[+] scan will engage' : '[-] pressing Scan will bonk');
+      el.textContent = lines.join('\n');
+    }
+    async function saveScan() {
+      const chans = document.getElementById('scanChans').value.split(',').map(s => s.trim()).filter(Boolean);
+      const r = await fetch('/api/link-scan', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+        file: activeFile,
+        zone: parseInt(document.getElementById('scanZone').value || '1', 10),
+        channels: chans
+      })});
+      document.getElementById('scanState').textContent = await r.text();
+      if (r.ok) { renderButtons(); }
     }
     async function saveButtons(press) {
       if (!btnState) return;
@@ -1001,6 +1066,19 @@ open_astro_cli.exe relay --serial COM7 --listen 127.0.0.1:8002 --target 192.168.
             render_http_response("200 OK", "application/json", &json!({
                 "file": file, "buttons": rows, "functions": functions, "transmitted": false
             }).to_string())
+        }
+        _ if uri.starts_with("/api/scan-state") => {
+            let file = uri.splitn(2, '?').nth(1).and_then(|q| query_param(q, "file")).unwrap_or_default();
+            let Some(path) = safe_backup_path(&file) else {
+                return render_http_response("404 Not Found", "application/json", r#"{"error":"Codeplug not found"}"#);
+            };
+            let Ok(raw) = std::fs::read_to_string(path) else {
+                return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Read failed"}"#);
+            };
+            let Ok(doc) = serde_json::from_str::<Value>(&raw) else {
+                return render_http_response("500 Internal Server Error", "application/json", r#"{"error":"Invalid JSON"}"#);
+            };
+            render_http_response("200 OK", "application/json", &crate::scan_link::state(&doc).to_string())
         }
         "/api/sample-channels" => {
             let sample = json!([
@@ -1240,6 +1318,35 @@ mod tests {
             checked += 1;
         }
         assert!(checked >= 1);
+        let _ = std::fs::remove_file(copy);
+    }
+
+    #[test]
+    fn test_scan_state_reports_empty_list_and_null_ref() {
+        let req = "GET /api/scan-state?file=205CFR2930_structural.json HTTP/1.1\r\nHost: localhost\r\n\r\n";
+        let resp = String::from_utf8_lossy(&handle_http_request(req)).to_string();
+        assert!(resp.starts_with("HTTP/1.1 200 OK"), "{}", resp);
+        assert!(resp.contains("\"scan_ready\":false"));
+    }
+
+    #[test]
+    fn test_link_scan_post_wires_the_list() {
+        let dir = find_backups_dir().unwrap();
+        let copy = dir.join("zz_scan_test.json");
+        std::fs::copy(dir.join("205CFR2930_structural.json"), &copy).unwrap();
+
+        let body = r#"{"file":"zz_scan_test.json","zone":1,"channels":["1","2"]}"#;
+        let req = format!(
+            "POST /api/link-scan HTTP/1.1\r\nHost: localhost\r\nOrigin: http://127.0.0.1:8766\r\nContent-Length: {}\r\n\r\n{}",
+            body.len(), body
+        );
+        let resp = String::from_utf8_lossy(&handle_http_request(&req)).to_string();
+        assert!(resp.starts_with("HTTP/1.1 200 OK"), "{}", resp);
+        assert!(resp.contains("\"changed\":true"));
+
+        let state = String::from_utf8_lossy(&handle_http_request(
+            "GET /api/scan-state?file=zz_scan_test.json HTTP/1.1\r\nHost: localhost\r\n\r\n")).to_string();
+        assert!(state.contains("\"scan_ready\":true"), "{}", state);
         let _ = std::fs::remove_file(copy);
     }
 

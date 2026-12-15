@@ -142,12 +142,12 @@ def build_flash_stream(serial: str, kent_cpg: str, adp_cpg: str, template_pcap: 
     sec_ffb1 = "000fcd00014c748011001d0ff1000001020001000a0000100003881000000fbe00000000000001010101000ffa00000ff30000000000000ff7000000000000262626260000000000000000"
     rw_34 = "400314060000070c230b0a0602570003"
     sec_5d = "0000000e000800083030303141314232433344344535303030322a2a2a2a2a2a2a2a2a2a303030332a2a2a2a2a2a2a2a2a2a303030342a2a2a2a2a2a2a2a2a2a303030352a2a2a2a2a2a2a2a2a2a303030362a2a2a2a2a2a2a2a2a2a303030372a2a2a2a2a2a2a2a2a2a303030382a2a2a2a2a2a2a2a2a2a"
-    sw_20 = "00000002000700070329041d60186121621994298623"
-    sw_22 = "00000002000700070329041d60186121621994298623"
+    sw_20 = "00000002000700070329041d60186118621994298623"
+    sw_22 = "00000002000700070329041d60186119621994298623"
     btn_14 = "0000000600040004031e1e1e2626022648262626002626262626002626262626"
     btn_15 = "0000000600040004031e1e1e2626022648262626002626262626002626262626"
-    btn_16 = "00000001001000041e1c8e37"
-    btn_17 = "00000001001000041e1c8e37"
+    btn_16 = "00000001001000072c1e2b291c1a8e"
+    btn_17 = "00000001001000072c1e2b291c1a8e"
     menu_3e = "0affc00150300a9580343c141438873d1e000400210e28144d000f0100"
     menu_3f = "344046507850ff090808141a206a660a0a4d03"
 
@@ -158,6 +158,17 @@ def build_flash_stream(serial: str, kent_cpg: str, adp_cpg: str, template_pcap: 
 
     val_ff1 = bytes.fromhex("00010003000f000f0ff000008000ff00ff0000000002000000000000000a")
     val_ff0 = bytes.fromhex("00000000000f010001010002010003000000000000000000000000000000000000000000000000000000000000000000000000")
+
+    # Scan list 1 members (0x0049:0). Without members the firmware bonks on Scan
+    # even though the personalities already point at 0x0FF1:0 above. Members start
+    # at offset 13 (0xFF = empty slot); give it channels 1..3 of zone 1.
+    val_49 = bytearray(cpg_objs[(0x80, 0x0049, 0)])
+    if len(val_49) >= 13:
+        for _i in range(13, len(val_49)):
+            val_49[_i] = 0xFF
+        for _i, _ch in enumerate((0, 1, 2)):
+            if 13 + _i < len(val_49):
+                val_49[13 + _i] = _ch
 
     v_ffc0 = bytes.fromhex("0001002300ff00030ffd0000000001")
     v_ffc1 = bytes.fromhex("0001002300ff00030ffd0002000001")
@@ -198,6 +209,7 @@ def build_flash_stream(serial: str, kent_cpg: str, adp_cpg: str, template_pcap: 
         (0x80, 0x000d, 0): bytes(val_0d),
         (0x80, 0x0ff0, 0): val_ff0,
         (0x80, 0x0ff1, 0): val_ff1,
+        (0x80, 0x0049, 0): bytes(val_49),
     }
 
     if template_pcap and os.path.exists(template_pcap):

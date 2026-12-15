@@ -177,8 +177,7 @@ pub fn tokens_for<'a>(tables: &'a [ButtonTable], long_press: bool) -> Option<&'a
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
+mod tests {    use super::*;
 
     // Real decrypted 0x0016 stream from backups/205CFR2930_structural.json,
     // spliced with the hardware-verified 7 tokens `2c1e2b291c1a8e`.

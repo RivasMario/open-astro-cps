@@ -877,6 +877,48 @@ def cmd_buttons(args):
         print(f"[+] Saved patched objects to {args.output}")
 
 
+def cmd_scan_link(args):
+    """Populate scan list 1 and point personalities at it (the Scan key fix)."""
+    import json
+
+    from .parsers.scan_linkage import ScanLinkError, link_scan, scan_state
+
+    try:
+        with open(args.input, "r", encoding="utf-8") as f:
+            doc = json.load(f)
+    except Exception as e:
+        print(f"[-] Could not read {args.input}: {e}")
+        sys.exit(1)
+
+    state = scan_state(doc)
+    print(f"[*] Members: {state['member_count']}  ·  personalities linked: "
+          f"{state['personalities_linked'] or 'none'} of {state['personalities_total']}")
+    for p in state["problems"]:
+        print(f"    [!] {p}")
+    if args.status:
+        print("[+] scan_ready" if state["scan_ready"] else "[-] scan will bonk")
+        return
+
+    try:
+        channels = [int(c) - 1 for c in args.channels.split(",") if c.strip()]
+        report = link_scan(doc, zone_index=max(0, args.zone - 1), channel_indexes=channels)
+    except (ValueError, ScanLinkError) as e:
+        print(f"[-] scan-link failed: {e}")
+        sys.exit(1)
+
+    if not report["changed"]:
+        print("[+] Already wired for scan; nothing to do.")
+        return
+    print(f"[+] personalities linked: {report['personalities_linked']}")
+    print(f"[+] scan list members: {report['members']} (0-based)")
+    if not args.write:
+        print("[dry-run] pass --write to persist, then flash partition 0x80")
+        return
+    with open(args.input, "w", encoding="utf-8") as f:
+        json.dump(doc, f, indent=2)
+    print(f"[+] wrote {args.input}")
+
+
 def cmd_trunking_dump(args):
     """Dump P25/Type II trunking systems, control channels, and talkgroups."""
     import json
@@ -1385,6 +1427,17 @@ def main():
                        help="Target long-press (0x0017) instead of short-press (0x0016)")
     p_btn.add_argument("-o", "--output", help="Path to write patched JSON dump")
     p_btn.set_defaults(func=cmd_buttons)
+
+    # scan-link
+    p_scan = subparsers.add_parser("scan-link",
+        help="Populate a scan list and wire personalities to it so the Scan key works")
+    p_scan.add_argument("input", help="Path to a structural JSON dump (*_structural.json)")
+    p_scan.add_argument("--zone", type=int, default=0, help="1-based zone to scan (default 1)")
+    p_scan.add_argument("--channels", default="1,2",
+                        help="1-based channels within the zone to put in the list (default 1,2)")
+    p_scan.add_argument("--status", action="store_true", help="Only report why scan does not work")
+    p_scan.add_argument("--write", action="store_true", help="Write the patched JSON in place")
+    p_scan.set_defaults(func=cmd_scan_link)
 
     # trunking-dump
     p_tdump = subparsers.add_parser("trunking-dump",

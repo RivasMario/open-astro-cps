@@ -58,3 +58,31 @@ The reported "buttons do nothing" was **not** styling. Four independent breaks, 
 - Button editing is JSON-only. Writing it back into a `.cpg` needs a `CpgWriter` button patch (stream
   `0x0016`/`0x0017` by tag, CRC via `_recompute_stream_crc`) — not implemented this session.
 - No on-hardware reflash of the button edits yet; screenshots of the new pane and a radio pass are owed.
+
+## Addendum — the Scan button (why "red = scan" was silent)
+
+**Two causes, not one, and neither was the button token.** The button token `scan`
+(0x1e) writes fine; the radio refuses to engage scan because of the codeplug around it:
+
+1. **Every fleet backup has an all-`0xFF` member list** (`0x0049:0`) — the documented
+   "empty scan list, firmware bonks" condition.
+2. **No personality carries the scan-list pointer.** Working ground truth:
+   `backups/407CHT0214.cpg` has `0F F1 00 00` at personality payload offset 11; every
+   other radio has `00 00 00 00`. Radio 4's working objects (commit `65dfe0e`) confirm
+   the `0x0049`/`0x0FF0`/`0x0FF1` shapes.
+3. Deployment slip: commit `02aefe1` added a scan patch to `tools/flash_radio_adp.py`
+   but `apply_scan_patch.py` was never run, so the flasher has `sw_20`/`sw_22` and no
+   `val_49`/`val_fcf` today. The patch was silently lost in a rewrite.
+
+**Also found:** `CpgParser.parse()` truncated every `decrypted_hex` to 64 bytes, so any
+object longer than 64 B (personalities are 75 B) could not round-trip from a structural
+dump. Fixed to store the full stream.
+
+**Fix:** `scan_linkage.py` / `scan_link.rs` / `open-astro scan-link` / web + desktop
+panes populate the member list, write the zone cursor, set the list count, and plant the
+`0x0FF1:0` ref. `0x36` remains an unidentified side-3 token; it is unrelated to scan.
+
+**Verified offline:** detector flags both problems on a real 205CFR2930 dump, linking
+clears them, every rewritten stream keeps a valid length+CRC, and the derived bytes match
+Radio 4's working shapes. **Not yet proven on hardware** — needs a `0x80` write of a
+linked dump to 205CFR2930 and a physical Scan press.

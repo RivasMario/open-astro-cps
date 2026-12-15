@@ -1,4 +1,5 @@
 use crate::button_table;
+use crate::scan_link;
 use crate::flashcode::{self, RadioFamily};
 use eframe::egui;
 use serde_json::{json, Value};
@@ -34,6 +35,8 @@ pub struct OpenAstroApp {
     nas_rx: String,
     status_msg: String,
     btn_sel: std::collections::HashMap<(String, usize, bool), u8>,
+    scan_zone: String,
+    scan_chans: String,
 }
 
 impl OpenAstroApp {
@@ -63,6 +66,8 @@ impl OpenAstroApp {
             nas_rx: "851.8875".to_string(),
             status_msg: "Ready · Partition 0x82 RF Tuning is Read-Only".to_string(),
             btn_sel: std::collections::HashMap::new(),
+            scan_zone: "1".to_string(),
+            scan_chans: "1,2".to_string(),
         };
         app.recompute_flashcode();
         if let Some(name) = app.backup_files.get(app.selected_idx).cloned() {
@@ -616,6 +621,47 @@ impl OpenAstroApp {
             }
             self.save_active();
         }
+
+        ui.separator();
+        ui.heading("Scan List (0x0049 / 0x0FF1)");
+        let state = self.codeplug.as_ref().map(scan_link::state);
+        match state {
+            Some(st) => {
+                let members = st["members"].as_array().map(|a| a.len()).unwrap_or(0);
+                ui.label(format!("Members: {members}. Personalities linked: {} of {}.",
+                    st["personalities_linked"].as_array().map(|a| a.len()).unwrap_or(0),
+                    st["personalities_total"].as_u64().unwrap_or(0)));
+                if let Some(probs) = st["problems"].as_array() {
+                    for p in probs {
+                        ui.colored_label(egui::Color32::from_rgb(210, 153, 34), format!("[!] {}", p.as_str().unwrap_or("")));
+                    }
+                }
+                if st["scan_ready"].as_bool() == Some(true) {
+                    ui.colored_label(egui::Color32::from_rgb(63, 185, 80), "Scan will engage.");
+                }
+            }
+            None => { ui.label("Load a codeplug first."); }
+        }
+        ui.horizontal(|ui| {
+            ui.label("Zone:");
+            ui.text_edit_singleline(&mut self.scan_zone);
+            ui.label("Channels:");
+            ui.text_edit_singleline(&mut self.scan_chans);
+            if ui.button("Populate Scan List 1").clicked() {
+                let zone: usize = self.scan_zone.trim().parse().unwrap_or(1);
+                let chans: Vec<u8> = self.scan_chans.split(',')
+                    .filter_map(|c| c.trim().parse::<u64>().ok())
+                    .filter(|n| *n >= 1)
+                    .map(|n| (n - 1) as u8)
+                    .collect();
+                if let Some(doc) = self.codeplug.as_mut() {
+                    match scan_link::link(doc, zone.max(1) - 1, &chans) {
+                        Ok(_) => { self.save_active(); self.status_msg = "Scan list wired.".into(); }
+                        Err(e) => self.status_msg = format!("Scan link failed: {e}"),
+                    }
+                }
+            }
+        });
     }
 
     fn render_adp_pane(&mut self, ui: &mut egui::Ui) {

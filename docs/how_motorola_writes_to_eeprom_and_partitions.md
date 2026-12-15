@@ -184,7 +184,15 @@ To write to `ReadWriteLocked` partitions (`0x81` or `0x85`), Depot issues:
 
 1. **Partition `0x82` Firewall:** NEVER emit writes to Partition `0x82` under any circumstances. If corrupted, RF calibration cannot be recovered without a Motorola R2670 / Aeroflex 3920 test set.
 2. **PPP / COM Port Exclusivity:** Always run `tools/ppp_down.ps1` before launching Depot or CPS. The Windows COM port (`COM7`) cannot be shared simultaneously by the RAS dialer and Depot.
-3. **Scan List Linkage:** To prevent the Scan error bonk, Conventional Personality (`0x0FFB:x`) **must** have bytes 8–15 pointing to Scan List 1 (`0x0FF1:0`). If pointing to `0x0000`, the radio will always emit an error bonk when the scan button is pressed.
+3. **Scan List Linkage:** To prevent the Scan error bonk, Conventional Personality (`0x0FFB:x`) **must** point at Scan List 1 (`0x0FF1:0`). If the pointer is null, the radio always emits an error bonk when the scan button is pressed.
+
+   **Exact offsets, ground-truthed 2026-12-14** against `backups/407CHT0214.cpg` (a VHF radio whose Scan button works) and Radio 4's working objects:
+   - Inside a `0x0FFB` **payload**, the pointer is a `(tag, instance)` pair at **offset 11**: `0F F1 00 00` = `0x0FF1:0`. The earlier "bytes 8–15" note was a field range, not a byte-pair location.
+   - `0x0049:0` carries members from **offset 13** (`0xFF` = empty) in a 16-slot zone.
+   - `0x0FF0:0` sets `[6:8] = 01 00` (zone count), `[8] = 01` (1-based zone), `[9] = 00` (channel count).
+   - `0x0FF1:0` records a **u8 member count at offset 21** (Radio 4: `03`, the VHF radio: `02`).
+
+   All three must be set: an empty `0x0049` bonks even with the pointer present. Implementations: `src/open_astro/parsers/scan_linkage.py`, `rust/open_astro_cli/src/scan_link.rs`, `open-astro scan-link`.
 4. **ADP Strapping Integrity:** For ADP software encryption to work without `KEY FAIL`, Personality bytes 16–26 must contain:
    ```text
    02 00 01 00 0a 00 00 10 00 03 88

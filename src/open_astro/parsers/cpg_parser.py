@@ -321,7 +321,10 @@ class CpgParser:
                         except ValueError:
                             pass
                 entry["ascii"] = _ascii_fields(dec, 4)[:8]
-                entry["decrypted_hex"] = dec[:64].hex()
+                # Full decrypted stream -- button/scan tables are patched from
+                # this hex and re-written byte-exact, so a 64-byte head sample
+                # would truncate any object longer than that.
+                entry["decrypted_hex"] = dec.hex()
             result["streams"].append(entry)
 
         if dir_records is not None:
