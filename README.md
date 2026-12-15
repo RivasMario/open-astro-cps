@@ -9,19 +9,56 @@
 > open work) and the **[docs index](docs/README.md)** (which docs are current,
 > reference, historical, or unverified).
 
-> ### Project status (2026-11-27) — Plain-English Overview
-> **What works today (tested on Windows 11, Fedora Linux, and real Motorola XTS 5000 / XTS 2500 radios):**
-> * **Standalone App & Dark-Mode UI (`open_astro_cli`):** Download a single standalone executable from [GitHub Releases](https://github.com/RivasMario/open-astro-cps/releases) (Windows or Linux, with `SHA256SUMS.txt`). Double-click it — or run `open_astro_cli web --port 8766` — to open the dark-mode CPS interface in your browser with zero Python or VM setup required.
-> * **Built-In Safety Locks (Plain English):**
->   * **RF Tuning Protected (`0x82` Read-Only):** OpenAstro never writes to your radio's factory RF alignment/tuning memory, so it cannot wipe calibration.
->   * **Portable vs. Mobile Guard:** Automatically blocks writing an XTS Portable file to an XTL Mobile radio (or vice versa).
->   * **Serial Number Check (`--expect-serial`):** Refuses to flash if the plugged-in radio's serial number does not match what you expect.
-> * **Live Codeplug Flashing & Direct Write Verification:** Operational and verified on physical hardware over USB-PPP (`/dev/ttyACM0` &rarr; TCP `192.168.128.1:8002`).
-> * **Per-Channel Motorola ADP Encryption (Q667, 40-bit RC4):** Dual-personality routing (`0x0FFB:0` clear vs `0x0FFB:1` secure) keeps clear channels clear and shows the `Ø` lock icon only on encrypted channels.
-> * **Physical Buttons & Side Switches:** Decoded `0x0020:0` / `0x0022:0` controls (Side 1 Purple = Backlight, Side 2 1-Dot = Zone Scan, Side 3 2-Dot = Monitor, concentric collar decoupled).
-> * **Automated Test Suite:** `285 passed` Python tests + `35 passed` Rust tests verified on Windows 11 and Fedora Linux.
-> * **Interactive Field Guide:** Visual chassis guide & printable operator card at [**docs/radio_controls_guide.html**](docs/radio_controls_guide.html).
-> * **Offline `.cpg` Decode & Tooling:** 169 ISH codeplug block types mapped across Portable (`Q`/`H` options) and Mobile (`73` `G*` options), roundtripping to JSON, YAML, and CSV.
+> ### Project status (2026-12-14) — where this actually is
+>
+> **Read the two status boards first:** [decode status](docs/decode_status_report.html) and
+> [feature coverage](docs/feature_coverage_report.html). Serve them with
+> `docs/serve.ps1` (defaults to `http://127.0.0.1:8900/`) and open the two pages. No login, no build.
+>
+> **The short version:** the codeplug model, the editors, the transport and the safety locks all work.
+> **Decode coverage is the ceiling** — 4 of 153 object tags have a field layout, so 8 of the 48 features
+> the original software offers are implemented. The other 40 are not started or read-only.
+>
+> **Working** (proven against a virtual radio, previously against hardware):
+> * **Editors and transport.** Channel, button and scan editors in the web UI, the desktop app and the CLI.
+>   Read and write over RCMP; a 152-object write session plus read-back verifies clean against
+>   `tools/virtual_radio.py`, which faithfully cuts read-acks to the real 248-byte MTU.
+> * **Scan that engages.** A Scan key was never the problem — a null personality pointer plus an empty
+>   member list is. `open-astro scan-link` fills the list, writes the zone cursor and plants the pointer.
+>   Omit `--channels` and it scans the whole zone.
+> * **Safety locks.** `0x82` RF tuning is hard read-only, `0x81` needs an explicit unlock, Portable/Mobile
+>   cross-flash is blocked, and `--expect-serial` gates a flash on identity.
+> * **ADP, read and audited.** Keys decode from `0x005D`, strapping from key id at 26 / algorithm at 27, and
+>   an audit fails on a Secure channel with no key. `tools/decode_check.py` refuses a bench session whose
+>   channel map or key cannot work.
+> * **Mobile and Depot schemas.** 73 `G*` options, 60 hardware strings, control heads `O5 M5 W3-W9`, USB
+>   triage for the mobile PIDs. Depot's menu surface, control tokens and `0x001B` multiplexer are documented.
+> * **Tests.** 62 Rust, 332 Python, all offline.
+>
+> **Not done, and known:**
+> * **Two radios cannot decrypt.** `407CHT0214` (32 Secure channels) and `721CLZ0655` (55) carry no `0x005D`
+>   key table at all. The audit fails them loudly rather than pretending.
+> * **Signalling is untouched** — MDC, Quik-Call II, Singletone, DTMF, Phone, NAT and the alias lists.
+> * **Firmware work is untouched** — Flash Radio, UCM upgrade, CBI, Program Auth Code. The `0x0107` wire
+>   bytes remain unconfirmed behind `WIRE_PROFILE_CONFIRMED = False`.
+> * **No Mobile radio has ever been attached.** Everything Mobile is schema-level.
+> * **No hardware since 2026-12-02.** The Windows box is down; every claim above is offline.
+>
+> ### On not needing the decompilation
+>
+> Most of this arrived by reading the codeplug as data — diffing backups, replaying captures, matching a
+> known-good radio against a broken one — with no function decompiled to do it. That works, and it is why the
+> channel editor, the button tables and the scan wiring exist at all. It also has a clear ceiling: an object
+> whose bytes are carried untouched is only *known by tag*, which is the four-versus-153 number above.
+>
+> Field layouts are what break that ceiling, so the work is moving to the decomp. `tools/patport_field_layouts.py`
+> emulates each block builder and reads the `AddField(layout, offset, length, field, flags)` calls, following
+> the method in `decomp-kit` §"proven in game" — emulate the arguments instead of pattern-matching each site.
+> **It currently executes the builders and runs clean on 46 of 169 but has not landed a field yet**, so the
+> schema file is empty and the block map is unchanged. That is the next piece of work, not a finished one.
+>
+> **Offline `.cpg` Decode & Tooling:** 169 ISH codeplug block types mapped across Portable (`Q`/`H` options)
+> and Mobile (`73` `G*` options), roundtripping to JSON, YAML, and CSV.
 
 **OpenAstro CPS** is an open-source codeplug engine, format converter, and serial programming toolkit for **Motorola ASTRO 25** radios:
 * **Motorola XTS 2500** (Model I, Model II, Model III)
