@@ -126,7 +126,7 @@ footer { margin-top: 3rem; border-top: 2px solid var(--ink); padding-top: .9rem;
   </header>
 
   <h2>Decode coverage <span class="code">block types · functions</span></h2>
-  <p class="sub">Decoding means knowing what a field is, not just that an object exists. Every object tag in the backups already maps to a CPS block type, which is why objects survive a round-trip untouched; only four of them have a field layout, and those are the four that can be edited by name.</p>
+  <p class="sub">Decoding means knowing what a field is, not just that an object exists. Every object tag in the backups already maps to a CPS block type, which is why objects survive a round-trip untouched; only four of them are *decoded* into named fields. The extractor now pulls 5,904 field offsets out of all 169 builders, but they are struct offsets and still need mapping onto wire bytes before an editor can use them.</p>
 
   <div class="chart">
     <div class="bar-row">
@@ -152,6 +152,13 @@ footer { margin-top: 3rem; border-top: 2px solid var(--ink); padding-top: .9rem;
         <div class="seg none" style="width:95.8%"></div>
       </div>
       <div class="bar-num"><b>58</b> / 1,373</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Field offsets extracted<span class="hint">5,904 AddField calls across all 169 builders</span></div>
+      <div class="bar" role="img" aria-label="5904 field offsets extracted from the builders; these are struct offsets and still need mapping onto wire bytes">
+        <div class="seg done" style="width:100%"></div>
+      </div>
+      <div class="bar-num"><b>5,904</b></div>
     </div>
     <div class="legend">
       <span><i class="dot" style="background:var(--ready)"></i>decoded</span>

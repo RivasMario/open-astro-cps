@@ -51,12 +51,17 @@
 > channel editor, the button tables and the scan wiring exist at all. It also has a clear ceiling: an object
 > whose bytes are carried untouched is only *known by tag*, which is the four-versus-153 number above.
 >
-> Field layouts are what break that ceiling, so the work is moving to the decomp. `tools/patport_field_layouts.py`
-> emulates each block builder and reads the `AddField(layout, offset, length, field, flags)` calls, following
-> the method in `decomp-kit` §"proven in game" — emulate the arguments instead of pattern-matching each site.
-> **It currently executes the builders and runs clean on 46 of 169 but has not landed a field yet**, so the
-> schema file is empty and the block map is unchanged. That is the next piece of work, not a finished one.
->
+> Full capability parity is the goal, so the decomp has to cover everything — not a subset. Field layouts are
+what break the tag-only ceiling, and that extractor now works: `tools/patport_field_layouts.py` disassembles
+each block builder and reads all **5,904 `AddField` calls across all 169 builders**. An emulator was tried
+first and abandoned after it died on the SEH prologue, on `__chkstk` moving ESP, and on an object slot that
+reads back as a size; the static sweep needs none of that.
+
+**What that does and does not give yet:** the offsets are into each builder's in-memory struct, not the wire
+record, so they carry field order and grouping but still need mapping onto wire bytes before an editor can
+use them. The four decoded tags are still the only four an editor can name a field in. Signalling tables
+(MDC, Quik-Call, Singletone, DTMF, aliases) and the firmware paths have no layout work started.
+
 > **Offline `.cpg` Decode & Tooling:** 169 ISH codeplug block types mapped across Portable (`Q`/`H` options)
 > and Mobile (`73` `G*` options), roundtripping to JSON, YAML, and CSV.
 
