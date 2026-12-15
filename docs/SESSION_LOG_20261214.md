@@ -137,3 +137,29 @@ its strapping (zone 12 reported zone 4's); ownership is now bounded by the head 
 
 **Still needs the bench:** the physical Scan press, LED/button behaviour, and whether DSD-FME actually decodes
 the ADP frames.
+
+## Fourth addendum — the block is a file, and it is reachable
+
+`cgIsh10c.dll` (the ISH layout engine holding `AddField`) is **not** on the Drive tree loose — only
+`ISSetup.dll` and a handful of NetworkRadioProgrammer DLLs are. It lives inside the InstallShield cabinets:
+`data1.cab` / `data2.cab` in both the CPS RAR and `ASTRO_25_PORTABLE_DEPOT_R20.01.00.zip`.
+
+InstallShield cabinets are not readable by `bsdtar` ("Unrecognized archive format") and 7-Zip is not
+installed, so `unshield` is required. It has no prebuilt release asset (1.6.2 publishes none), so it has to
+be built: source is cloned at `~/unshield`, `cmake` and `gcc` are present via Strawberry Perl
+(`C:/Strawberry/c/bin`). Cabinets are staged under `~/astro_extract` and `~/depot_x`.
+
+To unblock, from `~/unshield`:
+
+    mkdir b && cd b && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build . --target unshield -j4
+
+then
+
+    ./b/unshield.exe x -d ~/cps_tree "<...>/data1.cab"
+    ./b/unshield.exe x -d ~/cps_tree "<...>/data2.cab"
+
+and grep the result for `cgIsh10c.dll`. Once present:
+
+- `tools/patport_field_layouts.py` learns the real `AddField` semantics (bit vs byte), and the 104 shared
+  field ids get names instead of staying anonymous;
+- `docs/where_we_are.html` step 3 closes.
