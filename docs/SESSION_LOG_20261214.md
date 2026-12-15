@@ -248,3 +248,13 @@ Next: name fields (ids → CPS dialog/string resources).
 - Tests: `tests/test_block_fields.py` covers mobile + the diff + an order-independence regression. 712 passed.
 
 Next: name fields (ids are shared keys across both programs, so one naming pass covers both).
+
+## Ninth addendum (2026-12-15) — fields named
+
+Field id == the programmer's RT_STRING resource id for that field's label. `tools/name_fields.py` copies
+the label into each field's `name`: portable 2,103/2,106, mobile 2,514/2,518 (unnamed ids 8356, 10009,
+10010, 14526). Shared ids carry the same label in both programs (1,767/1,768; 8247 differs). Examples:
+0x0FFB byte 5 bit 7 "Receive Only Personality", 0x0FFD field 0 "Personality Type". Correction: 0x003c is
+the Dynamic Adjacent Site list, not a button table. `layout_sheet.py` prints names. 713 tests pass.
+
+Next: value names for enum fields (dropdown options), then the schema-driven editor.

@@ -60,11 +60,11 @@ def main():
 
     fields = sorted(blk["fields"], key=lambda f: (f["layout"], f["ordinal"]))
     print(f"0x{tag:04x}: {len(fields)} fields")
-    print("layout  byte  msb  bits  kind   id")
+    print("layout  byte  msb  bits  kind   id     name")
     for f in fields:
         bits = f.get("nbits", "")
         top = "" if f.get("top") else "  (nested)"
-        print(f"  {f['layout']:<5} {f['byte_off']:<5} {f['msb']:<4} {bits!s:<5} {f['kind']:<6} {f['id']}{top}")
+        print(f"  {f['layout']:<5} {f['byte_off']:<5} {f['msb']:<4} {bits!s:<5} {f['kind']:<6} {f['id']:<6} {f.get('name', '')}{top}")
 
     samples = wire_samples(int(args.wire, 0) if args.wire else tag)
     if samples:
