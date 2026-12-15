@@ -182,3 +182,33 @@ the length stored on the field object at `+0xc`. Two consequences:
 
 Still open: **widths**. The length at each call site is still a register (`eax`/`ecx`/`edx` feeding AddField),
 so it has to be traced to its source per field before a complete schema exists. That is step 4.
+
+## Sixth addendum — Claude Code (Opus): fifth addendum was WRONG; real field layouts recovered
+
+Re-checked the binaries. The `(id - 3176) * 8 = bit` reading is wrong, and so is "ids are shared across blocks":
+
+- `AddField(id, alias, field*, ordinal)` only files the field object into three MFC `CMap`s keyed by `id`.
+  `shr id,4` is the stock `HashKey<UINT>` bucket. `+0xc` is the CAssoc value slot, not a length.
+- Layout lives in the **field-layout ctor args**, stored on base `CcgIshFieldLayout`: `+0x18` byte offset
+  (`GetByteOffset`), `+0x20` MSB start (`GetMsbStart`). `NumFieldLayout(id, byte_off, nbits, msb, ...)`.
+  Byte offset is a running cursor (helper `0x1228502`), so it only exists at run time.
+- Generic builder `0xc47ac2` is a `switch(item_id)`. The old linear sweep followed only the fall-through
+  case (0x0064), so 38 blocks got 0x0064's 101 fields — that is where "shared ids" came from.
+
+**New:** `tools/patport_field_emu.py` (unicorn): runs dispatcher → builder per block, stubs IAT calls,
+records ctor + AddField args, recovers from dangling-pointer faults / zero-size CMap #DE. Output
+`schema/block_fields.json`: per field `id, layout, top, kind, byte_off, msb, nbits` (+ list `entry_layout`).
+Validated by hand: 0x0FFB bytes 20–29 tile exactly (e.g. byte 20 = 1+1+1+1+1+2+1 bits msb7→0).
+`tools/check_block_fields.py` = offline gates (no bit overlap per layout; top-level extent ≤ real payload
+length in the 4 fleet backups). ~35 blocks have no fields in their builder (switch `default`) — labelled
+"opaque/raw block", not failures.
+
+PatPort used: sha256 `ae26c95c…0cc4` (re_paths resolves to the `Crack\` copy; same bytes as re_quarantine).
+Builder code is the schema reference only.
+
+**Next (pick up here):**
+1. Gates PASS at handoff: 169 blocks, 1932 fields, 0 emu problems; fits=122 too_long=0 overlap=0 unseen=14 (14 = blocks absent from fleet backups).
+2. Retire `patport_field_layouts.py` / `block_field_layouts.json` / `build_field_ids.py` / `test_field_ids.py`
+   (built on the bogus semantics), repoint `layout_sheet.py` + `where_we_are.html` to `block_fields.json`.
+3. Add a pytest on `block_fields.json` (tiling + 0x0FFB spot values).
+4. Name fields: ids → CPS dialog/string resources.
