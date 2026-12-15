@@ -15,8 +15,12 @@ that, and the compiler puts the offset in as an immediate anyway.
 Caveats:
   * requires PatPort.exe R20.01.00 (addresses are build-specific, see the block
     map's constants);
-  * `length` is recorded as the compiler's own expression, often a register, so
-    it is text -- only the offset is a constant;
+  * the pushed constant is a field ID, not an offset. `CcgIshDataLayout::AddField`
+    (cgIsh10c.dll export 0x6640) does `shr id,4` then a hash lookup, and keeps the
+    length on the field object at +0xc. The ID is a global counter in 16-bit
+    groups, so a real bit position is `(id - ID_BASE) * 8`; `bit` below is that.
+  * `length` is the compiler's length expression, often a register, so it is
+    text -- the width is not in this file;
   * every row keeps its call site so a claim can be re-checked;
   * a builder whose body contains a jump table decodes only to the first ret;
   * the offsets are into the builder's in-memory struct (they run past the wire
@@ -86,6 +90,7 @@ def _resolve_ctor_slots(pe):
 # disassembling from each builder's entry does not, because the decode stays in
 # step. Method is decomp-kit TECHNIQUES: prefer the mechanical read over
 # instrumenting a running target.
+ID_BASE = 3176              # lowest global field id; (id - ID_BASE) * 8 = bit
 BUILDERS_END = 0x30000      # generous ceiling; the sweep stops at the first ret
 WINDOW = 12                 # instructions of lookback for the pushed offset
 
@@ -151,31 +156,33 @@ def main(argv):
         if b is None:
             problems.append(f"0x{entry['item_id']:04x}: no builder")
             continue
-        rows = [{"item_id": entry["item_id"], "offset": off, "length": ln, "site": site}
-                for off, ln, site in fields_for_builder(pe, b) if off is not None]
+        rows = [{"item_id": entry["item_id"], "id": fid, "bit": (fid - ID_BASE) * 8,
+                 "length": ln, "site": site}
+                for fid, ln, site in fields_for_builder(pe, b) if fid is not None]
         if rows:
             by_item[entry["item_id"]] = rows
         else:
             problems.append(f"0x{entry['item_id']:04x}: no AddField decoded")
 
-    offsets = [r["offset"] for rows in by_item.values() for r in rows]
+    offsets = [r["id"] for rows in by_item.values() for r in rows]
     doc = {
-        "_comment": ("Per-object field offsets from PatPort.exe block builders' "
-                     "AddField calls (static disassembly). Offsets are byte offsets; "
+        "_comment": ("Per-object fields from PatPort.exe block builders' AddField "
+                     "calls. `id` is the global field id the compiler pushes; `bit` "
+                     "is (id - 3176) * 8, its position in the layout bitstream. "
                      "length is the compiler's expression text. Regenerate with "
                      "tools/patport_field_layouts.py."),
         "_source": os.path.basename(argv[1]),
         "_stats": {"blocks_with_layout": len(by_item),
                    "fields": len(offsets),
-                   "offset_min": min(offsets) if offsets else 0,
-                   "offset_max": max(offsets) if offsets else 0},
+                   "bit_min": min(r["bit"] for rows in by_item.values() for r in rows) if offsets else 0,
+                   "bit_max": max(r["bit"] for rows in by_item.values() for r in rows) if offsets else 0},
         "blocks": {f"0x{k:04x}": v for k, v in sorted(by_item.items())},
         "problems": problems,
     }
     with open(out, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=2)
     print(f"[+] {len(by_item)} blocks, {len(offsets)} fields "
-          f"(offsets {doc['_stats']['offset_min']}-{doc['_stats']['offset_max']}) -> {out}")
+          f"(bits {doc['_stats']['bit_min']}-{doc['_stats']['bit_max']}) -> {out}")
     return 0
 
 

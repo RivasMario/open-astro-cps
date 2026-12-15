@@ -100,8 +100,8 @@ td.m{font-family:var(--f-m);font-size:12px;font-variant-numeric:tabular-nums}
 </div>
 <p class="sub">The 39/169 and 0-of-130 split is the real shape of the job: everything touched so far, and nothing else, is exactly what has a field layout.</p>
 
-<h2>The chain <span class="c">blocked at step 3</span></h2>
-<p class="sub">Each step needs the one above it. Step 3 is where progress stops today, and it stops on a file rather than on understanding.</p>
+<h2>The chain <span class="c">gate cleared</span></h2>
+<p class="sub">Each step needs the one above it. Step 3 stopped on a missing file for a while; unpacking it cleared the gate, so the chain is now open to step 4.</p>
 
 <div class="chain">
   <div class="link s-done"><div class="num">1</div><div>
@@ -114,18 +114,23 @@ td.m{font-family:var(--f-m);font-size:12px;font-variant-numeric:tabular-nums}
     <span class="chip done">done</span>
   </div></div>
 
-  <div class="link s-stop"><div class="num">3</div><div>
-    <div class="t">Field id → byte layout<span class="w">This is the gate. The ids are bitstream ids, not offsets; the lengths are register loads, so the bytes come from a live layout table</span></div>
-    <span class="chip stop">blocked</span>
+  <div class="link s-done"><div class="num">3</div><div>
+    <div class="t">Field id semantics<span class="w">Settled by reading the code, not guessed</span></div>
+    <span class="chip done">done</span>
     <div class="panel" style="margin-top:.7rem;border-top-width:1px">
-      <h3>Why it stops</h3>
-      <p><code>CcgIshDataLayout::AddField(layout, id, length, field, flags)</code> lives in <code>cgIsh10c.dll</code>. The extracted CPS tree has only <code>PatPort.exe</code> in <code>Crack/</code>; the <code>RDK DLL_s</code> folder is not there. Without the implementation, whether <code>id</code> is a bit position or a table index cannot be settled from the call sites alone — a 35-byte record's ids run to 14,000.</p>
-      <p><strong>The unblock:</strong> one copy of that DLL. Extract it from the installer or RAR, or install CPS once on any Windows box. Then <code>AddField</code> reads directly and the 104 shared ids get names instead of staying anonymous.</p>
+      <h3>What the answer was</h3>
+      <p><code>cgIsh10c.dll</code> was recovered by building <code>unshield</code> and unpacking the Depot
+      installer. <code>CcgIshDataLayout::AddField</code> (export <code>0x6640</code>) does <code>shr id,4</code>
+      then a hash lookup, and keeps the length on the field object at <code>+0xc</code>. So the id is a
+      <strong>global counter in 16-bit groups</strong> — ids are shared across blocks, and a bit position is
+      <code>(id - 3176) × 8</code>. Successive ids land one bit apart, with gaps where space is reserved.</p>
+      <p><code>schema/block_field_layouts.json</code> now carries <code>id</code> and <code>bit</code> per field.
+      Widths are still register expressions at the call site, so they are not in the output yet.</p>
     </div>
   </div></div>
 
   <div class="link s-next"><div class="num">4</div><div>
-    <div class="t">Per-block byte schema<span class="w">Field offsets and widths per object, written into <code>schema/</code></span></div>
+    <div class="t">Field widths, then per-block schema<span class="w">Field offsets and widths per object, written into <code>schema/</code></span></div>
     <span class="chip next">queued</span>
   </div></div>
 

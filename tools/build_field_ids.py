@@ -43,8 +43,8 @@ def main():
     sites = collections.defaultdict(list)
     for block, rows in doc["blocks"].items():
         for r in rows:
-            owners[r["offset"]].add(block)
-            sites[r["offset"]].append(f"{block}@{r['site']}")
+            owners[r["id"]].add(block)
+            sites[r["id"]].append(f"{block}@{r['site']}")
 
     per_block, shared = {}, {}
     for fid, blocks in owners.items():
@@ -52,7 +52,7 @@ def main():
         (shared if len(blocks) > SHARED_LIMIT else per_block)[str(fid)] = entry
 
     # Per-block ordered field list: the useful shape for an editor.
-    by_block = {b: [r["offset"] for r in rows] for b, rows in doc["blocks"].items()}
+    by_block = {b: [r["id"] for r in rows] for b, rows in doc["blocks"].items()}
 
     out = {
         "_comment": ("Field ids from PatPort block builders' AddField calls. Not byte "

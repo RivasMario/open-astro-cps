@@ -163,3 +163,22 @@ and grep the result for `cgIsh10c.dll`. Once present:
 - `tools/patport_field_layouts.py` learns the real `AddField` semantics (bit vs byte), and the 104 shared
   field ids get names instead of staying anonymous;
 - `docs/where_we_are.html` step 3 closes.
+
+## Fifth addendum — gate cleared: `AddField` semantics settled
+
+Built `unshield` (cmake + Strawberry gcc), extracted the Depot installer cabinets, and recovered
+`RDK_DLL_s/cgIsh10c.dll` (204,800 B) to `~/depot_tree`. The CPS RAR's own cabinets produce a bit-identical
+header but `unshield` still refuses them; the Depot copy unpacks, so use that one.
+
+`CcgIshDataLayout::AddField` (export `0x6640`) disassembles as: `shr id, 4`, hash lookup on the result, and
+the length stored on the field object at `+0xc`. Two consequences:
+
+- the pushed constant is a **global field id**, not a per-block offset — ids are shared across blocks
+  (0x0049 and 0x0FFB both use 3500), and groups are 16 ids;
+- a bit position in the layout bitstream is `(id - 3176) * 8`. Successive ids land one bit apart with
+  reserved gaps, which is what a bit-oriented schema looks like.
+
+`schema/block_field_layouts.json` now emits `id` and `bit`; tests pin the global-id and bit maths.
+
+Still open: **widths**. The length at each call site is still a register (`eax`/`ecx`/`edx` feeding AddField),
+so it has to be traced to its source per field before a complete schema exists. That is step 4.

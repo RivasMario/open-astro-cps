@@ -38,17 +38,20 @@ def test_every_extracted_field_has_an_owner():
     ids = json.load(open(os.path.join(REPO, "schema", "field_ids.json"), encoding="utf-8"))
     for block, rows in lay["blocks"].items():
         for r in rows:
-            assert str(r["offset"]) in ids["per_block"] or str(r["offset"]) in ids["shared"]
+            assert str(r["id"]) in ids["per_block"] or str(r["id"]) in ids["shared"]
             # and the block that used it is recorded
-            owner = ids["per_block"].get(str(r["offset"])) or ids["shared"][str(r["offset"])]
+            owner = ids["per_block"].get(str(r["id"])) or ids["shared"][str(r["id"])]
             assert block in owner["blocks"]
 
 
-def test_offsets_are_ids_not_byte_positions():
-    """Ids exceed any wire record length, which is why they are not offsets."""
+def test_ids_are_global_and_carry_a_bit_position():
+    """Ids are global counters, not per-block byte offsets: two blocks share
+    the same id, and `bit` is (id - 3176) * 8."""
     if not have_layout():
         return
     lay = json.load(open(LAYOUT, encoding="utf-8"))
-    # 0x0FFB is a 35-byte wire record; its field ids are far larger.
-    ids = [r["offset"] for r in lay["blocks"]["0x0ffb"]]
-    assert max(ids) > 35
+    a = {r["id"] for r in lay["blocks"]["0x0ffb"]}
+    b = {r["id"] for r in lay["blocks"]["0x0049"]}
+    assert a & b, "expected overlapping id space"
+    for r in lay["blocks"]["0x0ffb"] + lay["blocks"]["0x0049"]:
+        assert r["bit"] == (r["id"] - 3176) * 8
