@@ -53,10 +53,10 @@
 >
 > Full capability parity is the goal, so the decomp has to cover everything — not a subset. Field layouts are
 what break the tag-only ceiling, and they are now recovered: `tools/patport_field_emu.py` runs each of the
-**169 block builders** in `PatPort.exe` under emulation and records every field it defines — **1,932 fields**
+**169 block builders** in `PatPort.exe` under emulation and records every field it defines — **2,106 fields**
 with byte offset, MSB start and width in bits, in `schema/block_fields.json`. `tools/check_block_fields.py`
 (and `tests/test_block_fields.py`) check that no two fields claim the same bit and that every block fits the
-real payload size in the fleet backups. About 35 blocks define no fields in PatPort and are marked raw.
+real payload size in the fleet backups. 17 blocks define no fields in PatPort and are marked raw. The mobile programmer (`PatMobDepot.exe`) runs through the same tool: 191 blocks, 2,518 fields in `schema/block_fields_mobile.json`; `tools/diff_block_fields.py` compares the two.
 `tools/layout_sheet.py 0x<tag>` prints a block's fields beside real payloads to name them.
 
 An earlier static sweep read the field ids as bit positions; that reading was wrong and its files are kept

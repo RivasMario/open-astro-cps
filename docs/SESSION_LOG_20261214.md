@@ -224,3 +224,27 @@ Builder code is the schema reference only.
 - `pytest`: 518 passed, 19 subtests.
 
 Next: name fields (ids → CPS dialog/string resources).
+
+## Eighth addendum (2026-12-15) — Claude Code (Opus): mobile programmer extracted; emulator order bug fixed
+
+- Unpacked `ASTRO_25_MOBILE_DEPOT_R15.00.00.zip` (Python `zipfile`; no cabinets, `PatMobDepot.exe` is loose)
+  to `~/mobile_depot/zip`. Same 32 field-layout imports as PatPort, so the emulator applies unchanged.
+- `patport_block_map.py` now detects the dispatcher (`find_dispatch`) and generic builder from the binary
+  (`-o` for output). PatPort: `0x7d6dd8` / `0xc47ac2`, output byte-identical to before. Mobile: `0x7d4aa4` /
+  `0xc98c1b` → `schema/block_type_map_mobile.json` (193 registrations, 191 distinct; 0x001f and 0x0025 are
+  registered twice). Partitions: 0x80 + 0x81 only (no 0x85).
+- **Bug fixed in `patport_field_emu.py`:** one unicorn instance reused across blocks leaked state even with
+  memory/registers reset, so results depended on order (0x003c, 0x0fe7, 0x0ffd came out empty; 0x003d got 4
+  fields instead of 6). Now a fresh emulator per block (0.07 s). Spot-checked: single-block runs match the
+  full run, both programs.
+- Portable now 169 blocks / 2,106 fields / 17 empty; gates fits=138 too_long=0 overlap=0 unseen=14.
+  Mobile `schema/block_fields_mobile.json`: 191 blocks / 2,518 fields, 0 overlaps (no mobile backups to
+  check extent).
+- `tools/diff_block_fields.py`: 125 blocks identical, 28 changed (fields added/dropped; only 4044/4201 in
+  0x0021/0x0023 move, into a nested layout), 16 portable-only, 38 mobile-only (0x006a = 180 fields).
+- Binary comparison (SHA-256) of the mobile package vs portable installs: fhAdk10c, UdcDrIsh10c, udcIsh10c,
+  Rdb50c, pip50c, Prn50c, adkGen10c, udcDrXAdk10c identical; cgIsh10c, Rud50c, Rui50c, ruiX50c, udcXAdk10c,
+  SECURITYLIB rebuilt; PatMobDepot, patmhopt_a/b, scpw32/scpw32a, SysKeyAdmin mobile-only.
+- Tests: `tests/test_block_fields.py` covers mobile + the diff + an order-independence regression. 712 passed.
+
+Next: name fields (ids are shared keys across both programs, so one naming pass covers both).

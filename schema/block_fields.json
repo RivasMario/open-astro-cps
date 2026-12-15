@@ -1,5 +1,5 @@
 {
- "_comment": "Per-object field layouts recovered by emulating PatPort.exe block builders (tools/patport_field_emu.py). byte_off/msb are the CcgIshFieldLayout ctor args (stored at +0x18/+0x20), id is the AddField lookup key, ordinal its AddField order. nbits = width in bits; fields with the same `layout` index share one DataLayout (0 = the first one the builder filled; list/union entries get their own).",
+ "_comment": "Per-object field layouts recovered by emulating the programmer's block builders (tools/patport_field_emu.py). byte_off/msb are the CcgIshFieldLayout ctor args (stored at +0x18/+0x20), id is the AddField lookup key, ordinal its AddField order. nbits = width in bits; fields with the same `layout` index share one DataLayout (0 = the first one the builder filled; list/union entries get their own).",
  "_source": "PatPort.exe",
  "blocks": {
   "0x000a": {
@@ -4217,14 +4217,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      1,
       0,
-      25,
-      16,
-      1879179436,
-      1879240704
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      172,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -4941,14 +4941,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      1879179436,
-      1879179281,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      17,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -4981,14 +4981,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      1879179436,
-      1879179283,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      19,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -5046,13 +5046,13 @@
      "msb": 7,
      "attrib": [
       0,
-      4,
-      1879171072,
       0,
       0,
-      128,
-      1879277568,
-      1879109632
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -5110,13 +5110,13 @@
      "msb": 7,
      "attrib": [
       0,
-      4,
-      1879171072,
       0,
       0,
-      128,
-      1879277568,
-      1879109632
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -5174,13 +5174,13 @@
      "msb": 7,
      "attrib": [
       0,
-      4,
-      1879171072,
       0,
       0,
-      128,
-      1879277568,
-      1879109632
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -5273,14 +5273,14 @@
      "byte_off": 8,
      "msb": 7,
      "attrib": [
-      1627389952,
-      1879076864,
-      1879076864,
-      1,
-      1,
-      1,
       0,
-      16
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -7481,14 +7481,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      3,
-      1879109632,
-      1,
       0,
-      24,
-      1879240704,
-      1879179306,
-      2
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      42,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -8598,14 +8598,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      3,
-      1879109632,
-      1,
       0,
-      48,
-      1879252992,
-      1879179413,
-      2
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      149,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -8650,14 +8650,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      3,
-      1879109632,
-      1,
       0,
-      48,
-      1879252992,
-      1879179412,
-      2
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      148,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -8702,14 +8702,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      3,
-      1879109632,
-      1,
       0,
-      48,
-      1879252992,
-      1879179435,
-      2
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      171,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -8754,14 +8754,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      3,
-      1879109632,
-      1,
       0,
-      48,
-      1879252992,
-      1879179414,
-      2
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      150,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -8806,14 +8806,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      3,
-      1879109632,
-      1,
       0,
-      48,
-      1879252992,
-      1879179427,
-      2
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      163,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -9524,14 +9524,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      3,
-      1879109632,
-      1,
       0,
-      24,
-      1879252992,
-      1879179424,
-      2
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      160,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -9565,14 +9565,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      1879109632,
-      1,
       0,
-      24,
-      1879244933,
-      1879179424
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      133,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -11684,8 +11684,141 @@
   "0x003c": {
    "type": 105,
    "partition": "0x80",
-   "fields": [],
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 10414,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10415,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10416,
+     "layout": 0,
+     "ordinal": 2,
+     "kind": "num",
+     "byte_off": 4,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10417,
+     "layout": 0,
+     "ordinal": 3,
+     "kind": "num",
+     "byte_off": 6,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10418,
+     "layout": 0,
+     "ordinal": 4,
+     "kind": "num",
+     "byte_off": 8,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10218,
+     "layout": 0,
+     "ordinal": 5,
+     "kind": "num",
+     "byte_off": 12,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 14216,
+     "layout": 0,
+     "ordinal": 6,
+     "kind": "num",
+     "byte_off": 14,
+     "nbits": 4,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 14224,
+     "layout": 0,
+     "ordinal": 7,
+     "kind": "num",
+     "byte_off": 14,
+     "nbits": 1,
+     "msb": 0,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10216,
+     "layout": 0,
+     "ordinal": 8,
+     "kind": "num",
+     "byte_off": 15,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10406,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10434,
+     "layout": 1,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x003d": {
    "type": 108,
@@ -11764,7 +11897,7 @@
      "top": true
     }
    ],
-   "recovered_faults": 2
+   "recovered_faults": 1
   },
   "0x003e": {
    "type": 104,
@@ -13017,10 +13150,10 @@
      "attrib": [
       0,
       1879109632,
-      48,
-      1879244800,
-      1879265280,
-      2,
+      0,
+      0,
+      0,
+      0,
       209,
       0
      ],
@@ -13058,12 +13191,12 @@
      "attrib": [
       0,
       1879109632,
-      1879109632,
-      48,
-      1879244800,
-      1879265280,
+      0,
+      0,
+      0,
+      0,
       210,
-      209
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -13099,12 +13232,12 @@
      "attrib": [
       0,
       1879109632,
-      1879109632,
-      48,
-      1879244800,
-      1879265280,
+      0,
+      0,
+      0,
+      0,
       211,
-      209
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -13140,12 +13273,12 @@
      "attrib": [
       0,
       1879109632,
-      1879109632,
-      48,
-      1879244800,
-      1879265280,
+      0,
+      0,
+      0,
+      0,
       212,
-      209
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -13181,12 +13314,12 @@
      "attrib": [
       0,
       1879109632,
-      1879109632,
-      48,
-      1879244800,
-      1879265280,
+      0,
+      0,
+      0,
+      0,
       214,
-      209
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -13219,14 +13352,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
+      0,
       1879109632,
-      1879109632,
-      48,
-      1879244800,
-      1879265280,
-      214,
+      0,
+      0,
+      0,
+      0,
       13,
-      7
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -13697,14 +13830,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      8,
-      214,
-      1879179482,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      218,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -13749,14 +13882,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      8,
-      214,
-      1879179483,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      219,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -13849,14 +13982,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      8,
-      214,
-      1879179484,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      220,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -14078,14 +14211,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      3,
-      1,
       0,
-      4,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       52,
-      1879240704
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -14137,14 +14270,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      3,
-      1,
       0,
-      4,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       6,
-      1879240704
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -14184,14 +14317,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      3,
-      1,
       0,
-      4,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       9,
-      1879240704
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -14244,14 +14377,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      4,
-      9,
-      1879179495,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      231,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -14290,14 +14423,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      4,
-      9,
-      1879179340,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      76,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -14379,12 +14512,12 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      1879109632,
-      1,
       0,
-      2,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       272,
       0
      ],
@@ -14420,12 +14553,12 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      1879109632,
-      1,
       0,
-      2,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       271,
       0
      ],
@@ -14850,14 +14983,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      271,
-      1879179556,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      292,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -14908,14 +15041,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      271,
-      1879179563,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      299,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15026,14 +15159,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      271,
-      1879179561,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      297,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15067,14 +15200,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       295,
-      1879179561
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15137,14 +15270,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      295,
-      1879179557,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      293,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15255,14 +15388,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      295,
-      1879179555,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      291,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15295,14 +15428,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      295,
-      1879179552,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      288,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15347,14 +15480,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      295,
-      1879179550,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      286,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15388,14 +15521,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       284,
-      1879179550
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15429,14 +15562,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       283,
-      1879179550
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15470,14 +15603,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       269,
-      1879179550
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15540,14 +15673,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      269,
-      1879179531,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      267,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15611,14 +15744,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       276,
-      1879179531
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -15658,14 +15791,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      276,
-      1879179538,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      274,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -16104,14 +16237,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879269376,
-      1879109632,
-      3,
-      1,
       0,
-      3,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       246,
-      1879240704
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -16240,14 +16373,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879269376,
-      1879109632,
-      3,
-      1,
       0,
-      3,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       248,
-      1879240704
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -16359,14 +16492,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879072768,
-      1879109632,
-      1,
       0,
-      23,
-      248,
-      1879179504,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      240,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -16400,14 +16533,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879072768,
-      1879109632,
-      1,
       0,
-      23,
-      248,
-      1879179501,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      237,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -16440,14 +16573,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879072768,
-      1879109632,
-      1,
       0,
-      23,
-      248,
-      1879179272,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -16480,14 +16613,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879072768,
-      1879109632,
-      1,
       0,
-      23,
-      248,
-      1879179269,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -16520,14 +16653,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879072768,
-      1879109632,
-      1,
       0,
-      23,
-      248,
-      1879179499,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      235,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -17257,14 +17390,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
-      1879109632,
-      3,
-      1,
       0,
-      48,
+      1879109632,
+      0,
+      0,
+      0,
+      0,
       15,
-      1879240704
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -17303,14 +17436,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
-      1879109632,
-      1,
       0,
-      48,
-      15,
-      1879179278,
-      7
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -18121,8 +18254,203 @@
   "0x0fcd": {
    "type": 213,
    "partition": "0x80",
-   "fields": [],
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 4578,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4577,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 6,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4576,
+     "layout": 0,
+     "ordinal": 2,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 5,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4573,
+     "layout": 0,
+     "ordinal": 3,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4572,
+     "layout": 0,
+     "ordinal": 4,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4571,
+     "layout": 0,
+     "ordinal": 5,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 2,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4649,
+     "layout": 0,
+     "ordinal": 6,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 2,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4651,
+     "layout": 0,
+     "ordinal": 7,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4579,
+     "layout": 0,
+     "ordinal": 8,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 1,
+     "msb": 6,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4550,
+     "layout": 0,
+     "ordinal": 9,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 1,
+     "msb": 5,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4575,
+     "layout": 0,
+     "ordinal": 10,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 1,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4574,
+     "layout": 0,
+     "ordinal": 11,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 1,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4761,
+     "layout": 0,
+     "ordinal": 12,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 1,
+     "msb": 2,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 4729,
+     "layout": 0,
+     "ordinal": 13,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 2,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 8048,
+     "layout": 0,
+     "ordinal": 14,
+     "kind": "name",
+     "byte_off": 2,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 12,
+     "top": true
+    },
+    {
+     "id": 4711,
+     "layout": 0,
+     "ordinal": 15,
+     "kind": "name",
+     "byte_off": 6,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 232,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fce": {
    "type": 57,
@@ -18149,12 +18477,12 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879277568,
+      0,
       1879109632,
       0,
-      7,
-      80,
-      1879146496,
+      0,
+      0,
+      0,
       57,
       0
      ],
@@ -18190,14 +18518,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
+      0,
       1879109632,
-      1879109632,
-      7,
-      80,
-      1879146496,
-      57,
+      0,
+      0,
+      0,
+      0,
       53,
-      4294967047
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -18290,14 +18618,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
+      0,
       1879109632,
-      1879109632,
-      7,
-      80,
-      1879146496,
-      57,
+      0,
+      0,
+      0,
+      0,
       152,
-      4294967047
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -18309,36 +18637,271 @@
   "0x0fd1": {
    "type": 98,
    "partition": "0x80",
-   "fields": [],
-   "recovered_faults": 2,
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 10616,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 2,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 10689,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 10688,
+     "layout": 0,
+     "ordinal": 2,
+     "kind": "num",
+     "byte_off": 3,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 10642,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "list",
+     "byte_off": 0,
+     "msb": 7,
+     "attrib": [
+      0,
+      1879195648,
+      0,
+      0,
+      0,
+      0,
+      98,
+      0
+     ],
+     "a5": 1,
+     "a6": 0,
+     "entry_layout": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fd2": {
    "type": 227,
    "partition": "0x80",
-   "fields": [],
-   "recovered_faults": 2,
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 11703,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 10865,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 4,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 11727,
+     "layout": 0,
+     "ordinal": 2,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 11688,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "list",
+     "byte_off": 0,
+     "msb": 7,
+     "attrib": [
+      0,
+      1879265280,
+      0,
+      0,
+      0,
+      0,
+      227,
+      0
+     ],
+     "a5": 1,
+     "a6": 0,
+     "entry_layout": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fd3": {
    "type": 228,
    "partition": "0x80",
-   "fields": [],
-   "recovered_faults": 1,
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 11704,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10780,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 4,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11691,
+     "layout": 0,
+     "ordinal": 2,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fd4": {
    "type": 224,
    "partition": "0x80",
-   "fields": [],
-   "recovered_faults": 2,
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 10672,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 10866,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 1,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 10609,
+     "layout": 0,
+     "ordinal": 2,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 2,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 10858,
+     "layout": 0,
+     "ordinal": 3,
+     "kind": "num",
+     "byte_off": 3,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 10643,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "list",
+     "byte_off": 0,
+     "msb": 7,
+     "attrib": [
+      0,
+      1879179264,
+      0,
+      0,
+      0,
+      0,
+      224,
+      0
+     ],
+     "a5": 1,
+     "a6": 0,
+     "entry_layout": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fd5": {
    "type": 225,
    "partition": "0x80",
-   "fields": [],
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 10605,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 2,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fd6": {
    "type": 116,
@@ -18365,14 +18928,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      4294967295,
+      0,
       1879109632,
       0,
       0,
-      1879158784,
       0,
-      1879048308,
-      11674
+      0,
+      116,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -18405,14 +18968,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
+      0,
       1879109632,
       0,
-      1879158784,
       0,
-      1879048308,
+      0,
+      0,
       115,
-      4294967047
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -18465,14 +19028,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      4294967040,
-      1879109632,
+      0,
       1879109632,
       0,
-      1879158784,
       0,
-      1879048306,
-      115
+      0,
+      0,
+      114,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -18505,14 +19068,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
+      0,
       1879109632,
       0,
-      1879158784,
       0,
-      1879048306,
+      0,
+      0,
       113,
-      4294967047
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -18543,15 +19106,85 @@
   "0x0fdc": {
    "type": 118,
    "partition": "0x80",
-   "fields": [],
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 11117,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "str",
+     "byte_off": 0,
+     "msb": 7,
+     "char_type": 8,
+     "a5": 17,
+     "a6": 1,
+     "a7": 0,
+     "top": false
+    },
+    {
+     "id": 11058,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "list",
+     "byte_off": 0,
+     "msb": 7,
+     "attrib": [
+      0,
+      1879179264,
+      0,
+      0,
+      0,
+      0,
+      118,
+      0
+     ],
+     "a5": 1,
+     "a6": 0,
+     "entry_layout": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fdd": {
    "type": 117,
    "partition": "0x80",
-   "fields": [],
-   "recovered_faults": 1,
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 11102,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 11058,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "list",
+     "byte_off": 0,
+     "msb": 7,
+     "attrib": [
+      0,
+      1879179264,
+      0,
+      0,
+      0,
+      0,
+      117,
+      0
+     ],
+     "a5": 1,
+     "a6": 0,
+     "entry_layout": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fde": {
    "type": 205,
@@ -18575,22 +19208,213 @@
   "0x0fdf": {
    "type": 22,
    "partition": "0x80",
-   "fields": [],
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 10966,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": false
+    },
+    {
+     "id": 11055,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "list",
+     "byte_off": 0,
+     "msb": 7,
+     "attrib": [
+      0,
+      1879232512,
+      0,
+      0,
+      0,
+      0,
+      22,
+      0
+     ],
+     "a5": 1,
+     "a6": 0,
+     "entry_layout": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fe0": {
    "type": 217,
    "partition": "0x80",
-   "fields": [],
-   "recovered_faults": 2,
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 11084,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10100,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fe1": {
    "type": 208,
    "partition": "0x80",
-   "fields": [],
-   "recovered_faults": 1,
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 10603,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 5,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10514,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10691,
+     "layout": 0,
+     "ordinal": 2,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 4,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10675,
+     "layout": 0,
+     "ordinal": 3,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10774,
+     "layout": 0,
+     "ordinal": 4,
+     "kind": "num",
+     "byte_off": 3,
+     "nbits": 1,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10599,
+     "layout": 0,
+     "ordinal": 5,
+     "kind": "num",
+     "byte_off": 3,
+     "nbits": 2,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10775,
+     "layout": 0,
+     "ordinal": 6,
+     "kind": "num",
+     "byte_off": 4,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10673,
+     "layout": 0,
+     "ordinal": 7,
+     "kind": "num",
+     "byte_off": 6,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10773,
+     "layout": 0,
+     "ordinal": 8,
+     "kind": "num",
+     "byte_off": 8,
+     "nbits": 1,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10597,
+     "layout": 0,
+     "ordinal": 9,
+     "kind": "num",
+     "byte_off": 8,
+     "nbits": 2,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10772,
+     "layout": 0,
+     "ordinal": 10,
+     "kind": "num",
+     "byte_off": 9,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fe2": {
    "type": 88,
@@ -18716,6 +19540,18 @@
      "a5": 1,
      "a6": 0,
      "top": true
+    },
+    {
+     "id": 10792,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 5,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
     }
    ],
    "recovered_faults": 1
@@ -18723,8 +19559,81 @@
   "0x0fe3": {
    "type": 195,
    "partition": "0x80",
-   "fields": [],
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 10522,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10521,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 6,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10507,
+     "layout": 0,
+     "ordinal": 2,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 5,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10606,
+     "layout": 0,
+     "ordinal": 3,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 2,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10607,
+     "layout": 0,
+     "ordinal": 4,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 2,
+     "msb": 2,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10611,
+     "layout": 0,
+     "ordinal": 5,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 1,
+     "msb": 0,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fe4": {
    "type": 84,
@@ -18937,8 +19846,22 @@
      "a6": 0,
      "ref_blk": 200,
      "top": true
+    },
+    {
+     "id": 11660,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "name",
+     "byte_off": 0,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 201,
+     "top": true
     }
-   ]
+   ],
+   "recovered_faults": 1
   },
   "0x0fe5": {
    "type": 197,
@@ -19219,6 +20142,18 @@
      "a5": 1,
      "a6": 0,
      "top": true
+    },
+    {
+     "id": 11358,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
     }
    ],
    "recovered_faults": 1
@@ -19226,14 +20161,1139 @@
   "0x0fe6": {
    "type": 196,
    "partition": "0x80",
-   "fields": [],
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 11017,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10921,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10918,
+     "layout": 0,
+     "ordinal": 2,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 1,
+     "msb": 5,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11232,
+     "layout": 0,
+     "ordinal": 3,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 1,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11169,
+     "layout": 0,
+     "ordinal": 4,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 2,
+     "msb": 2,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11029,
+     "layout": 0,
+     "ordinal": 5,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 1,
+     "msb": 0,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11205,
+     "layout": 0,
+     "ordinal": 6,
+     "kind": "num",
+     "byte_off": 3,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11196,
+     "layout": 0,
+     "ordinal": 7,
+     "kind": "num",
+     "byte_off": 4,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11201,
+     "layout": 0,
+     "ordinal": 8,
+     "kind": "num",
+     "byte_off": 4,
+     "nbits": 2,
+     "msb": 6,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11249,
+     "layout": 0,
+     "ordinal": 9,
+     "kind": "num",
+     "byte_off": 4,
+     "nbits": 1,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11194,
+     "layout": 0,
+     "ordinal": 10,
+     "kind": "num",
+     "byte_off": 5,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11203,
+     "layout": 0,
+     "ordinal": 11,
+     "kind": "num",
+     "byte_off": 5,
+     "nbits": 5,
+     "msb": 6,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11021,
+     "layout": 0,
+     "ordinal": 12,
+     "kind": "num",
+     "byte_off": 6,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11288,
+     "layout": 0,
+     "ordinal": 13,
+     "kind": "num",
+     "byte_off": 7,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11185,
+     "layout": 0,
+     "ordinal": 14,
+     "kind": "num",
+     "byte_off": 8,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11183,
+     "layout": 0,
+     "ordinal": 15,
+     "kind": "num",
+     "byte_off": 9,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11191,
+     "layout": 0,
+     "ordinal": 16,
+     "kind": "num",
+     "byte_off": 10,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fe7": {
    "type": 21,
    "partition": "0x80",
-   "fields": [],
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 11053,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11350,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "name",
+     "byte_off": 1,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 196,
+     "top": true
+    },
+    {
+     "id": 11351,
+     "layout": 0,
+     "ordinal": 2,
+     "kind": "name",
+     "byte_off": 5,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 197,
+     "top": true
+    },
+    {
+     "id": 11352,
+     "layout": 0,
+     "ordinal": 3,
+     "kind": "name",
+     "byte_off": 9,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 217,
+     "top": true
+    },
+    {
+     "id": 11353,
+     "layout": 0,
+     "ordinal": 4,
+     "kind": "name",
+     "byte_off": 13,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 152,
+     "top": true
+    },
+    {
+     "id": 11042,
+     "layout": 0,
+     "ordinal": 5,
+     "kind": "num",
+     "byte_off": 17,
+     "nbits": 2,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11043,
+     "layout": 0,
+     "ordinal": 6,
+     "kind": "num",
+     "byte_off": 17,
+     "nbits": 2,
+     "msb": 5,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11039,
+     "layout": 0,
+     "ordinal": 7,
+     "kind": "num",
+     "byte_off": 17,
+     "nbits": 2,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11041,
+     "layout": 0,
+     "ordinal": 8,
+     "kind": "num",
+     "byte_off": 17,
+     "nbits": 2,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11038,
+     "layout": 0,
+     "ordinal": 9,
+     "kind": "num",
+     "byte_off": 18,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11113,
+     "layout": 0,
+     "ordinal": 10,
+     "kind": "num",
+     "byte_off": 19,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11020,
+     "layout": 0,
+     "ordinal": 11,
+     "kind": "num",
+     "byte_off": 21,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11030,
+     "layout": 0,
+     "ordinal": 12,
+     "kind": "num",
+     "byte_off": 23,
+     "nbits": 2,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11097,
+     "layout": 0,
+     "ordinal": 13,
+     "kind": "num",
+     "byte_off": 23,
+     "nbits": 6,
+     "msb": 5,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11031,
+     "layout": 0,
+     "ordinal": 14,
+     "kind": "num",
+     "byte_off": 24,
+     "nbits": 3,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11170,
+     "layout": 0,
+     "ordinal": 15,
+     "kind": "num",
+     "byte_off": 24,
+     "nbits": 1,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11040,
+     "layout": 0,
+     "ordinal": 16,
+     "kind": "num",
+     "byte_off": 24,
+     "nbits": 2,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10937,
+     "layout": 0,
+     "ordinal": 17,
+     "kind": "num",
+     "byte_off": 24,
+     "nbits": 1,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10936,
+     "layout": 0,
+     "ordinal": 18,
+     "kind": "num",
+     "byte_off": 24,
+     "nbits": 1,
+     "msb": 0,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10917,
+     "layout": 0,
+     "ordinal": 19,
+     "kind": "num",
+     "byte_off": 25,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10954,
+     "layout": 0,
+     "ordinal": 20,
+     "kind": "num",
+     "byte_off": 25,
+     "nbits": 1,
+     "msb": 6,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10920,
+     "layout": 0,
+     "ordinal": 21,
+     "kind": "num",
+     "byte_off": 25,
+     "nbits": 1,
+     "msb": 5,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11197,
+     "layout": 0,
+     "ordinal": 22,
+     "kind": "num",
+     "byte_off": 25,
+     "nbits": 1,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11052,
+     "layout": 0,
+     "ordinal": 23,
+     "kind": "num",
+     "byte_off": 25,
+     "nbits": 2,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11044,
+     "layout": 0,
+     "ordinal": 24,
+     "kind": "num",
+     "byte_off": 25,
+     "nbits": 2,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10955,
+     "layout": 0,
+     "ordinal": 25,
+     "kind": "num",
+     "byte_off": 26,
+     "nbits": 3,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10916,
+     "layout": 0,
+     "ordinal": 26,
+     "kind": "num",
+     "byte_off": 26,
+     "nbits": 1,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10938,
+     "layout": 0,
+     "ordinal": 27,
+     "kind": "num",
+     "byte_off": 26,
+     "nbits": 1,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13676,
+     "layout": 0,
+     "ordinal": 28,
+     "kind": "num",
+     "byte_off": 26,
+     "nbits": 1,
+     "msb": 2,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11045,
+     "layout": 0,
+     "ordinal": 29,
+     "kind": "num",
+     "byte_off": 26,
+     "nbits": 2,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11109,
+     "layout": 0,
+     "ordinal": 30,
+     "kind": "num",
+     "byte_off": 27,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11108,
+     "layout": 0,
+     "ordinal": 31,
+     "kind": "num",
+     "byte_off": 28,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11098,
+     "layout": 0,
+     "ordinal": 32,
+     "kind": "num",
+     "byte_off": 30,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11037,
+     "layout": 0,
+     "ordinal": 33,
+     "kind": "num",
+     "byte_off": 31,
+     "nbits": 2,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11168,
+     "layout": 0,
+     "ordinal": 34,
+     "kind": "num",
+     "byte_off": 31,
+     "nbits": 1,
+     "msb": 5,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11198,
+     "layout": 0,
+     "ordinal": 35,
+     "kind": "num",
+     "byte_off": 31,
+     "nbits": 1,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10923,
+     "layout": 0,
+     "ordinal": 36,
+     "kind": "num",
+     "byte_off": 31,
+     "nbits": 1,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10926,
+     "layout": 0,
+     "ordinal": 37,
+     "kind": "num",
+     "byte_off": 31,
+     "nbits": 1,
+     "msb": 2,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 10924,
+     "layout": 0,
+     "ordinal": 38,
+     "kind": "num",
+     "byte_off": 31,
+     "nbits": 1,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13617,
+     "layout": 0,
+     "ordinal": 39,
+     "kind": "num",
+     "byte_off": 31,
+     "nbits": 1,
+     "msb": 0,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11354,
+     "layout": 0,
+     "ordinal": 40,
+     "kind": "name",
+     "byte_off": 32,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 216,
+     "top": true
+    },
+    {
+     "id": 11355,
+     "layout": 0,
+     "ordinal": 41,
+     "kind": "name",
+     "byte_off": 36,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 226,
+     "top": true
+    },
+    {
+     "id": 11356,
+     "layout": 0,
+     "ordinal": 42,
+     "kind": "name",
+     "byte_off": 40,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 205,
+     "top": true
+    },
+    {
+     "id": 11032,
+     "layout": 0,
+     "ordinal": 43,
+     "kind": "num",
+     "byte_off": 44,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11093,
+     "layout": 0,
+     "ordinal": 44,
+     "kind": "num",
+     "byte_off": 45,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11033,
+     "layout": 0,
+     "ordinal": 45,
+     "kind": "num",
+     "byte_off": 46,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11094,
+     "layout": 0,
+     "ordinal": 46,
+     "kind": "num",
+     "byte_off": 47,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11034,
+     "layout": 0,
+     "ordinal": 47,
+     "kind": "num",
+     "byte_off": 48,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11095,
+     "layout": 0,
+     "ordinal": 48,
+     "kind": "num",
+     "byte_off": 49,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11035,
+     "layout": 0,
+     "ordinal": 49,
+     "kind": "num",
+     "byte_off": 50,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11096,
+     "layout": 0,
+     "ordinal": 50,
+     "kind": "num",
+     "byte_off": 51,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11337,
+     "layout": 0,
+     "ordinal": 51,
+     "kind": "num",
+     "byte_off": 52,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11335,
+     "layout": 0,
+     "ordinal": 52,
+     "kind": "num",
+     "byte_off": 54,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11332,
+     "layout": 0,
+     "ordinal": 53,
+     "kind": "num",
+     "byte_off": 56,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11333,
+     "layout": 0,
+     "ordinal": 54,
+     "kind": "num",
+     "byte_off": 58,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11338,
+     "layout": 0,
+     "ordinal": 55,
+     "kind": "num",
+     "byte_off": 60,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11334,
+     "layout": 0,
+     "ordinal": 56,
+     "kind": "num",
+     "byte_off": 62,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11336,
+     "layout": 0,
+     "ordinal": 57,
+     "kind": "num",
+     "byte_off": 64,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13413,
+     "layout": 0,
+     "ordinal": 58,
+     "kind": "num",
+     "byte_off": 66,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13414,
+     "layout": 0,
+     "ordinal": 59,
+     "kind": "num",
+     "byte_off": 67,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13415,
+     "layout": 0,
+     "ordinal": 60,
+     "kind": "num",
+     "byte_off": 68,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13416,
+     "layout": 0,
+     "ordinal": 61,
+     "kind": "num",
+     "byte_off": 69,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13417,
+     "layout": 0,
+     "ordinal": 62,
+     "kind": "num",
+     "byte_off": 70,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13418,
+     "layout": 0,
+     "ordinal": 63,
+     "kind": "num",
+     "byte_off": 71,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13419,
+     "layout": 0,
+     "ordinal": 64,
+     "kind": "num",
+     "byte_off": 72,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13420,
+     "layout": 0,
+     "ordinal": 65,
+     "kind": "num",
+     "byte_off": 73,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13654,
+     "layout": 0,
+     "ordinal": 66,
+     "kind": "num",
+     "byte_off": 74,
+     "nbits": 1,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13821,
+     "layout": 0,
+     "ordinal": 67,
+     "kind": "num",
+     "byte_off": 74,
+     "nbits": 1,
+     "msb": 6,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13594,
+     "layout": 0,
+     "ordinal": 68,
+     "kind": "num",
+     "byte_off": 74,
+     "nbits": 1,
+     "msb": 4,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11177,
+     "layout": 0,
+     "ordinal": 69,
+     "kind": "num",
+     "byte_off": 74,
+     "nbits": 1,
+     "msb": 3,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11178,
+     "layout": 0,
+     "ordinal": 70,
+     "kind": "num",
+     "byte_off": 74,
+     "nbits": 1,
+     "msb": 2,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13422,
+     "layout": 0,
+     "ordinal": 71,
+     "kind": "num",
+     "byte_off": 74,
+     "nbits": 1,
+     "msb": 1,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13421,
+     "layout": 0,
+     "ordinal": 72,
+     "kind": "num",
+     "byte_off": 74,
+     "nbits": 1,
+     "msb": 0,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 13424,
+     "layout": 0,
+     "ordinal": 73,
+     "kind": "num",
+     "byte_off": 75,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 14029,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11176,
+     "layout": 1,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0fe8": {
    "type": 103,
@@ -19260,13 +21320,13 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      4294967295,
+      0,
       1879109632,
       0,
       0,
-      1879076864,
       0,
-      1879113831,
+      0,
+      103,
       0
      ],
      "a5": 1,
@@ -19307,14 +21367,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
+      0,
       1879109632,
       0,
-      1879076864,
       0,
-      1879113831,
+      0,
+      0,
       153,
-      7
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -19414,14 +21474,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      4294967040,
-      1879109632,
+      0,
       1879109632,
       0,
-      1879076864,
       0,
-      1879113814,
-      153
+      0,
+      0,
+      86,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -19461,14 +21521,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
+      0,
       1879109632,
       0,
-      1879076864,
       0,
-      1879113814,
+      0,
+      0,
       85,
-      7
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -19555,14 +21615,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
+      0,
       1879109632,
       0,
-      1879076864,
       0,
-      1879113814,
+      0,
+      0,
       47,
-      7
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -19706,9 +21766,21 @@
      "a5": 1,
      "a6": 0,
      "top": true
+    },
+    {
+     "id": 9631,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
     }
    ],
-   "recovered_faults": 2
+   "recovered_faults": 1
   },
   "0x0ff2": {
    "type": 145,
@@ -19770,14 +21842,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
+      0,
       1879109632,
       0,
-      1879076864,
       0,
-      1879113814,
+      0,
+      0,
       145,
-      7
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -19850,9 +21922,33 @@
      "a6": 0,
      "ref_blk": 146,
      "top": true
+    },
+    {
+     "id": 14029,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 3505,
+     "layout": 1,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
     }
    ],
-   "recovered_faults": 2
+   "recovered_faults": 1
   },
   "0x0ff4": {
    "type": 128,
@@ -19879,14 +21975,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      4294967040,
-      1879109632,
+      0,
       1879109632,
       0,
-      1879076864,
       0,
-      1879113856,
-      145
+      0,
+      0,
+      128,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -19937,14 +22033,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      1879109632,
+      0,
       1879109632,
       0,
-      1879076864,
       0,
-      1879113856,
+      0,
+      0,
       127,
-      7
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -20032,14 +22128,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      4294967040,
-      1879109632,
+      0,
       1879109632,
       0,
-      1879076864,
       0,
-      1879113874,
-      127
+      0,
+      0,
+      146,
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -22202,9 +24298,22 @@
      "a5": 1,
      "a6": 0,
      "top": true
+    },
+    {
+     "id": 4622,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "name",
+     "byte_off": 0,
+     "nbits": 32,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "ref_blk": 75,
+     "top": true
     }
    ],
-   "recovered_faults": 2
+   "recovered_faults": 1
   },
   "0x0ffc": {
    "type": 177,
@@ -22251,8 +24360,69 @@
   "0x0ffd": {
    "type": 45,
    "partition": "0x80",
-   "fields": [],
-   "note": "builder defines no fields for this item (opaque/raw block)"
+   "fields": [
+    {
+     "id": 11501,
+     "layout": 0,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11515,
+     "layout": 0,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 2,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11521,
+     "layout": 1,
+     "ordinal": 0,
+     "kind": "num",
+     "byte_off": 0,
+     "nbits": 8,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11572,
+     "layout": 1,
+     "ordinal": 1,
+     "kind": "num",
+     "byte_off": 1,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    },
+    {
+     "id": 11573,
+     "layout": 1,
+     "ordinal": 2,
+     "kind": "num",
+     "byte_off": 3,
+     "nbits": 16,
+     "msb": 7,
+     "a5": 1,
+     "a6": 0,
+     "top": true
+    }
+   ],
+   "recovered_faults": 1
   },
   "0x0ffe": {
    "type": 178,
@@ -22285,14 +24455,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      82,
-      1879109632,
       0,
       1879109632,
       0,
-      9,
+      0,
+      0,
+      0,
       173,
-      7461679
+      0
      ],
      "a5": 1,
      "a6": 0,
@@ -24978,14 +27148,14 @@
      "byte_off": 0,
      "msb": 7,
      "attrib": [
-      3,
-      1879109632,
-      1,
       0,
-      48,
-      1879240704,
-      1879179503,
-      2
+      1879109632,
+      0,
+      0,
+      0,
+      0,
+      239,
+      0
      ],
      "a5": 1,
      "a6": 0,

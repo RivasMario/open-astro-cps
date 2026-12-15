@@ -17,7 +17,7 @@ BLOCKS = DOC["blocks"]
 def test_shape():
     assert len(BLOCKS) == 169
     assert DOC["problems"] == []
-    assert sum(len(b["fields"]) for b in BLOCKS.values()) == 1932
+    assert sum(len(b["fields"]) for b in BLOCKS.values()) == 2106
 
 
 @pytest.mark.parametrize("key", sorted(BLOCKS))
@@ -59,3 +59,37 @@ def test_extent_fits_fleet_payloads():
         if blk["fields"] and seen and cbf.extent_bytes(blk) > min(seen):
             too_long[key] = (cbf.extent_bytes(blk), sorted(seen))
     assert too_long == {}
+
+
+# --- mobile programmer (PatMobDepot.exe R15) ---------------------------------
+MOBILE = json.load(open(os.path.join(REPO, "schema", "block_fields_mobile.json"), encoding="utf-8"))
+
+
+def test_mobile_shape():
+    assert len(MOBILE["blocks"]) == 191
+    assert MOBILE["problems"] == []
+    assert sum(len(b["fields"]) for b in MOBILE["blocks"].values()) == 2518
+
+
+@pytest.mark.parametrize("key", sorted(MOBILE["blocks"]))
+def test_mobile_no_bit_overlap(key):
+    assert cbf.overlaps(MOBILE["blocks"][key]) == []
+
+
+def test_portable_vs_mobile_diff():
+    import diff_block_fields as dbf
+    d = dbf.diff(DOC, MOBILE)
+    assert (len(d["only_a"]), len(d["only_b"]), len(d["same"]), len(d["changed"])) == (16, 38, 125, 28)
+    # Shared fields keep their position, except two that mobile nests in a sub-record
+    # in 0x0021 / 0x0023 (byte 18/19 at top level -> byte 0/1 of layout 1).
+    moved = {k: v["moved"] for k, v in d["changed"].items() if v["moved"]}
+    assert moved == {"0x0021": [4044, 4201], "0x0023": [4044, 4201]}
+
+
+def test_extraction_is_order_independent():
+    """Regression: 0x003c / 0x0fe7 / 0x0ffd came out empty when one emulator was
+    reused across blocks. Each now has fields."""
+    assert len(BLOCKS["0x003c"]["fields"]) == 11
+    assert len(BLOCKS["0x0fe7"]["fields"]) == 76
+    assert len(BLOCKS["0x0ffd"]["fields"]) == 5
+    assert len(BLOCKS["0x003d"]["fields"]) == 6

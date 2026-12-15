@@ -25,6 +25,9 @@ builders use an EBP frame and restore ESP in their epilogue.
 
 Run:
     python -P tools/patport_field_emu.py [PatPort.exe] [-o schema/block_fields.json] [--only 0x0049]
+    python -P tools/patport_field_emu.py PatMobDepot.exe --map schema/block_type_map_mobile.json \
+        -o schema/block_fields_mobile.json
+The dispatcher address is detected from the binary (patport_block_map.find_dispatch).
 Requires: pefile, capstone, unicorn.
 """
 from __future__ import annotations
@@ -96,7 +99,9 @@ class FieldEmu:
         self.brk += (n + 0xFFF) & ~0xFFF
         if self.brk >= HEAP + HEAP_SZ:
             raise RuntimeError("heap exhausted")
-        self.mu.mem_write(p, struct.pack("<I", VTBL))
+        # zero the whole chunk: pages past the first MB keep the previous block's
+        # data otherwise, and the result then depends on extraction order
+        self.mu.mem_write(p, struct.pack("<I", VTBL) + b"\0" * (((n + 0xFFF) & ~0xFFF) - 4))
         return p
 
     def _args(self, esp, n):
@@ -106,8 +111,18 @@ class FieldEmu:
     def run(self, typ):
         mu, d = self.mu, self.disp
         mu.mem_write(self.base, self.image)          # fresh .data per block
-        mu.mem_write(HEAP, b"\0" * 0x100000)
-        mu.mem_write(d.this, struct.pack("<I", VTBL) + b"\0" * 0xFFC)
+        # wipe everything the last block could have touched: the heap up to its
+        # high-water mark, the fake vtable/stub page, and the return page
+        mu.mem_unmap(HEAP, HEAP_SZ)                  # fresh, zeroed heap (cheap)
+        mu.mem_map(HEAP, HEAP_SZ)
+        mu.mem_write(STUB, b"\0" * 0x1000)
+        mu.mem_write(VTBL, struct.pack("<I", STUB) * 0x400)
+        mu.mem_write(d.ret, b"\0" * 0x1000)
+        mu.mem_write(d.this, struct.pack("<I", VTBL) + b"\0" * 0xFFFC)
+        mu.mem_write(d.stk - 0x100000, b"\0" * 0x100000)  # stack too: no carry-over
+        for r in _REGS.values():
+            mu.reg_write(r, 0)
+        mu.reg_write(X.UC_X86_REG_EFLAGS, 0x202)
         self.brk = HEAP
         fields, adds, state = [], [], {"steps": 0}
 
@@ -241,15 +256,27 @@ def main(argv):
         out = argv[argv.index("-o") + 1]
     if "--only" in argv:
         only = int(argv[argv.index("--only") + 1], 0)
-    with open(os.path.join(REPO, "schema", "block_type_map.json"), encoding="utf-8") as f:
+    bmap = os.path.join(REPO, "schema", "block_type_map.json")
+    if "--map" in argv:
+        bmap = argv[argv.index("--map") + 1]
+    with open(bmap, encoding="utf-8") as f:
         blocks = json.load(f)["blocks"]
-    emu = FieldEmu(pe)
+    bm.DISPATCH = bm.find_dispatch(pe)
+    print(f"[+] dispatcher {bm.DISPATCH:#x}", flush=True)
     res, problems = {}, []
     for e in blocks:
         if only is not None and e["item_id"] != only:
             continue
-        rows, err = emu.run(e["type"])
         key = f"0x{e['item_id']:04x}"
+        if key in res and res[key]["type"] == e["type"]:
+            continue                                  # same block registered twice (mobile)
+        # A fresh unicorn instance per block: reusing one leaks state between
+        # blocks even with memory and registers reset (0x003d gave 4 fields after
+        # 0x003c, 6 on its own), so results depended on extraction order.
+        emu = FieldEmu(pe)
+        rows, err = emu.run(e["type"])
+        if key in res:                                # two block types, one item id
+            key = f"{key}/type{e['type']}"
         res[key] = {"type": e["type"], "partition": e["partition"], "fields": rows}
         if emu.last_faults:
             res[key]["recovered_faults"] = emu.last_faults
@@ -260,7 +287,7 @@ def main(argv):
             problems.append(f"{key}: {err} ({len(rows)} fields before stop)")
         print(f"{key} type={e['type']:4d} fields={len(rows):4d} {err or ''}", flush=True)
     doc = {
-        "_comment": ("Per-object field layouts recovered by emulating PatPort.exe block "
+        "_comment": ("Per-object field layouts recovered by emulating the programmer's block "
                      "builders (tools/patport_field_emu.py). byte_off/msb are the "
                      "CcgIshFieldLayout ctor args (stored at +0x18/+0x20), id is the "
                      "AddField lookup key, ordinal its AddField order. nbits = width in bits; "

@@ -20,8 +20,11 @@ Output: schema/block_type_map.json (derived facts only: type, item id,
 partition). Verified in tests against the capture-derived partition map and the
 .cpg tags of the real backups.
 
+Works on the mobile programmer too (PatMobDepot.exe): the dispatcher and generic
+builder addresses are found from the binary, not hardcoded.
+
 Run (python -P keeps user site-packages):
-    python -P tools/patport_block_map.py <PatPort.exe>
+    python -P tools/patport_block_map.py <PatPort.exe|PatMobDepot.exe> [-o out.json]
 Requires: pefile, capstone, unicorn.
 """
 from __future__ import annotations
@@ -42,8 +45,8 @@ from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_ECX, UC_X86_REG_EIP,
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 
-# PatPort.exe R20.01.00 addresses (found by tools/patport_partition_layout.py's
-# call-site analysis and docs/CPS_ISH_SCHEMA.md). Check these if your build differs.
+# PatPort.exe R20.01.00 values; main() replaces them with what find_dispatch() /
+# find_generic_builder() detect in the binary it is given.
 DISPATCH = 0x7d6dd8          # block lookup: (type, flag, flag) -> builder
 GENERIC_BUILDER = 0xc47ac2   # shared builder: item id passed as 4th arg
 SET_PARTITION = "?SetPartitionNum@CcgIshBlkLayout@@QAEXG@Z"
@@ -118,6 +121,32 @@ def block_types_by_partition(pe):
     return out
 
 
+def find_dispatch(pe):
+    """The block lookup is called exactly once before every SetPartitionNum.
+    Of the direct call targets seen that often, it is the lowest address (the
+    other one is a CRT/MFC helper in the image's tail)."""
+    sites = list(_calls(pe, _iat(pe, SET_PARTITION)))
+    c = Counter()
+    for va in sites:
+        for x in _window(pe, va, 260):
+            if x.mnemonic == "call" and re.fullmatch(r"0x[0-9a-f]+", x.op_str):
+                c[int(x.op_str, 16)] += 1
+    cands = sorted(a for a, k in c.items() if k == len(sites))
+    if not cands:
+        raise SystemExit("[-] block dispatcher not found")
+    return cands[0]
+
+
+def find_generic_builder(pe, emu, types, attrib_slot):
+    """The shared builder is the one most blocks reach without an immediate item id."""
+    c = Counter()
+    for typ in types:
+        b = emu.builder_for(typ).get("builder")
+        if b is not None and _attrib_item_id(pe, b, attrib_slot) is None:
+            c[b] += 1
+    return c.most_common(1)[0][0] if c else None
+
+
 class _Emu:
     """Run the block-lookup dispatcher for one type; stop at the builder call."""
 
@@ -183,14 +212,25 @@ def _attrib_item_id(pe, fn, attrib_slot):
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
+    global DISPATCH, GENERIC_BUILDER
+    args = sys.argv[1:]
+    dest = os.path.join(REPO, "schema", "block_type_map.json")
+    if "-o" in args:
+        i = args.index("-o")
+        dest = args[i + 1]
+        del args[i:i + 2]
+    if len(args) != 1:
         print(__doc__)
         return 2
-    pe = pefile.PE(sys.argv[1])
+    pe = pefile.PE(args[0])
     attrib = _iat(pe, ATTRIB_CTOR)
+    DISPATCH = find_dispatch(pe)
+    pairs = block_types_by_partition(pe)
     emu = _Emu(pe)
+    GENERIC_BUILDER = find_generic_builder(pe, emu, [t for t, _ in pairs], attrib)
+    print(f"[+] dispatcher {DISPATCH:#x}, generic builder {GENERIC_BUILDER:#x}")
     rows, problems = [], []
-    for typ, part in block_types_by_partition(pe):
+    for typ, part in pairs:
         r = emu.builder_for(typ)
         b = r.get("builder")
         iid, src = None, None
@@ -205,14 +245,16 @@ def main() -> int:
     rows.sort(key=lambda r: (r["partition"] or 0, r["item_id"] or 0))
     out = {
         "_comment": ("CPS codeplug block TYPE -> wire ITEM ID -> partition, from "
-                     "PatPort.exe's block builders (dispatcher emulated). Derived "
+                     "the programmer's block builders (dispatcher emulated). Derived "
                      "facts only. Regenerate with tools/patport_block_map.py."),
+        "_source": os.path.basename(args[0]),
+        "dispatch": f"{DISPATCH:#x}",
+        "generic_builder": f"{GENERIC_BUILDER:#x}",
         "blocks": [{"item_id": r["item_id"], "type": r["type"],
                     "partition": f"0x{r['partition']:02x}" if r["partition"] is not None else None,
                     "source": r["source"]} for r in rows],
         "unresolved": problems,
     }
-    dest = os.path.join(REPO, "schema", "block_type_map.json")
     with open(dest, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1)
         fh.write("\n")
