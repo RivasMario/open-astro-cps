@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASTRO Decode Status Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A working status board for an open-source ASTRO 25 radio toolkit: what each decode and listening capability knows, what is implemented, and what could be built next. Covers receive/decode readiness per radio, side buttons and backlight, Mobile XTL/PM head units, the Depot programming suite, and the RSM accessory path. Reads like an engineering bench map with state chips and evidence links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<style>
+:root {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --panel-2: #eaeef2;
+  --ink: #17202a;
+  --muted: #5d6b79;
+  --rule: #ccd5dd;
+  --rule-soft: #e2e8ed;
+  --accent: #b25f00;
+  --accent-soft: #fdf0dc;
+  --ready: #1d6b3f;
+  --ready-soft: #e2f3e8;
+  --partial: #8a5a00;
+  --partial-soft: #fbf0d6;
+  --blocked: #97272d;
+  --blocked-soft: #fbe4e4;
+  --opens: #22546e;
+
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Inter", -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171c;
+    --panel: #1a2128;
+    --panel-2: #212a33;
+    --ink: #e3e9ee;
+    --muted: #97a5b2;
+    --rule: #333f4b;
+    --rule-soft: #27313b;
+    --accent: #e8a24a;
+    --accent-soft: #33260f;
+    --ready: #6cc48d;
+    --ready-soft: #15301f;
+    --partial: #e0b35c;
+    --partial-soft: #2f2611;
+    --blocked: #ef8080;
+    --blocked-soft: #331a1c;
+    --opens: #7fb6d4;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171c;
+  --panel: #1a2128;
+  --panel-2: #212a33;
+  --ink: #e3e9ee;
+  --muted: #97a5b2;
+  --rule: #333f4b;
+  --rule-soft: #27313b;
+  --accent: #e8a24a;
+  --accent-soft: #33260f;
+  --ready: #6cc48d;
+  --ready-soft: #15301f;
+  --partial: #e0b35c;
+  --partial-soft: #2f2611;
+  --blocked: #ef8080;
+  --blocked-soft: #331a1c;
+  --opens: #7fb6d4;
+  color-scheme: dark;
+}
+
+/* layout: bench sheet, ledger rows, state stripe */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+
+header.bench {
+  border-bottom: 2px solid var(--ink);
+  padding-block: 1.6rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+}
+h1 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 6vw, 3.3rem);
+  line-height: .95;
+  letter-spacing: .005em;
+  margin: 0;
+  text-wrap: balance;
+}
+.lede { max-width: 62ch; color: var(--muted); margin: 0; }
+.lede strong { color: var(--ink); font-weight: 600; }
+
+.legend {
+  display: flex; flex-wrap: wrap; gap: .4rem .9rem;
+  margin-block: 1.1rem .2rem; font-family: var(--f-mono); font-size: 11px;
+  color: var(--muted);
+}
+.legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.dot { width: 9px; height: 9px; display: inline-block; border-radius: 2px; }
+
+.fleet {
+  display: grid; gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); margin-block: 1.4rem 2.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.rig { background: var(--panel); padding: .7rem .8rem; min-width: 0; }
+.rig .sn { font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; }
+.rig .mdl { font-size: 12px; color: var(--muted); }
+.rig .stat { font-family: var(--f-display); font-size: 1.35rem; line-height: 1.1; margin-top: .35rem; }
+.rig .stat.ok { color: var(--ready); }
+.rig .stat.no { color: var(--blocked); }
+.rig .note { font-size: 11.5px; color: var(--muted); }
+
+h2 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: .01em;
+  margin: 2.6rem 0 .1rem;
+  display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
+}
+h2 .code { font-family: var(--f-mono); font-size: 11px; color: var(--muted); letter-spacing: .1em; }
+.sub { color: var(--muted); margin: .1rem 0 1rem; max-width: 64ch; font-size: 14px; }
+
+.row {
+  display: grid; grid-template-columns: 168px 1fr; gap: 1.4rem;
+  padding-block: .85rem; border-top: 1px solid var(--rule-soft);
+  border-left: 3px solid var(--rule);
+}
+.row[data-state="impl"] { border-left-color: var(--ready); }
+.row[data-state="part"] { border-left-color: var(--partial); }
+.row[data-state="blk"]  { border-left-color: var(--blocked); }
+.row[data-state="open"] { border-left-color: var(--opens); }
+.row > * { min-width: 0; }
+
+.col-h {
+  font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); font-weight: 500;
+}
+.label { font-family: var(--f-display); font-size: 1.12rem; font-weight: 600; letter-spacing: .01em; }
+.label .who { display: block; font-family: var(--f-body); font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.state { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: .12rem .4rem; display: inline-block; margin-top: .4rem; border: 1px solid currentColor; }
+.state.impl { color: var(--ready); background: var(--ready-soft); }
+.state.part { color: var(--partial); background: var(--partial-soft); }
+.state.blk  { color: var(--blocked); background: var(--blocked-soft); }
+.state.open { color: var(--opens); background: var(--panel-2); }
+
+.three { display: grid; gap: 1.1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.three > div { min-width: 0; }
+.three p { margin: .3rem 0 .5rem; font-size: 13.5px; }
+.three ul { margin: .2rem 0 .5rem; padding-left: 1.05rem; font-size: 13.5px; }
+.three li { margin-block: .18rem; }
+
+code {
+  font-family: var(--f-mono); font-size: .87em;
+  background: var(--panel-2); padding: .05em .28em; border: 1px solid var(--rule-soft);
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.src { font-family: var(--f-mono); font-size: 11px; color: var(--muted); margin-top: .45rem; }
+.src a { color: var(--muted); }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  padding: 1rem 1.1rem; margin-block: 1.2rem 0;
+}
+.panel h3 { font-family: var(--f-display); font-size: 1.15rem; margin: 0 0 .45rem; font-weight: 600; }
+.panel p, .panel li { font-size: 13.5px; }
+.panel ol { padding-left: 1.15rem; margin: .2rem 0 0; }
+.panel li { margin-block: .28rem; }
+
+details { border-top: 1px solid var(--rule-soft); padding-block: .7rem; }
+summary { cursor: pointer; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+details p, details ul { font-size: 13.5px; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); margin-top: 1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+th { background: var(--panel-2); font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.mono { font-family: var(--f-mono); font-size: 12px; }
+td .state { margin-top: 0; }
+
+footer { margin-top: 3rem; border-top: 2px solid var(--ink); padding-top: .9rem; color: var(--muted); font-size: 12.5px; }
+footer code { font-size: 12px; }
+
+@media (max-width: 780px) {
+  .three { grid-template-columns: 1fr; gap: .2rem; }
+  .three > div + div .col-h { margin-top: .7rem; display: block; }
+  .row { grid-template-columns: 1fr; gap: .55rem; }
+  .row .col-h { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="bench">
+    <div class="eyebrow">
+      <span>OpenAstro CPS</span>
+      <span>Status board</span>
+      <span>2026-12-14</span>
+    </div>
+    <h1>ASTRO Decode Status Map</h1>
+    <p class="lede">What each capability knows, what is built, and what is reachable next. <strong>Nothing certified on a radio today</strong> — no unit was connected while this was written. Every claim below is either a test, a capture, or a decompiled function, and the readiness column says which.</p>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--ready)"></i>implemented</span>
+      <span><i class="dot" style="background:var(--partial)"></i>partial</span>
+      <span><i class="dot" style="background:var(--blocked)"></i>blocked</span>
+      <span><i class="dot" style="background:var(--opens)"></i>open</span>
+    </div>
+  </header>
+
+  <h2>Rig decode readiness <span class="code">per radio</span></h2>
+  <p class="sub">Read from the archived backups. A rig is only decodable when its Secure channels have a key on file at <code>0x005D</code>; two of the four radios have none.</p>
+  <div class="fleet">
+    <div class="rig">
+      <div class="sn">205CFR2930</div>
+      <div class="mdl">XTS 2500 M3 · H46UCF9PW6AN</div>
+      <div class="stat ok">CLEARTEXT</div>
+      <div class="note">2 channels · 0 secure · 0 keys</div>
+    </div>
+    <div class="rig">
+      <div class="sn">205CMB2249</div>
+      <div class="mdl">XTS 2500 M2 · H46UCF9PW6BN</div>
+      <div class="stat ok">READY</div>
+      <div class="note">1 channel · 1 secure · key on file</div>
+    </div>
+    <div class="rig">
+      <div class="sn">407CHT0214</div>
+      <div class="mdl">XTS 2500 M2 VHF · H46KDF9PW6BN</div>
+      <div class="stat no">NO KEY</div>
+      <div class="note">48 ch · 32 secure · 0 keys</div>
+    </div>
+    <div class="rig">
+      <div class="sn">721CLZ0655</div>
+      <div class="mdl">XTS 5000 M3 · H18UCF9PW6AN</div>
+      <div class="stat no">NO KEY</div>
+      <div class="note">194 ch · 55 secure · 0 keys</div>
+    </div>
+  </div>
+
+  <h2>1 · Listening and decode <span class="code">the "sit on a zone" ask</span></h2>
+  <p class="sub">Walk every channel on a zone and hear who is there. Three layers; only the first two are ours.</p>
+
+  <div class="row" data-state="impl">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">Zone scan<span class="who">Personality → list pointer, member slots, zone cursor</span></div>
+      <span class="state impl">implemented</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>The pointer is four bytes at personality offset 11 (<code>0F F1 00 00</code>); members start at <code>0x0049</code> offset 13, empty = <code>0xFF</code>; the cursor is <code>0x0FF0</code>, count at <code>0x0FF1</code> offset 21. A null pointer or empty list makes the Scan key bonk.</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p>Patches all three and re-CRCs. Absent a channel list it scans the <em>whole zone</em>, sized from the zone name table, capped at 16 member slots with the true size still recorded.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>One physical Scan press. Member slots past 16 rely on the firmware honouring the longer count — untested on a radio.</p>
+      </div>
+    </div>
+    <div class="src">tests/test_scan_linkage.py · tests/test_e2e_scan.py · docs/how_motorola_writes_to_eeprom_and_partitions.md</div>
+  </div>
+
+  <div class="row" data-state="impl">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">Voice demodulation<span class="who">FM → P25 symbols → IMBE vocoder</span></div>
+      <span class="state impl">delegated</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>DSD-FME takes a channel map on <code>-C</code> and an ADP key on <code>-K</code>; plaintext groups export as mode <code>A</code>, encrypted as <code>DE</code>. Keys belong on the command line, never in the CSV.</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p>Channel-map and group CSV export, a launch script, and a readiness gate that refuses an input which cannot decode and prints the exact <code>dsd-fme</code> line when it can.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>No demodulator in this repo. No capture of ADP audio either, so the gate stops at the rig. <code>dsd-fme</code> is not installed on the workstation.</p>
+      </div>
+    </div>
+    <div class="src">src/open_astro/exporters/sdr_export.py · tools/decode_check.py</div>
+  </div>
+
+  <div class="row" data-state="blk">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">Key material<span class="who">the thing decode depends on</span></div>
+      <span class="state blk">blocked</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>The key table is 14-byte entries of ASCII index plus 10-character body after an 8-byte header. Strapping is key id at 26, algorithm at 27 (<code>0x40</code> ADP, <code>0x88</code> secure).</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p>Decoding, an audit that fails on Secure-with-no-key, and the rig command. Radio 2's key reads back as <code>A1B2C3D4E5</code>.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>Radio 4 and the VHF radio have <strong>no key table at all</strong> — 87 channels that cannot decrypt until a key is written. Keys never come out of a radio; they are loaded.</p>
+      </div>
+    </div>
+    <div class="src">tests/test_adp_audit.py · docs/ENCRYPTION_MODEL.md</div>
+  </div>
+
+  <h2>2 · Side buttons and backlight <span class="code">0x0016 / 0x0017 · 0x0020</span></h2>
+  <p class="sub">Your original report. It was never a token problem.</p>
+
+  <div class="row" data-state="part">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">Button assignment<span class="who">Purple, 1-Dot, 2-Dot, Orange, front pad</span></div>
+      <span class="state part">partial</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>Momentary tables <code>0x0016</code>/<code>0x0017</code>, 17 tokens from the Depot disassembly. This family uses <em>different bytes</em> from the switch tables for the same words — Light is <code>0x2c</code> here, <code>0x18</code> there.</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p>Read/write editors in the web UI, the desktop app and the CLI; payload and CRC rebuilt; the flasher writes all 7 front-panel slots again and puts Light back on the Purple button.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>Token <code>0x36</code> on side 3 is still unidentified. Editing is JSON and <code>.cpg</code> only — no radio write since the fix.</p>
+      </div>
+    </div>
+    <div class="src">src/open_astro/parsers/button_edit.py · docs/depot_controls_analysis.md</div>
+  </div>
+
+  <div class="row" data-state="part">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">Screen and backlight<span class="who">the "LED on side" ask</span></div>
+      <span class="state part">partial</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>Light is a normal momentary token; the LCD controller on a Model III suppresses a remap of the Purple button, which is why it stays wired to the backlight. Status icons (<code>Z</code> scan, <code>Ø</code> lock) are firmware reactions, not codeplug fields.</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p>A warning when the Purple button is recoloured, and the icon conditions are now satisfiable: a non-empty scan list and a Secure strap raise <code>Z</code> and <code>Ø</code>.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>Nothing dims or drives the LCD directly. Confirmation is visual on the radio only.</p>
+      </div>
+    </div>
+    <div class="src">docs/astro25_button_switch_catalog.md</div>
+  </div>
+
+  <div class="row" data-state="blk">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">RSM / handset<span class="who">speaker-mic on the accessory connector</span></div>
+      <span class="state blk">blocked</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>One string in the Depot table: <code>RSM Orange Button</code>. The <code>SPKR</code> function routes audio between the internal speaker and an RSM. Presence is detected by the firmware, not stored in the codeplug.</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p><code>SPKR</code> is available as a button token, so the routing can be assigned to a key today.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>Whether the accessory pins are live on these surplus units is unknown. No accessory was on the bench, and the RSM button is not in the token table.</p>
+      </div>
+    </div>
+    <div class="src">tools/depot_raw_strings.txt</div>
+  </div>
+
+  <h2>3 · Mobile XTL / PM <span class="code">no bench unit</span></h2>
+  <p class="sub">Mobiles share the codeplug engine and differ in the control head, the FLASHcode alphabet, and the transport.</p>
+
+  <div class="row" data-state="impl">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">Schema and guard<span class="who">G* options, head maps, cross-flash lock</span></div>
+      <span class="state impl">implemented</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>Core DLLs are byte-identical to Portable (SHA-256), so <code>0x80</code>/<code>0x81</code> and ISH framing carry over. 73 <code>G*</code> options and 60 hardware strings extracted; heads <code>O5 M5 W3–W9</code> and peripherals mapped.</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p>Family detection, a cross-flash lock both directions, <code>--xtl</code> simulator profile, <code>+ New XTL</code>, and USB triage for <code>0cad:1003/1010/1011/1014/1015</code>.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>Nothing has met a Mobile radio. RS-232 transport, ignition sense and dual-head routing are mapped but unwritten.</p>
+      </div>
+    </div>
+    <div class="src">schema/mobile_flashcode_options.json · docs/RADIO_EXPANSION_PLAN.md · rust/open_astro_cli/src/flashcode.rs</div>
+  </div>
+
+  <div class="row" data-state="open">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">Mobile bring-up<span class="who">first read, full backup, then write</span></div>
+      <span class="state open">open</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>The safe order: probe, back up <code>0x80</code>/<code>0x81</code>/<code>0x82</code>, compare a live <code>0x0020</code> against the Batch 8b/8c findings, only then write.</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p>The simulator can be driven end to end today and is the only Mobile evidence available.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>A unit on the bench. Until one arrives every Mobile claim is schema-level.</p>
+      </div>
+    </div>
+    <div class="src">docs/re/MOBILE_DEPOT_RE_PLAN.md</div>
+  </div>
+
+  <h2>4 · Depot <span class="code">vendor suite, R20.01.00 / R15.00.00</span></h2>
+  <p class="sub">Documented as a specification source. Nothing of it runs at runtime, by design.</p>
+
+  <div class="row" data-state="impl">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">Reverse engineering<span class="who">functions, menus, control tokens, transport</span></div>
+      <span class="state impl">documented</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>795/795 Portable and 504 shared CPS/Depot functions analysed; full menu map; the button and switch token tables; the <code>0x001B</code> multiplexer; Depot's crash on Read Radio. Device 13 resolved as USNET PPP + VJ, not a foreign protocol.</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p>The findings live in <code>schema/</code> as tables our own editor consumes. Zero vendor binaries are tracked.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>Automating Depot itself, to mint reference codeplugs without a human at the GUI.</p>
+      </div>
+    </div>
+    <div class="src">docs/re/CPS_DEPOT_COMPLETE_RE_SYNTHESIS.md · docs/depot_menu_map.md · docs/depot_crash_root_cause.md</div>
+  </div>
+
+  <div class="row" data-state="blk">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">Live <code>0x81</code> unlock capture<span class="who">UnlockSecurity wire, opcode <code>0x0107</code></span></div>
+      <span class="state blk">blocked</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>Crypto is solved and the exchange shape is solved: build <code>+0x60</code>, LFSR, send <code>+0x5c</code>, commit <code>+0xb0</code>. Only the wire bytes are unconfirmed.</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p><code>unlock.py</code> and <code>unlock_session.py</code>, pinned behind <code>WIRE_PROFILE_CONFIRMED = False</code>.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>One live CPS session that writes <code>0x81</code>. No held capture has a decodable <code>0107</code>.</p>
+      </div>
+    </div>
+    <div class="src">docs/re/RE_0107_UNLOCKSECURITY.md · docs/NEXT_AGENT_HANDOFF.md</div>
+  </div>
+
+  <h2>5 · Transport under all of it <span class="code">RCMP over PPP</span></h2>
+  <div class="row" data-state="part">
+    <div>
+      <div class="col-h">Capability</div>
+      <div class="label">Read and write path<span class="who">TCP 192.168.128.1:8002 · partitions</span></div>
+      <span class="state part">partial</span>
+    </div>
+    <div class="three">
+      <div>
+        <span class="col-h">What is known</span>
+        <p>Opcodes <code>0100</code> read, <code>0101</code> write, <code>0103</code> prepare, <code>0106</code> session. <code>0x80</code> writable, <code>0x81</code> locked, <code>0x82</code> hard read-only. Compiled binaries are cut to <code>0x410</code> chunks.</p>
+      </div>
+      <div>
+        <span class="col-h">What is built</span>
+        <p>Readers and writers reproduce every captured record byte-exact; bookkeeping is ACK-tracked and window-bounded; a virtual radio persists on commit and refuses <code>0x82</code>. 152-object round-trip verified against it.</p>
+      </div>
+      <div>
+        <span class="col-h">What is left</span>
+        <p>The userspace <code>--serial</code> write path is hardened but unproven on hardware; writes still go over the OS socket.</p>
+      </div>
+    </div>
+    <div class="src">docs/RCMP_WIRE_PROTOCOL.md · tools/virtual_flash.py · tests/test_e2e_flash.py</div>
+  </div>
+
+  <div class="panel">
+    <h3>Nearest wins, in order</h3>
+    <ol>
+      <li>Load a key into 205CFR2930 and 407CHT0214 — unlocks 87 channels for decode and makes two of four radios rig-ready.</li>
+      <li>Ask an off-air recording of an encrypted channel, even a few seconds. It is the only way to exercise the vocoder path from here.</li>
+      <li>Cancel the unidentified <code>0x36</code> side-3 token against the Depot resource map.</li>
+      <li>Read the accessory connector wiring for the RSM question; string evidence alone will not settle it.</li>
+    </ol>
+  </div>
+
+  <details>
+    <summary>How to re-derive every number here</summary>
+    <p>Decode readiness comes from the archived backup, through the decoder, then the audit:</p>
+    <p><code>python -m open_astro.cli decode-cpg backups/&lt;serial&gt;.cpg -o /tmp/cp.json</code><br>
+    <code>python tools/decode_check.py /tmp/cp.json --key &lt;10-hex&gt;</code></p>
+    <p>Scan wiring is checked with <code>open-astro scan-link &lt;dump&gt; --status</code>. Button state with <code>open-astro buttons &lt;dump&gt;</code>. Write integrity only means something against the virtual radio: <code>python tools/virtual_radio.py &lt;cpg&gt;</code> then <code>python tools/virtual_flash.py &lt;cpg&gt;</code>.</p>
+  </details>
+
+  <details>
+    <summary>What this board does not claim</summary>
+    <p>No radio was attached. "Implemented" means a test and a code path exist, not that hardware agreed. The rig columns describe archived codeplugs, which may lag what is on the radios. A decode is not proven until a receiver, a tuned frequency and audible voice coincide.</p>
+  </details>
+
+  <footer>
+    Built from <code>open-astro-cps</code> at commit <code>368f525</code>. Sources are repo-relative; state words follow its terminology file rather than "done".
+  </footer>
+</div>
+</body>
+</html>
