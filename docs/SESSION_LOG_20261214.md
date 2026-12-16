@@ -386,3 +386,12 @@ Reference) -> Secure Multikey; Revert/Emergency Revert zones -> Zone Channel Ass
 Secure KMF Profile; Tone Signaling System -> Singletone System; Auto Access Code Select -> DTMF Code. Channel refs
 have no list of their own: 24 pair with a same-numbered "Zone" field (channel within that zone; marked
 `target_from: paired zone field (name rule)`). Supersedes the Fourteenth addendum's "not solved".
+
+## Seventeenth addendum (2026-12-15) — mobile reference targets; schema status
+
+Mobile reference run: 53 reference slots; `field_values_mobile.json` gets the same coverage as portable (32
+measured targets, 24 channel refs paired with their zone). Schema recovery status, both programmers:
+layouts, names, types (portable 1,899/1,899 UI fields; mobile 2,291, 20 control-head button fields filled at
+run time), allowed values, no-UI classes, page layout (portable 1,194 placed incl. 78 table columns), tree
+order, dependency rules (330 / 335 formulas on fields), reference targets (56 of 90). What is left is
+structurally out of static reach (table pages, run-time button lists) or needs a mobile radio backup.

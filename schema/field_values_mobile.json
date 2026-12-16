@@ -12,9 +12,11 @@
   "string": 87,
   "slot, type not recovered": 20,
   "ref": 90,
+  "(ref target known)": 32,
   "(ref by name rule)": 51,
   "other": 11,
-  "char": 1
+  "char": 1,
+  "(ref target: paired zone)": 24
  },
  "fields": {
   "0x000a": {
@@ -5903,7 +5905,9 @@
      15112,
      16509
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "4506": {
     "slot": [
@@ -6815,7 +6819,9 @@
      18104
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3639",
+    "target_from": "paired zone field (name rule)"
    },
    "3640": {
     "slot": [
@@ -6829,7 +6835,9 @@
      18105
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3640",
+    "target_from": "paired zone field (name rule)"
    },
    "3641": {
     "slot": [
@@ -6843,7 +6851,9 @@
      18106
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3641",
+    "target_from": "paired zone field (name rule)"
    },
    "3642": {
     "slot": [
@@ -6857,7 +6867,9 @@
      18107
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3642",
+    "target_from": "paired zone field (name rule)"
    },
    "3643": {
     "slot": [
@@ -6871,7 +6883,9 @@
      18108
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3643",
+    "target_from": "paired zone field (name rule)"
    },
    "3644": {
     "slot": [
@@ -6885,7 +6899,9 @@
      18109
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3644",
+    "target_from": "paired zone field (name rule)"
    },
    "3645": {
     "slot": [
@@ -6899,7 +6915,9 @@
      18110
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3645",
+    "target_from": "paired zone field (name rule)"
    },
    "3646": {
     "slot": [
@@ -6913,7 +6931,9 @@
      18111
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3646",
+    "target_from": "paired zone field (name rule)"
    },
    "3647": {
     "slot": [
@@ -6927,7 +6947,9 @@
      18112
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3647",
+    "target_from": "paired zone field (name rule)"
    },
    "3648": {
     "slot": [
@@ -6941,7 +6963,9 @@
      18113
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3648",
+    "target_from": "paired zone field (name rule)"
    },
    "3649": {
     "slot": [
@@ -6955,7 +6979,9 @@
      18114
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3649",
+    "target_from": "paired zone field (name rule)"
    },
    "3650": {
     "slot": [
@@ -6969,7 +6995,9 @@
      18115
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3650",
+    "target_from": "paired zone field (name rule)"
    },
    "3651": {
     "slot": [
@@ -6983,7 +7011,9 @@
      18116
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3651",
+    "target_from": "paired zone field (name rule)"
    },
    "3652": {
     "slot": [
@@ -6997,7 +7027,9 @@
      18117
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3652",
+    "target_from": "paired zone field (name rule)"
    },
    "3653": {
     "slot": [
@@ -7011,7 +7043,9 @@
      18118
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3653",
+    "target_from": "paired zone field (name rule)"
    },
    "3654": {
     "slot": [
@@ -7025,7 +7059,9 @@
      18119
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 3654",
+    "target_from": "paired zone field (name rule)"
    }
   },
   "0x002f": {
@@ -14429,7 +14465,9 @@
     "slot": [
      19210
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    }
   },
   "0x0fc5": {
@@ -14919,37 +14957,49 @@
     "slot": [
      10424
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "8051": {
     "slot": [
      10421
     ],
-    "type": "ref"
+    "type": "ref",
+    "target": "channel within the zone in field 8054",
+    "target_from": "paired zone field (name rule)"
    },
    "8055": {
     "slot": [
      10425
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "8052": {
     "slot": [
      10422
     ],
-    "type": "ref"
+    "type": "ref",
+    "target": "channel within the zone in field 8055",
+    "target_from": "paired zone field (name rule)"
    },
    "8056": {
     "slot": [
      10426
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "8053": {
     "slot": [
      10423
     ],
-    "type": "ref"
+    "type": "ref",
+    "target": "channel within the zone in field 8056",
+    "target_from": "paired zone field (name rule)"
    },
    "8057": {
     "slot": [
@@ -15286,7 +15336,9 @@
      10462
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 8080",
+    "target_from": "paired zone field (name rule)"
    },
    "8085": {
     "slot": [
@@ -15399,7 +15451,9 @@
     "slot": [
      16341
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 10400,
+    "target": "MDC System"
    },
    "4711": {
     "slot": [
@@ -15503,7 +15557,9 @@
     "slot": [
      11272
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 18693,
+    "target": "Trunking System"
    },
    "11691": {
     "slot": [
@@ -15556,7 +15612,9 @@
     "slot": [
      11502
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    }
   },
   "0x0fd5": {
@@ -15748,7 +15806,9 @@
     "slot": [
      11341
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "10673": {
     "slot": [
@@ -15787,7 +15847,9 @@
     "slot": [
      11336
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    }
   },
   "0x0fe2": {
@@ -15952,7 +16014,9 @@
     "slot": [
      11280
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 18400,
+    "target": "Trunking System"
    },
    "10612": {
     "slot": [
@@ -16806,43 +16870,57 @@
     "slot": [
      18739
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "11335": {
     "slot": [
      18737
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "11332": {
     "slot": [
      18734
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "11333": {
     "slot": [
      18735
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "11338": {
     "slot": [
      18740
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "11334": {
     "slot": [
      18736
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "11336": {
     "slot": [
      18738
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "13413": {
     "slot": [
@@ -17004,7 +17082,9 @@
     "slot": [
      18863
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19190,
+    "target": "Secure KMF Profile"
    }
   },
   "0x0fe8": {
@@ -17097,7 +17177,9 @@
      8002
     ],
     "type": "ref",
-    "from": "name rule"
+    "from": "name rule",
+    "target": "channel within the zone in field 9620",
+    "target_from": "paired zone field (name rule)"
    }
   },
   "0x0ff1": {
@@ -17167,7 +17249,9 @@
     "slot": [
      8017
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 18400,
+    "target": "Trunking System"
    }
   },
   "0x0ff2": {
@@ -17248,7 +17332,9 @@
     "slot": [
      18021
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19190,
+    "target": "Secure KMF Profile"
    }
   },
   "0x0ff4": {
@@ -17378,37 +17464,49 @@
     "slot": [
      18138
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3548": {
     "slot": [
      18135
     ],
-    "type": "ref"
+    "type": "ref",
+    "target": "channel within the zone in field 3549",
+    "target_from": "paired zone field (name rule)"
    },
    "3674": {
     "slot": [
      18139
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3746": {
     "slot": [
      18136
     ],
-    "type": "ref"
+    "type": "ref",
+    "target": "channel within the zone in field 3674",
+    "target_from": "paired zone field (name rule)"
    },
    "3677": {
     "slot": [
      18140
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3676": {
     "slot": [
      18137
     ],
-    "type": "ref"
+    "type": "ref",
+    "target": "channel within the zone in field 3677",
+    "target_from": "paired zone field (name rule)"
    },
    "3528": {
     "slot": [
@@ -17894,19 +17992,25 @@
     "slot": [
      18209
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "14419": {
     "slot": [
      18210
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "14420": {
     "slot": [
      18211
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "3799": {
     "slot": [
@@ -17994,13 +18098,17 @@
     "slot": [
      18217
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "14430": {
     "slot": [
      18218
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "14433": {
     "slot": [
@@ -18272,7 +18380,9 @@
     "slot": [
      16244
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 10000,
+    "target": "DTMF Code"
    },
    "4546": {
     "slot": [
@@ -18500,7 +18610,9 @@
      15112,
      16509
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "4703": {
     "slot": [
@@ -18743,7 +18855,9 @@
     "slot": [
      16276
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 12700,
+    "target": "Singletone System"
    }
   },
   "0x0ffc": {
