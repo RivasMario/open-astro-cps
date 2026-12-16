@@ -10,8 +10,8 @@
   "range": 290,
   "long": 15,
   "string": 73,
-  "ref": 39,
-  "slot, type not recovered": 51,
+  "ref": 90,
+  "(ref by name rule)": 51,
   "other": 11,
   "char": 1
  },
@@ -6652,6 +6652,13 @@
      19072
     ],
     "type": "bool"
+   },
+   "9720": {
+    "slot": [
+     19074
+    ],
+    "type": "ref",
+    "from": "name rule"
    }
   },
   "0x002c": {
@@ -7052,6 +7059,230 @@
     "type": "int",
     "default": 5,
     "from": "slot default"
+   },
+   "3639": {
+    "slot": [
+     18088
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3655": {
+    "slot": [
+     18104
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3640": {
+    "slot": [
+     18089
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3656": {
+    "slot": [
+     18105
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3641": {
+    "slot": [
+     18090
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3657": {
+    "slot": [
+     18106
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3642": {
+    "slot": [
+     18091
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3658": {
+    "slot": [
+     18107
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3643": {
+    "slot": [
+     18092
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3659": {
+    "slot": [
+     18108
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3644": {
+    "slot": [
+     18093
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3660": {
+    "slot": [
+     18109
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3645": {
+    "slot": [
+     18094
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3661": {
+    "slot": [
+     18110
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3646": {
+    "slot": [
+     18095
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3662": {
+    "slot": [
+     18111
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3647": {
+    "slot": [
+     18096
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3663": {
+    "slot": [
+     18112
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3648": {
+    "slot": [
+     18097
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3664": {
+    "slot": [
+     18113
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3649": {
+    "slot": [
+     18098
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3665": {
+    "slot": [
+     18114
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3650": {
+    "slot": [
+     18099
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3666": {
+    "slot": [
+     18115
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3651": {
+    "slot": [
+     18100
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3667": {
+    "slot": [
+     18116
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3652": {
+    "slot": [
+     18101
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3668": {
+    "slot": [
+     18117
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3653": {
+    "slot": [
+     18102
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3669": {
+    "slot": [
+     18118
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3654": {
+    "slot": [
+     18103
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "3670": {
+    "slot": [
+     18119
+    ],
+    "type": "ref",
+    "from": "name rule"
    }
   },
   "0x002f": {
@@ -10378,6 +10609,13 @@
     "default": 0,
     "from": "slot default"
    },
+   "9736": {
+    "slot": [
+     19114
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
    "9851": {
     "slot": [
      19117
@@ -10479,6 +10717,13 @@
      "Static",
      "Dynamic"
     ]
+   },
+   "14279": {
+    "slot": [
+     20869
+    ],
+    "type": "ref",
+    "from": "name rule"
    },
    "14280": {
     "slot": [
@@ -12272,6 +12517,20 @@
      "step": null
     }
    },
+   "8080": {
+    "slot": [
+     10461
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "8081": {
+    "slot": [
+     10462
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
    "8085": {
     "slot": [
      10466
@@ -12384,6 +12643,13 @@
      16341
     ],
     "type": "ref"
+   },
+   "4711": {
+    "slot": [
+     16554
+    ],
+    "type": "ref",
+    "from": "name rule"
    }
   },
   "0x0fce": {
@@ -12448,6 +12714,13 @@
      11214
     ],
     "type": "bool"
+   },
+   "10865": {
+    "slot": [
+     11503
+    ],
+    "type": "ref",
+    "from": "name rule"
    },
    "11727": {
     "slot": [
@@ -13010,6 +13283,20 @@
      11227
     ],
     "type": "bool"
+   },
+   "11659": {
+    "slot": [
+     11309
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "11660": {
+    "slot": [
+     11233
+    ],
+    "type": "ref",
+    "from": "name rule"
    }
   },
   "0x0fe5": {
@@ -14042,6 +14329,22 @@
     "type": "int"
    }
   },
+  "0x0ff0": {
+   "9620": {
+    "slot": [
+     8003
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "9618": {
+    "slot": [
+     8002
+    ],
+    "type": "ref",
+    "from": "name rule"
+   }
+  },
   "0x0ff1": {
    "9600": {
     "slot": [
@@ -14076,6 +14379,34 @@
      "Fixed",
      "Operator Select"
     ]
+   },
+   "9606": {
+    "slot": [
+     8008
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "9608": {
+    "slot": [
+     8010
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "9604": {
+    "slot": [
+     8006
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
+   "9626": {
+    "slot": [
+     8007
+    ],
+    "type": "ref",
+    "from": "name rule"
    },
    "9631": {
     "slot": [
@@ -14115,9 +14446,23 @@
      "Secure",
      "Select"
     ]
+   },
+   "3502": {
+    "slot": [
+     18164
+    ],
+    "type": "ref",
+    "from": "name rule"
    }
   },
   "0x0ff3": {
+   "3725": {
+    "slot": [
+     18166
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
    "3504": {
     "slot": [
      18020
@@ -15220,6 +15565,13 @@
      "Select"
     ]
    },
+   "9528": {
+    "slot": [
+     16302
+    ],
+    "type": "ref",
+    "from": "name rule"
+   },
    "4670": {
     "slot": [
      16514
@@ -15707,6 +16059,13 @@
      7503
     ],
     "type": "ref"
+   },
+   "11521": {
+    "slot": [
+     7502
+    ],
+    "type": "ref",
+    "from": "name rule"
    }
   },
   "0x0fff": {
@@ -17184,493 +17543,420 @@
   }
  },
  "unlinked": {
-  "0x000a": [
-   9245,
-   9243,
-   9415,
-   9388,
-   9387,
-   9473,
-   9444,
-   9445
-  ],
-  "0x000c": [
-   9430,
-   9431,
-   25605,
-   25606,
-   25607,
-   25608,
-   25609,
-   25610,
-   25611,
-   25612,
-   25613,
-   25614,
-   25615,
-   25616
-  ],
-  "0x000d": [
-   11513
-  ],
-  "0x0016": [
-   4313,
-   4832
-  ],
-  "0x0017": [
-   10283,
-   10325
-  ],
-  "0x0018": [
-   9097,
-   3181
-  ],
-  "0x0019": [
-   9097,
-   3182
-  ],
-  "0x001a": [
-   9097,
-   3186
-  ],
-  "0x001b": [
-   9097,
-   4150
-  ],
-  "0x0027": [
-   9184,
-   12006
-  ],
-  "0x0029": [
-   9090
-  ],
-  "0x002f": [
-   5110
-  ],
-  "0x0030": [
-   5109
-  ],
-  "0x0031": [
-   5108
-  ],
-  "0x0032": [
-   5111
-  ],
-  "0x0033": [
-   5107
-  ],
-  "0x0035": [
-   9728,
-   9716,
-   9724
-  ],
-  "0x0036": [
-   9786,
-   9787,
-   9788,
-   9791,
-   9790,
-   9789,
-   9792,
-   9815,
-   9816,
-   9817,
-   9818
-  ],
-  "0x0037": [
-   14044
-  ],
-  "0x0038": [
-   14044
-  ],
-  "0x003d": [
-   15209
-  ],
-  "0x004b": [
-   9491
-  ],
-  "0x004c": [
-   3757
-  ],
-  "0x004d": [
-   13062
-  ],
-  "0x004e": [
-   10125
-  ],
-  "0x004f": [
-   7614
-  ],
-  "0x0050": [
-   7800
-  ],
-  "0x0052": [
-   13310
-  ],
-  "0x0053": [
-   13314
-  ],
-  "0x0054": [
-   13557,
-   13558,
-   13559,
-   13560,
-   13555
-  ],
-  "0x0055": [
-   9858
-  ],
-  "0x0057": [
-   5050
-  ],
-  "0x0059": [
-   7900
-  ],
-  "0x005b": [
-   7700
-  ],
-  "0x005d": [
-   14044
-  ],
-  "0x005f": [
-   9860
-  ],
-  "0x006c": [
-   14722
-  ],
-  "0x006e": [
-   14686
-  ],
-  "0x0074": [
-   12035
-  ],
-  "0x0f9f": [
-   10106
-  ],
-  "0x0fa1": [
-   25399
-  ],
-  "0x0fa2": [
-   4780
-  ],
-  "0x0fa4": [
-   4780
-  ],
-  "0x0fa6": [
-   13856,
-   13857,
-   13858,
-   13859,
-   13860
-  ],
-  "0x0fa8": [
-   13838
-  ],
-  "0x0fa9": [
-   13830
-  ],
-  "0x0faa": [
-   14860
-  ],
-  "0x0fab": [
-   14820
-  ],
-  "0x0fac": [
-   14682
-  ],
-  "0x0fae": [
-   14682
-  ],
-  "0x0fb0": [
-   14712
-  ],
-  "0x0fb2": [
-   14712
-  ],
-  "0x0fbc": [
-   14262
-  ],
-  "0x0fbd": [
-   14269,
-   14272,
-   14264,
-   14267,
-   14274,
-   14277,
-   14262
-  ],
-  "0x0fbf": [
-   10009,
-   10010,
-   10007
-  ],
-  "0x0fc0": [
-   14072
-  ],
-  "0x0fc1": [
-   7700
-  ],
-  "0x0fc2": [
-   7900
-  ],
-  "0x0fc4": [
-   14012
-  ],
-  "0x0fc6": [
-   11155,
-   11152,
-   11149,
-   11146,
-   11143,
-   11140,
-   11137,
-   11134,
-   11156,
-   11153,
-   11150,
-   11147,
-   11144,
-   11141,
-   11138,
-   11135,
-   11157,
-   11154,
-   11151,
-   11148,
-   11145,
-   11142,
-   11139,
-   11136
-  ],
-  "0x0fc7": [
-   7602
-  ],
-  "0x0fc9": [
-   7602
-  ],
-  "0x0fcc": [
-   8072,
-   8066,
-   8058,
-   8064,
-   8027,
-   8063,
-   8034,
-   8026,
-   8025
-  ],
-  "0x0fce": [
-   8900
-  ],
-  "0x0fcf": [
-   8900
-  ],
-  "0x0fd0": [
-   11255,
-   11306,
-   13406,
-   11256,
-   11257,
-   11258,
-   11254
-  ],
-  "0x0fd1": [
-   10642
-  ],
-  "0x0fd2": [
-   11688
-  ],
-  "0x0fd4": [
-   10643
-  ],
-  "0x0fd6": [
-   10959
-  ],
-  "0x0fd7": [
-   10959
-  ],
-  "0x0fd8": [
-   11079
-  ],
-  "0x0fd9": [
-   11059
-  ],
-  "0x0fda": [
-   11059
-  ],
-  "0x0fdb": [
-   11082
-  ],
-  "0x0fdc": [
-   11058
-  ],
-  "0x0fdd": [
-   11058
-  ],
-  "0x0fde": [
-   11279
-  ],
-  "0x0fe2": [
-   11669
-  ],
-  "0x0fe4": [
-   11657,
-   11658
-  ],
-  "0x0fe6": [
-   11017
-  ],
-  "0x0fe7": [
-   11350,
-   11351,
-   11352,
-   11353,
-   10916,
-   11109,
-   11108,
-   11354,
-   11355,
-   11356
-  ],
-  "0x0fe8": [
-   10106
-  ],
-  "0x0fea": [
-   10106
-  ],
-  "0x0fec": [
-   13056
-  ],
-  "0x0fee": [
-   13056
-  ],
-  "0x0ff0": [
-   9622
-  ],
-  "0x0ff1": [
-   9624,
-   9611
-  ],
-  "0x0ff2": [
-   3709
-  ],
-  "0x0ff3": [
-   3714
-  ],
-  "0x0ff4": [
-   3633
-  ],
-  "0x0ff6": [
-   3633
-  ],
-  "0x0ff8": [
-   3718
-  ],
-  "0x0ffa": [
-   3728
-  ],
-  "0x0ffb": [
-   4712,
-   4691
-  ],
-  "0x0ffd": [
-   11572,
-   11573
-  ],
-  "0x0fff": [
-   11506
-  ],
-  "0x1004": [
-   12002,
-   12004
-  ],
-  "0x1005": [
-   8257,
-   8410
-  ],
-  "0x12be": [
-   14077
-  ]
+  "0x000a": {
+   "9245": "hidden setting",
+   "9243": "hidden setting",
+   "9415": "hidden setting",
+   "9388": "hidden setting",
+   "9387": "hidden setting",
+   "9473": "hidden setting",
+   "9444": "hidden setting",
+   "9445": "hidden setting"
+  },
+  "0x000c": {
+   "9430": "hidden setting",
+   "9431": "hidden setting",
+   "25605": "opaque",
+   "25606": "opaque",
+   "25607": "opaque",
+   "25608": "opaque",
+   "25609": "opaque",
+   "25610": "opaque",
+   "25611": "opaque",
+   "25612": "opaque",
+   "25613": "opaque",
+   "25614": "opaque",
+   "25615": "opaque",
+   "25616": "opaque"
+  },
+  "0x000d": {
+   "11513": "nested list"
+  },
+  "0x0016": {
+   "4313": "hidden setting",
+   "4832": "nested list"
+  },
+  "0x0017": {
+   "10283": "hidden setting",
+   "10325": "nested list"
+  },
+  "0x0018": {
+   "9097": "count",
+   "3181": "nested list"
+  },
+  "0x0019": {
+   "9097": "count",
+   "3182": "nested list"
+  },
+  "0x001a": {
+   "9097": "count",
+   "3186": "nested list"
+  },
+  "0x001b": {
+   "9097": "count",
+   "4150": "nested list"
+  },
+  "0x0027": {
+   "9184": "block pointer",
+   "12006": "block pointer"
+  },
+  "0x0029": {
+   "9090": "nested list"
+  },
+  "0x002f": {
+   "5110": "nested list"
+  },
+  "0x0030": {
+   "5109": "nested list"
+  },
+  "0x0031": {
+   "5108": "nested list"
+  },
+  "0x0032": {
+   "5111": "nested list"
+  },
+  "0x0033": {
+   "5107": "nested list"
+  },
+  "0x0035": {
+   "9728": "hidden setting",
+   "9716": "hidden setting",
+   "9724": "hidden setting"
+  },
+  "0x0036": {
+   "9786": "hidden setting",
+   "9787": "hidden setting",
+   "9788": "hidden setting",
+   "9791": "hidden setting",
+   "9790": "hidden setting",
+   "9789": "hidden setting",
+   "9792": "count",
+   "9815": "hidden setting",
+   "9816": "hidden setting",
+   "9817": "hidden setting",
+   "9818": "hidden setting"
+  },
+  "0x0037": {
+   "14044": "nested list"
+  },
+  "0x0038": {
+   "14044": "nested list"
+  },
+  "0x003d": {
+   "15209": "hidden setting"
+  },
+  "0x004b": {
+   "9491": "nested list"
+  },
+  "0x004c": {
+   "3757": "nested list"
+  },
+  "0x004d": {
+   "13062": "nested list"
+  },
+  "0x004e": {
+   "10125": "nested list"
+  },
+  "0x004f": {
+   "7614": "nested list"
+  },
+  "0x0050": {
+   "7800": "nested list"
+  },
+  "0x0052": {
+   "13310": "nested list"
+  },
+  "0x0053": {
+   "13314": "nested list"
+  },
+  "0x0054": {
+   "13557": "hidden setting",
+   "13558": "hidden setting",
+   "13559": "hidden setting",
+   "13560": "hidden setting",
+   "13555": "nested list"
+  },
+  "0x0055": {
+   "9858": "hidden setting"
+  },
+  "0x0057": {
+   "5050": "nested list"
+  },
+  "0x0059": {
+   "7900": "nested list"
+  },
+  "0x005b": {
+   "7700": "nested list"
+  },
+  "0x005d": {
+   "14044": "nested list"
+  },
+  "0x005f": {
+   "9860": "nested list"
+  },
+  "0x006c": {
+   "14722": "nested list"
+  },
+  "0x006e": {
+   "14686": "nested list"
+  },
+  "0x0074": {
+   "12035": "nested list"
+  },
+  "0x0f9f": {
+   "10106": "nested list"
+  },
+  "0x0fa1": {
+   "25399": "nested list"
+  },
+  "0x0fa2": {
+   "4780": "nested list"
+  },
+  "0x0fa4": {
+   "4780": "nested list"
+  },
+  "0x0fa6": {
+   "13856": "hidden setting",
+   "13857": "hidden setting",
+   "13858": "hidden setting",
+   "13859": "hidden setting",
+   "13860": "nested list"
+  },
+  "0x0fa8": {
+   "13838": "nested list"
+  },
+  "0x0fa9": {
+   "13830": "nested list"
+  },
+  "0x0faa": {
+   "14860": "nested list"
+  },
+  "0x0fab": {
+   "14820": "nested list"
+  },
+  "0x0fac": {
+   "14682": "nested list"
+  },
+  "0x0fae": {
+   "14682": "nested list"
+  },
+  "0x0fb0": {
+   "14712": "nested list"
+  },
+  "0x0fb2": {
+   "14712": "nested list"
+  },
+  "0x0fbc": {
+   "14262": "nested list"
+  },
+  "0x0fbd": {
+   "14269": "hidden setting",
+   "14272": "hidden setting",
+   "14264": "hidden setting",
+   "14267": "hidden setting",
+   "14274": "hidden setting",
+   "14277": "hidden setting",
+   "14262": "nested list"
+  },
+  "0x0fbf": {
+   "10009": "hidden setting",
+   "10010": "hidden setting",
+   "10007": "nested list"
+  },
+  "0x0fc0": {
+   "14072": "nested list"
+  },
+  "0x0fc1": {
+   "7700": "nested list"
+  },
+  "0x0fc2": {
+   "7900": "nested list"
+  },
+  "0x0fc4": {
+   "14012": "nested list"
+  },
+  "0x0fc6": {
+   "11155": "hidden setting",
+   "11152": "hidden setting",
+   "11149": "hidden setting",
+   "11146": "hidden setting",
+   "11143": "hidden setting",
+   "11140": "hidden setting",
+   "11137": "hidden setting",
+   "11134": "hidden setting",
+   "11156": "hidden setting",
+   "11153": "hidden setting",
+   "11150": "hidden setting",
+   "11147": "hidden setting",
+   "11144": "hidden setting",
+   "11141": "hidden setting",
+   "11138": "hidden setting",
+   "11135": "hidden setting",
+   "11157": "hidden setting",
+   "11154": "hidden setting",
+   "11151": "hidden setting",
+   "11148": "hidden setting",
+   "11145": "hidden setting",
+   "11142": "hidden setting",
+   "11139": "hidden setting",
+   "11136": "hidden setting"
+  },
+  "0x0fc7": {
+   "7602": "nested list"
+  },
+  "0x0fc9": {
+   "7602": "nested list"
+  },
+  "0x0fcc": {
+   "8072": "hidden setting",
+   "8066": "hidden setting",
+   "8058": "hidden setting",
+   "8064": "hidden setting",
+   "8027": "hidden setting",
+   "8063": "hidden setting",
+   "8034": "block pointer",
+   "8026": "hidden setting",
+   "8025": "hidden setting"
+  },
+  "0x0fce": {
+   "8900": "nested list"
+  },
+  "0x0fcf": {
+   "8900": "nested list"
+  },
+  "0x0fd0": {
+   "11255": "hidden setting",
+   "11306": "hidden setting",
+   "13406": "hidden setting",
+   "11256": "hidden setting",
+   "11257": "hidden setting",
+   "11258": "hidden setting",
+   "11254": "nested list"
+  },
+  "0x0fd1": {
+   "10642": "nested list"
+  },
+  "0x0fd2": {
+   "11688": "nested list"
+  },
+  "0x0fd4": {
+   "10643": "nested list"
+  },
+  "0x0fd6": {
+   "10959": "nested list"
+  },
+  "0x0fd7": {
+   "10959": "nested list"
+  },
+  "0x0fd8": {
+   "11079": "block pointer"
+  },
+  "0x0fd9": {
+   "11059": "nested list"
+  },
+  "0x0fda": {
+   "11059": "nested list"
+  },
+  "0x0fdb": {
+   "11082": "block pointer"
+  },
+  "0x0fdc": {
+   "11058": "nested list"
+  },
+  "0x0fdd": {
+   "11058": "nested list"
+  },
+  "0x0fde": {
+   "11279": "block pointer"
+  },
+  "0x0fe2": {
+   "11669": "block pointer"
+  },
+  "0x0fe4": {
+   "11657": "block pointer",
+   "11658": "block pointer"
+  },
+  "0x0fe6": {
+   "11017": "hidden setting"
+  },
+  "0x0fe7": {
+   "11350": "block pointer",
+   "11351": "block pointer",
+   "11352": "block pointer",
+   "11353": "block pointer",
+   "10916": "hidden setting",
+   "11109": "hidden setting",
+   "11108": "hidden setting",
+   "11354": "block pointer",
+   "11355": "block pointer",
+   "11356": "block pointer"
+  },
+  "0x0fe8": {
+   "10106": "nested list"
+  },
+  "0x0fea": {
+   "10106": "nested list"
+  },
+  "0x0fec": {
+   "13056": "nested list"
+  },
+  "0x0fee": {
+   "13056": "nested list"
+  },
+  "0x0ff0": {
+   "9622": "nested list"
+  },
+  "0x0ff1": {
+   "9624": "hidden setting",
+   "9611": "hidden setting"
+  },
+  "0x0ff2": {
+   "3709": "nested list"
+  },
+  "0x0ff3": {
+   "3714": "block pointer"
+  },
+  "0x0ff4": {
+   "3633": "nested list"
+  },
+  "0x0ff6": {
+   "3633": "nested list"
+  },
+  "0x0ff8": {
+   "3718": "nested list"
+  },
+  "0x0ffa": {
+   "3728": "block pointer"
+  },
+  "0x0ffb": {
+   "4712": "block pointer",
+   "4691": "hidden setting"
+  },
+  "0x0ffd": {
+   "11572": "hidden setting",
+   "11573": "hidden setting"
+  },
+  "0x0fff": {
+   "11506": "nested list"
+  },
+  "0x1004": {
+   "12002": "hidden setting",
+   "12004": "hidden setting"
+  },
+  "0x1005": {
+   "8257": "hidden setting",
+   "8410": "hidden setting"
+  },
+  "0x12be": {
+   "14077": "nested list"
+  }
  },
- "untyped": {
-  "0x002b": [
-   9720
-  ],
-  "0x002e": [
-   3639,
-   3655,
-   3640,
-   3656,
-   3641,
-   3657,
-   3642,
-   3658,
-   3643,
-   3659,
-   3644,
-   3660,
-   3645,
-   3661,
-   3646,
-   3662,
-   3647,
-   3663,
-   3648,
-   3664,
-   3649,
-   3665,
-   3650,
-   3666,
-   3651,
-   3667,
-   3652,
-   3668,
-   3653,
-   3669,
-   3654,
-   3670
-  ],
-  "0x0055": [
-   9736
-  ],
-  "0x0064": [
-   14279
-  ],
-  "0x0fcc": [
-   8080,
-   8081
-  ],
-  "0x0fcd": [
-   4711
-  ],
-  "0x0fd2": [
-   10865
-  ],
-  "0x0fe4": [
-   11659,
-   11660
-  ],
-  "0x0ff0": [
-   9620,
-   9618
-  ],
-  "0x0ff1": [
-   9606,
-   9608,
-   9604,
-   9626
-  ],
-  "0x0ff2": [
-   3502
-  ],
-  "0x0ff3": [
-   3725
-  ],
-  "0x0ffb": [
-   9528
-  ],
-  "0x0ffd": [
-   11521
-  ]
+ "untyped": {},
+ "unlinked_classes": {
+  "hidden setting": 94,
+  "opaque": 12,
+  "nested list": 77,
+  "count": 5,
+  "block pointer": 19
  }
 }

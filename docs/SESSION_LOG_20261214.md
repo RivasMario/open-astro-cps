@@ -331,3 +331,19 @@ directly (590 placements, all 590 labels equal the field name). Portable: 1,116 
 30 sheets, 182 pages; mobile 1,189. Dead ends noted: `CDbFieldAccess(slot, objAccess, 0, fmt)` is database-level,
 not UI; `Am_Value_List::Add(int)` runs of slot ids are a record's slot list. Remaining 783 unplaced are mostly
 table-view blocks (0x1005, 0x003a) where the column binding goes through registers.
+
+## Fourteenth addendum (2026-12-15) — no-UI fields classified; every UI field typed; slot names
+
+- **207 fields with no UI slot** now carry a class in `field_values.json` `unlinked` (rule-based, by layout kind
+  and name): nested list 77, hidden setting 94, block pointer 19, opaque 12 (stored password parts: copy as-is),
+  count 5 (list lengths). Mobile: 104 / 83 / 19 / 0 / 1. Editor rule: never offer these as free inputs.
+- **Last 51 untyped portable fields** are references by name (OTAC / Mode Steering zone+channel pairs, scan
+  members, Key Select, list-item names, Recref, block pointers): typed `ref` with `"from": "name rule"`.
+  Portable now 1,899/1,899 UI-linked fields typed; mobile 2,291 (20 left).
+- **Slot names:** `Am_Register_Slot_Key(slot, LoadString(sid))` — the name argument is the string-resource helper
+  called just before (`push 0; push sid; call`). `ui_layout.slot_names()` recovers 3,153. They name record sets
+  ("Secure KMF Profile", "Zone Channel Assignment"), not individual fields.
+- **Reference targets: not solved.** The target is `CDbRecSet(root.Get_Part(slot))`. Taking the nearest
+  `Get_Part` immediate within 200 bytes gives candidates (`ref_targets()`, marked "candidate"); widening to the
+  whole function gave wrong answers ("Revert Ag Key Sel" -> Zone Channel Assignment) and was reverted. Needs
+  run-time state: model `Get_Part` and keep the root object across init functions in the value emulator.

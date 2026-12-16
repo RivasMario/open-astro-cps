@@ -55,6 +55,53 @@ def call_args(pe, va, back=90):
     return []
 
 
+def slot_names(pe, st):
+    """UI slot id -> name. `Am_Register_Slot_Key(slot, name)` where name is the
+    result of the string-resource helper called just before: push 0; push sid; call."""
+    base = pe.OPTIONAL_HEADER.ImageBase
+    out = {}
+    for va in ve.sites_of(pe, "?Am_Register_Slot_Key@@YAXGPBD@Z"):
+        a = call_args(pe, va)
+        if not a or a[0] is None:
+            continue
+        if len(a) > 1 and a[1] is not None:                     # literal char*
+            try:
+                out[a[0]] = pe.get_data(a[1] - base, 120).split(b"\0")[0].decode("latin1")
+            except Exception:
+                pass
+            continue
+        x = list(ve._MD.disasm(pe.get_data(va - 24 - base, 24), va - 24))
+        calls = [i for i in x if i.mnemonic == "call"]
+        if calls:
+            b = call_args(pe, calls[-1].address, 20)
+            if b and b[0] is not None and b[0] in st:
+                out[a[0]] = st[b[0]]
+    return out
+
+
+def ref_targets(pe, names):
+    """Reference slot -> target record-set slot (and its name). The target is
+    `CDbRecSet(root.Get_Part(slot))` built just before each
+    dbRdkSetUpReferenceFromRecordToAnotherRecord(from, to, slot, ., .)."""
+    gp = sorted(ve.sites_of(pe, "?Get_Part@Am_Object@@QBE?AV1@G@Z"))
+    starts = ve.function_starts(pe)
+    out = {}
+    for va in ve.sites_of(pe, ve.REF_SETUP):
+        slot = g(call_args(pe, va), 2)
+        tgt = None
+        # Only the Get_Part within 200 bytes counts. Searching the whole function
+        # gave wrong targets ("Revert Ag Key Sel" -> Zone Channel Assignment); the
+        # real fix is run-time state (Get_Part on the root object), not done yet.
+        lo = bisect.bisect_left(gp, va - 200)
+        for x in gp[lo:bisect.bisect_left(gp, va)]:
+            b = call_args(pe, x, 40)
+            if len(b) > 1 and b[1] is not None:
+                tgt = b[1]
+        if slot is not None:
+            out[slot] = {"target_slot": tgt, "target": names.get(tgt), "confidence": "candidate"}
+    return out
+
+
 def extract(pe):
     starts = ve.function_starts(pe)
     events = []

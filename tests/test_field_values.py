@@ -26,14 +26,15 @@ def typed(stats):
 
 def test_coverage():
     s = FV["stats"]
-    assert typed(s) == 1848
-    assert s["list"] == 252 and s["range"] == 290 and s["ref"] == 39
-    assert typed(s) + s["no UI slot"] + s["slot, type not recovered"] == 2106
+    assert typed(s) == 1899                       # every UI-linked field
+    assert s["list"] == 252 and s["range"] == 290 and s["ref"] == 90
+    assert s["(ref by name rule)"] == 51          # rule-based, marked "from": "name rule"
+    assert typed(s) + s["no UI slot"] + s.get("slot, type not recovered", 0) == 2106
 
 
 def test_mobile_coverage():
     s = FVM["stats"]
-    assert typed(s) == 2240
+    assert typed(s) == 2291
     assert typed(s) + s["no UI slot"] + s["slot, type not recovered"] == 2518
 
 
@@ -122,3 +123,14 @@ def test_range_steps_fit_field():
 
 def test_receive_only_personality_is_bool():
     assert val("0x0ffb", 4562)["type"] == "bool"
+
+
+def test_unlinked_classes():
+    # Fields with no UI slot, classified by kind and name (rule-based).
+    assert FV["unlinked_classes"] == {"hidden setting": 94, "nested list": 77, "block pointer": 19,
+                                      "opaque": 12, "count": 5}
+    u = FV["unlinked"]
+    assert u["0x000c"]["25605"] == "opaque"          # Encrypted Pwd Part 1: copy as-is
+    assert u["0x0018"]["9097"] == "count"            # List Entry Quantity
+    assert u["0x000d"]["11513"] == "nested list"     # Zone Chan Text
+    assert sum(len(b) for b in u.values()) == 207

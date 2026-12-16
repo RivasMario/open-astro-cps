@@ -13,6 +13,7 @@ Fields without a UI slot (checksums, counts, pointers ...) are listed under `unl
 from __future__ import annotations
 
 import json
+import re
 import os
 import struct
 import sys
@@ -79,6 +80,27 @@ def type_of(h, made, objs):
     return {"type": "other"}
 
 
+REF_NAME_RE = re.compile(r"\bzone\b|\bchannel\b|member|key select|\bkey\b|recref|item name|pointer|"
+                         r"otar system|mpl entry|cai data id", re.I)
+COUNT_RE = re.compile(r"quantity|count|number of|num of|size|length", re.I)
+OPAQUE_RE = re.compile(r"pwd|password|checksum|crc", re.I)
+
+
+def classify_unlinked(f):
+    """Fields with no UI slot, by layout kind and name. Rule-based (not measured):
+    tells an editor to preserve / recompute them rather than offer an input."""
+    name = f.get("name") or ""
+    if f["kind"] == "list":
+        return "nested list"            # a record list laid out inside the block
+    if f["kind"] == "name":
+        return "block pointer"          # offset / link to another block
+    if OPAQUE_RE.search(name):
+        return "opaque"                 # stored secret or check value: copy as-is
+    if COUNT_RE.search(name):
+        return "count"                  # follows from a list's length
+    return "hidden setting"             # a value the programmer never shows
+
+
 def main(argv):
     args = [a for a in argv[1:] if not a.startswith("-")]
     raw = json.load(open(args[0], encoding="utf-8"))
@@ -105,7 +127,7 @@ def main(argv):
             fid = str(f["id"])
             slots = links.get(fid, [])
             if not slots:
-                unlinked.setdefault(key, []).append(f["id"])
+                unlinked.setdefault(key, {})[fid] = classify_unlinked(f)
                 stats["no UI slot"] += 1
                 continue
             if any(s in refs for s in slots):
@@ -125,6 +147,13 @@ def main(argv):
                     stats[t] += 1
                     stats["(typed from slot default)"] += 1
                     continue
+                if f["kind"] == "name" or REF_NAME_RE.search(f.get("name") or ""):
+                    # rule-based: zone/channel pairs, members, key selects, list-item
+                    # names and block pointers index into other lists
+                    res.setdefault(key, {})[fid] = {"slot": slots, "type": "ref", "from": "name rule"}
+                    stats["ref"] += 1
+                    stats["(ref by name rule)"] += 1
+                    continue
                 untyped.setdefault(key, []).append(f["id"])
                 stats["slot, type not recovered"] += 1
                 continue
@@ -140,6 +169,7 @@ def main(argv):
         "fields": res,
         "unlinked": unlinked,
         "untyped": untyped,
+        "unlinked_classes": dict(Counter(c for b in unlinked.values() for c in b.values())),
     }
     json.dump(doc, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"[+] {dict(stats)} -> {out}")
