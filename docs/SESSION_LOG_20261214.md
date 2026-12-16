@@ -278,3 +278,24 @@ Not finished; tool committed so another agent/machine can continue. What is esta
 
 Run: `python -P tools/patport_value_emu.py --dlls <RDK dll dir> -o scratch/fv_raw.json`, then join with
 `links` + `objs[*].parts` (see scratch/join_values.py pattern). Output schema/field_values.json not written yet.
+
+## Eleventh addendum (2026-12-15) — field values extracted: `schema/field_values.json`
+
+Finishes the Tenth addendum's work in progress. `python -P tools/patport_value_emu.py --dlls <RDK dll dir>
+-o scratch/fv_raw.json` then `python tools/build_field_values.py scratch/fv_raw.json` (writes
+`schema/field_values.json`). Emulator fixes that took it from 803 to 1,275 typed fields, 0 errors:
+
+- Fake toolkit now iterates lists (`Start/Next/Last/Get`). The stubbed `Last()` returned a heap pointer, so
+  `while(!l.Last())` loops in helpers like 0x119d341 never ended and the biggest init functions ran 0 of their
+  `Add_Part` calls (0x10dc903: 0 -> 248).
+- Null page 0..0xFFFF mapped read/write, no exec: run-time context globals are null in emulation and
+  `[null+0x4a4]` must read 0 rather than end the function.
+- `Am_Value_List` wrapper conversion uses the +4 data word; `Am_Object(const Am_Value&)` reads value at +4.
+- List entries that are objects (rdkStringObj with label in slot 0x395) resolve to their label.
+
+Result over 2,106 portable fields: list 252, range 290, bool 524, int 121, string 61, long 15, other/char 12;
+624 have a UI slot whose type was not recovered; 207 have no UI slot (hidden/derived). Range order is (min, max,
+default, step) in display units: e.g. XL Scan Unsquelch Duration 0..6375 default 875 step 25 in an 8-bit field.
+Checks: every list is resolved strings; lists fit field width except 0x0fe7 Trunking Coverage Type (5 options, 2
+bits; filtered at run time); 230/234 integer ranges fit width, the 4 others are 0x000a keypress durations split
+over two nibbles. Tests: `tests/test_field_values.py`. Mobile run and the 624 untyped slots are next.

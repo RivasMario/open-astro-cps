@@ -1,0 +1,13611 @@
+{
+ "_comment": "Allowed values per field, from the programmer's own option lists and ranges (tools/patport_value_emu.py + tools/build_field_values.py). Keys: block, then field id from block_fields.json.",
+ "_source": "fv_raw.json",
+ "stats": {
+  "slot, type not recovered": 624,
+  "no UI slot": 207,
+  "bool": 524,
+  "list": 252,
+  "range": 290,
+  "int": 121,
+  "long": 15,
+  "string": 61,
+  "other": 11,
+  "char": 1
+ },
+ "fields": {
+  "0x000a": {
+   "9210": {
+    "slot": [
+     4553
+    ],
+    "type": "bool"
+   },
+   "9277": {
+    "slot": [
+     4517
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Elec. Stop",
+     "Rollover Alert"
+    ]
+   },
+   "9282": {
+    "slot": [
+     4555
+    ],
+    "type": "list",
+    "options": [
+     "Last Zone/Chan",
+     "Last Zone",
+     "Chan",
+     "Sw Zone/Chan"
+    ]
+   },
+   "9344": {
+    "slot": [
+     4595
+    ],
+    "type": "range",
+    "range": {
+     "min": 50,
+     "max": 6200,
+     "default": 50,
+     "step": 50
+    }
+   },
+   "9308": {
+    "slot": [
+     4594
+    ],
+    "type": "range",
+    "range": {
+     "min": 250,
+     "max": 6250,
+     "default": 1000,
+     "step": 250
+    }
+   },
+   "9270": {
+    "slot": [
+     4556
+    ],
+    "type": "list",
+    "options": [
+     "No Keypad",
+     "Menu Keys",
+     "Menu & Num Keys",
+     "Menu & All Keys",
+     "Mobile Keys Only"
+    ]
+   },
+   "9267": {
+    "slot": [
+     4548
+    ],
+    "type": "list",
+    "options": [
+     "No Display",
+     "1 Line 14 Chars",
+     "2 Lines 14 Chars",
+     "1 Line 8 Chars",
+     "1 Line 11 Chars",
+     "1 Line 2 Chars",
+     "4 Lines 12 Chars",
+     "4 Lines 16 Chars",
+     "Reserved By Host",
+     "4 Lines 14 Chars"
+    ]
+   },
+   "9201": {
+    "slot": [
+     4514
+    ],
+    "type": "bool"
+   },
+   "9271": {
+    "slot": [
+     4530
+    ],
+    "type": "list",
+    "options": [
+     "No Indication",
+     "Alert Only",
+     "Display Only",
+     "Alert & Display"
+    ]
+   },
+   "9237": {
+    "slot": [
+     4526
+    ],
+    "type": "bool"
+   },
+   "9309": {
+    "slot": [
+     4518
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 200,
+     "default": 23,
+     "step": 1
+    }
+   },
+   "9379": {
+    "slot": [
+     4653
+    ],
+    "type": "list",
+    "options": [
+     "Channel",
+     "Zone"
+    ]
+   },
+   "9203": {
+    "slot": [
+     4525
+    ],
+    "type": "bool"
+   },
+   "9300": {
+    "slot": [
+     4522
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 7,
+     "default": 2,
+     "step": 1
+    }
+   },
+   "9206": {
+    "slot": [
+     4519
+    ],
+    "type": "bool"
+   },
+   "9208": {
+    "slot": [
+     4520
+    ],
+    "type": "bool"
+   },
+   "9244": {
+    "slot": [
+     4515
+    ],
+    "type": "bool"
+   },
+   "8802": {
+    "slot": [
+     5502
+    ],
+    "type": "list",
+    "options": [
+     "Delayed Buffered",
+     "Immediate Live",
+     "Immediate Buffered"
+    ]
+   },
+   "9383": {
+    "slot": [
+     4657
+    ],
+    "type": "bool"
+   },
+   "9382": {
+    "slot": [
+     4656
+    ],
+    "type": "bool"
+   },
+   "9386": {
+    "slot": [
+     4660
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 930,
+     "default": 60,
+     "step": null
+    }
+   },
+   "9328": {
+    "slot": [
+     4549
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 465,
+     "default": "Infinite",
+     "step": null
+    }
+   },
+   "9329": {
+    "slot": [
+     4550
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 465,
+     "default": 30,
+     "step": null
+    }
+   },
+   "9330": {
+    "slot": [
+     4551
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 465,
+     "default": 60,
+     "step": null
+    }
+   },
+   "9331": {
+    "slot": [
+     4552
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 465,
+     "default": 120,
+     "step": null
+    }
+   },
+   "8812": {
+    "slot": [
+     5508
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 1500,
+     "step": 25
+    }
+   },
+   "8807": {
+    "slot": [
+     5503
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 125,
+     "step": 25
+    }
+   },
+   "8816": {
+    "slot": [
+     5512
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 75,
+     "step": 25
+    }
+   },
+   "8813": {
+    "slot": [
+     5509
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 250,
+     "step": 25
+    }
+   },
+   "8808": {
+    "slot": [
+     5504
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 150,
+     "step": 25
+    }
+   },
+   "8817": {
+    "slot": [
+     5513
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 100,
+     "step": 25
+    }
+   },
+   "8814": {
+    "slot": [
+     5510
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 350,
+     "step": 25
+    }
+   },
+   "8809": {
+    "slot": [
+     5505
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 125,
+     "step": 25
+    }
+   },
+   "8818": {
+    "slot": [
+     5514
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 75,
+     "step": 25
+    }
+   },
+   "8815": {
+    "slot": [
+     5511
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 350,
+     "step": 25
+    }
+   },
+   "8810": {
+    "slot": [
+     5506
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 125,
+     "step": 25
+    }
+   },
+   "8819": {
+    "slot": [
+     5515
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 75,
+     "step": 25
+    }
+   },
+   "8811": {
+    "slot": [
+     5507
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 1000,
+     "step": 25
+    }
+   },
+   "9472": {
+    "slot": [
+     4665
+    ],
+    "type": "bool"
+   },
+   "9471": {
+    "slot": [
+     4664
+    ],
+    "type": "bool"
+   },
+   "9246": {
+    "slot": [
+     4504
+    ],
+    "type": "bool"
+   },
+   "8820": {
+    "slot": [
+     5501
+    ],
+    "type": "range",
+    "range": {
+     "min": 500,
+     "max": 4000,
+     "default": 1000,
+     "step": 500
+    }
+   },
+   "9215": {
+    "slot": [
+     4531
+    ],
+    "type": "bool"
+   },
+   "9334": {
+    "slot": [
+     4642
+    ],
+    "type": "bool"
+   },
+   "9427": {
+    "slot": [
+     4505
+    ],
+    "type": "list",
+    "options": [
+     "Standard",
+     "Early Warning"
+    ]
+   },
+   "13337": {
+    "slot": [
+     4758
+    ],
+    "type": "bool"
+   },
+   "9497": {
+    "slot": [
+     4751
+    ],
+    "type": "list",
+    "options": [
+     "Low",
+     "High"
+    ]
+   },
+   "9305": {
+    "slot": [
+     4533
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 50,
+     "default": 1,
+     "step": null
+    }
+   },
+   "9304": {
+    "slot": [
+     4532
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "9239": {
+    "slot": [
+     4575
+    ],
+    "type": "bool"
+   },
+   "9268": {
+    "slot": [
+     4567
+    ],
+    "type": "bool"
+   },
+   "9495": {
+    "slot": [
+     4706
+    ],
+    "type": "bool"
+   },
+   "9333": {
+    "slot": [
+     4641
+    ],
+    "type": "bool"
+   },
+   "9298": {
+    "slot": [
+     4576
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 75,
+     "default": 20,
+     "step": 5
+    }
+   },
+   "9338": {
+    "slot": [
+     4646
+    ],
+    "type": "list",
+    "options": [
+     "7.8 kHz",
+     "5.76 kHz"
+    ]
+   },
+   "9295": {
+    "slot": [
+     4516
+    ],
+    "type": "range",
+    "range": {
+     "min": -26,
+     "max": 25,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "9380": {
+    "slot": [
+     4654
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Side Button 1(Top)",
+     "Side Button 2",
+     "Side Button 3",
+     "Top Button (Left)",
+     "Inside Keypad Button",
+     "Side Button"
+    ]
+   },
+   "9381": {
+    "slot": [
+     4655
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 60,
+     "default": 15,
+     "step": null
+    }
+   },
+   "9376": {
+    "slot": [
+     4650
+    ],
+    "type": "bool"
+   },
+   "9378": {
+    "slot": [
+     4652
+    ],
+    "type": "bool"
+   },
+   "9384": {
+    "slot": [
+     4658
+    ],
+    "type": "bool"
+   },
+   "9389": {
+    "slot": [
+     4640
+    ],
+    "type": "bool"
+   },
+   "9419": {
+    "slot": [
+     4671
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 65535,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "9486": {
+    "slot": [
+     4507
+    ],
+    "type": "bool"
+   },
+   "9209": {
+    "slot": [
+     4521
+    ],
+    "type": "bool"
+   },
+   "9377": {
+    "slot": [
+     4651
+    ],
+    "type": "bool"
+   },
+   "8821": {
+    "slot": [
+     5516
+    ],
+    "type": "list",
+    "options": [
+     "Buffered",
+     "Live"
+    ]
+   },
+   "9439": {
+    "slot": [
+     4689
+    ],
+    "type": "bool"
+   },
+   "13300": {
+    "slot": [
+     4754
+    ],
+    "type": "bool"
+   },
+   "9428": {
+    "slot": [
+     4687
+    ],
+    "type": "range",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    }
+   },
+   "9015": {
+    "slot": [
+     4789
+    ],
+    "type": "bool"
+   },
+   "9016": {
+    "slot": [
+     4791
+    ],
+    "type": "bool"
+   },
+   "9429": {
+    "slot": [
+     4688
+    ],
+    "type": "range",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    }
+   },
+   "9443": {
+    "slot": [
+     4678
+    ],
+    "type": "bool"
+   },
+   "9441": {
+    "slot": [
+     4676
+    ],
+    "type": "bool"
+   },
+   "9442": {
+    "slot": [
+     4677
+    ],
+    "type": "bool"
+   },
+   "9446": {
+    "slot": [
+     4679
+    ],
+    "type": "list",
+    "options": [
+     "Linear",
+     "Compression",
+     "AGC"
+    ]
+   },
+   "9500": {
+    "slot": [
+     4792
+    ],
+    "type": "bool"
+   },
+   "9017": {
+    "slot": [
+     4760
+    ],
+    "type": "bool"
+   },
+   "9014": {
+    "slot": [
+     4817
+    ],
+    "type": "bool"
+   },
+   "9447": {
+    "slot": [
+     4682
+    ],
+    "type": "bool"
+   },
+   "9448": {
+    "slot": [
+     4683
+    ],
+    "type": "bool"
+   },
+   "9449": {
+    "slot": [
+     4684
+    ],
+    "type": "bool"
+   },
+   "9450": {
+    "slot": [
+     4685
+    ],
+    "type": "bool"
+   },
+   "13303": {
+    "slot": [
+     4713
+    ],
+    "type": "bool"
+   },
+   "13311": {
+    "slot": [
+     4714
+    ],
+    "type": "bool"
+   },
+   "13326": {
+    "slot": [
+     4638
+    ],
+    "type": "bool"
+   },
+   "13327": {
+    "slot": [
+     4639
+    ],
+    "type": "bool"
+   },
+   "13318": {
+    "slot": [
+     4741
+    ],
+    "type": "bool"
+   },
+   "13319": {
+    "slot": [
+     4742
+    ],
+    "type": "bool"
+   },
+   "13321": {
+    "slot": [
+     4744
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Leading Edge",
+     "Trailing Edge",
+     "Both"
+    ]
+   },
+   "13322": {
+    "slot": [
+     4745
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Leading Edge",
+     "Trailing Edge",
+     "Both"
+    ]
+   },
+   "13274": {
+    "slot": [
+     4711
+    ],
+    "type": "bool"
+   },
+   "13275": {
+    "slot": [
+     4712
+    ],
+    "type": "bool"
+   },
+   "13270": {
+    "slot": [
+     4707
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13271": {
+    "slot": [
+     4708
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13272": {
+    "slot": [
+     4709
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13273": {
+    "slot": [
+     4710
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13277": {
+    "slot": [
+     4723
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 10,
+     "step": 1
+    }
+   },
+   "13285": {
+    "slot": [
+     4724
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 300,
+     "default": 300,
+     "step": 1
+    }
+   },
+   "13299": {
+    "slot": [
+     4749
+    ],
+    "type": "bool"
+   },
+   "13255": {
+    "slot": [
+     4700
+    ],
+    "type": "bool"
+   },
+   "13252": {
+    "slot": [
+     4699
+    ],
+    "type": "bool"
+   },
+   "13256": {
+    "slot": [
+     4578
+    ],
+    "type": "bool"
+   },
+   "13254": {
+    "slot": [
+     4577
+    ],
+    "type": "bool"
+   },
+   "13253": {
+    "slot": [
+     4574
+    ],
+    "type": "bool"
+   },
+   "13251": {
+    "slot": [
+     4547
+    ],
+    "type": "bool"
+   },
+   "13260": {
+    "slot": [
+     4579
+    ],
+    "type": "range",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    }
+   },
+   "13261": {
+    "slot": [
+     4580
+    ],
+    "type": "range",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    }
+   },
+   "13263": {
+    "slot": [
+     4581
+    ],
+    "type": "range",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    }
+   },
+   "13264": {
+    "slot": [
+     4584
+    ],
+    "type": "range",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    }
+   },
+   "13262": {
+    "slot": [
+     4702
+    ],
+    "type": "range",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    }
+   },
+   "13265": {
+    "slot": [
+     4703
+    ],
+    "type": "range",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    }
+   },
+   "13278": {
+    "slot": [
+     4725
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 300,
+     "default": 60,
+     "step": 1
+    }
+   },
+   "13279": {
+    "slot": [
+     4726
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 120,
+     "default": 30,
+     "step": 1
+    }
+   },
+   "13335": {
+    "slot": [
+     4755
+    ],
+    "type": "list",
+    "options": [
+     "No Indication",
+     "Alert Only",
+     "Display Only",
+     "Alert & Display"
+    ]
+   },
+   "13330": {
+    "slot": [
+     4750
+    ],
+    "type": "bool"
+   },
+   "13329": {
+    "slot": [
+     4743
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Manual"
+    ]
+   },
+   "13324": {
+    "slot": [
+     4746
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6200,
+     "default": 0,
+     "step": 50
+    }
+   },
+   "13325": {
+    "slot": [
+     4747
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6250,
+     "default": 0,
+     "step": 250
+    }
+   },
+   "13317": {
+    "slot": [
+     4740
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 20,
+     "default": 5,
+     "step": null
+    }
+   },
+   "13328": {
+    "slot": [
+     4748
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6200,
+     "default": 0,
+     "step": 50
+    }
+   },
+   "13331": {
+    "slot": [
+     4752
+    ],
+    "type": "list",
+    "options": [
+     "Default",
+     "4.4 KHz",
+     "4.5 KHz",
+     "4.6 KHz",
+     "4.7 KHz",
+     "4.8 KHz",
+     "4.9 KHz",
+     "5.0 KHz",
+     "5.1 KHz",
+     "5.2 KHz"
+    ]
+   },
+   "14529": {
+    "slot": [
+     4883
+    ],
+    "type": "bool"
+   },
+   "9042": {
+    "slot": [
+     4821
+    ],
+    "type": "list",
+    "options": [
+     "Default Tone Set",
+     "Tactical Tone Set"
+    ]
+   },
+   "13368": {
+    "slot": [
+     4786
+    ],
+    "type": "list",
+    "options": [
+     "No Indication",
+     "Alert Only",
+     "Display Only",
+     "Alert & Display"
+    ]
+   },
+   "13369": {
+    "slot": [
+     4787
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 10,
+     "step": 1
+    }
+   },
+   "13370": {
+    "slot": [
+     4788
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 20,
+     "step": 1
+    }
+   },
+   "9019": {
+    "slot": [
+     4819
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": "Disabled",
+     "step": null
+    }
+   },
+   "9020": {
+    "slot": [
+     4818
+    ],
+    "type": "range",
+    "range": {
+     "min": 4,
+     "max": 64,
+     "default": "Disabled",
+     "step": null
+    }
+   },
+   "14523": {
+    "slot": [
+     4876
+    ],
+    "type": "bool"
+   },
+   "9041": {
+    "slot": [
+     4820
+    ],
+    "type": "bool"
+   },
+   "9018": {
+    "slot": [
+     4790
+    ],
+    "type": "bool"
+   },
+   "13389": {
+    "slot": [
+     4824
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 10,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "14311": {
+    "slot": [
+     4822
+    ],
+    "type": "int"
+   },
+   "13391": {
+    "slot": [
+     4865
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 3750,
+     "default": 1000,
+     "step": 250
+    }
+   },
+   "14562": {
+    "slot": [
+     4906
+    ],
+    "type": "bool"
+   },
+   "14553": {
+    "slot": [
+     4890
+    ],
+    "type": "bool"
+   },
+   "14557": {
+    "slot": [
+     4901
+    ],
+    "type": "bool"
+   },
+   "14532": {
+    "slot": [
+     4882
+    ],
+    "type": "list",
+    "options": [
+     "No Indication",
+     "Alert Only",
+     "Display Only",
+     "Alert & Display"
+    ]
+   },
+   "9043": {
+    "slot": [
+     4870
+    ],
+    "type": "bool"
+   },
+   "14522": {
+    "slot": [
+     4873
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 200,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "14530": {
+    "slot": [
+     4884
+    ],
+    "type": "int"
+   },
+   "14577": {
+    "slot": [
+     4928
+    ],
+    "type": "bool"
+   },
+   "14575": {
+    "slot": [
+     4926
+    ],
+    "type": "bool"
+   },
+   "5659": {
+    "slot": [
+     4909
+    ],
+    "type": "bool"
+   },
+   "14563": {
+    "slot": [
+     4907
+    ],
+    "type": "bool"
+   },
+   "14537": {
+    "slot": [
+     4885
+    ],
+    "type": "list",
+    "options": [
+     "Silent",
+     "Ring Only",
+     "Vibrate Only",
+     "Vibrate and Ring"
+    ]
+   },
+   "14540": {
+    "slot": [
+     4888
+    ],
+    "type": "bool"
+   },
+   "14564": {
+    "slot": [
+     4908
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 200,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "14565": {
+    "slot": [
+     4910
+    ],
+    "type": "long"
+   },
+   "14566": {
+    "slot": [
+     4911
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "14567": {
+    "slot": [
+     4912
+    ],
+    "type": "long"
+   },
+   "14568": {
+    "slot": [
+     4913
+    ],
+    "type": "long"
+   },
+   "14569": {
+    "slot": [
+     4914
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 1275,
+     "default": 600,
+     "step": 5
+    }
+   },
+   "14570": {
+    "slot": [
+     4915
+    ],
+    "type": "long"
+   },
+   "25534": {
+    "slot": [
+     4935
+    ],
+    "type": "bool"
+   },
+   "14586": {
+    "slot": [
+     4934
+    ],
+    "type": "bool"
+   },
+   "14573": {
+    "slot": [
+     4924
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 7,
+     "default": 5,
+     "step": 1
+    }
+   },
+   "25549": {
+    "slot": [
+     4949
+    ],
+    "type": "bool"
+   },
+   "14574": {
+    "slot": [
+     4925
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 7,
+     "default": 5,
+     "step": 1
+    }
+   },
+   "14579": {
+    "slot": [
+     4930
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 255,
+     "step": 1
+    }
+   },
+   "14578": {
+    "slot": [
+     4929
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 255,
+     "step": 1
+    }
+   },
+   "14580": {
+    "slot": [
+     4931
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 200,
+     "default": "Disabled",
+     "step": null
+    }
+   },
+   "14584": {
+    "slot": [
+     4932
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 67,
+     "step": 1
+    }
+   },
+   "25555": {
+    "slot": [
+     4954
+    ],
+    "type": "bool"
+   },
+   "25558": {
+    "slot": [
+     4958
+    ],
+    "type": "bool"
+   },
+   "25543": {
+    "slot": [
+     4942
+    ],
+    "type": "list",
+    "options": [
+     "No Indication",
+     "Alert Only",
+     "Display Only",
+     "Alert & Display"
+    ]
+   },
+   "25544": {
+    "slot": [
+     4943
+    ],
+    "type": "range",
+    "range": {
+     "min": 49152,
+     "max": 65535,
+     "default": 49165,
+     "step": 1
+    }
+   },
+   "25550": {
+    "slot": [
+     4950
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Advanced System Key",
+     "Advanced WACN Key"
+    ]
+   },
+   "25551": {
+    "slot": [
+     4951
+    ],
+    "type": "string"
+   },
+   "25557": {
+    "slot": [
+     4957
+    ],
+    "type": "list",
+    "options": [
+     "Last Mode",
+     "Legacy",
+     "User Authentication"
+    ]
+   },
+   "25556": {
+    "slot": [
+     4956
+    ],
+    "type": "string"
+   }
+  },
+  "0x000b": {
+   "4835": {
+    "slot": [
+     7011
+    ],
+    "type": "list",
+    "options": [
+     "Left",
+     "Right"
+    ]
+   },
+   "4847": {
+    "slot": [
+     7016
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 14,
+     "default": 3,
+     "step": 1
+    }
+   },
+   "4838": {
+    "slot": [
+     7014
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 14,
+     "default": 9,
+     "step": 1
+    }
+   },
+   "4845": {
+    "slot": [
+     7013
+    ],
+    "type": "range",
+    "range": {
+     "min": 250,
+     "max": 6250,
+     "default": 1000,
+     "step": 250
+    }
+   },
+   "4842": {
+    "slot": [
+     7012
+    ],
+    "type": "range",
+    "range": {
+     "min": 250,
+     "max": 6250,
+     "default": 250,
+     "step": 250
+    }
+   },
+   "4844": {
+    "slot": [
+     7015
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 3,
+     "step": 1
+    }
+   },
+   "4837": {
+    "slot": [
+     7006
+    ],
+    "type": "range",
+    "range": {
+     "min": 250,
+     "max": 6250,
+     "default": 1000,
+     "step": 250
+    }
+   },
+   "4846": {
+    "slot": [
+     7007
+    ],
+    "type": "range",
+    "range": {
+     "min": 250,
+     "max": 6250,
+     "default": 1000,
+     "step": 250
+    }
+   },
+   "4856": {
+    "slot": [
+     7008
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 60,
+     "default": 15,
+     "step": null
+    }
+   },
+   "4817": {
+    "slot": [
+     7027
+    ],
+    "type": "bool"
+   },
+   "4814": {
+    "slot": [
+     7010
+    ],
+    "type": "bool"
+   },
+   "4810": {
+    "slot": [
+     7009
+    ],
+    "type": "bool"
+   },
+   "4815": {
+    "slot": [
+     7004
+    ],
+    "type": "bool"
+   },
+   "4816": {
+    "slot": [
+     7026
+    ],
+    "type": "bool"
+   },
+   "4843": {
+    "slot": [
+     7028
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 8,
+     "default": 8,
+     "step": 1
+    }
+   },
+   "4868": {
+    "slot": [
+     7039
+    ],
+    "type": "list",
+    "options": [
+     "English",
+     "Français",
+     "Español",
+     "Português"
+    ]
+   },
+   "4841": {
+    "slot": [
+     7033
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 7,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "4840": {
+    "slot": [
+     7032
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 7,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "4813": {
+    "slot": [
+     7031
+    ],
+    "type": "bool"
+   },
+   "4812": {
+    "slot": [
+     7030
+    ],
+    "type": "bool"
+   },
+   "5665": {
+    "slot": [
+     7105
+    ],
+    "type": "list",
+    "options": [
+     "On Successful Ack",
+     "Always"
+    ]
+   },
+   "4852": {
+    "slot": [
+     7001
+    ],
+    "type": "bool"
+   },
+   "4853": {
+    "slot": [
+     7002
+    ],
+    "type": "bool"
+   },
+   "4851": {
+    "slot": [
+     7003
+    ],
+    "type": "bool"
+   },
+   "5664": {
+    "slot": [
+     7104
+    ],
+    "type": "range",
+    "range": {
+     "min": 2,
+     "max": 120,
+     "default": "Infinite",
+     "step": null
+    }
+   }
+  },
+  "0x000c": {
+   "5708": {
+    "slot": [
+     13505
+    ],
+    "type": "bool"
+   },
+   "5663": {
+    "slot": [
+     13528
+    ],
+    "type": "string"
+   },
+   "6133": {
+    "slot": [
+     13549
+    ],
+    "type": "bool"
+   },
+   "5939": {
+    "slot": [
+     13522
+    ],
+    "type": "long"
+   },
+   "9463": {
+    "slot": [
+     4695
+    ],
+    "type": "bool"
+   },
+   "9464": {
+    "slot": [
+     4696
+    ],
+    "type": "bool"
+   },
+   "9465": {
+    "slot": [
+     4697
+    ],
+    "type": "bool"
+   },
+   "9466": {
+    "slot": [
+     4698
+    ],
+    "type": "bool"
+   },
+   "9432": {
+    "slot": [
+     13543
+    ],
+    "type": "range",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "9433": {
+    "slot": [
+     13544
+    ],
+    "type": "range",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "9434": {
+    "slot": [
+     13545
+    ],
+    "type": "range",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "9435": {
+    "slot": [
+     13546
+    ],
+    "type": "range",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "9436": {
+    "slot": [
+     13547
+    ],
+    "type": "range",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "9437": {
+    "slot": [
+     13548
+    ],
+    "type": "range",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "9425": {
+    "slot": [
+     13541
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "12 hr",
+     "24 hr"
+    ]
+   },
+   "9426": {
+    "slot": [
+     13542
+    ],
+    "type": "list",
+    "options": [
+     "mm/dd/yy domestic",
+     "yy-mm-dd International",
+     "dd/mm/yy Latin American"
+    ]
+   },
+   "13390": {
+    "slot": [
+     20907
+    ],
+    "type": "bool"
+   },
+   "9424": {
+    "slot": [
+     13540
+    ],
+    "type": "string"
+   },
+   "9475": {
+    "slot": [
+     13554
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 192,
+     "step": 1
+    }
+   },
+   "9476": {
+    "slot": [
+     13555
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 168,
+     "step": 1
+    }
+   },
+   "9477": {
+    "slot": [
+     13556
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 128,
+     "step": 1
+    }
+   },
+   "9478": {
+    "slot": [
+     13557
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "9479": {
+    "slot": [
+     13558
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 192,
+     "step": 1
+    }
+   },
+   "9480": {
+    "slot": [
+     13559
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 168,
+     "step": 1
+    }
+   },
+   "9481": {
+    "slot": [
+     13560
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 128,
+     "step": 1
+    }
+   },
+   "9482": {
+    "slot": [
+     13561
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 2,
+     "step": 1
+    }
+   },
+   "13305": {
+    "slot": [
+     13564
+    ],
+    "type": "string"
+   },
+   "5660": {
+    "slot": [
+     20952
+    ],
+    "type": "bool"
+   },
+   "14539": {
+    "slot": [
+     4886
+    ],
+    "type": "list",
+    "options": [
+     "Silent",
+     "Ring Only",
+     "Vibrate Only",
+     "Vibrate and Ring"
+    ]
+   },
+   "14556": {
+    "slot": [
+     20939
+    ],
+    "type": "string"
+   },
+   "6172": {
+    "slot": [
+     20941
+    ],
+    "type": "bool"
+   },
+   "6171": {
+    "slot": [
+     20940
+    ],
+    "type": "bool"
+   },
+   "6184": {
+    "slot": [
+     20955
+    ],
+    "type": "long"
+   },
+   "5661": {
+    "slot": [
+     20951
+    ],
+    "type": "string"
+   },
+   "25554": {
+    "slot": [
+     4953
+    ],
+    "type": "string"
+   }
+  },
+  "0x000d": {
+   "11519": {
+    "slot": [
+     7517
+    ],
+    "type": "string"
+   }
+  },
+  "0x0014": {
+   "4168": {
+    "slot": [
+     6592,
+     6661
+    ],
+    "type": "list",
+    "options": [
+     "Talkaround/Direct",
+     "Tx Inhibit",
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "PL Disable",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "Mute",
+     "Secure Tx Select",
+     "Keypad Lock",
+     "Channel Announcement"
+    ]
+   },
+   "4169": {
+    "slot": [
+     6593,
+     6662
+    ],
+    "type": "list",
+    "options": [
+     "Talkaround/Direct",
+     "Tx Inhibit Disabled",
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "PL Disable",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "Mute",
+     "Secure Tx Select",
+     "Keypad Lock",
+     "Clear Tx Select",
+     "Channel Announcement"
+    ]
+   },
+   "11819": {
+    "slot": [
+     6643,
+     6663
+    ],
+    "type": "list",
+    "options": [
+     "Talkaround/Direct",
+     "Tx Inhibit Disabled",
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "PL Disable",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "Mute",
+     "Clear Tx Select",
+     "Keypad Lock",
+     "Channel Announcement"
+    ]
+   },
+   "4171": {
+    "slot": [
+     6595
+    ],
+    "type": "int"
+   },
+   "4172": {
+    "slot": [
+     6600
+    ],
+    "type": "int"
+   },
+   "4173": {
+    "slot": [
+     6601
+    ],
+    "type": "int"
+   },
+   "4174": {
+    "slot": [
+     6602
+    ],
+    "type": "int"
+   },
+   "4208": {
+    "slot": [
+     6632
+    ],
+    "type": "list",
+    "options": [
+     "Talkaround/Direct",
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "PL Disable",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "No OP/SEL",
+     "No Audio",
+     "Mute",
+     "Tx Inhibit",
+     "Secure Tx Select",
+     "Keypad Lock",
+     "Clear Tx Select",
+     "Channel Announcement"
+    ]
+   },
+   "4209": {
+    "slot": [
+     6633
+    ],
+    "type": "list",
+    "options": [
+     "Talkaround/Direct",
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "PL Disable",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "No OP/SEL",
+     "No Audio",
+     "Mute",
+     "Tx Inhibit",
+     "Secure Tx Select",
+     "Keypad Lock",
+     "Channel Announcement"
+    ]
+   },
+   "4210": {
+    "slot": [
+     6634
+    ],
+    "type": "list",
+    "options": [
+     "Talkaround/Direct",
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "PL Disable",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "No OP/SEL",
+     "No Audio",
+     "Mute",
+     "Tx Inhibit",
+     "Secure Tx Select",
+     "Keypad Lock",
+     "Channel Announcement"
+    ]
+   },
+   "4211": {
+    "slot": [
+     6635
+    ],
+    "type": "int"
+   }
+  },
+  "0x0015": {
+   "4189": {
+    "slot": [
+     6596,
+     6664
+    ],
+    "type": "list",
+    "options": [
+     "Tx Inhibit",
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "Mute",
+     "Secure Tx Select",
+     "Keypad Lock",
+     "Channel Announcement"
+    ]
+   },
+   "4190": {
+    "slot": [
+     6597,
+     6665
+    ],
+    "type": "list",
+    "options": [
+     "Tx Inhibit Disabled",
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "Mute",
+     "Secure Tx Select",
+     "Keypad Lock",
+     "Clear Tx Select",
+     "Channel Announcement"
+    ]
+   },
+   "11828": {
+    "slot": [
+     6652,
+     6666
+    ],
+    "type": "list",
+    "options": [
+     "Tx Inhibit Disabled",
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "Mute",
+     "Clear Tx Select",
+     "Keypad Lock",
+     "Channel Announcement"
+    ]
+   },
+   "4192": {
+    "slot": [
+     6599
+    ],
+    "type": "int"
+   },
+   "4212": {
+    "slot": [
+     6628
+    ],
+    "type": "list",
+    "options": [
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "No OP/SEL",
+     "No Audio",
+     "Mute",
+     "Tx Inhibit",
+     "Secure Tx Select",
+     "Keypad Lock",
+     "Clear Tx Select",
+     "Channel Announcement"
+    ]
+   },
+   "4213": {
+    "slot": [
+     6629
+    ],
+    "type": "list",
+    "options": [
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "No OP/SEL",
+     "No Audio",
+     "Mute",
+     "Tx Inhibit",
+     "Secure Tx Select",
+     "Keypad Lock",
+     "Channel Announcement"
+    ]
+   },
+   "4214": {
+    "slot": [
+     6630
+    ],
+    "type": "list",
+    "options": [
+     "Channel Select",
+     "Zone Select",
+     "Scan",
+     "Unprogrammed",
+     "Blank",
+     "Tx Low Power",
+     "Scan List Prgm",
+     "No OP/SEL",
+     "No Audio",
+     "Mute",
+     "Tx Inhibit",
+     "Secure Tx Select",
+     "Keypad Lock",
+     "Channel Announcement"
+    ]
+   },
+   "4215": {
+    "slot": [
+     6631
+    ],
+    "type": "int"
+   }
+  },
+  "0x001b": {
+   "4076": {
+    "slot": [
+     12809
+    ],
+    "type": "list",
+    "options": [
+     "Soft Power Off",
+     "PTT",
+     "On/Off Rotary",
+     "Hub Monitor",
+     "Old Ext PTT",
+     "Old Ext Audio",
+     "Old Man Down",
+     "Old Normal Mode",
+     "Digit 0",
+     "Digit 1",
+     "Digit 2",
+     "Digit 3",
+     "Digit 4",
+     "Digit 5",
+     "Digit 6",
+     "Digit 7",
+     "Digit 8",
+     "Digit 9",
+     "Digit *",
+     "Digit #",
+     "Concen Switch",
+     "4 Pos Rocker",
+     "HHCH Volume Up",
+     "HHCH Volume Dn",
+     "HHCH Mode Up",
+     "HHCH Mode Dn",
+     "HHCH Left Menu",
+     "HHCH Mid. Menu",
+     "HHCH Right Menu",
+     "HHCH Left Arr.",
+     "HHCH Home",
+     "HHCH Right Arr.",
+     "Left Arrow Key",
+     "Home Key",
+     "Right Arrow Key",
+     "Left Menu Key",
+     "Middle Menu Key",
+     "Right Menu Key",
+     "External PTT",
+     "External Audio",
+     "Man Down",
+     "Normal Mode",
+     "JVA",
+     "Undef 0xB5",
+     "Ext Rf Modem",
+     "No OP/SEL",
+     "No Audio",
+     "Up Arrow",
+     "Down Arrow",
+     "WAP",
+     "FLIP"
+    ]
+   },
+   "4077": {
+    "slot": [
+     12810
+    ],
+    "type": "list",
+    "options": [
+     "Switch 0",
+     "Switch 1",
+     "Switch 2",
+     "Switch 3",
+     "Left Menu Arrow",
+     "Middle Menu",
+     "Right Menu Arrow",
+     "Left Arrow",
+     "Home",
+     "Right Arrow",
+     "PTT",
+     "Volume Adjust",
+     "Light",
+     "Channel Select",
+     "Zone Select",
+     "Keypad Digit",
+     "Unprogrammed",
+     "Blank",
+     "Volumne Set Tone",
+     "Soft Power Off",
+     "Scan List Pgrm",
+     "External PTT",
+     "External Audio",
+     "Man Down",
+     "Normal Opt Select",
+     "Vehicle Adapter",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Channel Increment",
+     "Channel Decrement",
+     "Zone Increment",
+     "Zone Decrement",
+     "No Options",
+     "No Ext Audio",
+     "Hub Monitor",
+     "Volume Up",
+     "Volume Down",
+     "Scroll Up",
+     "Scroll Down",
+     "WAP",
+     "Clam Open/Closed"
+    ]
+   }
+  },
+  "0x0020": {
+   "4158": {
+    "slot": [
+     6583
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "4159": {
+    "slot": [
+     6574
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4160": {
+    "slot": [
+     6606
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "4161": {
+    "slot": [
+     6591
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Channel Select",
+     "Zone Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4162": {
+    "slot": [
+     6584
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "4163": {
+    "slot": [
+     6576
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4164": {
+    "slot": [
+     6585
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "4165": {
+    "slot": [
+     6577
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4166": {
+    "slot": [
+     6586
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "4167": {
+    "slot": [
+     6578
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "11910": {
+    "slot": [
+     6673
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "11912": {
+    "slot": [
+     6675
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "11938": {
+    "slot": [
+     6692
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "11939": {
+    "slot": [
+     6690
+    ],
+    "type": "list",
+    "options": [
+     "TMS",
+     "Unprogrammed"
+    ]
+   }
+  },
+  "0x0021": {
+   "4151": {
+    "slot": [
+     6616,
+     6622
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4023": {
+    "slot": [
+     6505,
+     6517
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4197": {
+    "slot": [
+     6617,
+     6623
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4034": {
+    "slot": [
+     6507,
+     6519
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4198": {
+    "slot": [
+     6618,
+     6624
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4041": {
+    "slot": [
+     6509,
+     6521
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4199": {
+    "slot": [
+     6619,
+     6625
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4042": {
+    "slot": [
+     6511,
+     6523
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4200": {
+    "slot": [
+     6620,
+     6626
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4043": {
+    "slot": [
+     6513,
+     6525
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4201": {
+    "slot": [
+     6621,
+     6627
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4044": {
+    "slot": [
+     6515,
+     6527
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   }
+  },
+  "0x0022": {
+   "4181": {
+    "slot": [
+     6587
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "4182": {
+    "slot": [
+     6575
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Channel Select",
+     "Zone Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Private Call",
+     "Page",
+     "Blank",
+     "Site Lock/Unlock",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Site Displ/Srch",
+     "Nuisance Delete",
+     "Call Response",
+     "Reprogram Request",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Channel Announcement",
+     "Secure/Clear Mode",
+     "Zone Bank",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4160": {
+    "slot": [
+     6606
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "4161": {
+    "slot": [
+     6591
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Channel Select",
+     "Zone Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4183": {
+    "slot": [
+     6588
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "4184": {
+    "slot": [
+     6579
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Channel Select",
+     "Zone Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Private Call",
+     "Page",
+     "Blank",
+     "Site Lock/Unlock",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Site Displ/Srch",
+     "Nuisance Delete",
+     "Call Response",
+     "Reprogram Request",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Channel Announcement",
+     "Secure/Clear Mode",
+     "Zone Bank",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4185": {
+    "slot": [
+     6589
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "4186": {
+    "slot": [
+     6580
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Channel Select",
+     "Zone Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Private Call",
+     "Page",
+     "Blank",
+     "Site Lock/Unlock",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Site Displ/Srch",
+     "Nuisance Delete",
+     "Call Response",
+     "Reprogram Request",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Channel Announcement",
+     "Secure/Clear Mode",
+     "Zone Bank",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4187": {
+    "slot": [
+     6590
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "4188": {
+    "slot": [
+     6581
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Channel Select",
+     "Zone Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Private Call",
+     "Page",
+     "Blank",
+     "Site Lock/Unlock",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Site Displ/Srch",
+     "Nuisance Delete",
+     "Call Response",
+     "Reprogram Request",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Channel Announcement",
+     "Secure/Clear Mode",
+     "Zone Bank",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "11911": {
+    "slot": [
+     6674
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "11913": {
+    "slot": [
+     6676
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Channel Select",
+     "Zone Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Private Call",
+     "Page",
+     "Blank",
+     "Site Lock/Unlock",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Site Displ/Srch",
+     "Nuisance Delete",
+     "Call Response",
+     "Reprogram Request",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Channel Announcement",
+     "Secure/Clear Mode",
+     "Zone Bank",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "TMS",
+     "TMS Quick Text",
+     "TMS Query",
+     "User",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "11940": {
+    "slot": [
+     6693
+    ],
+    "type": "list",
+    "options": [
+     "Orange Button",
+     "16 Pos Rotary",
+     "Top Side Button",
+     "Middle Side Button",
+     "Bottom Side Button",
+     "RSM Orange Button",
+     "Data Button"
+    ]
+   },
+   "11941": {
+    "slot": [
+     6691
+    ],
+    "type": "list",
+    "options": [
+     "TMS",
+     "Unprogrammed"
+    ]
+   }
+  },
+  "0x0023": {
+   "4151": {
+    "slot": [
+     6616,
+     6622
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4023": {
+    "slot": [
+     6505,
+     6517
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4197": {
+    "slot": [
+     6617,
+     6623
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4034": {
+    "slot": [
+     6507,
+     6519
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4198": {
+    "slot": [
+     6618,
+     6624
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4041": {
+    "slot": [
+     6509,
+     6521
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4199": {
+    "slot": [
+     6619,
+     6625
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4042": {
+    "slot": [
+     6511,
+     6523
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4200": {
+    "slot": [
+     6620,
+     6626
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4043": {
+    "slot": [
+     6513,
+     6525
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   },
+   "4201": {
+    "slot": [
+     6621,
+     6627
+    ],
+    "type": "list",
+    "options": [
+     "Top Button Left",
+     "Top Button Middle",
+     "Top Button Right",
+     "Side Button 1 (Top)",
+     "Side Button 2",
+     "Side Button 3"
+    ]
+   },
+   "4044": {
+    "slot": [
+     6515,
+     6527
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ]
+   }
+  },
+  "0x0026": {
+   "4332": {
+    "slot": [
+     10211
+    ],
+    "type": "bool"
+   },
+   "4307": {
+    "slot": [
+     10214
+    ],
+    "type": "bool"
+   },
+   "4314": {
+    "slot": [
+     10225
+    ],
+    "type": "list",
+    "options": [
+     "Silent",
+     "Open squelch"
+    ]
+   },
+   "4333": {
+    "slot": [
+     10212
+    ],
+    "type": "range",
+    "range": {
+     "min": 0.0,
+     "max": 6.0,
+     "default": 2.0,
+     "step": null
+    }
+   },
+   "4327": {
+    "slot": [
+     10206
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 5000,
+     "default": 275,
+     "step": 25
+    }
+   },
+   "4306": {
+    "slot": [
+     10202
+    ],
+    "type": "bool"
+   },
+   "4305": {
+    "slot": [
+     10201
+    ],
+    "type": "bool"
+   },
+   "4345": {
+    "slot": [
+     10227
+    ],
+    "type": "bool"
+   },
+   "4334": {
+    "slot": [
+     10221
+    ],
+    "type": "bool"
+   },
+   "4336": {
+    "slot": [
+     10223
+    ],
+    "type": "bool"
+   },
+   "4335": {
+    "slot": [
+     10222
+    ],
+    "type": "bool"
+   },
+   "4325": {
+    "slot": [
+     10205
+    ],
+    "type": "range",
+    "range": {
+     "min": 100,
+     "max": 5000,
+     "default": 500,
+     "step": 100
+    }
+   },
+   "4339": {
+    "slot": [
+     10217
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Phone",
+     "Select Call",
+     "Call Alert",
+     "Status",
+     "Message",
+     "Pers Selectable"
+    ]
+   },
+   "4340": {
+    "slot": [
+     10218
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Phone",
+     "Select Call",
+     "Call Alert",
+     "Status",
+     "Message",
+     "Pers Selectable"
+    ]
+   },
+   "4341": {
+    "slot": [
+     10219
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Phone",
+     "Select Call",
+     "Call Alert",
+     "Status",
+     "Message",
+     "Pers Selectable"
+    ]
+   },
+   "4342": {
+    "slot": [
+     10220
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Phone",
+     "Select Call",
+     "Call Alert",
+     "Status",
+     "Message",
+     "Pers Selectable"
+    ]
+   },
+   "4348": {
+    "slot": [
+     10230
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 14,
+     "default": 5,
+     "step": 1
+    }
+   },
+   "4347": {
+    "slot": [
+     10229
+    ],
+    "type": "list",
+    "options": [
+     "From MPL List",
+     "From Channel"
+    ]
+   },
+   "4337": {
+    "slot": [
+     10224
+    ],
+    "type": "string"
+   }
+  },
+  "0x0027": {
+   "4540": {
+    "slot": [
+     15105,
+     16570
+    ],
+    "type": "bool"
+   },
+   "9058": {
+    "slot": [
+     15026
+    ],
+    "type": "list",
+    "options": [
+     "Standard",
+     "Unmute,Std Mute",
+     "Unmute,Or Mute"
+    ]
+   },
+   "9061": {
+    "slot": [
+     15029
+    ],
+    "type": "list",
+    "options": [
+     "High",
+     "Low"
+    ]
+   },
+   "4734": {
+    "slot": [
+     15139,
+     16583
+    ],
+    "type": "bool"
+   },
+   "4733": {
+    "slot": [
+     15138,
+     16582
+    ],
+    "type": "bool"
+   },
+   "4558": {
+    "slot": [
+     15106,
+     16359
+    ],
+    "type": "bool"
+   },
+   "9067": {
+    "slot": [
+     15035
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 256,
+     "default": 2,
+     "step": 1
+    }
+   },
+   "4565": {
+    "slot": [
+     15135,
+     16392
+    ],
+    "type": "bool"
+   },
+   "4561": {
+    "slot": [
+     15136,
+     16299
+    ],
+    "type": "bool"
+   },
+   "4541": {
+    "slot": [
+     15108,
+     16580
+    ],
+    "type": "bool"
+   },
+   "4723": {
+    "slot": [
+     15109,
+     16510
+    ],
+    "type": "list",
+    "options": [
+     "Clear",
+     "Secure"
+    ]
+   },
+   "4692": {
+    "slot": [
+     15110,
+     16437
+    ],
+    "type": "bool"
+   },
+   "4607": {
+    "slot": [
+     15111,
+     16307
+    ],
+    "type": "list",
+    "options": [
+     "Both",
+     "Clear Only",
+     "Secure Only"
+    ]
+   },
+   "4506": {
+    "slot": [
+     15113,
+     16451
+    ],
+    "type": "list",
+    "options": [
+     "C4FM",
+     "CQPSK",
+     "WIDE"
+    ]
+   },
+   "4530": {
+    "slot": [
+     15114,
+     16549
+    ],
+    "type": "bool"
+   },
+   "4528": {
+    "slot": [
+     15115,
+     16546
+    ],
+    "type": "bool"
+   },
+   "4505": {
+    "slot": [
+     15116,
+     16450
+    ],
+    "type": "bool"
+   },
+   "4569": {
+    "slot": [
+     15117,
+     16202
+    ],
+    "type": "bool"
+   },
+   "4511": {
+    "slot": [
+     15137,
+     16466
+    ],
+    "type": "bool"
+   },
+   "4721": {
+    "slot": [
+     15118,
+     16564
+    ],
+    "type": "bool"
+   },
+   "4553": {
+    "slot": [
+     15119,
+     16277
+    ],
+    "type": "bool"
+   },
+   "4619": {
+    "slot": [
+     15120,
+     16284
+    ],
+    "type": "list",
+    "options": [
+     "Manual",
+     "Auto"
+    ]
+   },
+   "4618": {
+    "slot": [
+     15121,
+     16418
+    ],
+    "type": "list",
+    "options": [
+     "Mode Slaved"
+    ]
+   },
+   "4500": {
+    "slot": [
+     15122,
+     16436
+    ],
+    "type": "bool"
+   },
+   "4610": {
+    "slot": [
+     15123,
+     16280
+    ],
+    "type": "list",
+    "options": [
+     "NULL",
+     "MDC",
+     "Singletone",
+     "DTMF"
+    ]
+   },
+   "4614": {
+    "slot": [
+     15124,
+     16282
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "MDC",
+     "Singletone",
+     "DTMF"
+    ]
+   },
+   "4517": {
+    "slot": [
+     15127,
+     16481
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "4518": {
+    "slot": [
+     15128,
+     16482
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "4519": {
+    "slot": [
+     15129,
+     16483
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "4520": {
+    "slot": [
+     15130,
+     16484
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "4502": {
+    "slot": [
+     15133,
+     16447
+    ],
+    "type": "bool"
+   },
+   "4695": {
+    "slot": [
+     15134,
+     16550
+    ],
+    "type": "list",
+    "options": [
+     "Strapped",
+     "Selectable"
+    ]
+   }
+  },
+  "0x0029": {
+   "9098": {
+    "slot": [
+     15103
+    ],
+    "type": "range",
+    "range": {
+     "min": 100.0,
+     "max": 950.0,
+     "default": 801.0,
+     "step": 5e-06
+    }
+   },
+   "9099": {
+    "slot": [
+     15104
+    ],
+    "type": "range",
+    "range": {
+     "min": 100.0,
+     "max": 950.0,
+     "default": 801.0,
+     "step": 5e-06
+    }
+   }
+  },
+  "0x002a": {
+   "3553": {
+    "slot": [
+     18054
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 254,
+     "step": 1
+    }
+   },
+   "3554": {
+    "slot": [
+     18055
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 254,
+     "step": 1
+    }
+   },
+   "3555": {
+    "slot": [
+     18056
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 254,
+     "step": 1
+    }
+   },
+   "3556": {
+    "slot": [
+     18057
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 254,
+     "step": 1
+    }
+   },
+   "3552": {
+    "slot": [
+     18053
+    ],
+    "type": "list",
+    "options": [
+     "1200",
+     "2400",
+     "9600"
+    ]
+   },
+   "3551": {
+    "slot": [
+     18052
+    ],
+    "type": "list",
+    "options": [
+     "1",
+     "2"
+    ]
+   },
+   "3750": {
+    "slot": [
+     18173
+    ],
+    "type": "bool"
+   },
+   "3777": {
+    "slot": [
+     18059
+    ],
+    "type": "bool"
+   }
+  },
+  "0x002b": {
+   "9715": {
+    "slot": [
+     19090
+    ],
+    "type": "bool"
+   },
+   "9713": {
+    "slot": [
+     19069
+    ],
+    "type": "bool"
+   },
+   "9719": {
+    "slot": [
+     19075
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Clear",
+     "Encrypted"
+    ]
+   },
+   "9718": {
+    "slot": [
+     19073
+    ],
+    "type": "bool"
+   },
+   "9714": {
+    "slot": [
+     19070
+    ],
+    "type": "bool"
+   },
+   "9717": {
+    "slot": [
+     19072
+    ],
+    "type": "bool"
+   }
+  },
+  "0x002c": {
+   "3557": {
+    "slot": [
+     18058
+    ],
+    "type": "bool"
+   },
+   "3605": {
+    "slot": [
+     18085
+    ],
+    "type": "bool"
+   },
+   "3606": {
+    "slot": [
+     18086
+    ],
+    "type": "bool"
+   },
+   "3565": {
+    "slot": [
+     18067
+    ],
+    "type": "bool"
+   },
+   "3607": {
+    "slot": [
+     18087
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 6375,
+     "step": 25
+    }
+   },
+   "3532": {
+    "slot": [
+     18035
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 5000,
+     "default": 750,
+     "step": 50
+    }
+   },
+   "3533": {
+    "slot": [
+     18036
+    ],
+    "type": "range",
+    "range": {
+     "min": 50,
+     "max": 5000,
+     "default": 2000,
+     "step": 50
+    }
+   },
+   "3534": {
+    "slot": [
+     18037
+    ],
+    "type": "range",
+    "range": {
+     "min": 50,
+     "max": 1000,
+     "default": 1000,
+     "step": 50
+    }
+   },
+   "3535": {
+    "slot": [
+     18038
+    ],
+    "type": "range",
+    "range": {
+     "min": 50,
+     "max": 500,
+     "default": 50,
+     "step": 50
+    }
+   },
+   "3559": {
+    "slot": [
+     18060
+    ],
+    "type": "range",
+    "range": {
+     "min": 16,
+     "max": 512,
+     "default": 512,
+     "step": 16
+    }
+   },
+   "3562": {
+    "slot": [
+     18063
+    ],
+    "type": "range",
+    "range": {
+     "min": 2,
+     "max": 10,
+     "default": 4,
+     "step": 1
+    }
+   },
+   "3561": {
+    "slot": [
+     18062
+    ],
+    "type": "range",
+    "range": {
+     "min": 100,
+     "max": 5000,
+     "default": 3300,
+     "step": 100
+    }
+   },
+   "3560": {
+    "slot": [
+     18061
+    ],
+    "type": "range",
+    "range": {
+     "min": 50,
+     "max": 2000,
+     "default": 700,
+     "step": 50
+    }
+   },
+   "3729": {
+    "slot": [
+     18125
+    ],
+    "type": "range",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    }
+   },
+   "3730": {
+    "slot": [
+     18126
+    ],
+    "type": "range",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    }
+   },
+   "3731": {
+    "slot": [
+     18127
+    ],
+    "type": "range",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    }
+   },
+   "3732": {
+    "slot": [
+     18128
+    ],
+    "type": "range",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    }
+   },
+   "3733": {
+    "slot": [
+     18129
+    ],
+    "type": "range",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    }
+   },
+   "3734": {
+    "slot": [
+     18130
+    ],
+    "type": "range",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    }
+   },
+   "3735": {
+    "slot": [
+     18131
+    ],
+    "type": "range",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    }
+   },
+   "3736": {
+    "slot": [
+     18132
+    ],
+    "type": "range",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    }
+   },
+   "3536": {
+    "slot": [
+     18039
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": "Infinite",
+     "step": null
+    }
+   },
+   "3760": {
+    "slot": [
+     18158
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 50,
+     "default": 10,
+     "step": 1
+    }
+   },
+   "3761": {
+    "slot": [
+     18159
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 24,
+     "default": "Infinite",
+     "step": null
+    }
+   },
+   "14437": {
+    "slot": [
+     18226
+    ],
+    "type": "long"
+   }
+  },
+  "0x002d": {
+   "14555": {
+    "slot": [
+     18222
+    ],
+    "type": "string"
+   },
+   "25559": {
+    "slot": [
+     18235
+    ],
+    "type": "int"
+   },
+   "25553": {
+    "slot": [
+     18236
+    ],
+    "type": "string"
+   }
+  },
+  "0x002f": {
+   "5105": {
+    "slot": [
+     20152
+    ],
+    "type": "other"
+   },
+   "5104": {
+    "slot": [
+     20153
+    ],
+    "type": "string"
+   }
+  },
+  "0x0030": {
+   "5103": {
+    "slot": [
+     20102
+    ],
+    "type": "string"
+   },
+   "5102": {
+    "slot": [
+     20103
+    ],
+    "type": "other"
+   }
+  },
+  "0x0031": {
+   "5130": {
+    "slot": [
+     20052
+    ],
+    "type": "other"
+   },
+   "5131": {
+    "slot": [
+     20053
+    ],
+    "type": "list",
+    "options": [
+     "2.4",
+     "2.1",
+     "2.225"
+    ]
+   }
+  },
+  "0x0032": {
+   "5101": {
+    "slot": [
+     20202
+    ],
+    "type": "string"
+   },
+   "5100": {
+    "slot": [
+     20203
+    ],
+    "type": "other"
+   }
+  },
+  "0x0033": {
+   "5132": {
+    "slot": [
+     20002
+    ],
+    "type": "other"
+   },
+   "5133": {
+    "slot": [
+     20003
+    ],
+    "type": "list",
+    "options": [
+     "2.4",
+     "2.1",
+     "2.225"
+    ]
+   }
+  },
+  "0x0034": {
+   "9502": {
+    "slot": [
+     6007
+    ],
+    "type": "bool"
+   },
+   "9505": {
+    "slot": [
+     6009
+    ],
+    "type": "bool"
+   },
+   "9506": {
+    "slot": [
+     6003
+    ],
+    "type": "bool"
+   },
+   "9504": {
+    "slot": [
+     6002
+    ],
+    "type": "bool"
+   },
+   "9501": {
+    "slot": [
+     6018
+    ],
+    "type": "bool"
+   },
+   "9503": {
+    "slot": [
+     6008
+    ],
+    "type": "bool"
+   },
+   "9521": {
+    "slot": [
+     6011
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 3,
+     "step": 1
+    }
+   },
+   "9522": {
+    "slot": [
+     6006
+    ],
+    "type": "range",
+    "range": {
+     "min": 250,
+     "max": 6375,
+     "default": 500,
+     "step": 25
+    }
+   },
+   "9520": {
+    "slot": [
+     6004
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 6,
+     "step": 1
+    }
+   },
+   "9518": {
+    "slot": [
+     6020
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 150,
+     "step": 25
+    }
+   },
+   "9519": {
+    "slot": [
+     6021
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 300,
+     "step": 25
+    }
+   },
+   "9524": {
+    "slot": [
+     6015
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 875,
+     "step": 25
+    }
+   },
+   "9516": {
+    "slot": [
+     6016
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 275,
+     "step": 25
+    }
+   },
+   "9515": {
+    "slot": [
+     6013
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 6,
+     "step": null
+    }
+   },
+   "9517": {
+    "slot": [
+     6014
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "9525": {
+    "slot": [
+     6005
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 87,
+     "step": 1
+    }
+   },
+   "9508": {
+    "slot": [
+     6010
+    ],
+    "type": "bool"
+   },
+   "9527": {
+    "slot": [
+     6012
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 3,
+     "step": 1
+    }
+   }
+  },
+  "0x0035": {
+   "9754": {
+    "slot": [
+     19093
+    ],
+    "type": "bool"
+   },
+   "9722": {
+    "slot": [
+     19088
+    ],
+    "type": "bool"
+   },
+   "9750": {
+    "slot": [
+     19052
+    ],
+    "type": "bool"
+   },
+   "9752": {
+    "slot": [
+     19055
+    ],
+    "type": "bool"
+   },
+   "9753": {
+    "slot": [
+     19056
+    ],
+    "type": "bool"
+   },
+   "9751": {
+    "slot": [
+     19054
+    ],
+    "type": "bool"
+   },
+   "25571": {
+    "slot": [
+     19224
+    ],
+    "type": "bool"
+   },
+   "14050": {
+    "slot": [
+     19223
+    ],
+    "type": "bool"
+   },
+   "14039": {
+    "slot": [
+     19094
+    ],
+    "type": "list",
+    "options": [
+     "Hardware",
+     "Advanced Digital Privacy"
+    ]
+   },
+   "9747": {
+    "slot": [
+     19053
+    ],
+    "type": "bool"
+   }
+  },
+  "0x0036": {
+   "9857": {
+    "slot": [
+     19129
+    ],
+    "type": "bool"
+   },
+   "9856": {
+    "slot": [
+     19130
+    ],
+    "type": "bool"
+   },
+   "9744": {
+    "slot": [
+     19136
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 10000,
+     "default": 3000,
+     "step": 250
+    }
+   },
+   "9743": {
+    "slot": [
+     19135
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 10000,
+     "default": 3000,
+     "step": 250
+    }
+   },
+   "9738": {
+    "slot": [
+     19128
+    ],
+    "type": "bool"
+   },
+   "9854": {
+    "slot": [
+     19131
+    ],
+    "type": "bool"
+   }
+  },
+  "0x0037": {
+   "9814": {
+    "slot": [
+     19034
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 4095,
+     "default": "Blank",
+     "step": null
+    }
+   }
+  },
+  "0x0038": {
+   "9709": {
+    "slot": [
+     19035
+    ],
+    "type": "string"
+   }
+  },
+  "0x003b": {
+   "10400": {
+    "slot": [
+     11172
+    ],
+    "type": "int"
+   },
+   "10401": {
+    "slot": [
+     11173
+    ],
+    "type": "int"
+   },
+   "10403": {
+    "slot": [
+     11174
+    ],
+    "type": "int"
+   },
+   "10402": {
+    "slot": [
+     11175
+    ],
+    "type": "int"
+   },
+   "10404": {
+    "slot": [
+     11176
+    ],
+    "type": "int"
+   },
+   "10405": {
+    "slot": [
+     11185
+    ],
+    "type": "int"
+   }
+  },
+  "0x003d": {
+   "10242": {
+    "slot": [
+     11101
+    ],
+    "type": "int"
+   }
+  },
+  "0x003e": {
+   "10308": {
+    "slot": [
+     11008
+    ],
+    "type": "long"
+   },
+   "10321": {
+    "slot": [
+     11013
+    ],
+    "type": "string"
+   },
+   "10209": {
+    "slot": [
+     11031
+    ],
+    "type": "bool"
+   },
+   "10339": {
+    "slot": [
+     11011
+    ],
+    "type": "bool"
+   },
+   "14212": {
+    "slot": [
+     20706
+    ],
+    "type": "bool"
+   },
+   "10299": {
+    "slot": [
+     11012
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 2000,
+     "step": 25
+    }
+   },
+   "10282": {
+    "slot": [
+     11041
+    ],
+    "type": "list",
+    "options": [
+     "300A9580",
+     "356810D4"
+    ]
+   },
+   "10319": {
+    "slot": [
+     11034
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 52,
+     "step": 1
+    }
+   },
+   "10320": {
+    "slot": [
+     11035
+    ],
+    "type": "range",
+    "range": {
+     "min": 15,
+     "max": 255,
+     "default": 60,
+     "step": 1
+    }
+   },
+   "10318": {
+    "slot": [
+     11033
+    ],
+    "type": "range",
+    "range": {
+     "min": 500,
+     "max": 6000,
+     "default": 500,
+     "step": 25
+    }
+   },
+   "10317": {
+    "slot": [
+     11032
+    ],
+    "type": "range",
+    "range": {
+     "min": 500,
+     "max": 6000,
+     "default": 500,
+     "step": 25
+    }
+   },
+   "10334": {
+    "slot": [
+     11114
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 56,
+     "step": 1
+    }
+   },
+   "10341": {
+    "slot": [
+     11115
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 135,
+     "step": 1
+    }
+   },
+   "10329": {
+    "slot": [
+     11009
+    ],
+    "type": "range",
+    "range": {
+     "min": 60,
+     "max": 120,
+     "default": 61,
+     "step": null
+    }
+   },
+   "10330": {
+    "slot": [
+     11010
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 30,
+     "step": null
+    }
+   },
+   "25396": {
+    "slot": [
+     21036
+    ],
+    "type": "bool"
+   },
+   "10344": {
+    "slot": [
+     11116
+    ],
+    "type": "bool"
+   },
+   "10345": {
+    "slot": [
+     11117
+    ],
+    "type": "bool"
+   },
+   "10346": {
+    "slot": [
+     11118
+    ],
+    "type": "bool"
+   },
+   "10347": {
+    "slot": [
+     11119
+    ],
+    "type": "bool"
+   },
+   "13020": {
+    "slot": [
+     7659
+    ],
+    "type": "range",
+    "range": {
+     "min": 2,
+     "max": 10,
+     "default": 4,
+     "step": 1
+    }
+   },
+   "13021": {
+    "slot": [
+     7660
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": "Infinite",
+     "step": null
+    }
+   },
+   "13022": {
+    "slot": [
+     7661
+    ],
+    "type": "range",
+    "range": {
+     "min": 100,
+     "max": 5000,
+     "default": 3300,
+     "step": 100
+    }
+   },
+   "13023": {
+    "slot": [
+     7662
+    ],
+    "type": "range",
+    "range": {
+     "min": 50,
+     "max": 2000,
+     "default": 700,
+     "step": 50
+    }
+   },
+   "13025": {
+    "slot": [
+     7663
+    ],
+    "type": "range",
+    "range": {
+     "min": 50,
+     "max": 5000,
+     "default": 2000,
+     "step": 50
+    }
+   },
+   "13026": {
+    "slot": [
+     7664
+    ],
+    "type": "range",
+    "range": {
+     "min": 50,
+     "max": 1000,
+     "default": 1000,
+     "step": 50
+    }
+   },
+   "13018": {
+    "slot": [
+     7657
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 30,
+     "default": 10,
+     "step": null
+    }
+   },
+   "13027": {
+    "slot": [
+     7665
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 5000,
+     "default": 750,
+     "step": 50
+    }
+   },
+   "13029": {
+    "slot": [
+     7677
+    ],
+    "type": "range",
+    "range": {
+     "min": 50,
+     "max": 500,
+     "default": 50,
+     "step": 50
+    }
+   }
+  },
+  "0x003f": {
+   "10312": {
+    "slot": [
+     11017
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 52,
+     "step": 1
+    }
+   },
+   "10309": {
+    "slot": [
+     11014
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 64,
+     "step": 1
+    }
+   },
+   "10310": {
+    "slot": [
+     11020
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 70,
+     "step": 1
+    }
+   },
+   "10311": {
+    "slot": [
+     11016
+    ],
+    "type": "range",
+    "range": {
+     "min": 60,
+     "max": 255,
+     "default": 80,
+     "step": 1
+    }
+   },
+   "10300": {
+    "slot": [
+     11026
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 120,
+     "step": 1
+    }
+   },
+   "10281": {
+    "slot": [
+     11023
+    ],
+    "type": "list",
+    "options": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ]
+   },
+   "10280": {
+    "slot": [
+     11021
+    ],
+    "type": "list",
+    "options": [
+     "1",
+     "3",
+     "7",
+     "15",
+     "31",
+     "63",
+     "127",
+     "255"
+    ]
+   },
+   "10301": {
+    "slot": [
+     11001
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 9,
+     "default": 9,
+     "step": 1
+    }
+   },
+   "10302": {
+    "slot": [
+     11002
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 9,
+     "default": 8,
+     "step": 1
+    }
+   },
+   "10303": {
+    "slot": [
+     11003
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 9,
+     "default": 8,
+     "step": 1
+    }
+   },
+   "10304": {
+    "slot": [
+     11004
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 20,
+     "step": 1
+    }
+   },
+   "10305": {
+    "slot": [
+     11005
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 26,
+     "step": 1
+    }
+   },
+   "10306": {
+    "slot": [
+     11006
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 32,
+     "step": 1
+    }
+   },
+   "10200": {
+    "slot": [
+     11022
+    ],
+    "type": "bool"
+   },
+   "10202": {
+    "slot": [
+     11024
+    ],
+    "type": "bool"
+   },
+   "10203": {
+    "slot": [
+     11025
+    ],
+    "type": "bool"
+   },
+   "10307": {
+    "slot": [
+     11027
+    ],
+    "type": "range",
+    "range": {
+     "min": 5,
+     "max": 31,
+     "default": 10,
+     "step": 1
+    }
+   },
+   "10333": {
+    "slot": [
+     11019
+    ],
+    "type": "range",
+    "range": {
+     "min": 40,
+     "max": 255,
+     "default": 102,
+     "step": 1
+    }
+   },
+   "10338": {
+    "slot": [
+     11030
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 60,
+     "default": 10,
+     "step": 1
+    }
+   },
+   "10337": {
+    "slot": [
+     11029
+    ],
+    "type": "range",
+    "range": {
+     "min": 5,
+     "max": 60,
+     "default": 10,
+     "step": 1
+    }
+   },
+   "10335": {
+    "slot": [
+     11015
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 77,
+     "step": 1
+    }
+   },
+   "25397": {
+    "slot": [
+     21037
+    ],
+    "type": "bool"
+   },
+   "10336": {
+    "slot": [
+     11028
+    ],
+    "type": "bool"
+   }
+  },
+  "0x0040": {
+   "9190": {
+    "slot": [
+     15008
+    ],
+    "type": "int"
+   },
+   "9191": {
+    "slot": [
+     15009
+    ],
+    "type": "int"
+   },
+   "9192": {
+    "slot": [
+     15010
+    ],
+    "type": "int"
+   }
+  },
+  "0x0047": {
+   "9146": {
+    "slot": [
+     5016
+    ],
+    "type": "string"
+   },
+   "9103": {
+    "slot": [
+     5028
+    ],
+    "type": "int"
+   },
+   "12025": {
+    "slot": [
+     5074
+    ],
+    "type": "bool"
+   },
+   "12023": {
+    "slot": [
+     5073
+    ],
+    "type": "string"
+   }
+  },
+  "0x0048": {
+   "4858": {
+    "slot": [
+     7034
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 6,
+     "default": 4,
+     "step": 1
+    }
+   },
+   "4859": {
+    "slot": [
+     7035
+    ],
+    "type": "string"
+   },
+   "4861": {
+    "slot": [
+     7037
+    ],
+    "type": "string"
+   },
+   "4860": {
+    "slot": [
+     7036
+    ],
+    "type": "string"
+   }
+  },
+  "0x0049": {
+   "8803": {
+    "slot": [
+     10108
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "USA"
+    ]
+   }
+  },
+  "0x004b": {
+   "9492": {
+    "slot": [
+     4545
+    ],
+    "type": "range",
+    "range": {
+     "min": 100.0,
+     "max": 900.0,
+     "default": 859.2,
+     "step": 5e-06
+    }
+   }
+  },
+  "0x004c": {
+   "3756": {
+    "slot": [
+     18143
+    ],
+    "type": "string"
+   }
+  },
+  "0x004d": {
+   "13061": {
+    "slot": [
+     20359
+    ],
+    "type": "string"
+   }
+  },
+  "0x004e": {
+   "10122": {
+    "slot": [
+     20359
+    ],
+    "type": "string"
+   }
+  },
+  "0x004f": {
+   "7612": {
+    "slot": [
+     12408
+    ],
+    "type": "string"
+   }
+  },
+  "0x0050": {
+   "7801": {
+    "slot": [
+     12501
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 39321,
+     "default": 1,
+     "step": 1
+    }
+   }
+  },
+  "0x0051": {
+   "13432": {
+    "slot": [
+     20401
+    ],
+    "type": "bool"
+   },
+   "13433": {
+    "slot": [
+     20402
+    ],
+    "type": "bool"
+   },
+   "13434": {
+    "slot": [
+     20403
+    ],
+    "type": "bool"
+   },
+   "13436": {
+    "slot": [
+     20409
+    ],
+    "type": "int"
+   },
+   "13437": {
+    "slot": [
+     20410
+    ],
+    "type": "int"
+   },
+   "13438": {
+    "slot": [
+     20411
+    ],
+    "type": "int"
+   },
+   "13439": {
+    "slot": [
+     20412
+    ],
+    "type": "int"
+   },
+   "13440": {
+    "slot": [
+     20413
+    ],
+    "type": "int"
+   },
+   "13441": {
+    "slot": [
+     20414
+    ],
+    "type": "int"
+   },
+   "13442": {
+    "slot": [
+     20415
+    ],
+    "type": "int"
+   },
+   "13443": {
+    "slot": [
+     20416
+    ],
+    "type": "int"
+   },
+   "13444": {
+    "slot": [
+     20417
+    ],
+    "type": "int"
+   },
+   "13445": {
+    "slot": [
+     20418
+    ],
+    "type": "int"
+   },
+   "13446": {
+    "slot": [
+     20419
+    ],
+    "type": "int"
+   },
+   "13447": {
+    "slot": [
+     20420
+    ],
+    "type": "int"
+   },
+   "13448": {
+    "slot": [
+     20421
+    ],
+    "type": "int"
+   },
+   "13449": {
+    "slot": [
+     20422
+    ],
+    "type": "int"
+   },
+   "13450": {
+    "slot": [
+     20423
+    ],
+    "type": "int"
+   },
+   "13451": {
+    "slot": [
+     20424
+    ],
+    "type": "int"
+   },
+   "13452": {
+    "slot": [
+     20425
+    ],
+    "type": "int"
+   },
+   "13453": {
+    "slot": [
+     20426
+    ],
+    "type": "int"
+   },
+   "13454": {
+    "slot": [
+     20427
+    ],
+    "type": "int"
+   },
+   "13455": {
+    "slot": [
+     20428
+    ],
+    "type": "int"
+   },
+   "13456": {
+    "slot": [
+     20429
+    ],
+    "type": "int"
+   },
+   "13457": {
+    "slot": [
+     20430
+    ],
+    "type": "int"
+   },
+   "13458": {
+    "slot": [
+     20431
+    ],
+    "type": "int"
+   },
+   "13459": {
+    "slot": [
+     20432
+    ],
+    "type": "int"
+   },
+   "13460": {
+    "slot": [
+     20433
+    ],
+    "type": "int"
+   },
+   "13461": {
+    "slot": [
+     20434
+    ],
+    "type": "int"
+   },
+   "13462": {
+    "slot": [
+     20435
+    ],
+    "type": "int"
+   },
+   "13463": {
+    "slot": [
+     20436
+    ],
+    "type": "int"
+   },
+   "13464": {
+    "slot": [
+     20437
+    ],
+    "type": "int"
+   },
+   "13465": {
+    "slot": [
+     20438
+    ],
+    "type": "int"
+   },
+   "13466": {
+    "slot": [
+     20439
+    ],
+    "type": "int"
+   },
+   "13467": {
+    "slot": [
+     20440
+    ],
+    "type": "int"
+   }
+  },
+  "0x0054": {
+   "13552": {
+    "slot": [
+     20503
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 65535,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13553": {
+    "slot": [
+     20504
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 65535,
+     "default": 0,
+     "step": 1
+    }
+   }
+  },
+  "0x0055": {
+   "9734": {
+    "slot": [
+     19116
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Clear",
+     "Encrypted"
+    ]
+   },
+   "9723": {
+    "slot": [
+     19090
+    ],
+    "type": "bool"
+   },
+   "9729": {
+    "slot": [
+     19109
+    ],
+    "type": "bool"
+   },
+   "9726": {
+    "slot": [
+     19106
+    ],
+    "type": "bool"
+   },
+   "9733": {
+    "slot": [
+     19115
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Immediate",
+     "Delayed"
+    ]
+   },
+   "9731": {
+    "slot": [
+     19111
+    ],
+    "type": "bool"
+   },
+   "9727": {
+    "slot": [
+     19107
+    ],
+    "type": "bool"
+   },
+   "9730": {
+    "slot": [
+     19110
+    ],
+    "type": "bool"
+   },
+   "9732": {
+    "slot": [
+     19112
+    ],
+    "type": "bool"
+   },
+   "9851": {
+    "slot": [
+     19117
+    ],
+    "type": "long"
+   },
+   "9737": {
+    "slot": [
+     19113
+    ],
+    "type": "range",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    }
+   }
+  },
+  "0x0059": {
+   "7902": {
+    "slot": [
+     12302
+    ],
+    "type": "string"
+   }
+  },
+  "0x005b": {
+   "7702": {
+    "slot": [
+     12202
+    ],
+    "type": "string"
+   }
+  },
+  "0x005d": {
+   "14041": {
+    "slot": [
+     19039
+    ],
+    "type": "string"
+   },
+   "14042": {
+    "slot": [
+     19040
+    ],
+    "type": "string"
+   }
+  },
+  "0x005f": {
+   "9861": {
+    "slot": [
+     12601
+    ],
+    "type": "range",
+    "range": {
+     "min": 300.0,
+     "max": 3000.0,
+     "default": 300.0,
+     "step": 0.1
+    }
+   }
+  },
+  "0x0064": {
+   "14281": {
+    "slot": [
+     20868
+    ],
+    "type": "list",
+    "options": [
+     "Static",
+     "Dynamic"
+    ]
+   },
+   "14280": {
+    "slot": [
+     20870
+    ],
+    "type": "int"
+   }
+  },
+  "0x006c": {
+   "14720": {
+    "slot": [
+     21406
+    ],
+    "type": "string"
+   }
+  },
+  "0x006e": {
+   "14676": {
+    "slot": [
+     21200
+    ],
+    "type": "string"
+   }
+  },
+  "0x0073": {
+   "14587": {
+    "slot": [
+     20957
+    ],
+    "type": "int"
+   },
+   "14588": {
+    "slot": [
+     20958
+    ],
+    "type": "int"
+   },
+   "14589": {
+    "slot": [
+     20959
+    ],
+    "type": "int"
+   },
+   "14590": {
+    "slot": [
+     20960
+    ],
+    "type": "int"
+   },
+   "14591": {
+    "slot": [
+     20961
+    ],
+    "type": "int"
+   },
+   "14592": {
+    "slot": [
+     20962
+    ],
+    "type": "int"
+   },
+   "14593": {
+    "slot": [
+     20963
+    ],
+    "type": "int"
+   },
+   "14594": {
+    "slot": [
+     20964
+    ],
+    "type": "int"
+   },
+   "14595": {
+    "slot": [
+     20965
+    ],
+    "type": "int"
+   },
+   "14596": {
+    "slot": [
+     20966
+    ],
+    "type": "int"
+   },
+   "14597": {
+    "slot": [
+     20967
+    ],
+    "type": "int"
+   },
+   "14598": {
+    "slot": [
+     20968
+    ],
+    "type": "int"
+   },
+   "14599": {
+    "slot": [
+     20969
+    ],
+    "type": "int"
+   },
+   "25520": {
+    "slot": [
+     20970
+    ],
+    "type": "int"
+   },
+   "25521": {
+    "slot": [
+     20971
+    ],
+    "type": "int"
+   },
+   "25522": {
+    "slot": [
+     20972
+    ],
+    "type": "int"
+   },
+   "25523": {
+    "slot": [
+     20973
+    ],
+    "type": "int"
+   },
+   "25524": {
+    "slot": [
+     20974
+    ],
+    "type": "int"
+   },
+   "25525": {
+    "slot": [
+     20975
+    ],
+    "type": "int"
+   },
+   "25526": {
+    "slot": [
+     20976
+    ],
+    "type": "int"
+   },
+   "25527": {
+    "slot": [
+     20977
+    ],
+    "type": "int"
+   },
+   "25528": {
+    "slot": [
+     20978
+    ],
+    "type": "int"
+   },
+   "25529": {
+    "slot": [
+     20979
+    ],
+    "type": "int"
+   },
+   "25530": {
+    "slot": [
+     20980
+    ],
+    "type": "int"
+   },
+   "25531": {
+    "slot": [
+     20981
+    ],
+    "type": "int"
+   },
+   "25532": {
+    "slot": [
+     20982
+    ],
+    "type": "int"
+   }
+  },
+  "0x0074": {
+   "12036": {
+    "slot": [
+     4946
+    ],
+    "type": "range",
+    "range": {
+     "min": 150.8,
+     "max": 512.0,
+     "default": 150.8,
+     "step": 5e-06
+    }
+   },
+   "12037": {
+    "slot": [
+     4947
+    ],
+    "type": "range",
+    "range": {
+     "min": 150.8,
+     "max": 512.0,
+     "default": 150.8,
+     "step": 5e-06
+    }
+   }
+  },
+  "0x0f9f": {
+   "10126": {
+    "slot": [
+     13586
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 1048574,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "10127": {
+    "slot": [
+     13587
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 4095,
+     "default": 0,
+     "step": 1
+    }
+   }
+  },
+  "0x0fa2": {
+   "4789": {
+    "slot": [
+     16623
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fa4": {
+   "4782": {
+    "slot": [
+     16618
+    ],
+    "type": "bool"
+   },
+   "4783": {
+    "slot": [
+     16619
+    ],
+    "type": "other"
+   },
+   "4784": {
+    "slot": [
+     16620
+    ],
+    "type": "other"
+   }
+  },
+  "0x0fa5": {
+   "4779": {
+    "slot": [
+     16617
+    ],
+    "type": "int"
+   },
+   "4777": {
+    "slot": [
+     16617
+    ],
+    "type": "int"
+   }
+  },
+  "0x0fa6": {
+   "13862": {
+    "slot": [
+     21808
+    ],
+    "type": "list",
+    "options": [
+     "Source",
+     "Destination",
+     "Both"
+    ]
+   }
+  },
+  "0x0fa8": {
+   "13836": {
+    "slot": [
+     18989
+    ],
+    "type": "range",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    }
+   }
+  },
+  "0x0fa9": {
+   "13831": {
+    "slot": [
+     18985
+    ],
+    "type": "list",
+    "options": [
+     "Classic Apco 25",
+     "Controlled Channel Access"
+    ]
+   },
+   "13832": {
+    "slot": [
+     18986
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Reserved",
+     "105",
+     "120",
+     "150",
+     "165",
+     "195",
+     "210",
+     "240"
+    ]
+   }
+  },
+  "0x0faa": {
+   "14861": {
+    "slot": [
+     21702
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fab": {
+   "14821": {
+    "slot": [
+     21602
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fac": {
+   "14683": {
+    "slot": [
+     21208
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fae": {
+   "14675": {
+    "slot": [
+     21201
+    ],
+    "type": "other"
+   },
+   "14679": {
+    "slot": [
+     21202
+    ],
+    "type": "other"
+   },
+   "14680": {
+    "slot": [
+     21203
+    ],
+    "type": "other"
+   }
+  },
+  "0x0faf": {
+   "14687": {
+    "slot": [
+     21210
+    ],
+    "type": "int"
+   },
+   "14691": {
+    "slot": [
+     21210
+    ],
+    "type": "int"
+   }
+  },
+  "0x0fb0": {
+   "14718": {
+    "slot": [
+     21402
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fb2": {
+   "14717": {
+    "slot": [
+     21401
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fb3": {
+   "14723": {
+    "slot": [
+     21403
+    ],
+    "type": "int"
+   },
+   "14715": {
+    "slot": [
+     21403
+    ],
+    "type": "int"
+   },
+   "14713": {
+    "slot": [
+     21408
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fb4": {
+   "14742": {
+    "slot": [
+     10643
+    ],
+    "type": "bool"
+   },
+   "14741": {
+    "slot": [
+     10642
+    ],
+    "type": "bool"
+   },
+   "14749": {
+    "slot": [
+     10631
+    ],
+    "type": "list",
+    "options": [
+     "Manual",
+     "Auto",
+     "Auto w/ Carr"
+    ]
+   },
+   "14740": {
+    "slot": [
+     10605
+    ],
+    "type": "list",
+    "options": [
+     "A-B",
+     "A-B/A-C",
+     "A-B/C-B",
+     "A-B/Long B",
+     "A-B/Long C",
+     "A-B/A-C/Long C",
+     "A-B/Long B/Long C",
+     "A-B/A-C/Long B/Long C",
+     "A-B/A-D/C-D",
+     "A-B/C-D"
+    ]
+   },
+   "14750": {
+    "slot": [
+     10632
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": 1
+    }
+   },
+   "14743": {
+    "slot": [
+     10608
+    ],
+    "type": "range",
+    "range": {
+     "min": 6,
+     "max": 33,
+     "default": 9,
+     "step": 1
+    }
+   },
+   "14744": {
+    "slot": [
+     10609
+    ],
+    "type": "range",
+    "range": {
+     "min": 288.5,
+     "max": 3086.0,
+     "default": 358.6,
+     "step": 0.1
+    }
+   },
+   "14745": {
+    "slot": [
+     10610
+    ],
+    "type": "range",
+    "range": {
+     "min": 288.5,
+     "max": 3086.0,
+     "default": 903.2,
+     "step": 0.1
+    }
+   },
+   "14746": {
+    "slot": [
+     10611
+    ],
+    "type": "range",
+    "range": {
+     "min": 288.5,
+     "max": 3086.0,
+     "default": 288.5,
+     "step": 0.1
+    }
+   },
+   "14747": {
+    "slot": [
+     10612
+    ],
+    "type": "range",
+    "range": {
+     "min": 288.5,
+     "max": 3086.0,
+     "default": 288.5,
+     "step": 0.1
+    }
+   },
+   "14748": {
+    "slot": [
+     10644
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 500,
+     "step": 50
+    }
+   },
+   "14759": {
+    "slot": [
+     10645
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": null
+    }
+   }
+  },
+  "0x0fb5": {
+   "14782": {
+    "slot": [
+     21303
+    ],
+    "type": "bool"
+   },
+   "14783": {
+    "slot": [
+     21304
+    ],
+    "type": "bool"
+   },
+   "14784": {
+    "slot": [
+     21305
+    ],
+    "type": "bool"
+   },
+   "14785": {
+    "slot": [
+     21306
+    ],
+    "type": "bool"
+   },
+   "14780": {
+    "slot": [
+     21301
+    ],
+    "type": "string"
+   },
+   "14781": {
+    "slot": [
+     21302
+    ],
+    "type": "string"
+   },
+   "14790": {
+    "slot": [
+     21311
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Digit",
+     "ID"
+    ]
+   },
+   "14792": {
+    "slot": [
+     21313
+    ],
+    "type": "char"
+   },
+   "14787": {
+    "slot": [
+     21308
+    ],
+    "type": "list",
+    "options": [
+     "Manual",
+     "Auto",
+     "Auto w/ Carr"
+    ]
+   },
+   "14788": {
+    "slot": [
+     21309
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": 1
+    }
+   },
+   "14786": {
+    "slot": [
+     21307
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 500,
+     "step": 50
+    }
+   },
+   "14789": {
+    "slot": [
+     21310
+    ],
+    "type": "range",
+    "range": {
+     "min": 0.2,
+     "max": 33.0,
+     "default": 2.5,
+     "step": 0.1
+    }
+   },
+   "14791": {
+    "slot": [
+     21312
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 900,
+     "step": 50
+    }
+   },
+   "14793": {
+    "slot": [
+     21314
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6400,
+     "default": 100,
+     "step": 25
+    }
+   },
+   "14794": {
+    "slot": [
+     21315
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6400,
+     "default": 50,
+     "step": 25
+    }
+   },
+   "14798": {
+    "slot": [
+     21316
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": null
+    }
+   }
+  },
+  "0x0fbc": {
+   "14263": {
+    "slot": [
+     20852
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fbd": {
+   "14273": {
+    "slot": [
+     20866
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Enabled"
+    ]
+   },
+   "14268": {
+    "slot": [
+     20865
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Enabled"
+    ]
+   },
+   "14278": {
+    "slot": [
+     20867
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Enabled"
+    ]
+   }
+  },
+  "0x0fbe": {
+   "9906": {
+    "slot": [
+     12703
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 250,
+     "step": 25
+    }
+   },
+   "9905": {
+    "slot": [
+     12704
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 500,
+     "step": 25
+    }
+   },
+   "9900": {
+    "slot": [
+     12701
+    ],
+    "type": "bool"
+   },
+   "9901": {
+    "slot": [
+     12702
+    ],
+    "type": "bool"
+   }
+  },
+  "0x0fc0": {
+   "14065": {
+    "slot": [
+     13152
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fc1": {
+   "7701": {
+    "slot": [
+     12201
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 16,
+     "default": 1,
+     "step": 1
+    }
+   }
+  },
+  "0x0fc2": {
+   "7901": {
+    "slot": [
+     12301
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 16,
+     "default": 1,
+     "step": 1
+    }
+   }
+  },
+  "0x0fc5": {
+   "14031": {
+    "slot": [
+     19193
+    ],
+    "type": "bool"
+   },
+   "14008": {
+    "slot": [
+     19191
+    ],
+    "type": "bool"
+   },
+   "14009": {
+    "slot": [
+     19192
+    ],
+    "type": "bool"
+   },
+   "14005": {
+    "slot": [
+     19199
+    ],
+    "type": "list",
+    "options": [
+     "Unconfirmed",
+     "Confirmed"
+    ]
+   },
+   "14003": {
+    "slot": [
+     19197
+    ],
+    "type": "list",
+    "options": [
+     "Basic",
+     "Enhanced"
+    ]
+   },
+   "14002": {
+    "slot": [
+     19196
+    ],
+    "type": "list",
+    "options": [
+     "Basic",
+     "Enhanced"
+    ]
+   },
+   "14006": {
+    "slot": [
+     19200
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 10,
+     "default": 5,
+     "step": 1
+    }
+   },
+   "14010": {
+    "slot": [
+     19194
+    ],
+    "type": "long"
+   },
+   "14004": {
+    "slot": [
+     19198
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 168,
+     "default": 72,
+     "step": 1
+    }
+   },
+   "14007": {
+    "slot": [
+     19201
+    ],
+    "type": "range",
+    "range": {
+     "min": 5,
+     "max": 90,
+     "default": 15,
+     "step": 5
+    }
+   },
+   "14014": {
+    "slot": [
+     19202
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "14015": {
+    "slot": [
+     19203
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "14016": {
+    "slot": [
+     19204
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "14017": {
+    "slot": [
+     19205
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "14019": {
+    "slot": [
+     19206
+    ],
+    "type": "long"
+   },
+   "14021": {
+    "slot": [
+     19208
+    ],
+    "type": "long"
+   }
+  },
+  "0x0fc6": {
+   "10946": {
+    "slot": [
+     18497
+    ],
+    "type": "bool"
+   },
+   "11049": {
+    "slot": [
+     18498
+    ],
+    "type": "list",
+    "options": [
+     "5.00",
+     "6.25",
+     "10.00",
+     "12.50",
+     "15.00",
+     "18.75",
+     "20.00",
+     "25.00",
+     "25.00",
+     "31.25",
+     "30.00",
+     "37.50",
+     "35.00",
+     "43.75",
+     "40.00",
+     "50.00"
+    ]
+   },
+   "10940": {
+    "slot": [
+     18485
+    ],
+    "type": "bool"
+   },
+   "11046": {
+    "slot": [
+     18486
+    ],
+    "type": "list",
+    "options": [
+     "5.00",
+     "6.25",
+     "10.00",
+     "12.50",
+     "15.00",
+     "18.75",
+     "20.00",
+     "25.00",
+     "25.00",
+     "31.25",
+     "30.00",
+     "37.50",
+     "35.00",
+     "43.75",
+     "40.00",
+     "50.00"
+    ]
+   },
+   "10947": {
+    "slot": [
+     18501
+    ],
+    "type": "bool"
+   },
+   "11050": {
+    "slot": [
+     18502
+    ],
+    "type": "list",
+    "options": [
+     "5.00",
+     "6.25",
+     "10.00",
+     "12.50",
+     "15.00",
+     "18.75",
+     "20.00",
+     "25.00",
+     "25.00",
+     "31.25",
+     "30.00",
+     "37.50",
+     "35.00",
+     "43.75",
+     "40.00",
+     "50.00"
+    ]
+   },
+   "10941": {
+    "slot": [
+     18489
+    ],
+    "type": "bool"
+   },
+   "11047": {
+    "slot": [
+     18490
+    ],
+    "type": "list",
+    "options": [
+     "5.00",
+     "6.25",
+     "10.00",
+     "12.50",
+     "15.00",
+     "18.75",
+     "20.00",
+     "25.00",
+     "25.00",
+     "31.25",
+     "30.00",
+     "37.50",
+     "35.00",
+     "43.75",
+     "40.00",
+     "50.00"
+    ]
+   },
+   "10948": {
+    "slot": [
+     18505
+    ],
+    "type": "bool"
+   },
+   "11051": {
+    "slot": [
+     18506
+    ],
+    "type": "list",
+    "options": [
+     "5.00",
+     "6.25",
+     "10.00",
+     "12.50",
+     "15.00",
+     "18.75",
+     "20.00",
+     "25.00",
+     "25.00",
+     "31.25",
+     "30.00",
+     "37.50",
+     "35.00",
+     "43.75",
+     "40.00",
+     "50.00"
+    ]
+   },
+   "10942": {
+    "slot": [
+     18493
+    ],
+    "type": "bool"
+   },
+   "11048": {
+    "slot": [
+     18494
+    ],
+    "type": "list",
+    "options": [
+     "5.00",
+     "6.25",
+     "10.00",
+     "12.50",
+     "15.00",
+     "18.75",
+     "20.00",
+     "25.00",
+     "25.00",
+     "31.25",
+     "30.00",
+     "37.50",
+     "35.00",
+     "43.75",
+     "40.00",
+     "50.00"
+    ]
+   }
+  },
+  "0x0fc7": {
+   "7610": {
+    "slot": [
+     12402
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fc9": {
+   "7609": {
+    "slot": [
+     12401
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 65535,
+     "default": "Unassigned",
+     "step": null
+    }
+   }
+  },
+  "0x0fca": {
+   "7615": {
+    "slot": [
+     12404
+    ],
+    "type": "int"
+   },
+   "7606": {
+    "slot": [
+     12404
+    ],
+    "type": "int"
+   }
+  },
+  "0x0fcb": {
+   "8021": {
+    "slot": [
+     10458
+    ],
+    "type": "bool"
+   },
+   "8002": {
+    "slot": [
+     10412
+    ],
+    "type": "bool"
+   },
+   "8030": {
+    "slot": [
+     10416
+    ],
+    "type": "list",
+    "options": [
+     "Alarm Only",
+     "Alarm and Call"
+    ]
+   },
+   "8004": {
+    "slot": [
+     10459
+    ],
+    "type": "bool"
+   },
+   "8003": {
+    "slot": [
+     10413
+    ],
+    "type": "bool"
+   },
+   "8001": {
+    "slot": [
+     10411
+    ],
+    "type": "bool"
+   },
+   "8050": {
+    "slot": [
+     10417
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": 1
+    }
+   },
+   "8057": {
+    "slot": [
+     10418
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 15,
+     "default": 15,
+     "step": 1
+    }
+   },
+   "8065": {
+    "slot": [
+     10420
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 15,
+     "default": 5,
+     "step": null
+    }
+   },
+   "8062": {
+    "slot": [
+     10419
+    ],
+    "type": "range",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    }
+   },
+   "8008": {
+    "slot": [
+     10415
+    ],
+    "type": "bool"
+   },
+   "8006": {
+    "slot": [
+     10438
+    ],
+    "type": "bool"
+   },
+   "8031": {
+    "slot": [
+     10439
+    ],
+    "type": "list",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "8082": {
+    "slot": [
+     10463
+    ],
+    "type": "range",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    }
+   },
+   "8083": {
+    "slot": [
+     10464
+    ],
+    "type": "range",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    }
+   }
+  },
+  "0x0fcc": {
+   "8084": {
+    "slot": [
+     10465
+    ],
+    "type": "bool"
+   },
+   "8018": {
+    "slot": [
+     10432
+    ],
+    "type": "bool"
+   },
+   "8011": {
+    "slot": [
+     10446
+    ],
+    "type": "bool"
+   },
+   "8020": {
+    "slot": [
+     10433
+    ],
+    "type": "bool"
+   },
+   "8005": {
+    "slot": [
+     10427
+    ],
+    "type": "bool"
+   },
+   "8023": {
+    "slot": [
+     10434
+    ],
+    "type": "bool"
+   },
+   "8015": {
+    "slot": [
+     10431
+    ],
+    "type": "bool"
+   },
+   "8000": {
+    "slot": [
+     10408
+    ],
+    "type": "bool"
+   },
+   "8029": {
+    "slot": [
+     10409
+    ],
+    "type": "list",
+    "options": [
+     "1200/1800 Hz",
+     "1800 Hz Only"
+    ]
+   },
+   "8017": {
+    "slot": [
+     10441
+    ],
+    "type": "bool"
+   },
+   "8016": {
+    "slot": [
+     10440
+    ],
+    "type": "bool"
+   },
+   "8032": {
+    "slot": [
+     10447
+    ],
+    "type": "list",
+    "options": [
+     "Radio Trace",
+     "Remote Monitor"
+    ]
+   },
+   "8069": {
+    "slot": [
+     10445
+    ],
+    "type": "range",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    }
+   },
+   "8068": {
+    "slot": [
+     10444
+    ],
+    "type": "range",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    }
+   },
+   "8075": {
+    "slot": [
+     10435
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 57070,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "8076": {
+    "slot": [
+     10436
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 250539758,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "8077": {
+    "slot": [
+     10437
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 3822,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "8049": {
+    "slot": [
+     10410
+    ],
+    "type": "range",
+    "range": {
+     "min": 0.0,
+     "max": 1134.75,
+     "default": 267.0,
+     "step": 4.45
+    }
+   },
+   "8079": {
+    "slot": [
+     10460
+    ],
+    "type": "bool"
+   },
+   "8007": {
+    "slot": [
+     10414
+    ],
+    "type": "bool"
+   },
+   "8022": {
+    "slot": [
+     10449
+    ],
+    "type": "bool"
+   },
+   "8013": {
+    "slot": [
+     10430
+    ],
+    "type": "bool"
+   },
+   "8009": {
+    "slot": [
+     10428
+    ],
+    "type": "bool"
+   },
+   "8012": {
+    "slot": [
+     10429
+    ],
+    "type": "bool"
+   },
+   "8086": {
+    "slot": [
+     10402
+    ],
+    "type": "list",
+    "options": [
+     "Manual",
+     "Auto",
+     "Auto w/ Carr"
+    ]
+   },
+   "8071": {
+    "slot": [
+     10405
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": 1
+    }
+   },
+   "8074": {
+    "slot": [
+     10450
+    ],
+    "type": "int"
+   },
+   "8060": {
+    "slot": [
+     10404
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": null
+    }
+   },
+   "8085": {
+    "slot": [
+     10466
+    ],
+    "type": "bool"
+   }
+  },
+  "0x0fcd": {
+   "4578": {
+    "slot": [
+     16241
+    ],
+    "type": "bool"
+   },
+   "4577": {
+    "slot": [
+     16343
+    ],
+    "type": "bool"
+   },
+   "4576": {
+    "slot": [
+     16344
+    ],
+    "type": "bool"
+   },
+   "4573": {
+    "slot": [
+     16238
+    ],
+    "type": "bool"
+   },
+   "4572": {
+    "slot": [
+     16237
+    ],
+    "type": "bool"
+   },
+   "4571": {
+    "slot": [
+     16236
+    ],
+    "type": "bool"
+   },
+   "4649": {
+    "slot": [
+     16348
+    ],
+    "type": "list",
+    "options": [
+     "Channel #1",
+     "Channel #2",
+     "Channel #3",
+     "Selected Chan"
+    ]
+   },
+   "4651": {
+    "slot": [
+     16243
+    ],
+    "type": "list",
+    "options": [
+     "Or",
+     "And"
+    ]
+   },
+   "4579": {
+    "slot": [
+     16242
+    ],
+    "type": "bool"
+   },
+   "4550": {
+    "slot": [
+     16421
+    ],
+    "type": "bool"
+   },
+   "4575": {
+    "slot": [
+     16240
+    ],
+    "type": "bool"
+   },
+   "4574": {
+    "slot": [
+     16239
+    ],
+    "type": "bool"
+   },
+   "4761": {
+    "slot": [
+     16588
+    ],
+    "type": "bool"
+   },
+   "4729": {
+    "slot": [
+     16565
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Manual",
+     "Auto"
+    ]
+   }
+  },
+  "0x0fce": {
+   "8911": {
+    "slot": [
+     10103
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fd1": {
+   "10616": {
+    "slot": [
+     11221
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Least",
+     "Preferred",
+     "Always"
+    ]
+   },
+   "10689": {
+    "slot": [
+     11220
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 64,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "10688": {
+    "slot": [
+     11222
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 65535,
+     "default": 1,
+     "step": 1
+    }
+   }
+  },
+  "0x0fd2": {
+   "11703": {
+    "slot": [
+     11214
+    ],
+    "type": "bool"
+   },
+   "11727": {
+    "slot": [
+     11239
+    ],
+    "type": "range",
+    "range": {
+     "min": 764.00625,
+     "max": 869.99375,
+     "default": 851.00625,
+     "step": null
+    }
+   }
+  },
+  "0x0fd3": {
+   "11704": {
+    "slot": [
+     11267
+    ],
+    "type": "bool"
+   },
+   "11691": {
+    "slot": [
+     11238
+    ],
+    "type": "range",
+    "range": {
+     "min": 764.00625,
+     "max": 869.99375,
+     "default": 851.00625,
+     "step": null
+    }
+   }
+  },
+  "0x0fd4": {
+   "10672": {
+    "slot": [
+     11213
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 65534,
+     "default": 1,
+     "step": null
+    }
+   },
+   "10866": {
+    "slot": [
+     11504
+    ],
+    "type": "list",
+    "options": [
+     "Analog",
+     "Digital"
+    ]
+   },
+   "10609": {
+    "slot": [
+     11218
+    ],
+    "type": "list",
+    "options": [
+     "Clear",
+     "Secure",
+     "Select"
+    ]
+   }
+  },
+  "0x0fd5": {
+   "10605": {
+    "slot": [
+     11273
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Personality",
+     "Talk Grp",
+     "WAC AMSS"
+    ]
+   }
+  },
+  "0x0fd6": {
+   "11116": {
+    "slot": [
+     18429
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fd7": {
+   "11101": {
+    "slot": [
+     18428
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 16,
+     "default": 1,
+     "step": 1
+    }
+   }
+  },
+  "0x0fd9": {
+   "11118": {
+    "slot": [
+     18410
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fda": {
+   "11103": {
+    "slot": [
+     18409
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 16,
+     "default": 1,
+     "step": 1
+    }
+   }
+  },
+  "0x0fdc": {
+   "11117": {
+    "slot": [
+     18416
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fdd": {
+   "11102": {
+    "slot": [
+     18415
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 128,
+     "default": 1,
+     "step": 1
+    }
+   }
+  },
+  "0x0fdf": {
+   "10966": {
+    "slot": [
+     18454
+    ],
+    "type": "other"
+   }
+  },
+  "0x0fe0": {
+   "11084": {
+    "slot": [
+     18858
+    ],
+    "type": "int"
+   },
+   "10100": {
+    "slot": [
+     13583,
+     18858
+    ],
+    "type": "int"
+   }
+  },
+  "0x0fe1": {
+   "10603": {
+    "slot": [
+     11251
+    ],
+    "type": "list",
+    "options": [
+     "Fast",
+     "Slow"
+    ]
+   },
+   "10514": {
+    "slot": [
+     11261
+    ],
+    "type": "bool"
+   },
+   "10691": {
+    "slot": [
+     11262
+    ],
+    "type": "range",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    }
+   },
+   "10675": {
+    "slot": [
+     11350
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 65534,
+     "default": 1,
+     "step": null
+    }
+   },
+   "10774": {
+    "slot": [
+     11339
+    ],
+    "type": "list",
+    "options": [
+     "Analog",
+     "Digital"
+    ]
+   },
+   "10599": {
+    "slot": [
+     11342
+    ],
+    "type": "list",
+    "options": [
+     "Clear",
+     "Secure",
+     "Select"
+    ]
+   },
+   "10673": {
+    "slot": [
+     11349
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 4095,
+     "default": 4095,
+     "step": null
+    }
+   },
+   "10773": {
+    "slot": [
+     11338
+    ],
+    "type": "list",
+    "options": [
+     "Analog",
+     "Digital"
+    ]
+   },
+   "10597": {
+    "slot": [
+     11337
+    ],
+    "type": "list",
+    "options": [
+     "Clear",
+     "Secure",
+     "Select"
+    ]
+   }
+  },
+  "0x0fe2": {
+   "10613": {
+    "slot": [
+     11244
+    ],
+    "type": "list",
+    "options": [
+     "I",
+     "II",
+     "IIi",
+     "ASTRO 25"
+    ]
+   },
+   "10524": {
+    "slot": [
+     11249
+    ],
+    "type": "bool"
+   },
+   "10511": {
+    "slot": [
+     11247
+    ],
+    "type": "bool"
+   },
+   "10506": {
+    "slot": [
+     11248
+    ],
+    "type": "bool"
+   },
+   "10510": {
+    "slot": [
+     11245
+    ],
+    "type": "bool"
+   },
+   "10509": {
+    "slot": [
+     11246
+    ],
+    "type": "bool"
+   },
+   "14604": {
+    "slot": [
+     11701
+    ],
+    "type": "bool"
+   },
+   "10878": {
+    "slot": [
+     11269
+    ],
+    "type": "list",
+    "options": [
+     "Talkgroup Revert",
+     "System Revert"
+    ]
+   },
+   "10665": {
+    "slot": [
+     11250
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 1,
+     "step": null
+    }
+   },
+   "10792": {
+    "slot": [
+     11344
+    ],
+    "type": "list",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "M",
+     "O",
+     "Q"
+    ]
+   }
+  },
+  "0x0fe3": {
+   "10522": {
+    "slot": [
+     11225
+    ],
+    "type": "bool"
+   },
+   "10521": {
+    "slot": [
+     11224
+    ],
+    "type": "bool"
+   },
+   "10507": {
+    "slot": [
+     11231
+    ],
+    "type": "bool"
+   },
+   "10606": {
+    "slot": [
+     11235
+    ],
+    "type": "list",
+    "options": [
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "10607": {
+    "slot": [
+     11236
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "PC II",
+     "Enhanced PC",
+     "Unit to Unit"
+    ]
+   },
+   "10611": {
+    "slot": [
+     11292
+    ],
+    "type": "list",
+    "options": [
+     "Fast",
+     "Slow"
+    ]
+   }
+  },
+  "0x0fe4": {
+   "10617": {
+    "slot": [
+     11279
+    ],
+    "type": "list",
+    "options": [
+     "I",
+     "II",
+     "IIi",
+     "ASTRO 25"
+    ]
+   },
+   "10612": {
+    "slot": [
+     11230
+    ],
+    "type": "list",
+    "options": [
+     "Message",
+     "Transmission",
+     "PTT-ID"
+    ]
+   },
+   "10525": {
+    "slot": [
+     11226
+    ],
+    "type": "bool"
+   },
+   "10596": {
+    "slot": [
+     11234
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "10534": {
+    "slot": [
+     11311
+    ],
+    "type": "bool"
+   },
+   "10619": {
+    "slot": [
+     11288
+    ],
+    "type": "list",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "10608": {
+    "slot": [
+     11308
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "List Only",
+     "Unlimited",
+     "Answer Only"
+    ]
+   },
+   "11601": {
+    "slot": [
+     11600
+    ],
+    "type": "bool"
+   },
+   "10513": {
+    "slot": [
+     11223
+    ],
+    "type": "bool"
+   },
+   "10527": {
+    "slot": [
+     11310
+    ],
+    "type": "bool"
+   },
+   "10531": {
+    "slot": [
+     11228
+    ],
+    "type": "bool"
+   },
+   "10530": {
+    "slot": [
+     11227
+    ],
+    "type": "bool"
+   }
+  },
+  "0x0fe5": {
+   "11282": {
+    "slot": [
+     18786
+    ],
+    "type": "list",
+    "options": [
+     "Narrow",
+     "Wide"
+    ]
+   }
+  },
+  "0x0fe6": {
+   "10921": {
+    "slot": [
+     18543
+    ],
+    "type": "bool"
+   },
+   "10918": {
+    "slot": [
+     18606
+    ],
+    "type": "bool"
+   },
+   "11232": {
+    "slot": [
+     18472
+    ],
+    "type": "bool"
+   },
+   "11169": {
+    "slot": [
+     18474
+    ],
+    "type": "list",
+    "options": [
+     "15",
+     "30",
+     "45",
+     "60"
+    ]
+   },
+   "11029": {
+    "slot": [
+     18608
+    ],
+    "type": "list",
+    "options": [
+     "On PTT",
+     "Automatic"
+    ]
+   },
+   "11205": {
+    "slot": [
+     18723
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 120,
+     "step": 1
+    }
+   },
+   "11196": {
+    "slot": [
+     18725
+    ],
+    "type": "bool"
+   },
+   "11201": {
+    "slot": [
+     18727
+    ],
+    "type": "list",
+    "options": [
+     "C4FM",
+     "CQPSK",
+     "WIDE"
+    ]
+   },
+   "11249": {
+    "slot": [
+     18728
+    ],
+    "type": "bool"
+   },
+   "11194": {
+    "slot": [
+     18730
+    ],
+    "type": "bool"
+   },
+   "11203": {
+    "slot": [
+     18732
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 31,
+     "default": 5,
+     "step": 1
+    }
+   },
+   "11021": {
+    "slot": [
+     18607
+    ],
+    "type": "int"
+   },
+   "11288": {
+    "slot": [
+     18613
+    ],
+    "type": "range",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 525,
+     "step": 25
+    }
+   },
+   "11185": {
+    "slot": [
+     18709
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": null
+    }
+   },
+   "11183": {
+    "slot": [
+     18707
+    ],
+    "type": "range",
+    "range": {
+     "min": 0.0,
+     "max": 25.4,
+     "default": 4.0,
+     "step": null
+    }
+   },
+   "11191": {
+    "slot": [
+     18715
+    ],
+    "type": "range",
+    "range": {
+     "min": 0.0,
+     "max": 25.4,
+     "default": 4.0,
+     "step": null
+    }
+   }
+  },
+  "0x0fe7": {
+   "11053": {
+    "slot": [
+     18546
+    ],
+    "type": "list",
+    "options": [
+     "I",
+     "II",
+     "ASTRO 25"
+    ]
+   },
+   "11042": {
+    "slot": [
+     18628
+    ],
+    "type": "list",
+    "options": [
+     "4.0 kHz",
+     "5.0 kHz",
+     "2.5 kHz"
+    ]
+   },
+   "11043": {
+    "slot": [
+     18629
+    ],
+    "type": "list",
+    "options": [
+     "Null",
+     "4.0 kHz",
+     "5.0 kHz",
+     "2.5 kHz"
+    ]
+   },
+   "11038": {
+    "slot": [
+     18469
+    ],
+    "type": "list",
+    "options": [
+     "25.0 kHz",
+     "12.5 kHz",
+     "20.0 kHz"
+    ]
+   },
+   "11113": {
+    "slot": [
+     18471
+    ],
+    "type": "string"
+   },
+   "11020": {
+    "slot": [
+     18541
+    ],
+    "type": "long"
+   },
+   "11030": {
+    "slot": [
+     18544
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Local AMSS",
+     "WAC AMSS",
+     "SmartZone",
+     "Inter System Roaming (ISSI)"
+    ]
+   },
+   "11097": {
+    "slot": [
+     18547
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 63,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "11031": {
+    "slot": [
+     18545
+    ],
+    "type": "list",
+    "options": [
+     "105.88",
+     "76.60",
+     "83.72",
+     "90.00",
+     "97.30",
+     "116.13",
+     "128.57",
+     "138.46"
+    ]
+   },
+   "11170": {
+    "slot": [
+     18475
+    ],
+    "type": "list",
+    "options": [
+     "20.0 kHz",
+     "12.5 kHz"
+    ]
+   },
+   "10917": {
+    "slot": [
+     18465
+    ],
+    "type": "bool"
+   },
+   "10954": {
+    "slot": [
+     18467
+    ],
+    "type": "list",
+    "options": [
+     "Domestic",
+     "International"
+    ]
+   },
+   "10920": {
+    "slot": [
+     18466
+    ],
+    "type": "bool"
+   },
+   "11197": {
+    "slot": [
+     18721
+    ],
+    "type": "bool"
+   },
+   "11052": {
+    "slot": [
+     18514
+    ],
+    "type": "list",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "11044": {
+    "slot": [
+     18513
+    ],
+    "type": "list",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "10955": {
+    "slot": [
+     18470
+    ],
+    "type": "list",
+    "options": [
+     "High",
+     "Low"
+    ]
+   },
+   "13676": {
+    "slot": [
+     18947
+    ],
+    "type": "bool"
+   },
+   "11037": {
+    "slot": [
+     18468
+    ],
+    "type": "list",
+    "options": [
+     "2 Level Receive",
+     "4 Level Receive"
+    ]
+   },
+   "11168": {
+    "slot": [
+     18473
+    ],
+    "type": "bool"
+   },
+   "11198": {
+    "slot": [
+     18733
+    ],
+    "type": "bool"
+   },
+   "10923": {
+    "slot": [
+     18482
+    ],
+    "type": "bool"
+   },
+   "10926": {
+    "slot": [
+     18484
+    ],
+    "type": "bool"
+   },
+   "10924": {
+    "slot": [
+     18483
+    ],
+    "type": "bool"
+   },
+   "13617": {
+    "slot": [
+     18898
+    ],
+    "type": "bool"
+   },
+   "11032": {
+    "slot": [
+     18561
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Phone",
+     "Private Call",
+     "Call Alert",
+     "Status",
+     "Message"
+    ]
+   },
+   "11093": {
+    "slot": [
+     18557
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "11033": {
+    "slot": [
+     18562
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Phone",
+     "Private Call",
+     "Call Alert",
+     "Status",
+     "Message"
+    ]
+   },
+   "11094": {
+    "slot": [
+     18558
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "11034": {
+    "slot": [
+     18563
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Phone",
+     "Private Call",
+     "Call Alert",
+     "Status",
+     "Message"
+    ]
+   },
+   "11095": {
+    "slot": [
+     18559
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "11035": {
+    "slot": [
+     18564
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Phone",
+     "Private Call",
+     "Call Alert",
+     "Status",
+     "Message"
+    ]
+   },
+   "11096": {
+    "slot": [
+     18560
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "13413": {
+    "slot": [
+     18747
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13414": {
+    "slot": [
+     18748
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13415": {
+    "slot": [
+     18749
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13416": {
+    "slot": [
+     18750
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13417": {
+    "slot": [
+     18741
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13418": {
+    "slot": [
+     18742
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13419": {
+    "slot": [
+     18743
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13420": {
+    "slot": [
+     18744
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13654": {
+    "slot": [
+     18405
+    ],
+    "type": "bool"
+   },
+   "13821": {
+    "slot": [
+     18978
+    ],
+    "type": "bool"
+   },
+   "13594": {
+    "slot": [
+     18860
+    ],
+    "type": "bool"
+   },
+   "11177": {
+    "slot": [
+     18861
+    ],
+    "type": "bool"
+   },
+   "11178": {
+    "slot": [
+     18862
+    ],
+    "type": "bool"
+   },
+   "13422": {
+    "slot": [
+     18745
+    ],
+    "type": "bool"
+   },
+   "13421": {
+    "slot": [
+     18746
+    ],
+    "type": "bool"
+   },
+   "13424": {
+    "slot": [
+     18751
+    ],
+    "type": "range",
+    "range": {
+     "min": 15,
+     "max": 120,
+     "default": 60,
+     "step": 1
+    }
+   },
+   "14029": {
+    "slot": [
+     4017
+    ],
+    "type": "int"
+   }
+  },
+  "0x0fe8": {
+   "10109": {
+    "slot": [
+     13578
+    ],
+    "type": "string"
+   }
+  },
+  "0x0feb": {
+   "10121": {
+    "slot": [
+     13583
+    ],
+    "type": "int"
+   },
+   "10100": {
+    "slot": [
+     13583,
+     18858
+    ],
+    "type": "int"
+   },
+   "10114": {
+    "slot": [
+     13582
+    ],
+    "type": "int"
+   },
+   "10129": {
+    "slot": [
+     13583
+    ],
+    "type": "int"
+   },
+   "10130": {
+    "slot": [
+     13583
+    ],
+    "type": "int"
+   }
+  },
+  "0x0fec": {
+   "13053": {
+    "slot": [
+     20353
+    ],
+    "type": "string"
+   }
+  },
+  "0x0fef": {
+   "10119": {
+    "slot": [
+     20358
+    ],
+    "type": "int"
+   },
+   "13058": {
+    "slot": [
+     20358
+    ],
+    "type": "int"
+   },
+   "13054": {
+    "slot": [
+     20357
+    ],
+    "type": "int"
+   }
+  },
+  "0x0ff1": {
+   "9600": {
+    "slot": [
+     8011
+    ],
+    "type": "bool"
+   },
+   "9603": {
+    "slot": [
+     8018
+    ],
+    "type": "bool"
+   },
+   "9601": {
+    "slot": [
+     8019
+    ],
+    "type": "bool"
+   },
+   "9602": {
+    "slot": [
+     8020
+    ],
+    "type": "bool"
+   },
+   "9605": {
+    "slot": [
+     8012
+    ],
+    "type": "list",
+    "options": [
+     "Fixed",
+     "Operator Select"
+    ]
+   }
+  },
+  "0x0ff2": {
+   "3510": {
+    "slot": [
+     18012
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 65535,
+     "default": 2,
+     "step": 1
+    }
+   },
+   "3727": {
+    "slot": [
+     18009
+    ],
+    "type": "list",
+    "options": [
+     "Clear",
+     "Secure",
+     "Select"
+    ]
+   }
+  },
+  "0x0ff3": {
+   "3504": {
+    "slot": [
+     18020
+    ],
+    "type": "bool"
+   },
+   "3500": {
+    "slot": [
+     18002
+    ],
+    "type": "bool"
+   },
+   "14029": {
+    "slot": [
+     4017
+    ],
+    "type": "int"
+   }
+  },
+  "0x0ff4": {
+   "3698": {
+    "slot": [
+     18148
+    ],
+    "type": "string"
+   }
+  },
+  "0x0ff6": {
+   "3516": {
+    "slot": [
+     18019
+    ],
+    "type": "list",
+    "options": [
+     "Ind",
+     "Grp"
+    ]
+   },
+   "3518": {
+    "slot": [
+     18146
+    ],
+    "type": "long"
+   }
+  },
+  "0x0ff7": {
+   "3749": {
+    "slot": [
+     18081
+    ],
+    "type": "int"
+   },
+   "3632": {
+    "slot": [
+     18081
+    ],
+    "type": "int"
+   }
+  },
+  "0x0ff8": {
+   "3511": {
+    "slot": [
+     18013
+    ],
+    "type": "string"
+   }
+  },
+  "0x0ff9": {
+   "3575": {
+    "slot": [
+     18122
+    ],
+    "type": "bool"
+   },
+   "3545": {
+    "slot": [
+     18048
+    ],
+    "type": "list",
+    "options": [
+     "Alarm Only",
+     "Alarm and Call"
+    ]
+   },
+   "3678": {
+    "slot": [
+     18141
+    ],
+    "type": "bool"
+   },
+   "3591": {
+    "slot": [
+     18024
+    ],
+    "type": "bool"
+   },
+   "3594": {
+    "slot": [
+     18043
+    ],
+    "type": "bool"
+   },
+   "3538": {
+    "slot": [
+     18041
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": 1
+    }
+   },
+   "3528": {
+    "slot": [
+     18031
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 15,
+     "default": 15,
+     "step": 1
+    }
+   },
+   "3530": {
+    "slot": [
+     18033
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 15,
+     "default": 5,
+     "step": null
+    }
+   },
+   "3539": {
+    "slot": [
+     18042
+    ],
+    "type": "range",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    }
+   },
+   "3537": {
+    "slot": [
+     18040
+    ],
+    "type": "bool"
+   },
+   "3526": {
+    "slot": [
+     18029
+    ],
+    "type": "bool"
+   },
+   "3527": {
+    "slot": [
+     18030
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 3,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "3779": {
+    "slot": [
+     18191
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 5,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "3778": {
+    "slot": [
+     18190
+    ],
+    "type": "bool"
+   },
+   "14445": {
+    "slot": [
+     18232
+    ],
+    "type": "bool"
+   }
+  },
+  "0x0ffa": {
+   "3600": {
+    "slot": [
+     18051
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 80,
+     "step": 1
+    }
+   },
+   "3598": {
+    "slot": [
+     18049
+    ],
+    "type": "long"
+   },
+   "3599": {
+    "slot": [
+     18050
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 4094,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "3567": {
+    "slot": [
+     18069
+    ],
+    "type": "range",
+    "range": {
+     "min": 0.0,
+     "max": 637.5,
+     "default": 30.0,
+     "step": 2.5
+    }
+   },
+   "3568": {
+    "slot": [
+     18070
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 500,
+     "step": 25
+    }
+   },
+   "14422": {
+    "slot": [
+     18026
+    ],
+    "type": "list",
+    "options": [
+     "Manual",
+     "Auto",
+     "Auto w/ Carr"
+    ]
+   },
+   "3592": {
+    "slot": [
+     18025
+    ],
+    "type": "bool"
+   },
+   "3564": {
+    "slot": [
+     18064
+    ],
+    "type": "list",
+    "options": [
+     "Radio Trace",
+     "Remote Monitor"
+    ]
+   },
+   "3601": {
+    "slot": [
+     18065
+    ],
+    "type": "bool"
+   },
+   "3521": {
+    "slot": [
+     18022
+    ],
+    "type": "bool"
+   },
+   "3593": {
+    "slot": [
+     18066
+    ],
+    "type": "range",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    }
+   },
+   "3624": {
+    "slot": [
+     18074
+    ],
+    "type": "int"
+   },
+   "3525": {
+    "slot": [
+     18028
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": 1
+    }
+   },
+   "3529": {
+    "slot": [
+     18032
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 53,
+     "step": null
+    }
+   },
+   "3541": {
+    "slot": [
+     18044
+    ],
+    "type": "bool"
+   },
+   "3522": {
+    "slot": [
+     18023
+    ],
+    "type": "bool"
+   },
+   "3626": {
+    "slot": [
+     18076
+    ],
+    "type": "bool"
+   },
+   "3597": {
+    "slot": [
+     18047
+    ],
+    "type": "bool"
+   },
+   "3595": {
+    "slot": [
+     18045
+    ],
+    "type": "bool"
+   },
+   "3596": {
+    "slot": [
+     18046
+    ],
+    "type": "bool"
+   },
+   "3524": {
+    "slot": [
+     18027
+    ],
+    "type": "range",
+    "range": {
+     "min": 0.0,
+     "max": 6.375,
+     "default": 0.0,
+     "step": 0.025
+    }
+   },
+   "3763": {
+    "slot": [
+     18176
+    ],
+    "type": "list",
+    "options": [
+     "FNE",
+     "Repeated",
+     "Direct"
+    ]
+   },
+   "3786": {
+    "slot": [
+     18160
+    ],
+    "type": "bool"
+   },
+   "3789": {
+    "slot": [
+     18198
+    ],
+    "type": "bool"
+   },
+   "3787": {
+    "slot": [
+     18196
+    ],
+    "type": "bool"
+   },
+   "3780": {
+    "slot": [
+     18189
+    ],
+    "type": "bool"
+   },
+   "3773": {
+    "slot": [
+     18188
+    ],
+    "type": "list",
+    "options": [
+     "Unconfirmed",
+     "Confirmed"
+    ]
+   },
+   "3762": {
+    "slot": [
+     18175
+    ],
+    "type": "bool"
+   },
+   "3764": {
+    "slot": [
+     18177
+    ],
+    "type": "range",
+    "range": {
+     "min": 15,
+     "max": 120,
+     "default": 60,
+     "step": 1
+    }
+   },
+   "3765": {
+    "slot": [
+     18179
+    ],
+    "type": "int"
+   },
+   "3766": {
+    "slot": [
+     18180
+    ],
+    "type": "int"
+   },
+   "3767": {
+    "slot": [
+     18181
+    ],
+    "type": "int"
+   },
+   "3768": {
+    "slot": [
+     18182
+    ],
+    "type": "int"
+   },
+   "3769": {
+    "slot": [
+     18184
+    ],
+    "type": "int"
+   },
+   "3770": {
+    "slot": [
+     18185
+    ],
+    "type": "int"
+   },
+   "3771": {
+    "slot": [
+     18186
+    ],
+    "type": "int"
+   },
+   "3772": {
+    "slot": [
+     18187
+    ],
+    "type": "int"
+   },
+   "3781": {
+    "slot": [
+     18004
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 100,
+     "default": 20,
+     "step": null
+    }
+   },
+   "3782": {
+    "slot": [
+     18192
+    ],
+    "type": "int"
+   },
+   "3783": {
+    "slot": [
+     18193
+    ],
+    "type": "int"
+   },
+   "3784": {
+    "slot": [
+     18194
+    ],
+    "type": "int"
+   },
+   "3785": {
+    "slot": [
+     18195
+    ],
+    "type": "int"
+   },
+   "3791": {
+    "slot": [
+     18199
+    ],
+    "type": "range",
+    "range": {
+     "min": 4,
+     "max": 300,
+     "default": 30,
+     "step": null
+    }
+   },
+   "3792": {
+    "slot": [
+     18200
+    ],
+    "type": "range",
+    "range": {
+     "min": 5,
+     "max": 90,
+     "default": 15,
+     "step": 5
+    }
+   },
+   "3799": {
+    "slot": [
+     18207
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 945,
+     "default": 30,
+     "step": null
+    }
+   },
+   "14417": {
+    "slot": [
+     18208
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 6,
+     "step": null
+    }
+   },
+   "14432": {
+    "slot": [
+     18221
+    ],
+    "type": "list",
+    "options": [
+     "Server",
+     "Non-Server"
+    ]
+   },
+   "14427": {
+    "slot": [
+     18215
+    ],
+    "type": "bool"
+   },
+   "3796": {
+    "slot": [
+     18204
+    ],
+    "type": "bool"
+   },
+   "3794": {
+    "slot": [
+     18202
+    ],
+    "type": "bool"
+   },
+   "3795": {
+    "slot": [
+     18203
+    ],
+    "type": "bool"
+   },
+   "3797": {
+    "slot": [
+     18205
+    ],
+    "type": "bool"
+   },
+   "3798": {
+    "slot": [
+     18206
+    ],
+    "type": "bool"
+   },
+   "14428": {
+    "slot": [
+     18216
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 10,
+     "default": 3,
+     "step": 1
+    }
+   },
+   "14433": {
+    "slot": [
+     18220
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 10,
+     "default": 5,
+     "step": 1
+    }
+   },
+   "14446": {
+    "slot": [
+     18233
+    ],
+    "type": "bool"
+   },
+   "14440": {
+    "slot": [
+     18227
+    ],
+    "type": "bool"
+   },
+   "14436": {
+    "slot": [
+     18225
+    ],
+    "type": "bool"
+   },
+   "14431": {
+    "slot": [
+     18219
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "14434": {
+    "slot": [
+     18223
+    ],
+    "type": "bool"
+   },
+   "14435": {
+    "slot": [
+     18224
+    ],
+    "type": "bool"
+   },
+   "14441": {
+    "slot": [
+     18228
+    ],
+    "type": "range",
+    "range": {
+     "min": 5,
+     "max": 90,
+     "default": 10,
+     "step": 1
+    }
+   },
+   "14444": {
+    "slot": [
+     18231
+    ],
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 5,
+     "default": 5,
+     "step": 1
+    }
+   }
+  },
+  "0x0ffb": {
+   "4623": {
+    "slot": [
+     16346
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "MDC",
+     "MODAT",
+     "Quik-Call II",
+     "DTMF"
+    ]
+   },
+   "4562": {
+    "slot": [
+     16216
+    ],
+    "type": "bool"
+   },
+   "4559": {
+    "slot": [
+     16391
+    ],
+    "type": "bool"
+   },
+   "4544": {
+    "slot": [
+     16303
+    ],
+    "type": "bool"
+   },
+   "4642": {
+    "slot": [
+     16360
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Inhibit On Wrong PL",
+     "Inhibit On Carrier",
+     "Inhibit On Correct NAC",
+     "Inhibit On Status Symbols"
+    ]
+   },
+   "4540": {
+    "slot": [
+     15105,
+     16570
+    ],
+    "type": "bool"
+   },
+   "4774": {
+    "slot": [
+     16614
+    ],
+    "type": "bool"
+   },
+   "4646": {
+    "slot": [
+     16300
+    ],
+    "type": "list",
+    "options": [
+     "Standard",
+     "And Unmute, Std Mute",
+     "And UnMute, Or Mute"
+    ]
+   },
+   "4672": {
+    "slot": [
+     16301
+    ],
+    "type": "list",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15"
+    ]
+   },
+   "4639": {
+    "slot": [
+     16397
+    ],
+    "type": "list",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "4667": {
+    "slot": [
+     16394
+    ],
+    "type": "list",
+    "options": [
+     "High",
+     "Low"
+    ]
+   },
+   "4762": {
+    "slot": [
+     16260
+    ],
+    "type": "list",
+    "options": [
+     "Initiate Call",
+     "Answer Call"
+    ]
+   },
+   "4631": {
+    "slot": [
+     16295
+    ],
+    "type": "list",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "4625": {
+    "slot": [
+     16259
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "4734": {
+    "slot": [
+     15139,
+     16583
+    ],
+    "type": "bool"
+   },
+   "4733": {
+    "slot": [
+     15138,
+     16582
+    ],
+    "type": "bool"
+   },
+   "4624": {
+    "slot": [
+     16245
+    ],
+    "type": "list",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "4666": {
+    "slot": [
+     16203
+    ],
+    "type": "list",
+    "options": [
+     "Domestic",
+     "International"
+    ]
+   },
+   "4558": {
+    "slot": [
+     15106,
+     16359
+    ],
+    "type": "bool"
+   },
+   "4546": {
+    "slot": [
+     16390
+    ],
+    "type": "bool"
+   },
+   "4547": {
+    "slot": [
+     16298
+    ],
+    "type": "bool"
+   },
+   "4545": {
+    "slot": [
+     16297
+    ],
+    "type": "bool"
+   },
+   "4565": {
+    "slot": [
+     15135,
+     16392
+    ],
+    "type": "bool"
+   },
+   "4561": {
+    "slot": [
+     15136,
+     16299
+    ],
+    "type": "bool"
+   },
+   "4686": {
+    "slot": [
+     16306
+    ],
+    "type": "list",
+    "options": [
+     "Clear",
+     "Secure",
+     "Select"
+    ]
+   },
+   "4670": {
+    "slot": [
+     16514
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 1500,
+     "default": 0,
+     "step": 50
+    }
+   },
+   "4538": {
+    "slot": [
+     16516
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 200,
+     "default": 50,
+     "step": 50
+    }
+   },
+   "4609": {
+    "slot": [
+     16513
+    ],
+    "type": "list",
+    "options": [
+     "Select",
+     "Strapped"
+    ]
+   },
+   "4772": {
+    "slot": [
+     16612
+    ],
+    "type": "bool"
+   },
+   "4773": {
+    "slot": [
+     16613
+    ],
+    "type": "bool"
+   },
+   "4621": {
+    "slot": [
+     16419
+    ],
+    "type": "list",
+    "options": [
+     "Securenet",
+     "ASTRO"
+    ]
+   },
+   "4529": {
+    "slot": [
+     16547
+    ],
+    "type": "bool"
+   },
+   "4531": {
+    "slot": [
+     16515
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Tx Only",
+     "Rx Only",
+     "Tx & Rx"
+    ]
+   },
+   "4632": {
+    "slot": [
+     16309
+    ],
+    "type": "list",
+    "options": [
+     "Non-XL",
+     "Non-XL & XL"
+    ]
+   },
+   "4627": {
+    "slot": [
+     16308
+    ],
+    "type": "int"
+   },
+   "4568": {
+    "slot": [
+     16305
+    ],
+    "type": "bool"
+   },
+   "4557": {
+    "slot": [
+     16304
+    ],
+    "type": "bool"
+   },
+   "4541": {
+    "slot": [
+     15108,
+     16580
+    ],
+    "type": "bool"
+   },
+   "4723": {
+    "slot": [
+     15109,
+     16510
+    ],
+    "type": "list",
+    "options": [
+     "Clear",
+     "Secure"
+    ]
+   },
+   "4692": {
+    "slot": [
+     15110,
+     16437
+    ],
+    "type": "bool"
+   },
+   "4693": {
+    "slot": [
+     16438
+    ],
+    "type": "bool"
+   },
+   "4694": {
+    "slot": [
+     16439
+    ],
+    "type": "bool"
+   },
+   "4607": {
+    "slot": [
+     15111,
+     16307
+    ],
+    "type": "list",
+    "options": [
+     "Both",
+     "Clear Only",
+     "Secure Only"
+    ]
+   },
+   "4506": {
+    "slot": [
+     15113,
+     16451
+    ],
+    "type": "list",
+    "options": [
+     "C4FM",
+     "CQPSK",
+     "WIDE"
+    ]
+   },
+   "4527": {
+    "slot": [
+     16536
+    ],
+    "type": "list",
+    "options": [
+     "Non-ASTRO",
+     "ASTRO"
+    ]
+   },
+   "4501": {
+    "slot": [
+     16446
+    ],
+    "type": "bool"
+   },
+   "4503": {
+    "slot": [
+     16448
+    ],
+    "type": "bool"
+   },
+   "4507": {
+    "slot": [
+     16453
+    ],
+    "type": "list",
+    "options": [
+     "Normal Squelch",
+     "Selective Squelch",
+     "Data And Squelch",
+     "Digital CSQ"
+    ]
+   },
+   "4530": {
+    "slot": [
+     15114,
+     16549
+    ],
+    "type": "bool"
+   },
+   "4528": {
+    "slot": [
+     15115,
+     16546
+    ],
+    "type": "bool"
+   },
+   "4505": {
+    "slot": [
+     15116,
+     16450
+    ],
+    "type": "bool"
+   },
+   "4569": {
+    "slot": [
+     15117,
+     16202
+    ],
+    "type": "bool"
+   },
+   "4523": {
+    "slot": [
+     16443
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Standard",
+     "Enhanced"
+    ]
+   },
+   "4514": {
+    "slot": [
+     16469
+    ],
+    "type": "bool"
+   },
+   "4515": {
+    "slot": [
+     16470
+    ],
+    "type": "bool"
+   },
+   "4516": {
+    "slot": [
+     16471
+    ],
+    "type": "bool"
+   },
+   "4513": {
+    "slot": [
+     16468
+    ],
+    "type": "bool"
+   },
+   "4512": {
+    "slot": [
+     16467
+    ],
+    "type": "bool"
+   },
+   "4511": {
+    "slot": [
+     15137,
+     16466
+    ],
+    "type": "bool"
+   },
+   "4689": {
+    "slot": [
+     16452
+    ],
+    "type": "list",
+    "options": [
+     "Channel #1",
+     "Channel #2",
+     "Channel #3",
+     "Selected Chan"
+    ]
+   },
+   "4721": {
+    "slot": [
+     15118,
+     16564
+    ],
+    "type": "bool"
+   },
+   "4553": {
+    "slot": [
+     15119,
+     16277
+    ],
+    "type": "bool"
+   },
+   "4619": {
+    "slot": [
+     15120,
+     16284
+    ],
+    "type": "list",
+    "options": [
+     "Manual",
+     "Auto"
+    ]
+   },
+   "4618": {
+    "slot": [
+     15121,
+     16418
+    ],
+    "type": "list",
+    "options": [
+     "Mode Slaved"
+    ]
+   },
+   "4539": {
+    "slot": [
+     16560
+    ],
+    "type": "list",
+    "options": [
+     "Non-ASTRO",
+     "Mixed Mode",
+     "ASTRO"
+    ]
+   },
+   "4714": {
+    "slot": [
+     16559
+    ],
+    "type": "list",
+    "options": [
+     "Digital",
+     "Analog"
+    ]
+   },
+   "4713": {
+    "slot": [
+     16557
+    ],
+    "type": "bool"
+   },
+   "4715": {
+    "slot": [
+     16558
+    ],
+    "type": "bool"
+   },
+   "4500": {
+    "slot": [
+     15122,
+     16436
+    ],
+    "type": "bool"
+   },
+   "4610": {
+    "slot": [
+     15123,
+     16280
+    ],
+    "type": "list",
+    "options": [
+     "NULL",
+     "MDC",
+     "Singletone",
+     "DTMF"
+    ]
+   },
+   "4614": {
+    "slot": [
+     15124,
+     16282
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "MDC",
+     "Singletone",
+     "DTMF"
+    ]
+   }
+  },
+  "0x0ffc": {
+   "11558": {
+    "slot": [
+     7512
+    ],
+    "type": "bool"
+   },
+   "11588": {
+    "slot": [
+     7861
+    ],
+    "type": "bool"
+   }
+  },
+  "0x0ffd": {
+   "11501": {
+    "slot": [
+     7504
+    ],
+    "type": "list",
+    "options": [
+     "Cnv",
+     "Trk"
+    ]
+   }
+  },
+  "0x0fff": {
+   "11518": {
+    "slot": [
+     7506
+    ],
+    "type": "string"
+   }
+  },
+  "0x1004": {
+   "5838": {
+    "slot": [
+     14301
+    ],
+    "type": "list",
+    "options": [
+     "103 MHz",
+     "375 MHz",
+     "801 MHz",
+     "740 MHz",
+     "900 MHz"
+    ]
+   },
+   "5832": {
+    "slot": [
+     14348
+    ],
+    "type": "list",
+    "options": [
+     "800 MHz",
+     "900 MHz",
+     "1.5 GHz",
+     "VHF",
+     "UHF LO",
+     "UHF HI",
+     "R Band",
+     "VHF1",
+     "VHF2",
+     "VHF3",
+     "VHF4",
+     "UHF1",
+     "UHF2",
+     "UHF3",
+     "UHF3.5",
+     "UHF4",
+     "Mid",
+     "Low",
+     "700 MHz",
+     "NYPD"
+    ]
+   },
+   "9150": {
+    "slot": [
+     14101
+    ],
+    "type": "string"
+   },
+   "9149": {
+    "slot": [
+     14102
+    ],
+    "type": "string"
+   },
+   "6145": {
+    "slot": [
+     14850
+    ],
+    "type": "int"
+   },
+   "6150": {
+    "slot": [
+     14855
+    ],
+    "type": "string"
+   },
+   "6154": {
+    "slot": [
+     14857
+    ],
+    "type": "int"
+   },
+   "6152": {
+    "slot": [
+     14858
+    ],
+    "type": "string"
+   },
+   "6153": {
+    "slot": [
+     14859
+    ],
+    "type": "int"
+   },
+   "12001": {
+    "slot": [
+     14862
+    ],
+    "type": "string"
+   },
+   "12003": {
+    "slot": [
+     14863
+    ],
+    "type": "string"
+   }
+  },
+  "0x1005": {
+   "8298": {
+    "slot": [
+     4101
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 29,
+     "step": 1
+    }
+   },
+   "8324": {
+    "slot": [
+     4102
+    ],
+    "type": "list",
+    "options": [
+     "Conv & Trunk",
+     "Conv Only",
+     "Trunk Only"
+    ]
+   },
+   "8322": {
+    "slot": [
+     4103
+    ],
+    "type": "bool"
+   },
+   "8328": {
+    "slot": [
+     4104
+    ],
+    "type": "bool"
+   },
+   "8214": {
+    "slot": [
+     4105
+    ],
+    "type": "bool"
+   },
+   "8306": {
+    "slot": [
+     4106
+    ],
+    "type": "bool"
+   },
+   "8339": {
+    "slot": [
+     4107
+    ],
+    "type": "bool"
+   },
+   "8359": {
+    "slot": [
+     4108
+    ],
+    "type": "bool"
+   },
+   "8205": {
+    "slot": [
+     4109
+    ],
+    "type": "bool"
+   },
+   "8211": {
+    "slot": [
+     4110
+    ],
+    "type": "bool"
+   },
+   "8361": {
+    "slot": [
+     4111
+    ],
+    "type": "bool"
+   },
+   "8360": {
+    "slot": [
+     4112
+    ],
+    "type": "bool"
+   },
+   "8323": {
+    "slot": [
+     4113
+    ],
+    "type": "bool"
+   },
+   "8367": {
+    "slot": [
+     4114
+    ],
+    "type": "bool"
+   },
+   "8240": {
+    "slot": [
+     4115
+    ],
+    "type": "bool"
+   },
+   "8217": {
+    "slot": [
+     4116
+    ],
+    "type": "bool"
+   },
+   "8364": {
+    "slot": [
+     4117
+    ],
+    "type": "bool"
+   },
+   "8275": {
+    "slot": [
+     4118
+    ],
+    "type": "bool"
+   },
+   "8216": {
+    "slot": [
+     4119
+    ],
+    "type": "bool"
+   },
+   "8236": {
+    "slot": [
+     4120
+    ],
+    "type": "bool"
+   },
+   "8363": {
+    "slot": [
+     4121
+    ],
+    "type": "bool"
+   },
+   "8204": {
+    "slot": [
+     4122
+    ],
+    "type": "bool"
+   },
+   "8209": {
+    "slot": [
+     4123
+    ],
+    "type": "bool"
+   },
+   "8272": {
+    "slot": [
+     4124
+    ],
+    "type": "bool"
+   },
+   "8310": {
+    "slot": [
+     4125
+    ],
+    "type": "bool"
+   },
+   "8335": {
+    "slot": [
+     4126
+    ],
+    "type": "bool"
+   },
+   "8239": {
+    "slot": [
+     4127
+    ],
+    "type": "bool"
+   },
+   "8212": {
+    "slot": [
+     4128
+    ],
+    "type": "bool"
+   },
+   "8206": {
+    "slot": [
+     4129
+    ],
+    "type": "bool"
+   },
+   "8355": {
+    "slot": [
+     4130
+    ],
+    "type": "bool"
+   },
+   "8347": {
+    "slot": [
+     4131
+    ],
+    "type": "bool"
+   },
+   "8305": {
+    "slot": [
+     4132
+    ],
+    "type": "bool"
+   },
+   "8235": {
+    "slot": [
+     4133
+    ],
+    "type": "bool"
+   },
+   "8326": {
+    "slot": [
+     4134
+    ],
+    "type": "bool"
+   },
+   "8344": {
+    "slot": [
+     4135
+    ],
+    "type": "bool"
+   },
+   "8345": {
+    "slot": [
+     4136
+    ],
+    "type": "list",
+    "options": [
+     "Alarm Only",
+     "Alarm & Call"
+    ]
+   },
+   "8356": {
+    "slot": [
+     4137
+    ],
+    "type": "bool"
+   },
+   "8309": {
+    "slot": [
+     4138
+    ],
+    "type": "list",
+    "options": [
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "8351": {
+    "slot": [
+     4139
+    ],
+    "type": "bool"
+   },
+   "8352": {
+    "slot": [
+     4140
+    ],
+    "type": "list",
+    "options": [
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "8342": {
+    "slot": [
+     4141
+    ],
+    "type": "bool"
+   },
+   "8343": {
+    "slot": [
+     4142
+    ],
+    "type": "list",
+    "options": [
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "8341": {
+    "slot": [
+     4143
+    ],
+    "type": "bool"
+   },
+   "8353": {
+    "slot": [
+     4144
+    ],
+    "type": "list",
+    "options": [
+     "I & II",
+     "I Only",
+     "II Only"
+    ]
+   },
+   "8215": {
+    "slot": [
+     4145
+    ],
+    "type": "bool"
+   },
+   "8238": {
+    "slot": [
+     4146
+    ],
+    "type": "bool"
+   },
+   "8226": {
+    "slot": [
+     4147
+    ],
+    "type": "bool"
+   },
+   "8302": {
+    "slot": [
+     4148
+    ],
+    "type": "bool"
+   },
+   "8336": {
+    "slot": [
+     4149
+    ],
+    "type": "bool"
+   },
+   "8223": {
+    "slot": [
+     4150
+    ],
+    "type": "bool"
+   },
+   "8357": {
+    "slot": [
+     4151
+    ],
+    "type": "bool"
+   },
+   "8295": {
+    "slot": [
+     4152
+    ],
+    "type": "bool"
+   },
+   "8304": {
+    "slot": [
+     4153
+    ],
+    "type": "bool"
+   },
+   "8350": {
+    "slot": [
+     4154
+    ],
+    "type": "bool"
+   },
+   "8340": {
+    "slot": [
+     4155
+    ],
+    "type": "bool"
+   },
+   "8220": {
+    "slot": [
+     4156
+    ],
+    "type": "bool"
+   },
+   "8271": {
+    "slot": [
+     4157
+    ],
+    "type": "bool"
+   },
+   "8300": {
+    "slot": [
+     4158
+    ],
+    "type": "bool"
+   },
+   "8338": {
+    "slot": [
+     4159
+    ],
+    "type": "bool"
+   },
+   "8277": {
+    "slot": [
+     4160
+    ],
+    "type": "bool"
+   },
+   "8292": {
+    "slot": [
+     4161
+    ],
+    "type": "bool"
+   },
+   "8285": {
+    "slot": [
+     4162
+    ],
+    "type": "bool"
+   },
+   "8289": {
+    "slot": [
+     4163
+    ],
+    "type": "bool"
+   },
+   "8288": {
+    "slot": [
+     4164
+    ],
+    "type": "bool"
+   },
+   "8282": {
+    "slot": [
+     4165
+    ],
+    "type": "bool"
+   },
+   "8291": {
+    "slot": [
+     4166
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Tx Only",
+     "Rx Only",
+     "Tx & Rx"
+    ]
+   },
+   "8286": {
+    "slot": [
+     4167
+    ],
+    "type": "bool"
+   },
+   "8290": {
+    "slot": [
+     4168
+    ],
+    "type": "list",
+    "options": [
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "8279": {
+    "slot": [
+     4169
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Tx Only",
+     "Rx Only",
+     "Tx & Rx"
+    ]
+   },
+   "8402": {
+    "slot": [
+     4170
+    ],
+    "type": "bool"
+   },
+   "8278": {
+    "slot": [
+     4171
+    ],
+    "type": "list",
+    "options": [
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "8280": {
+    "slot": [
+     4172
+    ],
+    "type": "bool"
+   },
+   "8281": {
+    "slot": [
+     4173
+    ],
+    "type": "list",
+    "options": [
+     "Call Only",
+     "Alarm Only",
+     "Call & Alarm"
+    ]
+   },
+   "8287": {
+    "slot": [
+     4174
+    ],
+    "type": "bool"
+   },
+   "8321": {
+    "slot": [
+     4176
+    ],
+    "type": "list",
+    "options": [
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "8210": {
+    "slot": [
+     4177
+    ],
+    "type": "bool"
+   },
+   "8438": {
+    "slot": [
+     4290
+    ],
+    "type": "bool"
+   },
+   "8446": {
+    "slot": [
+     4298
+    ],
+    "type": "bool"
+   },
+   "8416": {
+    "slot": [
+     4178
+    ],
+    "type": "bool"
+   },
+   "8417": {
+    "slot": [
+     4179
+    ],
+    "type": "bool"
+   },
+   "8450": {
+    "slot": [
+     4299
+    ],
+    "type": "bool"
+   },
+   "8451": {
+    "slot": [
+     4302
+    ],
+    "type": "bool"
+   },
+   "8457": {
+    "slot": [
+     4308
+    ],
+    "type": "bool"
+   },
+   "8455": {
+    "slot": [
+     4306
+    ],
+    "type": "bool"
+   },
+   "8459": {
+    "slot": [
+     4310
+    ],
+    "type": "bool"
+   },
+   "8308": {
+    "slot": [
+     4181
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Tx Only",
+     "Rx Only",
+     "Tx & Rx"
+    ]
+   },
+   "8234": {
+    "slot": [
+     4182
+    ],
+    "type": "list",
+    "options": [
+     "None",
+     "Tx Only",
+     "Rx Only",
+     "Tx & Rx"
+    ]
+   },
+   "8233": {
+    "slot": [
+     4183
+    ],
+    "type": "list",
+    "options": [
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "8232": {
+    "slot": [
+     4184
+    ],
+    "type": "bool"
+   },
+   "8428": {
+    "slot": [
+     4282
+    ],
+    "type": "bool"
+   },
+   "8231": {
+    "slot": [
+     4185
+    ],
+    "type": "bool"
+   },
+   "8230": {
+    "slot": [
+     4186
+    ],
+    "type": "list",
+    "options": [
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "8463": {
+    "slot": [
+     4314
+    ],
+    "type": "bool"
+   },
+   "8464": {
+    "slot": [
+     4315
+    ],
+    "type": "bool"
+   },
+   "8465": {
+    "slot": [
+     4316
+    ],
+    "type": "bool"
+   },
+   "8303": {
+    "slot": [
+     4187
+    ],
+    "type": "bool"
+   },
+   "8307": {
+    "slot": [
+     4188
+    ],
+    "type": "bool"
+   },
+   "8331": {
+    "slot": [
+     4189
+    ],
+    "type": "bool"
+   },
+   "8403": {
+    "slot": [
+     4190
+    ],
+    "type": "bool"
+   },
+   "8222": {
+    "slot": [
+     4191
+    ],
+    "type": "bool"
+   },
+   "8424": {
+    "slot": [
+     4278
+    ],
+    "type": "bool"
+   },
+   "8425": {
+    "slot": [
+     4279
+    ],
+    "type": "bool"
+   },
+   "8270": {
+    "slot": [
+     4192
+    ],
+    "type": "bool"
+   },
+   "8448": {
+    "slot": [
+     4300
+    ],
+    "type": "bool"
+   },
+   "8452": {
+    "slot": [
+     4303
+    ],
+    "type": "bool"
+   },
+   "8327": {
+    "slot": [
+     4193
+    ],
+    "type": "bool"
+   },
+   "8330": {
+    "slot": [
+     4194
+    ],
+    "type": "bool"
+   },
+   "8329": {
+    "slot": [
+     4195
+    ],
+    "type": "bool"
+   },
+   "8241": {
+    "slot": [
+     4196
+    ],
+    "type": "bool"
+   },
+   "8273": {
+    "slot": [
+     4197
+    ],
+    "type": "bool"
+   },
+   "8218": {
+    "slot": [
+     4198
+    ],
+    "type": "bool"
+   },
+   "8219": {
+    "slot": [
+     4199
+    ],
+    "type": "bool"
+   },
+   "8404": {
+    "slot": [
+     4200
+    ],
+    "type": "bool"
+   },
+   "8348": {
+    "slot": [
+     4201
+    ],
+    "type": "bool"
+   },
+   "8349": {
+    "slot": [
+     4202
+    ],
+    "type": "bool"
+   },
+   "8354": {
+    "slot": [
+     4203
+    ],
+    "type": "bool"
+   },
+   "8420": {
+    "slot": [
+     4274
+    ],
+    "type": "bool"
+   },
+   "8433": {
+    "slot": [
+     4287
+    ],
+    "type": "bool"
+   },
+   "8325": {
+    "slot": [
+     4289
+    ],
+    "type": "bool"
+   },
+   "8432": {
+    "slot": [
+     4284
+    ],
+    "type": "bool"
+   },
+   "8431": {
+    "slot": [
+     4283
+    ],
+    "type": "bool"
+   },
+   "8346": {
+    "slot": [
+     4204
+    ],
+    "type": "bool"
+   },
+   "8283": {
+    "slot": [
+     4205
+    ],
+    "type": "bool"
+   },
+   "8296": {
+    "slot": [
+     4206
+    ],
+    "type": "bool"
+   },
+   "8334": {
+    "slot": [
+     4207
+    ],
+    "type": "bool"
+   },
+   "8294": {
+    "slot": [
+     4208
+    ],
+    "type": "bool"
+   },
+   "8293": {
+    "slot": [
+     4209
+    ],
+    "type": "bool"
+   },
+   "8213": {
+    "slot": [
+     4210
+    ],
+    "type": "bool"
+   },
+   "8297": {
+    "slot": [
+     4211
+    ],
+    "type": "bool"
+   },
+   "8337": {
+    "slot": [
+     4212
+    ],
+    "type": "bool"
+   },
+   "8274": {
+    "slot": [
+     4213
+    ],
+    "type": "bool"
+   },
+   "8362": {
+    "slot": [
+     4214
+    ],
+    "type": "bool"
+   },
+   "8332": {
+    "slot": [
+     4215
+    ],
+    "type": "bool"
+   },
+   "8224": {
+    "slot": [
+     4216
+    ],
+    "type": "bool"
+   },
+   "8207": {
+    "slot": [
+     4217
+    ],
+    "type": "bool"
+   },
+   "8237": {
+    "slot": [
+     4218
+    ],
+    "type": "bool"
+   },
+   "8225": {
+    "slot": [
+     4219
+    ],
+    "type": "bool"
+   },
+   "8301": {
+    "slot": [
+     4220
+    ],
+    "type": "bool"
+   },
+   "8208": {
+    "slot": [
+     4221
+    ],
+    "type": "bool"
+   },
+   "8405": {
+    "slot": [
+     4222
+    ],
+    "type": "bool"
+   },
+   "8406": {
+    "slot": [
+     4223
+    ],
+    "type": "bool"
+   },
+   "8423": {
+    "slot": [
+     4277
+    ],
+    "type": "bool"
+   },
+   "8422": {
+    "slot": [
+     4276
+    ],
+    "type": "bool"
+   },
+   "8421": {
+    "slot": [
+     4275
+    ],
+    "type": "bool"
+   },
+   "8201": {
+    "slot": [
+     4224
+    ],
+    "type": "bool"
+   },
+   "8203": {
+    "slot": [
+     4225
+    ],
+    "type": "bool"
+   },
+   "8200": {
+    "slot": [
+     4226
+    ],
+    "type": "bool"
+   },
+   "8242": {
+    "slot": [
+     4227
+    ],
+    "type": "bool"
+   },
+   "8228": {
+    "slot": [
+     4228
+    ],
+    "type": "bool"
+   },
+   "8202": {
+    "slot": [
+     4229
+    ],
+    "type": "bool"
+   },
+   "8229": {
+    "slot": [
+     4230
+    ],
+    "type": "bool"
+   },
+   "8227": {
+    "slot": [
+     4231
+    ],
+    "type": "bool"
+   },
+   "8276": {
+    "slot": [
+     4232
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 255,
+     "step": 1
+    }
+   },
+   "8299": {
+    "slot": [
+     4233
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 25,
+     "default": 12,
+     "step": 1
+    }
+   },
+   "8407": {
+    "slot": [
+     4234
+    ],
+    "type": "bool"
+   },
+   "8252": {
+    "slot": [
+     4235
+    ],
+    "type": "bool"
+   },
+   "8251": {
+    "slot": [
+     4236
+    ],
+    "type": "bool"
+   },
+   "8408": {
+    "slot": [
+     4237
+    ],
+    "type": "bool"
+   },
+   "8268": {
+    "slot": [
+     4238
+    ],
+    "type": "bool"
+   },
+   "8269": {
+    "slot": [
+     4239
+    ],
+    "type": "bool"
+   },
+   "8426": {
+    "slot": [
+     4280
+    ],
+    "type": "bool"
+   },
+   "8249": {
+    "slot": [
+     4240
+    ],
+    "type": "bool"
+   },
+   "8267": {
+    "slot": [
+     4241
+    ],
+    "type": "bool"
+   },
+   "8445": {
+    "slot": [
+     4296
+    ],
+    "type": "bool"
+   },
+   "8264": {
+    "slot": [
+     4243
+    ],
+    "type": "bool"
+   },
+   "8263": {
+    "slot": [
+     4244
+    ],
+    "type": "bool"
+   },
+   "8262": {
+    "slot": [
+     4245
+    ],
+    "type": "bool"
+   },
+   "8462": {
+    "slot": [
+     4313
+    ],
+    "type": "bool"
+   },
+   "8260": {
+    "slot": [
+     4248
+    ],
+    "type": "bool"
+   },
+   "8437": {
+    "slot": [
+     4291
+    ],
+    "type": "bool"
+   },
+   "8259": {
+    "slot": [
+     4250
+    ],
+    "type": "bool"
+   },
+   "8258": {
+    "slot": [
+     4251
+    ],
+    "type": "bool"
+   },
+   "8256": {
+    "slot": [
+     4253
+    ],
+    "type": "bool"
+   },
+   "8461": {
+    "slot": [
+     4312
+    ],
+    "type": "bool"
+   },
+   "8247": {
+    "slot": [
+     4255
+    ],
+    "type": "bool"
+   },
+   "8449": {
+    "slot": [
+     4301
+    ],
+    "type": "bool"
+   },
+   "8314": {
+    "slot": [
+     4258
+    ],
+    "type": "bool"
+   },
+   "8317": {
+    "slot": [
+     4259
+    ],
+    "type": "bool"
+   },
+   "8318": {
+    "slot": [
+     4260
+    ],
+    "type": "bool"
+   },
+   "8319": {
+    "slot": [
+     4261
+    ],
+    "type": "bool"
+   },
+   "8313": {
+    "slot": [
+     4262
+    ],
+    "type": "bool"
+   },
+   "8245": {
+    "slot": [
+     4264
+    ],
+    "type": "bool"
+   },
+   "8414": {
+    "slot": [
+     4265
+    ],
+    "type": "bool"
+   },
+   "8415": {
+    "slot": [
+     4266
+    ],
+    "type": "bool"
+   },
+   "8311": {
+    "slot": [
+     4267
+    ],
+    "type": "bool"
+   },
+   "8315": {
+    "slot": [
+     4268
+    ],
+    "type": "bool"
+   },
+   "8427": {
+    "slot": [
+     4281
+    ],
+    "type": "bool"
+   },
+   "8411": {
+    "slot": [
+     4269
+    ],
+    "type": "bool"
+   },
+   "8412": {
+    "slot": [
+     4270
+    ],
+    "type": "bool"
+   },
+   "8418": {
+    "slot": [
+     4272
+    ],
+    "type": "bool"
+   },
+   "8419": {
+    "slot": [
+     4273
+    ],
+    "type": "bool"
+   },
+   "8434": {
+    "slot": [
+     4288
+    ],
+    "type": "bool"
+   },
+   "8430": {
+    "slot": [
+     4286
+    ],
+    "type": "bool"
+   },
+   "8429": {
+    "slot": [
+     4285
+    ],
+    "type": "bool"
+   }
+  },
+  "0x1006": {
+   "14152": {
+    "slot": [
+     20802
+    ],
+    "type": "string"
+   }
+  },
+  "0x12bf": {
+   "14079": {
+    "slot": [
+     13156
+    ],
+    "type": "list",
+    "options": [
+     "IMBE"
+    ]
+   }
+  }
+ },
+ "unlinked": {
+  "0x000a": [
+   9245,
+   9243,
+   9415,
+   9388,
+   9387,
+   9473,
+   9444,
+   9445
+  ],
+  "0x000c": [
+   9430,
+   9431,
+   25605,
+   25606,
+   25607,
+   25608,
+   25609,
+   25610,
+   25611,
+   25612,
+   25613,
+   25614,
+   25615,
+   25616
+  ],
+  "0x000d": [
+   11513
+  ],
+  "0x0016": [
+   4313,
+   4832
+  ],
+  "0x0017": [
+   10283,
+   10325
+  ],
+  "0x0018": [
+   9097,
+   3181
+  ],
+  "0x0019": [
+   9097,
+   3182
+  ],
+  "0x001a": [
+   9097,
+   3186
+  ],
+  "0x001b": [
+   9097,
+   4150
+  ],
+  "0x0027": [
+   9184,
+   12006
+  ],
+  "0x0029": [
+   9090
+  ],
+  "0x002f": [
+   5110
+  ],
+  "0x0030": [
+   5109
+  ],
+  "0x0031": [
+   5108
+  ],
+  "0x0032": [
+   5111
+  ],
+  "0x0033": [
+   5107
+  ],
+  "0x0035": [
+   9728,
+   9716,
+   9724
+  ],
+  "0x0036": [
+   9786,
+   9787,
+   9788,
+   9791,
+   9790,
+   9789,
+   9792,
+   9815,
+   9816,
+   9817,
+   9818
+  ],
+  "0x0037": [
+   14044
+  ],
+  "0x0038": [
+   14044
+  ],
+  "0x003d": [
+   15209
+  ],
+  "0x004b": [
+   9491
+  ],
+  "0x004c": [
+   3757
+  ],
+  "0x004d": [
+   13062
+  ],
+  "0x004e": [
+   10125
+  ],
+  "0x004f": [
+   7614
+  ],
+  "0x0050": [
+   7800
+  ],
+  "0x0052": [
+   13310
+  ],
+  "0x0053": [
+   13314
+  ],
+  "0x0054": [
+   13557,
+   13558,
+   13559,
+   13560,
+   13555
+  ],
+  "0x0055": [
+   9858
+  ],
+  "0x0057": [
+   5050
+  ],
+  "0x0059": [
+   7900
+  ],
+  "0x005b": [
+   7700
+  ],
+  "0x005d": [
+   14044
+  ],
+  "0x005f": [
+   9860
+  ],
+  "0x006c": [
+   14722
+  ],
+  "0x006e": [
+   14686
+  ],
+  "0x0074": [
+   12035
+  ],
+  "0x0f9f": [
+   10106
+  ],
+  "0x0fa1": [
+   25399
+  ],
+  "0x0fa2": [
+   4780
+  ],
+  "0x0fa4": [
+   4780
+  ],
+  "0x0fa6": [
+   13856,
+   13857,
+   13858,
+   13859,
+   13860
+  ],
+  "0x0fa8": [
+   13838
+  ],
+  "0x0fa9": [
+   13830
+  ],
+  "0x0faa": [
+   14860
+  ],
+  "0x0fab": [
+   14820
+  ],
+  "0x0fac": [
+   14682
+  ],
+  "0x0fae": [
+   14682
+  ],
+  "0x0fb0": [
+   14712
+  ],
+  "0x0fb2": [
+   14712
+  ],
+  "0x0fbc": [
+   14262
+  ],
+  "0x0fbd": [
+   14269,
+   14272,
+   14264,
+   14267,
+   14274,
+   14277,
+   14262
+  ],
+  "0x0fbf": [
+   10009,
+   10010,
+   10007
+  ],
+  "0x0fc0": [
+   14072
+  ],
+  "0x0fc1": [
+   7700
+  ],
+  "0x0fc2": [
+   7900
+  ],
+  "0x0fc4": [
+   14012
+  ],
+  "0x0fc6": [
+   11155,
+   11152,
+   11149,
+   11146,
+   11143,
+   11140,
+   11137,
+   11134,
+   11156,
+   11153,
+   11150,
+   11147,
+   11144,
+   11141,
+   11138,
+   11135,
+   11157,
+   11154,
+   11151,
+   11148,
+   11145,
+   11142,
+   11139,
+   11136
+  ],
+  "0x0fc7": [
+   7602
+  ],
+  "0x0fc9": [
+   7602
+  ],
+  "0x0fcc": [
+   8072,
+   8066,
+   8058,
+   8064,
+   8027,
+   8063,
+   8034,
+   8026,
+   8025
+  ],
+  "0x0fce": [
+   8900
+  ],
+  "0x0fcf": [
+   8900
+  ],
+  "0x0fd0": [
+   11255,
+   11306,
+   13406,
+   11256,
+   11257,
+   11258,
+   11254
+  ],
+  "0x0fd1": [
+   10642
+  ],
+  "0x0fd2": [
+   11688
+  ],
+  "0x0fd4": [
+   10643
+  ],
+  "0x0fd6": [
+   10959
+  ],
+  "0x0fd7": [
+   10959
+  ],
+  "0x0fd8": [
+   11079
+  ],
+  "0x0fd9": [
+   11059
+  ],
+  "0x0fda": [
+   11059
+  ],
+  "0x0fdb": [
+   11082
+  ],
+  "0x0fdc": [
+   11058
+  ],
+  "0x0fdd": [
+   11058
+  ],
+  "0x0fde": [
+   11279
+  ],
+  "0x0fe2": [
+   11669
+  ],
+  "0x0fe4": [
+   11657,
+   11658
+  ],
+  "0x0fe6": [
+   11017
+  ],
+  "0x0fe7": [
+   11350,
+   11351,
+   11352,
+   11353,
+   10916,
+   11109,
+   11108,
+   11354,
+   11355,
+   11356
+  ],
+  "0x0fe8": [
+   10106
+  ],
+  "0x0fea": [
+   10106
+  ],
+  "0x0fec": [
+   13056
+  ],
+  "0x0fee": [
+   13056
+  ],
+  "0x0ff0": [
+   9622
+  ],
+  "0x0ff1": [
+   9624,
+   9611
+  ],
+  "0x0ff2": [
+   3709
+  ],
+  "0x0ff3": [
+   3714
+  ],
+  "0x0ff4": [
+   3633
+  ],
+  "0x0ff6": [
+   3633
+  ],
+  "0x0ff8": [
+   3718
+  ],
+  "0x0ffa": [
+   3728
+  ],
+  "0x0ffb": [
+   4712,
+   4691
+  ],
+  "0x0ffd": [
+   11572,
+   11573
+  ],
+  "0x0fff": [
+   11506
+  ],
+  "0x1004": [
+   12002,
+   12004
+  ],
+  "0x1005": [
+   8257,
+   8410
+  ],
+  "0x12be": [
+   14077
+  ]
+ },
+ "untyped": {
+  "0x000a": [
+   9417,
+   9212,
+   9414,
+   9213,
+   9262,
+   9258,
+   9281,
+   9229,
+   9202,
+   9214,
+   9299,
+   9332,
+   9487,
+   9302,
+   9301,
+   9418,
+   9451,
+   9452,
+   9453,
+   9469,
+   9470,
+   25560
+  ],
+  "0x000b": [
+   4869
+  ],
+  "0x000c": [
+   6129,
+   6130,
+   6138,
+   5724,
+   5763,
+   5717,
+   5719,
+   5712,
+   5716,
+   5933,
+   5932,
+   6139,
+   6140,
+   5714,
+   9496,
+   6141,
+   6122,
+   5723,
+   5936,
+   6131,
+   6132,
+   5836,
+   5715,
+   5964,
+   5963,
+   6123,
+   6156,
+   6124,
+   6125,
+   6126,
+   6155,
+   6157,
+   6158,
+   6159,
+   6161,
+   6162,
+   6163,
+   6164,
+   6160,
+   14538,
+   14542,
+   6167,
+   6168,
+   6169,
+   6170,
+   6173,
+   6182,
+   6183,
+   6175,
+   6185,
+   6176,
+   6177,
+   6178,
+   6179,
+   6180,
+   6181,
+   25561,
+   25562,
+   25563,
+   25564,
+   25602,
+   25603,
+   25604,
+   25570,
+   25569,
+   25568,
+   25567,
+   25566,
+   25565
+  ],
+  "0x0014": [
+   3176,
+   3177,
+   3178,
+   3180,
+   11846,
+   11820,
+   11821,
+   11847,
+   4170,
+   11822,
+   11823,
+   11824,
+   11848,
+   11825,
+   11826,
+   11849,
+   11827
+  ],
+  "0x0015": [
+   3176,
+   3177,
+   3178,
+   3180,
+   11846,
+   11829,
+   11830,
+   11847,
+   4191,
+   11831,
+   11832,
+   11833,
+   11848,
+   4193,
+   4194,
+   4195,
+   11834,
+   11835,
+   11849,
+   11836
+  ],
+  "0x0018": [
+   3183,
+   3184
+  ],
+  "0x0019": [
+   3183,
+   3184
+  ],
+  "0x001a": [
+   3183,
+   3184
+  ],
+  "0x001b": [
+   3176,
+   3177,
+   3178
+  ],
+  "0x0020": [
+   3176,
+   3177,
+   3178,
+   3180
+  ],
+  "0x0021": [
+   3176,
+   3177,
+   3178,
+   3180
+  ],
+  "0x0022": [
+   3176,
+   3177,
+   3178,
+   3180
+  ],
+  "0x0023": [
+   3176,
+   3177,
+   3178,
+   3180
+  ],
+  "0x0026": [
+   4300,
+   4315,
+   4303
+  ],
+  "0x0027": [
+   9183,
+   9057,
+   9056,
+   9195,
+   9196,
+   9059,
+   9060,
+   9062,
+   9063,
+   9065,
+   9066,
+   9068,
+   9069,
+   9070,
+   9071,
+   9073,
+   9075,
+   9076,
+   9077,
+   9078,
+   9080,
+   4590,
+   9081,
+   9082,
+   9083,
+   9084,
+   9085,
+   9086,
+   9167,
+   9168,
+   9087,
+   4724,
+   9170,
+   9171,
+   9172,
+   9173,
+   9174,
+   9176,
+   9177,
+   9178,
+   9181,
+   9180,
+   9182,
+   9199,
+   4612,
+   4616
+  ],
+  "0x0028": [
+   9091,
+   9092,
+   9093,
+   9094,
+   9095,
+   9096
+  ],
+  "0x002b": [
+   9720
+  ],
+  "0x002c": [
+   3752,
+   3753,
+   3754,
+   3755,
+   3619
+  ],
+  "0x002d": [
+   3704,
+   3705
+  ],
+  "0x002e": [
+   3176,
+   3177,
+   3178,
+   3180,
+   3639,
+   3655,
+   3640,
+   3656,
+   3641,
+   3657,
+   3642,
+   3658,
+   3643,
+   3659,
+   3644,
+   3660,
+   3645,
+   3661,
+   3646,
+   3662,
+   3647,
+   3663,
+   3648,
+   3664,
+   3649,
+   3665,
+   3650,
+   3666,
+   3651,
+   3667,
+   3652,
+   3668,
+   3653,
+   3669,
+   3654,
+   3670
+  ],
+  "0x0034": [
+   9507,
+   9523,
+   9509
+  ],
+  "0x0035": [
+   9781,
+   9782
+  ],
+  "0x0036": [
+   9853,
+   9852
+  ],
+  "0x003a": [
+   10414,
+   10415,
+   10416,
+   10417,
+   10350,
+   10351,
+   10352,
+   10353,
+   10426,
+   14229,
+   10354,
+   10355,
+   14245,
+   14316,
+   10356,
+   10357,
+   10358,
+   10359,
+   10427,
+   14230,
+   10360,
+   10361,
+   14246,
+   14317,
+   10362,
+   10363,
+   10364,
+   10365,
+   10428,
+   14231,
+   10366,
+   10367,
+   14247,
+   14318,
+   10368,
+   10369,
+   10370,
+   10371,
+   10429,
+   14232,
+   10372,
+   10373,
+   14248,
+   14319,
+   10374,
+   10378,
+   10382,
+   10386,
+   10430,
+   14233,
+   10390,
+   10394,
+   14249,
+   14320,
+   10375,
+   10379,
+   10383,
+   10387,
+   10431,
+   14234,
+   10391,
+   10395,
+   14250,
+   14321,
+   10376,
+   10380,
+   10384,
+   10388,
+   10432,
+   14235,
+   10392,
+   10396,
+   14251,
+   14322,
+   10377,
+   10381,
+   10385,
+   10389,
+   10433,
+   14236,
+   10393,
+   10397,
+   14252,
+   14323,
+   10446,
+   10447,
+   10448,
+   10449,
+   10452,
+   14237,
+   10450,
+   10451,
+   14253,
+   14324,
+   10453,
+   10454,
+   10455,
+   10456,
+   10459,
+   14238,
+   10457,
+   10458,
+   14254,
+   14325,
+   10460,
+   10461,
+   10462,
+   10463,
+   10466,
+   14239,
+   10464,
+   10465,
+   14255,
+   14326,
+   10467,
+   10468,
+   10469,
+   10470,
+   10473,
+   14240,
+   10471,
+   10472,
+   14256,
+   14327,
+   10474,
+   10475,
+   10476,
+   10477,
+   10480,
+   14241,
+   10478,
+   10479,
+   14257,
+   14328,
+   10481,
+   10482,
+   10483,
+   10484,
+   10487,
+   14242,
+   10485,
+   10486,
+   14258,
+   14329,
+   10488,
+   10489,
+   10490,
+   10491,
+   10494,
+   14243,
+   10492,
+   10493,
+   14259,
+   14330,
+   10495,
+   10496,
+   10497,
+   10498,
+   13017,
+   14244,
+   10499,
+   13016,
+   14260,
+   14331
+  ],
+  "0x003b": [
+   3176,
+   3177,
+   3178,
+   3180
+  ],
+  "0x003c": [
+   10414,
+   10415,
+   10416,
+   10417,
+   10418,
+   10218,
+   14216,
+   14224,
+   10216,
+   10406,
+   10434
+  ],
+  "0x003d": [
+   3176,
+   3177,
+   3178,
+   3180
+  ],
+  "0x003e": [
+   10313,
+   10207,
+   10206,
+   10205,
+   13019
+  ],
+  "0x0040": [
+   9189,
+   9064,
+   9185,
+   9169,
+   4510,
+   4508,
+   9197,
+   9198,
+   9199,
+   9050,
+   9051,
+   9052,
+   9193,
+   9194,
+   9053,
+   9054,
+   9055
+  ],
+  "0x0047": [
+   9141,
+   9143,
+   12000,
+   12009,
+   12008,
+   12007,
+   12010,
+   12024
+  ],
+  "0x0048": [
+   3176,
+   3178,
+   3180
+  ],
+  "0x0049": [
+   8908
+  ],
+  "0x0052": [
+   13306,
+   13307
+  ],
+  "0x0053": [
+   13308,
+   13309
+  ],
+  "0x0055": [
+   9806,
+   9736
+  ],
+  "0x0057": [
+   5054,
+   5056
+  ],
+  "0x0058": [
+   7905
+  ],
+  "0x0064": [
+   14279
+  ],
+  "0x0073": [
+   3176,
+   3177,
+   3178,
+   3180
+  ],
+  "0x0fa1": [
+   25400,
+   25401,
+   25402,
+   25403,
+   25404,
+   25405,
+   25406
+  ],
+  "0x0fb3": [
+   14727
+  ],
+  "0x0fbf": [
+   10011
+  ],
+  "0x0fc4": [
+   14023
+  ],
+  "0x0fc5": [
+   14032
+  ],
+  "0x0fc6": [
+   13585,
+   13586,
+   13587,
+   13588
+  ],
+  "0x0fca": [
+   7603
+  ],
+  "0x0fcb": [
+   8054,
+   8051,
+   8055,
+   8052,
+   8056,
+   8053
+  ],
+  "0x0fcc": [
+   8070,
+   8080,
+   8081
+  ],
+  "0x0fcd": [
+   8048,
+   4711
+  ],
+  "0x0fcf": [
+   8909
+  ],
+  "0x0fd2": [
+   10865
+  ],
+  "0x0fd3": [
+   10780
+  ],
+  "0x0fd4": [
+   10858
+  ],
+  "0x0fdf": [
+   11055
+  ],
+  "0x0fe1": [
+   10775,
+   10772
+  ],
+  "0x0fe4": [
+   11349,
+   11712,
+   11659,
+   11660
+  ],
+  "0x0fe5": [
+   10933,
+   10932,
+   11011,
+   10930,
+   11002,
+   11281,
+   11360,
+   11361,
+   11005,
+   11362,
+   11006,
+   11007,
+   11010,
+   10934,
+   10931,
+   11008,
+   11009,
+   11283,
+   11013,
+   11003,
+   11284,
+   11004,
+   11358
+  ],
+  "0x0fe7": [
+   11039,
+   11041,
+   11040,
+   10937,
+   10936,
+   10938,
+   11045,
+   11098,
+   11337,
+   11335,
+   11332,
+   11333,
+   11338,
+   11334,
+   11336,
+   11176
+  ],
+  "0x0fea": [
+   10110
+  ],
+  "0x0fee": [
+   13057
+  ],
+  "0x0ff0": [
+   9620,
+   9618
+  ],
+  "0x0ff1": [
+   9606,
+   9608,
+   9604,
+   9626,
+   9631
+  ],
+  "0x0ff2": [
+   3712,
+   3502
+  ],
+  "0x0ff3": [
+   3725,
+   3726,
+   3505
+  ],
+  "0x0ff7": [
+   3691,
+   3692
+  ],
+  "0x0ff9": [
+   3549,
+   3548,
+   3674,
+   3746,
+   3677,
+   3676
+  ],
+  "0x0ffa": [
+   3621,
+   3622,
+   3623,
+   3625,
+   3793,
+   14418,
+   14419,
+   14420,
+   14429,
+   14430
+  ],
+  "0x0ffb": [
+   4604,
+   4548,
+   9528,
+   4590,
+   4555,
+   4552,
+   4724,
+   4703,
+   4612,
+   4616,
+   4622
+  ],
+  "0x0ffc": [
+   11589
+  ],
+  "0x0ffd": [
+   11515,
+   11521
+  ],
+  "0x1004": [
+   6146,
+   6147,
+   6148,
+   6149,
+   6151
+  ],
+  "0x1006": [
+   14153,
+   14154,
+   14155,
+   14156
+  ],
+  "0x12be": [
+   14078
+  ]
+ }
+}

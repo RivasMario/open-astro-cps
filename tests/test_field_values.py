@@ -1,0 +1,93 @@
+"""schema/field_values.json: allowed values per codeplug field, recovered from the
+programmer's own option lists and ranges (tools/patport_value_emu.py ->
+tools/build_field_values.py). Keys are block, then field id from block_fields.json."""
+import json
+import os
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FV = json.load(open(os.path.join(ROOT, "schema", "field_values.json"), encoding="utf-8"))
+BF = json.load(open(os.path.join(ROOT, "schema", "block_fields.json"), encoding="utf-8"))["blocks"]
+FIELDS = {(k, str(f["id"])): f for k, b in BF.items() for f in b["fields"]}
+
+
+def val(block, fid):
+    return FV["fields"][block][str(fid)]
+
+
+def test_coverage():
+    s = FV["stats"]
+    typed = sum(v for k, v in s.items() if k not in ("no UI slot", "slot, type not recovered"))
+    assert typed >= 1275
+    assert s["list"] >= 252 and s["range"] >= 290
+    assert typed + s["no UI slot"] + s["slot, type not recovered"] == 2106
+
+
+def test_every_entry_is_a_known_field():
+    for k, b in FV["fields"].items():
+        for fid in b:
+            assert (k, fid) in FIELDS
+
+
+def test_lists_are_resolved_labels():
+    for k, b in FV["fields"].items():
+        for fid, v in b.items():
+            if v["type"] == "list":
+                assert v["options"], (k, fid)
+                assert all(isinstance(o, str) for o in v["options"]), (k, fid)
+
+
+def test_lists_fit_their_field():
+    # One known exception: 0x0fe7 "Trunking Coverage Type" (2 bits) carries a
+    # 5-entry list; the programmer filters it by radio type at run time.
+    over = []
+    for k, b in FV["fields"].items():
+        for fid, v in b.items():
+            n = FIELDS[(k, fid)].get("nbits")
+            if v["type"] == "list" and n and n < 16 and "values" not in v and len(v["options"]) > 2 ** n:
+                over.append((k, fid))
+    assert over == [("0x0fe7", "11030")]
+
+
+@pytest.mark.parametrize("block,fid,options", [
+    ("0x000b", 4868, ["English", "Français", "Español", "Português"]),
+    ("0x000c", 9425, ["Disabled", "12 hr", "24 hr"]),
+    ("0x0fcd", 4651, ["Or", "And"]),
+])
+def test_known_lists(block, fid, options):
+    v = val(block, fid)
+    assert v["type"] == "list" and v["options"] == options
+
+
+@pytest.mark.parametrize("block,fid,rng", [
+    ("0x0034", 9524, {"min": 0, "max": 6375, "default": 875, "step": 25}),
+    ("0x0ffa", 14433, {"min": 1, "max": 10, "default": 5, "step": 1}),
+])
+def test_known_ranges(block, fid, rng):
+    v = val(block, fid)
+    assert v["type"] == "range" and v["range"] == rng
+
+
+def test_range_steps_fit_field():
+    # (max - min) / step stored counts must fit the field's bits
+    bad = []
+    for k, b in FV["fields"].items():
+        for fid, v in b.items():
+            if v["type"] != "range":
+                continue
+            r, n = v["range"], FIELDS[(k, fid)].get("nbits")
+            if not n or not isinstance(r["step"], int) or r["step"] <= 0:
+                continue
+            if not all(isinstance(r[x], int) for x in ("min", "max")):
+                continue
+            if (r["max"] - r["min"]) // r["step"] >= 2 ** n:
+                bad.append((k, fid))
+    # 230 of 234 checkable ranges fit. The 4 exceptions are 0x000a keypress
+    # durations stored split across two 4-bit fields (an "MSN" nibble + a low one),
+    # so one field's width covers only half the range.
+    assert len(bad) == 4 and all(k == "0x000a" for k, _ in bad), bad
+
+
+def test_receive_only_personality_is_bool():
+    assert val("0x0ffb", 4562)["type"] == "bool"

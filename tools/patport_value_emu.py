@@ -30,7 +30,7 @@ from collections import defaultdict
 import capstone
 import numpy as np
 import pefile
-from unicorn import (Uc, UcError, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_INTR,
+from unicorn import (UC_PROT_READ, UC_PROT_WRITE, Uc, UcError, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_INTR,
                      UC_HOOK_MEM_READ_UNMAPPED, UC_HOOK_MEM_WRITE_UNMAPPED)
 from unicorn import x86_const as X
 
@@ -85,6 +85,7 @@ class Toolkit:
         self.n = 0
         self.kind = {}                  # handle -> "list" | "obj" | "val" | "listinfo" | "range"
         self.lists = defaultdict(list)  # list handle -> [values]
+        self.cursor = {}                # list handle -> iteration index
         self.vals = {}                  # value handle -> python value
         self.objs = {}                  # obj handle -> {"proto": name, "name": str, "slots": {}, "parts": {}}
         self.made = {}                  # listinfo/range handle -> record
@@ -122,6 +123,10 @@ class ValueEmu:
         mu.mem_write(self.base, self.image)
         mu.mem_map(STK - 0x100000, 0x100000)
         mu.mem_map(THIS, 0x10000)
+        # Null page, readable and writable but not executable: run-time globals
+        # (radio/app context) are null here, and `[null + 0x4a4]` should read 0
+        # and carry on rather than end the whole function.
+        mu.mem_map(0, 0x10000, UC_PROT_READ | UC_PROT_WRITE)
         mu.mem_map(RET, 0x1000)
         mu.mem_map(HEAP, HEAP_SZ)
         mu.mem_map(STUB, 0x2000)
@@ -221,6 +226,35 @@ class ValueEmu:
             if name in ("??0Am_Object@@QAE@ABV0@@Z", "??4Am_Object@@QAEAAV0@ABV0@@Z"):
                 self.w(uc, ecx, struct.pack("<I", h_of(a(0))))
                 return ecx
+            # list iteration: Start / Next / Last / Get. Without these a stub
+            # returns a heap pointer from Last(), and `while (!l.Last())` never ends.
+            if name == "?Start@Am_Value_List@@QAEXXZ":
+                tk.cursor[lh_of(ecx)] = 0
+                return 0
+            if name == "?Next@Am_Value_List@@QAEXXZ":
+                L = lh_of(ecx)
+                tk.cursor[L] = tk.cursor.get(L, 0) + 1
+                return 0
+            if name == "?Last@Am_Value_List@@QBE_NXZ":
+                L = lh_of(ecx)
+                return int(tk.cursor.get(L, 0) >= len(tk.lists.get(L, [])))
+            if name == "?Empty@Am_Value_List@@QBE_NXZ":
+                return int(not tk.lists.get(lh_of(ecx)))
+            if name == "?Length@Am_Value_List@@QBEGXZ":
+                return len(tk.lists.get(lh_of(ecx), []))
+            if name == "?Get@Am_Value_List@@QBEAAVAm_Value@@XZ":
+                L = lh_of(ecx)
+                items = tk.lists.get(L, [])
+                i = tk.cursor.get(L, 0)
+                v = items[i] if i < len(items) else None
+                p = self._alloc_raw(uc, 16)
+                if isinstance(v, (list, tuple)) and v and v[0] == "wrap":   # an object
+                    self.w(uc, p, struct.pack("<II", 0x1001, v[1]))
+                else:
+                    h = tk.new("value")
+                    tk.vals[h] = v
+                    self.w(uc, p, struct.pack("<II", VMARK, h))
+                return p
             if name.startswith("?Add@Am_Value_List@@"):
                 L = lh_of(ecx)
                 if not L:
@@ -323,11 +357,13 @@ class ValueEmu:
                         "??0CDbListInfo@@QAE@PAVAm_Wrapper@@@Z", "??0CDbRange@@QAE@ABVAm_Value@@@Z",
                         "??0CDbListInfo@@QAE@ABVAm_Value@@@Z"):
                 src = a(0)
-                h = h_of(src) if name.endswith("ABVAm_Value@@@Z") else src
+                h = self.d(uc, src + 4) if name.endswith("ABVAm_Value@@@Z") else src   # Am_Value: [type][value]
                 self.w(uc, ecx, struct.pack("<I", h))
                 return ecx
+            if name == "??BAm_Value_List@@QBEPAVAm_Wrapper@@XZ":
+                return lh_of(ecx)
             if name in ("??BAm_Object@@QBEPAVAm_Wrapper@@XZ", "??BCDbRange@@QBEPAVAm_Wrapper@@XZ",
-                        "??BCDbListInfo@@QBEPAVAm_Wrapper@@XZ", "??BAm_Value_List@@QBEPAVAm_Wrapper@@XZ"):
+                        "??BCDbListInfo@@QBEPAVAm_Wrapper@@XZ"):
                 return h_of(ecx)
             if name.startswith(("?Set_Inherit_Rule@Am_Object", "?Set_Part@Am_Object")):
                 return ecx
