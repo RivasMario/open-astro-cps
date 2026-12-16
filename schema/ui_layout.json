@@ -2,10 +2,10 @@
  "_comment": "Where each field appears in the original programmer's UI (tools/ui_layout.py).",
  "_source": "PatPort.exe",
  "stats": {
-  "placed": 1116,
+  "placed": 1194,
   "with page caption": 1031,
   "with sheet": 993,
-  "no page found": 783
+  "no page found": 705
  },
  "pages": {
   "161": {
@@ -737,6 +737,408 @@
    "page": "Secure"
   }
  },
+ "tree": [
+  {
+   "va": "0x7f1452",
+   "kind": "editor",
+   "menu_id": 50054,
+   "label": "Radio Information",
+   "root_slot": 5000,
+   "order": 0
+  },
+  {
+   "va": "0x7f1606",
+   "kind": "editor",
+   "menu_id": 50055,
+   "label": null,
+   "root_slot": null,
+   "order": 1
+  },
+  {
+   "va": "0x7f1790",
+   "kind": "list",
+   "menu_id": 50231,
+   "label": "NAT Entry",
+   "root_slot": 20502,
+   "order": 2
+  },
+  {
+   "va": "0x7f1962",
+   "kind": "editor",
+   "menu_id": 54092,
+   "label": "Buttons",
+   "root_slot": 6500,
+   "order": 3
+  },
+  {
+   "va": "0x7f1ac7",
+   "kind": "editor",
+   "menu_id": 50191,
+   "label": "Buttons",
+   "root_slot": 6500,
+   "order": 4
+  },
+  {
+   "va": "0x7f1c1a",
+   "kind": "editor",
+   "menu_id": 50088,
+   "label": "Buttons",
+   "root_slot": 6500,
+   "order": 5
+  },
+  {
+   "va": "0x7f1d8c",
+   "kind": "editor",
+   "menu_id": 50045,
+   "label": "Buttons",
+   "root_slot": 6500,
+   "order": 6
+  },
+  {
+   "va": "0x7f1efe",
+   "kind": "editor",
+   "menu_id": 50183,
+   "label": "Buttons",
+   "root_slot": 6500,
+   "order": 7
+  },
+  {
+   "va": "0x7f2051",
+   "kind": "editor",
+   "menu_id": 50090,
+   "label": "Buttons",
+   "root_slot": 6500,
+   "order": 8
+  },
+  {
+   "va": "0x7f2214",
+   "kind": "editor",
+   "menu_id": 50023,
+   "label": null,
+   "root_slot": null,
+   "order": 9
+  },
+  {
+   "va": "0x7f259d",
+   "kind": "list",
+   "menu_id": 50026,
+   "label": "DTMF Code",
+   "root_slot": 10000,
+   "order": 10
+  },
+  {
+   "va": "0x7f2706",
+   "kind": "list",
+   "menu_id": 50051,
+   "label": "Phone Number Table",
+   "root_slot": 10100,
+   "order": 11
+  },
+  {
+   "va": "0x7f292a",
+   "kind": "list",
+   "menu_id": 54093,
+   "label": "Data User List Entry",
+   "root_slot": 21600,
+   "order": 12
+  },
+  {
+   "va": "0x7f2a7e",
+   "kind": "list",
+   "menu_id": 54094,
+   "label": "Quick Text Message Entry",
+   "root_slot": 21700,
+   "order": 13
+  },
+  {
+   "va": "0x7f2ce0",
+   "kind": "editor",
+   "menu_id": 50164,
+   "label": null,
+   "root_slot": null,
+   "order": 14
+  },
+  {
+   "va": "0x7f2e49",
+   "kind": "list",
+   "menu_id": 50165,
+   "label": "Secure Multikey",
+   "root_slot": 19031,
+   "order": 15
+  },
+  {
+   "va": "0x7f2fb2",
+   "kind": "list",
+   "menu_id": 50192,
+   "label": "Secure KMF Profile",
+   "root_slot": 19190,
+   "order": 16
+  },
+  {
+   "va": "0x7f3194",
+   "kind": "editor",
+   "menu_id": 50159,
+   "label": "DSP Clock Shift",
+   "root_slot": 20150,
+   "order": 17
+  },
+  {
+   "va": "0x7f3295",
+   "kind": "editor",
+   "menu_id": 50158,
+   "label": "Host Clock Shift",
+   "root_slot": 20100,
+   "order": 18
+  },
+  {
+   "va": "0x7f3396",
+   "kind": "editor",
+   "menu_id": 50160,
+   "label": "Secure Clock Shift",
+   "root_slot": 20200,
+   "order": 19
+  },
+  {
+   "va": "0x7f3497",
+   "kind": "editor",
+   "menu_id": 50157,
+   "label": "Rx Synthesizer Reference Divider",
+   "root_slot": 20050,
+   "order": 20
+  },
+  {
+   "va": "0x7f3598",
+   "kind": "editor",
+   "menu_id": 50155,
+   "label": "Tx Synthesizer Reference Divider",
+   "root_slot": 20000,
+   "order": 21
+  },
+  {
+   "va": "0x7f3733",
+   "kind": "editor",
+   "menu_id": 50016,
+   "label": "Conventional Configuration",
+   "root_slot": 10200,
+   "order": 22
+  },
+  {
+   "va": "0x7f38f9",
+   "kind": "editor",
+   "menu_id": 50245,
+   "label": "MPL List Block",
+   "root_slot": 20871,
+   "order": 23
+  },
+  {
+   "va": "0x7f3a62",
+   "kind": "list",
+   "menu_id": 50246,
+   "label": "MPL Entry",
+   "root_slot": 20851,
+   "order": 24
+  },
+  {
+   "va": "0x7f3c65",
+   "kind": "list",
+   "menu_id": 50018,
+   "label": "Conventional Personality",
+   "root_slot": 16200,
+   "order": 25
+  },
+  {
+   "va": "0x7f3dcf",
+   "kind": "list",
+   "menu_id": 50033,
+   "label": "Message Alias Table",
+   "root_slot": 12200,
+   "order": 26
+  },
+  {
+   "va": "0x7f3f39",
+   "kind": "list",
+   "menu_id": 50037,
+   "label": "Status Alias Table",
+   "root_slot": 12300,
+   "order": 27
+  },
+  {
+   "va": "0x7f4128",
+   "kind": "list",
+   "menu_id": 50032,
+   "label": "MDC Call List",
+   "root_slot": 12407,
+   "order": 28
+  },
+  {
+   "va": "0x7f431b",
+   "kind": "list",
+   "menu_id": 50036,
+   "label": "MDC Repeater ID Table",
+   "root_slot": 12500,
+   "order": 29
+  },
+  {
+   "va": "0x7f4472",
+   "kind": "list",
+   "menu_id": 50039,
+   "label": "MDC System",
+   "root_slot": 10400,
+   "order": 30
+  },
+  {
+   "va": "0x7f4674",
+   "kind": "list",
+   "menu_id": 54081,
+   "label": "Quik-Call II Call List",
+   "root_slot": 21206,
+   "order": 31
+  },
+  {
+   "va": "0x7f4867",
+   "kind": "list",
+   "menu_id": 54082,
+   "label": "Quik-Call II System",
+   "root_slot": 10600,
+   "order": 32
+  },
+  {
+   "va": "0x7f49e9",
+   "kind": "editor",
+   "menu_id": 50101,
+   "label": "MODAT",
+   "root_slot": 16000,
+   "order": 33
+  },
+  {
+   "va": "0x7f4bde",
+   "kind": "list",
+   "menu_id": 54085,
+   "label": "DTMF Call List",
+   "root_slot": 21405,
+   "order": 34
+  },
+  {
+   "va": "0x7f4dd1",
+   "kind": "list",
+   "menu_id": 54086,
+   "label": "DTMF System",
+   "root_slot": 21300,
+   "order": 35
+  },
+  {
+   "va": "0x7f4f9e",
+   "kind": "list",
+   "menu_id": 50064,
+   "label": "Singletone Frequency Table",
+   "root_slot": 12600,
+   "order": 36
+  },
+  {
+   "va": "0x7f50f5",
+   "kind": "list",
+   "menu_id": 50065,
+   "label": "Singletone System",
+   "root_slot": 12700,
+   "order": 37
+  },
+  {
+   "va": "0x7f52bc",
+   "kind": "editor",
+   "menu_id": 50172,
+   "label": "ASTRO Configuration",
+   "root_slot": 18123,
+   "order": 38
+  },
+  {
+   "va": "0x7f5413",
+   "kind": "list",
+   "menu_id": 50173,
+   "label": "ASTRO System",
+   "root_slot": 18000,
+   "order": 39
+  },
+  {
+   "va": "0x7f55a1",
+   "kind": "list",
+   "menu_id": 50174,
+   "label": "ASTRO Call List",
+   "root_slot": 18142,
+   "order": 40
+  },
+  {
+   "va": "0x7f57b9",
+   "kind": "list",
+   "menu_id": 50175,
+   "label": "ASTRO Talkgroup List",
+   "root_slot": 18121,
+   "order": 41
+  },
+  {
+   "va": "0x7f59b0",
+   "kind": "editor",
+   "menu_id": 50071,
+   "label": "Trunking Configuration",
+   "root_slot": 11000,
+   "order": 42
+  },
+  {
+   "va": "0x7f5b07",
+   "kind": "list",
+   "menu_id": 50075,
+   "label": "Trunking System",
+   "root_slot": 18400,
+   "order": 43
+  },
+  {
+   "va": "0x7f5c5e",
+   "kind": "list",
+   "menu_id": 50073,
+   "label": "Trunking Personality",
+   "root_slot": 11200,
+   "order": 44
+  },
+  {
+   "va": "0x7f5dfe",
+   "kind": "list",
+   "menu_id": 50189,
+   "label": "Trunking Call List",
+   "root_slot": 13575,
+   "order": 45
+  },
+  {
+   "va": "0x7f6028",
+   "kind": "list",
+   "menu_id": 50213,
+   "label": "Type II Trunking Call List",
+   "root_slot": 20350,
+   "order": 46
+  },
+  {
+   "va": "0x7f629a",
+   "kind": "editor",
+   "menu_id": 50059,
+   "label": "Scan Configuration",
+   "root_slot": 6000,
+   "order": 47
+  },
+  {
+   "va": "0x7f63f1",
+   "kind": "list",
+   "menu_id": 50061,
+   "label": "Scan List",
+   "root_slot": 8000,
+   "order": 48
+  },
+  {
+   "va": "0x7f656a",
+   "kind": "list",
+   "menu_id": 50083,
+   "label": "Zone Channel Assignment",
+   "root_slot": 7500,
+   "order": 49
+  }
+ ],
  "fields": {
   "0x000a": {
    "13251": [
@@ -916,6 +1318,28 @@
      "via": "label id"
     }
    ],
+   "13277": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "13285": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
    "13299": [
     {
      "dialog": 1684,
@@ -925,6 +1349,28 @@
      "label": "Channel Announcement",
      "as": "control",
      "via": "label id"
+    }
+   ],
+   "13300": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "13303": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "13311": [
@@ -957,6 +1403,17 @@
      "label": "Respond To Polls",
      "as": "control",
      "via": "label id"
+    }
+   ],
+   "13319": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "13321": [
@@ -1008,6 +1465,17 @@
      "label": "Midrange Equalization",
      "as": "control",
      "via": "label id"
+    }
+   ],
+   "13327": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "13328": [
@@ -1084,6 +1552,28 @@
      "label": "Emergency Alarm Receive Indicator Type",
      "as": "control",
      "via": "label id"
+    }
+   ],
+   "13369": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e03e4",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "13370": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e03e4",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "13391": [
@@ -1764,6 +2254,28 @@
      "via": "label id"
     }
    ],
+   "9210": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9213": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
    "9215": [
     {
      "dialog": 1685,
@@ -1773,6 +2285,17 @@
      "label": "Home Mode Selection",
      "as": "control",
      "via": "label id"
+    }
+   ],
+   "9229": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "9237": [
@@ -1786,6 +2309,17 @@
      "via": "label id"
     }
    ],
+   "9239": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
    "9244": [
     {
      "dialog": 1682,
@@ -1795,6 +2329,28 @@
      "label": "Power-Up Self Test Alert Tone",
      "as": "control",
      "via": "label id"
+    }
+   ],
+   "9258": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9262": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "9267": [
@@ -1830,6 +2386,28 @@
      "via": "label id"
     }
    ],
+   "9277": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9281": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
    "9295": [
     {
      "dialog": 1682,
@@ -1840,6 +2418,28 @@
      "label": null
     }
    ],
+   "9298": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9299": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
    "9300": [
     {
      "dialog": 1683,
@@ -1848,6 +2448,17 @@
      "page": "Emergency",
      "group": "Channel Delay",
      "label": null
+    }
+   ],
+   "9301": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "9304": [
@@ -2081,6 +2692,17 @@
      "via": "label id"
     }
    ],
+   "9418": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
    "9427": [
     {
      "dialog": 1680,
@@ -2121,6 +2743,50 @@
      "label": "Independent Rotary Light",
      "as": "control",
      "via": "label id"
+    }
+   ],
+   "9441": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9442": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9443": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9446": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "9447": [
@@ -2165,6 +2831,39 @@
      "label": "Inbound Weak Signal Fringe",
      "as": "control",
      "via": "label id"
+    }
+   ],
+   "9452": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9469": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9470": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "9471": [
@@ -2547,6 +3246,39 @@
      "label": "Unlock Password"
     }
    ],
+   "6139": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0xccaf68",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "6140": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0xccaf68",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "6141": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0xccaf68",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
    "9424": [
     {
      "dialog": 1684,
@@ -2607,6 +3339,39 @@
      "page": "Rx Audio Control",
      "group": "Securenet Treble Control",
      "label": null
+    }
+   ],
+   "9463": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9464": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9465": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "9475": [
@@ -5274,6 +6039,333 @@
     }
    ]
   },
+  "0x003a": {
+   "10377": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10392": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10393": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10396": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10397": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10414": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10415": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10416": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10417": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10426": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10427": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10428": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10431": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10432": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10433": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10454": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x986f3b",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10455": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x986f3b",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10457": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x9886d3",
+     "column": null,
+     "via": "column slot"
+    }
+   ]
+  },
+  "0x003b": {
+   "10401": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10403": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10404": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10405": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ]
+  },
+  "0x003c": {
+   "10414": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10415": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10416": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10417": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10418": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10434": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x111d61f",
+     "column": null,
+     "via": "column slot"
+    }
+   ]
+  },
+  "0x003d": {
+   "10242": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ]
+  },
   "0x003e": {
    "10209": [
     {
@@ -5386,6 +6478,39 @@
      "label": "Emergency Blocked In Failsoft",
      "as": "control",
      "via": "label id"
+    }
+   ],
+   "10344": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10345": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10346": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "13018": [
@@ -5730,6 +6855,17 @@
    ]
   },
   "0x0047": {
+   "12000": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x8891f8",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
    "12023": [
     {
      "dialog": 1670,
@@ -5816,6 +6952,30 @@
      "as": "control",
      "via": "label id"
     }
+   ],
+   "8908": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0xe114c4",
+     "column": null,
+     "via": "column slot"
+    }
+   ]
+  },
+  "0x004b": {
+   "9492": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
    ]
   },
   "0x004c": {
@@ -5891,6 +7051,32 @@
      "page": null,
      "group": null,
      "label": null
+    }
+   ]
+  },
+  "0x0052": {
+   "13306": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
+    }
+   ]
+  },
+  "0x0053": {
+   "13308": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x6e8eff",
+     "column": null,
+     "via": "column slot"
     }
    ]
   },
@@ -8470,6 +9656,19 @@
     }
    ]
   },
+  "0x0fe0": {
+   "10100": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ]
+  },
   "0x0fe1": {
    "10514": [
     {
@@ -10038,6 +11237,63 @@
     }
    ]
   },
+  "0x0feb": {
+   "10100": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10114": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10121": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10129": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "10130": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x110db03",
+     "column": null,
+     "via": "column slot"
+    }
+   ]
+  },
   "0x0fec": {
    "13053": [
     {
@@ -10091,6 +11347,28 @@
      "label": "Dynamic Priority",
      "as": "column",
      "via": "label id"
+    }
+   ],
+   "9602": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x9f2c3f",
+     "column": null,
+     "via": "column slot"
+    }
+   ],
+   "9603": [
+    {
+     "dialog": null,
+     "sheet": null,
+     "page": null,
+     "as": "table column",
+     "table": "0x9f2c3f",
+     "column": null,
+     "via": "column slot"
     }
    ],
    "9604": [

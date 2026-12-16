@@ -13,8 +13,24 @@ NAME = {(k, str(f["id"])): f.get("name") for k, b in BF.items() for f in b["fiel
 
 
 def test_coverage():
-    assert UL["stats"]["placed"] == 1116 and UL["stats"]["with sheet"] == 993
-    assert ULM["stats"]["placed"] == 1189
+    # 1,116 via page bindings and label ids, + 78 as table columns (column's 2nd arg = slot)
+    assert UL["stats"]["placed"] == 1194 and UL["stats"]["with sheet"] == 993
+    assert ULM["stats"]["placed"] == 1266
+
+
+def test_table_columns_have_no_guessed_page():
+    cols = [h for b in UL["fields"].values() for hs in b.values() for h in hs if h.get("via") == "column slot"]
+    assert cols and all(h["page"] is None and h["sheet"] is None for h in cols)
+
+
+def test_tree_order():
+    labels = [n["label"] for n in UL["tree"]]
+    assert labels[0] == "Radio Information" and labels[-1] == "Zone Channel Assignment"
+    i = labels.index
+    assert i("Conventional Personality") < i("MDC System") < i("ASTRO System") < i("Trunking System") < i("Scan List")
+    roots = {n["label"]: n["root_slot"] for n in UL["tree"] if n["kind"] == "list"}
+    assert roots["Secure Multikey"] == 19031 and roots["Zone Channel Assignment"] == 7500
+    assert sum(1 for n in ULM["tree"] if n["label"] == "Hand Held Control Head") == 11
 
 
 @pytest.mark.parametrize("block,fid,sheet,page", [

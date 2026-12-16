@@ -86,6 +86,8 @@ class Toolkit:
         self.kind = {}                  # handle -> "list" | "obj" | "val" | "listinfo" | "range"
         self.lists = defaultdict(list)  # list handle -> [values]
         self.cursor = {}                # list handle -> iteration index
+        self.partof = {}                # handle -> (object handle, slot) it was fetched from
+        self.refs = {}                  # reference slot -> {"from_slot", "target_slot"}
         self.vals = {}                  # value handle -> python value
         self.objs = {}                  # obj handle -> {"proto": name, "name": str, "slots": {}, "parts": {}}
         self.made = {}                  # listinfo/range handle -> record
@@ -324,6 +326,26 @@ class ValueEmu:
                 log.append(("range", h))
                 return r
             # Am_Object
+            # Get_Part / Get_Object / Get_Sibling(ret*, slot): return the known part, or a
+            # tagged handle "part `slot` of object X" so a record set built from it
+            # still carries the slot it came from (reference targets).
+            if name in ("?Get_Part@Am_Object@@QBE?AV1@G@Z", "?Get_Object@Am_Object@@QBE?AV1@G@Z",
+                        "?Get_Sibling@Am_Object@@QBE?AV1@G@Z"):
+                r, slot = a(0), a(1) & 0xFFFF
+                o = h_of(ecx)
+                h = tk.objs.get(o, {}).get("parts", {}).get(slot) if o in tk.objs else None
+                if not h:
+                    h = tk.new("obj")
+                    tk.objs[h]["proto"] = None
+                    tk.objs[h]["name"] = None
+                    tk.partof[h] = (o, slot)
+                self.w(uc, r, struct.pack("<I", h))
+                return r
+            if name.startswith("?dbRdkSetUpReferenceFromRecordToAnotherRecord@@"):
+                frm, to, slot = h_of(a(0)), h_of(a(1)), a(2) & 0xFFFF
+                tk.refs[slot] = {"from_slot": tk.partof.get(frm, (None, None))[1],
+                                 "target_slot": tk.partof.get(to, (None, None))[1]}
+                return 0
             if name == "?Create@Am_Object@@QAE?AV1@PBD@Z":
                 r, nm = a(0), a(1)
                 h = tk.new("obj")
@@ -355,6 +377,7 @@ class ValueEmu:
                 return ecx
             if name in ("??0Am_Object@@QAE@ABVAm_Value@@@Z", "??0CDbRange@@QAE@PAVAm_Wrapper@@@Z",
                         "??0CDbListInfo@@QAE@PAVAm_Wrapper@@@Z", "??0CDbRange@@QAE@ABVAm_Value@@@Z",
+                        "??0CDbRecSet@@QAE@PAVAm_Wrapper@@@Z",
                         "??0CDbListInfo@@QAE@ABVAm_Value@@@Z"):
                 src = a(0)
                 h = self.d(uc, src + 4) if name.endswith("ABVAm_Value@@@Z") else src   # Am_Value: [type][value]
@@ -554,7 +577,7 @@ def main(argv):
     starts = function_starts(pe)
     import bisect
     fns = set()
-    for pre in ("?Make@CDbListInfo@@SA", "?Make@CDbRange@@SA", "?Add_Part@Am_Object@@"):
+    for pre in ("?Make@CDbListInfo@@SA", "?Make@CDbRange@@SA", "?Add_Part@Am_Object@@", REF_SETUP):
         for s in sites_of(pe, pre):
             k = bisect.bisect_right(starts, s) - 1
             if k >= 0:
@@ -574,7 +597,7 @@ def main(argv):
                                  "slots": {s: (hex(v) if isinstance(v, int) and v >= TOK else v)
                                            for s, v in o["slots"].items()}}
                         for h, o in tk.objs.items() if o["slots"] or o["parts"]},
-               "refs": ref_slots(pe), "links": {f: sorted(s) for f, s in xchg_links(pe).items()},
+               "refs": ref_slots(pe), "ref_targets": {str(k): v for k, v in tk.refs.items()}, "links": {f: sorted(s) for f, s in xchg_links(pe).items()},
                "errors": errs}, open(out, "w", encoding="utf-8"), indent=1, default=str)
     print(f"[+] {len(tk.made)} lists/ranges, {len(tk.objs)} objects, {len(errs)} errors -> {out}")
     return 0

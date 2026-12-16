@@ -347,3 +347,27 @@ table-view blocks (0x1005, 0x003a) where the column binding goes through registe
   `Get_Part` immediate within 200 bytes gives candidates (`ref_targets()`, marked "candidate"); widening to the
   whole function gave wrong answers ("Revert Ag Key Sel" -> Zone Channel Assignment) and was reverted. Needs
   run-time state: model `Get_Part` and keep the root object across init functions in the value emulator.
+
+## Fifteenth addendum (2026-12-15) — field rules, tree order, table columns
+
+- **Field rules** (`tools/field_rules.py` -> `schema/field_rules.json` + `_mobile`). The toolkit's constraint
+  formulas: a global `Am_Formula(fn, "conName")`, attached by `G.operator Am_Constraint*(); push property;
+  obj.Get_Object(owner_slot) -> Set(property, constraint)`; `fn` reads other slots with `Get(cc, slot)` /
+  `Get_Part`. 1,791 formulas; 330 attach to a field (owner slot -> field via xchg links); 130 read other fields.
+  Property slots named from the formulas that target them: 0x321 enabled (504 formulas "...IsEnabled", 436 of
+  504 match enable-like words, the rest are gating conditions), 0x320 valid, 0x322 editable, 0xfa3 applicable,
+  0x395/0x394 value. Correction: 0x395 is the value slot, not a label (formulas there are "...Value").
+  Examples: Secure Type enabled <- Secure Hardware Equipped; Tone C Frequency <- Call Format; ARS Mode valid <-
+  DVRS Operation Enable.
+- **Tree** (`ui_layout.json` "tree"): `CudTreeRecSetNodeInfo(template, menu, label_sid, root_slot, ...)` /
+  `CudTreeNonRecNodeInfo(template, menu, root_slot, ...)` in creation order = the left-hand tree. Labels from slot
+  names (string ids and slot ids share numbers, so editors use slot names only). 50 portable / 66 mobile nodes;
+  mobile adds 11 "Hand Held Control Head" button editors. List nodes give each list's root slot (Secure Multikey
+  19031, Zone Channel Assignment 7500), which is what reference fields point at.
+- **Table columns:** `CUiTblColumnCtrlRep(col, slot, width, win, .)` — the 2nd argument is the UI slot, not a
+  string id. 78 more fields placed as table columns; page left null (one function builds many tables and the
+  last page leaked in). Tried and reverted: matching by header text (ambiguous across tables) and by slot-id
+  labels (0 of 83 names matched).
+- **Parsing fix:** `call_args` assumed a 6-byte `call [iat]`; direct 5-byte calls to thunks failed to parse.
+- **Mobile button fields** (20, 0x0021/0x0023): no type object or default in mobile; options are filled per
+  control head at run time. Left untyped; portable's list not copied (tokens differ by family, lesson §15).
