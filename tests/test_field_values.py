@@ -134,3 +134,12 @@ def test_unlinked_classes():
     assert u["0x0018"]["9097"] == "count"            # List Entry Quantity
     assert u["0x000d"]["11513"] == "nested list"     # Zone Chan Text
     assert sum(len(b) for b in u.values()) == 207
+
+
+def test_reference_targets():
+    # measured: the emulator follows Get_Part(slot) into the "to" record set
+    v = FV["fields"]["0x0ffa"]["14418"]                 # DVRS Private Call Key Select
+    assert v["type"] == "ref" and v["target_slot"] == 19031 and v["target"] == "Secure Multikey"
+    assert FV["fields"]["0x0fcb"]["8054"]["target"] == "Zone Channel Assignment"   # Revert Table Zone
+    s = FV["stats"]
+    assert s["(ref target known)"] == 32 and s["(ref target: paired zone)"] == 24

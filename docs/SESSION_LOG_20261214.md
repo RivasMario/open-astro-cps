@@ -371,3 +371,18 @@ table-view blocks (0x1005, 0x003a) where the column binding goes through registe
 - **Parsing fix:** `call_args` assumed a 6-byte `call [iat]`; direct 5-byte calls to thunks failed to parse.
 - **Mobile button fields** (20, 0x0021/0x0023): no type object or default in mobile; options are filled per
   control head at run time. Left untyped; portable's list not copied (tokens differ by family, lesson §15).
+
+## Sixteenth addendum (2026-12-15) — reference targets (measured)
+
+Value emulator now models `Get_Part/Get_Object/Get_Sibling` as tagged handles ("part `slot` of object X") and
+records `dbRdkSetUpReferenceFromRecordToAnotherRecord(from, to, slot, ...)`: the slot that produced the "to"
+record set is the target list's root slot, named by the tree's list roots (`ui_layout.json` tree) or slot names
+(`ui_layout.json` "slot_names", 3,153). 9 functions, ~3 min each (`scratch/ref_emu.py` pattern; the full
+emulator run now includes these functions and writes "ref_targets").
+
+Portable: 51 reference slots, 40 resolve to a tree list. In `field_values.json` 32 of 39 measured ref fields
+carry `target_slot` + `target`: every Key Select (DVRS, trunking, Revert AG/TG, Packet Data, Hardware Key
+Reference) -> Secure Multikey; Revert/Emergency Revert zones -> Zone Channel Assignment; KMF Profile Index ->
+Secure KMF Profile; Tone Signaling System -> Singletone System; Auto Access Code Select -> DTMF Code. Channel refs
+have no list of their own: 24 pair with a same-numbered "Zone" field (channel within that zone; marked
+`target_from: paired zone field (name rule)`). Supersedes the Fourteenth addendum's "not solved".

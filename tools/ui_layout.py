@@ -258,6 +258,7 @@ def main(argv):
     pe = pefile.PE(exe)
     st = string_table(exe)
     links = {int(k): v for k, v in json.load(open(raw, encoding="utf-8"))["links"].items()}
+    names = slot_names(pe, st)
     fields, pages, slot_ui = build(pe, st, links)
     fv = json.load(open(vals, encoding="utf-8"))
     per_block, stats = {}, Counter()
@@ -280,7 +281,8 @@ def main(argv):
         "_source": os.path.basename(exe),
         "stats": dict(stats),
         "pages": {str(d): p for d, p in sorted(pages.items())},
-        "tree": tree(pe, st, slot_names(pe, st)),
+        "tree": tree(pe, st, names),
+        "slot_names": {str(k): v for k, v in sorted(names.items())},
         "fields": per_block,
     }
     json.dump(doc, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

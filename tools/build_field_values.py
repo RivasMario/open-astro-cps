@@ -102,13 +102,37 @@ def classify_unlinked(f):
 
 
 def main(argv):
-    args = [a for a in argv[1:] if not a.startswith("-")]
+    args = []
+    skip = False
+    for a in argv[1:]:
+        if skip:
+            skip = False
+        elif a in ("-o", "--layout"):
+            skip = True
+        else:
+            args.append(a)
     raw = json.load(open(args[0], encoding="utf-8"))
     bf_path = args[1] if len(args) > 1 else os.path.join(REPO, "schema", "block_fields.json")
     out = argv[argv.index("-o") + 1] if "-o" in argv else os.path.join(REPO, "schema", "field_values.json")
     bf = json.load(open(bf_path, encoding="utf-8"))
     made, objs, links = raw["made"], raw["objs"], raw["links"]
     refs = set(raw.get("refs", []))   # index into another record list (keys, zones, scan lists ...)
+    # reference slot -> target list, from the emulator (Get_Part slot flowing into the
+    # "to" record set) named by the tree's list roots, else by slot name
+    ref_t = raw.get("ref_targets", {})
+    lay_path = argv[argv.index("--layout") + 1] if "--layout" in argv else None
+    roots, snames = {}, {}
+    if lay_path and os.path.exists(lay_path):
+        lay = json.load(open(lay_path, encoding="utf-8"))
+        roots = {n["root_slot"]: n["label"] for n in lay.get("tree", []) if n.get("root_slot")}
+        snames = {int(k): v for k, v in lay.get("slot_names", {}).items()}
+
+    def target_of(slots):
+        for s in slots:
+            t = ref_t.get(str(s), {}).get("target_slot")
+            if t is not None:
+                return {"target_slot": t, "target": roots.get(t) or snames.get(t)}
+        return {}
     slot_type = defaultdict(list)
     for o in objs.values():
         for s, v in o["parts"].items():
@@ -131,8 +155,9 @@ def main(argv):
                 stats["no UI slot"] += 1
                 continue
             if any(s in refs for s in slots):
-                res.setdefault(key, {})[fid] = {"slot": slots, "type": "ref"}
+                res.setdefault(key, {})[fid] = {"slot": slots, "type": "ref", **target_of(slots)}
                 stats["ref"] += 1
+                stats["(ref target known)"] += bool(target_of(slots))
                 continue
             types = [type_of(h, made, objs) for s in slots for h in slot_type.get(s, [])]
             if not types:
@@ -171,6 +196,21 @@ def main(argv):
         "untyped": untyped,
         "unlinked_classes": dict(Counter(c for b in unlinked.values() for c in b.values())),
     }
+    # Channel references with no measured target pair with a same-numbered "Zone" field
+    # in the block: the channel is an index inside that zone (rule-based, marked).
+    for key, blk in bf["blocks"].items():
+        names = {f.get("name"): str(f["id"]) for f in blk["fields"] if f.get("name")}
+        for f in blk["fields"]:
+            v = res.get(key, {}).get(str(f["id"]))
+            nm = f.get("name") or ""
+            if not v or v["type"] != "ref" or v.get("target_slot") is not None or "Channel" not in nm:
+                continue
+            zid = names.get(nm.replace("Channel", "Zone"))
+            if zid:
+                v["target"] = "channel within the zone in field %s" % zid
+                v["target_from"] = "paired zone field (name rule)"
+                stats["(ref target: paired zone)"] += 1
+    doc["stats"] = dict(stats)
     json.dump(doc, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"[+] {dict(stats)} -> {out}")
     return 0
