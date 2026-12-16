@@ -258,3 +258,23 @@ the label into each field's `name`: portable 2,103/2,106, mobile 2,514/2,518 (un
 the Dynamic Adjacent Site list, not a button table. `layout_sheet.py` prints names. 713 tests pass.
 
 Next: value names for enum fields (dropdown options), then the schema-driven editor.
+
+## Tenth addendum (2026-12-15) — field VALUES: work in progress (`tools/patport_value_emu.py`)
+
+Not finished; tool committed so another agent/machine can continue. What is established:
+
+- Three id spaces. Layout field id (block_fields.json) -> UI database slot id via
+  `CudcIshDbCgXchg::Add(field_id, slot_id, layout, block[, transform])` (udcIsh10c; both ids immediates; 2,255
+  sites; 1,919 first args are known field ids). Slot -> type via `Am_Object::Add_Part(slot, typeObj, bool)` chains
+  in big init functions. Types: `CDbListInfo::Make(Am_Value_List, int, name)` (labels = string literals + ints),
+  `CDbRange::Make(min,max,step,..)`, or rdkBool/Int/String/Long prototypes.
+- Emulator: fake Amulet toolkit (handles), callee-pop sizes from the real DLLs' `ret N` (`--dlls` dir with
+  pip50c/Rdb50c/udcIsh10c, e.g. depot_tree/RDK_DLL_s), prologue-filtered function starts, 256-byte stub heap.
+- Last full result before the heap fix: 2,106 fields -> 803 typed (149 range, 120 list, 263 bool, 100 int, 52
+  string ...), 1,194 slot-but-no-type, 207 no slot link. Examples verified: "Language Selection" (4 bits) =
+  English/Français/Español/Português; "Time format" = Disabled/12 hr/24 hr; "Date Format" = 3 formats.
+- Gap being closed: most untyped slots are in init functions that died on heap exhaustion (now fixed; rerun
+  pending). Range values come back as raw Am_Value (type word, int) — decode still to do.
+
+Run: `python -P tools/patport_value_emu.py --dlls <RDK dll dir> -o scratch/fv_raw.json`, then join with
+`links` + `objs[*].parts` (see scratch/join_values.py pattern). Output schema/field_values.json not written yet.
