@@ -315,3 +315,19 @@ over two nibbles. Tests: `tests/test_field_values.py`. Mobile run and the 624 un
 - Totals: portable 1,848/2,106 typed (51 slot-untyped, 207 no UI slot); mobile 2,240/2,518 (71, 207).
 - Portable vs mobile on shared fields: 1,559 identical, 72 differ. Examples: keypress durations max 6200 ms
   portable (two nibbles) vs 750 ms mobile (one nibble); keypad option 0 "No Keypad" vs "Limited Keypad".
+
+## Thirteenth addendum (2026-12-15) — UI layout: sheet > page > group > label per field
+
+`tools/ui_layout.py` (static) -> `schema/ui_layout.json` (+ `_mobile`). The programmer builds its UI as a tree of
+"rep" objects in code; constructor immediates (reversed push order = argument order):
+`CUiPsRep(?, ?, caption_sid, ?)` sheet; `CUiPageRep(?, dialog_id, caption_sid, parent)` / `CUiDlgRep` page;
+`CUiGrpCtrlRep(caption_sid, GRPTYPE, ctrl, win, parent, frame_ctrl)`; `CUiSCtrlRep(CTRLTYPE, ctrl, label_sid, win,
+grp, label_ctrl, ., .)`; `CUiTblColumnCtrlRep(col, header_sid, width, win, .)`; `udSetCtrlRepSlot(obj, slot, mask,
+ctrl, dialog_id)` binds a UI slot to a control.
+
+Two joins: field -> slot (xchg links) -> udSetCtrlRepSlot -> dialog -> page/sheet (806 slots); and, because a
+field id is its label's string id, a control / column / group whose label sid equals a field id places that field
+directly (590 placements, all 590 labels equal the field name). Portable: 1,116 of 1,899 UI-linked fields placed,
+30 sheets, 182 pages; mobile 1,189. Dead ends noted: `CDbFieldAccess(slot, objAccess, 0, fmt)` is database-level,
+not UI; `Am_Value_List::Add(int)` runs of slot ids are a record's slot list. Remaining 783 unplaced are mostly
+table-view blocks (0x1005, 0x003a) where the column binding goes through registers.
