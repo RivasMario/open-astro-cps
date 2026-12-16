@@ -3,7 +3,7 @@
     python tools/build_field_values.py scratch/fv_raw.json [schema/block_fields.json] [-o schema/field_values.json]
 
 Per field (keyed "0xBLOCK": {"<field id>": ...}):
-  type    list | range | bool | int | long | string | char | other
+  type    list | range | ref | bool | int | long | string | char | other
   slot    UI database slot id(s) the editor binds the field to
   options [labels...]          (list; index i is the stored value i unless `values` is given)
   values  [ints...]            (list, when the programmer pairs labels with explicit ints)
@@ -86,11 +86,19 @@ def main(argv):
     out = argv[argv.index("-o") + 1] if "-o" in argv else os.path.join(REPO, "schema", "field_values.json")
     bf = json.load(open(bf_path, encoding="utf-8"))
     made, objs, links = raw["made"], raw["objs"], raw["links"]
+    refs = set(raw.get("refs", []))   # index into another record list (keys, zones, scan lists ...)
     slot_type = defaultdict(list)
     for o in objs.values():
         for s, v in o["parts"].items():
             if v not in slot_type[int(s)]:
                 slot_type[int(s)].append(v)
+    # Plain value slots: record objects get `Set(slot, value)` with no type object.
+    # The Set overload's value type is the field's type and the value its default.
+    slot_set = defaultdict(Counter)
+    for o in objs.values():
+        for s, v in o["slots"].items():
+            if isinstance(v, (bool, int, str)):
+                slot_set[int(s)][(type(v).__name__, v)] += 1
     res, unlinked, untyped, stats = {}, {}, {}, Counter()
     for key, blk in bf["blocks"].items():
         for f in blk["fields"]:
@@ -100,8 +108,23 @@ def main(argv):
                 unlinked.setdefault(key, []).append(f["id"])
                 stats["no UI slot"] += 1
                 continue
+            if any(s in refs for s in slots):
+                res.setdefault(key, {})[fid] = {"slot": slots, "type": "ref"}
+                stats["ref"] += 1
+                continue
             types = [type_of(h, made, objs) for s in slots for h in slot_type.get(s, [])]
             if not types:
+                seen = Counter()
+                for sl in slots:
+                    seen.update(slot_set.get(sl, {}))
+                if seen:
+                    (tname, dv), _ = seen.most_common(1)[0]
+                    t = {"bool": "bool", "int": "int", "str": "string"}[tname]
+                    res.setdefault(key, {})[fid] = {"slot": slots, "type": t, "default": dv,
+                                                    "from": "slot default"}
+                    stats[t] += 1
+                    stats["(typed from slot default)"] += 1
+                    continue
                 untyped.setdefault(key, []).append(f["id"])
                 stats["slot, type not recovered"] += 1
                 continue

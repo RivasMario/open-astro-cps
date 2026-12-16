@@ -519,6 +519,28 @@ def xchg_links(pe):
     return links
 
 
+REF_SETUP = "?dbRdkSetUpReferenceFromRecordToAnotherRecord@@"
+
+
+def ref_slots(pe):
+    """Slots set up by dbRdkSetUpReferenceFromRecordToAnotherRecord(rec, rec, slot, int, name):
+    the field holds an index into another record list (keys, zones, scan lists ...).
+    Static: the slot is an immediate push (third from last)."""
+    base = pe.OPTIONAL_HEADER.ImageBase
+    out = set()
+    for va in sites_of(pe, REF_SETUP):
+        ins = []
+        for st in range(va - 60, va - 4):
+            x = list(_MD.disasm(pe.get_data(st - base, va + 6 - st), st))
+            if x and x[-1].address == va:
+                ins = x
+                break
+        pushes = [x.op_str for x in ins if x.mnemonic == "push"]
+        if len(pushes) >= 3 and re.fullmatch(r"0x[0-9a-f]+|\d+", pushes[-3]):
+            out.add(int(pushes[-3], 0))
+    return sorted(out)
+
+
 def main(argv):
     if len(argv) < 2 or argv[1].startswith("-"):
         sys.path.insert(0, REPO)
@@ -552,7 +574,7 @@ def main(argv):
                                  "slots": {s: (hex(v) if isinstance(v, int) and v >= TOK else v)
                                            for s, v in o["slots"].items()}}
                         for h, o in tk.objs.items() if o["slots"] or o["parts"]},
-               "links": {f: sorted(s) for f, s in xchg_links(pe).items()},
+               "refs": ref_slots(pe), "links": {f: sorted(s) for f, s in xchg_links(pe).items()},
                "errors": errs}, open(out, "w", encoding="utf-8"), indent=1, default=str)
     print(f"[+] {len(tk.made)} lists/ranges, {len(tk.objs)} objects, {len(errs)} errors -> {out}")
     return 0

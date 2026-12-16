@@ -16,12 +16,43 @@ def val(block, fid):
     return FV["fields"][block][str(fid)]
 
 
+FVM = json.load(open(os.path.join(ROOT, "schema", "field_values_mobile.json"), encoding="utf-8"))
+NOT_TYPED = ("no UI slot", "slot, type not recovered")
+
+
+def typed(stats):
+    return sum(v for k, v in stats.items() if k not in NOT_TYPED and not k.startswith("("))
+
+
 def test_coverage():
     s = FV["stats"]
-    typed = sum(v for k, v in s.items() if k not in ("no UI slot", "slot, type not recovered"))
-    assert typed >= 1275
-    assert s["list"] >= 252 and s["range"] >= 290
-    assert typed + s["no UI slot"] + s["slot, type not recovered"] == 2106
+    assert typed(s) == 1848
+    assert s["list"] == 252 and s["range"] == 290 and s["ref"] == 39
+    assert typed(s) + s["no UI slot"] + s["slot, type not recovered"] == 2106
+
+
+def test_mobile_coverage():
+    s = FVM["stats"]
+    assert typed(s) == 2240
+    assert typed(s) + s["no UI slot"] + s["slot, type not recovered"] == 2518
+
+
+def test_portable_vs_mobile_values():
+    # Same field, different allowed values: mobile keypress durations top out at 750 ms
+    # (one nibble), portable at 6200 ms (split over two nibbles).
+    p, m = FV["fields"]["0x000a"]["9344"], FVM["fields"]["0x000a"]["9344"]
+    assert p["range"]["max"] == 6200 and m["range"]["max"] == 750
+    assert FVM["fields"]["0x000a"]["9270"]["options"][0] == "Limited Keypad"
+    assert FV["fields"]["0x000a"]["9270"]["options"][0] == "No Keypad"
+
+
+def test_slot_defaults_are_typed():
+    n = sum(1 for b in FV["fields"].values() for v in b.values() if v.get("from") == "slot default")
+    assert n == FV["stats"]["(typed from slot default)"] and n > 500
+    for b in FV["fields"].values():
+        for v in b.values():
+            if v.get("from") == "slot default":
+                assert v["type"] in ("int", "bool", "string") and "default" in v
 
 
 def test_every_entry_is_a_known_field():

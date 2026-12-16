@@ -299,3 +299,19 @@ default, step) in display units: e.g. XL Scan Unsquelch Duration 0..6375 default
 Checks: every list is resolved strings; lists fit field width except 0x0fe7 Trunking Coverage Type (5 options, 2
 bits; filtered at run time); 230/234 integer ranges fit width, the 4 others are 0x000a keypress durations split
 over two nibbles. Tests: `tests/test_field_values.py`. Mobile run and the 624 untyped slots are next.
+
+## Twelfth addendum (2026-12-15) — mobile values; slot defaults; record references
+
+- Mobile run: `python -P tools/patport_value_emu.py <PatMobDepot.exe> --dlls <mobile depot dir> -o
+  scratch/fv_raw_mobile.json`, then `build_field_values.py scratch/fv_raw_mobile.json
+  schema/block_fields_mobile.json -o schema/field_values_mobile.json`. 0 errors; every mobile init function runs
+  all its static Add_Part calls (checked per function), so the remaining gap was not emulation coverage.
+- Most "slot but no type" fields are plain value slots: record objects get `Am_Object::Set(slot, value)` with no
+  type object. The Set overload's value type is the field type and the value its default (`"from": "slot
+  default"`). 534 portable / 852 mobile fields typed this way.
+- 51/53 slots are set up by `dbRdkSetUpReferenceFromRecordToAnotherRecord(rec, rec, slot, int, name)`: the field
+  is an index into another record list (e.g. 0x0ffa "DVRS Private Call Key Select"). Type `ref`; static scan
+  `ref_slots()`; target list not yet named (the record sets are passed in registers).
+- Totals: portable 1,848/2,106 typed (51 slot-untyped, 207 no UI slot); mobile 2,240/2,518 (71, 207).
+- Portable vs mobile on shared fields: 1,559 identical, 72 differ. Examples: keypress durations max 6200 ms
+  portable (two nibbles) vs 750 ms mobile (one nibble); keypad option 0 "No Keypad" vs "Limited Keypad".

@@ -2,19 +2,29 @@
  "_comment": "Allowed values per field, from the programmer's own option lists and ranges (tools/patport_value_emu.py + tools/build_field_values.py). Keys: block, then field id from block_fields.json.",
  "_source": "fv_raw.json",
  "stats": {
-  "slot, type not recovered": 624,
+  "bool": 534,
+  "(typed from slot default)": 534,
   "no UI slot": 207,
-  "bool": 524,
   "list": 252,
+  "int": 633,
   "range": 290,
-  "int": 121,
   "long": 15,
-  "string": 61,
+  "string": 73,
+  "ref": 39,
+  "slot, type not recovered": 51,
   "other": 11,
   "char": 1
  },
  "fields": {
   "0x000a": {
+   "9417": {
+    "slot": [
+     4669
+    ],
+    "type": "bool",
+    "default": false,
+    "from": "slot default"
+   },
    "9210": {
     "slot": [
      4553
@@ -31,6 +41,14 @@
      "Elec. Stop",
      "Rollover Alert"
     ]
+   },
+   "9212": {
+    "slot": [
+     4554
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "9282": {
     "slot": [
@@ -99,6 +117,30 @@
      "4 Lines 14 Chars"
     ]
    },
+   "9414": {
+    "slot": [
+     4661
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9213": {
+    "slot": [
+     4557
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9262": {
+    "slot": [
+     4558
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
    "9201": {
     "slot": [
      4514
@@ -117,6 +159,14 @@
      "Alert & Display"
     ]
    },
+   "9258": {
+    "slot": [
+     4559
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
    "9237": {
     "slot": [
      4526
@@ -134,6 +184,30 @@
      "default": 23,
      "step": 1
     }
+   },
+   "9281": {
+    "slot": [
+     4561
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "9229": {
+    "slot": [
+     4562
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9202": {
+    "slot": [
+     4563
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "9379": {
     "slot": [
@@ -191,6 +265,14 @@
      "Immediate Live",
      "Immediate Buffered"
     ]
+   },
+   "9214": {
+    "slot": [
+     4564
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "9383": {
     "slot": [
@@ -420,6 +502,22 @@
      "step": 25
     }
    },
+   "9299": {
+    "slot": [
+     4565
+    ],
+    "type": "int",
+    "default": 9,
+    "from": "slot default"
+   },
+   "9332": {
+    "slot": [
+     4566
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "9472": {
     "slot": [
      4665
@@ -558,6 +656,14 @@
      "5.76 kHz"
     ]
    },
+   "9487": {
+    "slot": [
+     4569
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "9295": {
     "slot": [
      4516
@@ -569,6 +675,22 @@
      "default": 0,
      "step": 1
     }
+   },
+   "9302": {
+    "slot": [
+     4570
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9301": {
+    "slot": [
+     4571
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "9380": {
     "slot": [
@@ -638,6 +760,14 @@
      4507
     ],
     "type": "bool"
+   },
+   "9418": {
+    "slot": [
+     4670
+    ],
+    "type": "bool",
+    "default": false,
+    "from": "slot default"
    },
    "9209": {
     "slot": [
@@ -803,6 +933,46 @@
      4639
     ],
     "type": "bool"
+   },
+   "9451": {
+    "slot": [
+     4673
+    ],
+    "type": "int",
+    "default": 144,
+    "from": "slot default"
+   },
+   "9452": {
+    "slot": [
+     4674
+    ],
+    "type": "int",
+    "default": 139,
+    "from": "slot default"
+   },
+   "9453": {
+    "slot": [
+     4675
+    ],
+    "type": "int",
+    "default": 150,
+    "from": "slot default"
+   },
+   "9469": {
+    "slot": [
+     4568
+    ],
+    "type": "int",
+    "default": 10,
+    "from": "slot default"
+   },
+   "9470": {
+    "slot": [
+     4572
+    ],
+    "type": "int",
+    "default": 25,
+    "from": "slot default"
    },
    "13318": {
     "slot": [
@@ -1590,6 +1760,14 @@
      "User Authentication"
     ]
    },
+   "25560": {
+    "slot": [
+     4955
+    ],
+    "type": "int",
+    "default": 20,
+    "from": "slot default"
+   },
    "25556": {
     "slot": [
      4956
@@ -1722,6 +1900,14 @@
     ],
     "type": "bool"
    },
+   "4869": {
+    "slot": [
+     7044
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "4815": {
     "slot": [
      7004
@@ -1836,11 +2022,83 @@
    }
   },
   "0x000c": {
+   "6129": {
+    "slot": [
+     13536
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "6130": {
+    "slot": [
+     13537
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "6138": {
+    "slot": [
+     13550
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "5708": {
     "slot": [
      13505
     ],
     "type": "bool"
+   },
+   "5724": {
+    "slot": [
+     13506
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "5763": {
+    "slot": [
+     13507
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "5717": {
+    "slot": [
+     13508
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "5719": {
+    "slot": [
+     13509
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "5712": {
+    "slot": [
+     13510
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "5716": {
+    "slot": [
+     13511
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "5663": {
     "slot": [
@@ -1848,17 +2106,145 @@
     ],
     "type": "string"
    },
+   "5933": {
+    "slot": [
+     13512
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "5932": {
+    "slot": [
+     13513
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6139": {
+    "slot": [
+     13551
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6140": {
+    "slot": [
+     13552
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "5714": {
+    "slot": [
+     13515
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9496": {
+    "slot": [
+     13563
+    ],
+    "type": "bool",
+    "default": false,
+    "from": "slot default"
+   },
+   "6141": {
+    "slot": [
+     13553
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6122": {
+    "slot": [
+     13529
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "6133": {
     "slot": [
      13549
     ],
     "type": "bool"
    },
+   "5723": {
+    "slot": [
+     13514
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "5936": {
+    "slot": [
+     13516
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6131": {
+    "slot": [
+     13534
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "6132": {
+    "slot": [
+     13535
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "5836": {
+    "slot": [
+     13518
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "5715": {
+    "slot": [
+     13519
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "5939": {
     "slot": [
      13522
     ],
     "type": "long"
+   },
+   "5964": {
+    "slot": [
+     13523
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "5963": {
+    "slot": [
+     13524
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "9463": {
     "slot": [
@@ -1883,6 +2269,14 @@
      4698
     ],
     "type": "bool"
+   },
+   "6123": {
+    "slot": [
+     13530
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "9432": {
     "slot": [
@@ -1977,6 +2371,38 @@
      "yy-mm-dd International",
      "dd/mm/yy Latin American"
     ]
+   },
+   "6156": {
+    "slot": [
+     13571
+    ],
+    "type": "bool",
+    "default": true,
+    "from": "slot default"
+   },
+   "6124": {
+    "slot": [
+     13531
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6125": {
+    "slot": [
+     13532
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6126": {
+    "slot": [
+     13533
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "13390": {
     "slot": [
@@ -2092,6 +2518,78 @@
     ],
     "type": "string"
    },
+   "6155": {
+    "slot": [
+     13565
+    ],
+    "type": "string",
+    "default": "0x50012b90",
+    "from": "slot default"
+   },
+   "6157": {
+    "slot": [
+     13572
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6158": {
+    "slot": [
+     13573
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6159": {
+    "slot": [
+     13574
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6161": {
+    "slot": [
+     20902
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6162": {
+    "slot": [
+     20903
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6163": {
+    "slot": [
+     20904
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6164": {
+    "slot": [
+     20905
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6160": {
+    "slot": [
+     20901
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "5660": {
     "slot": [
      20952
@@ -2109,6 +2607,54 @@
      "Vibrate Only",
      "Vibrate and Ring"
     ]
+   },
+   "14538": {
+    "slot": [
+     4887
+    ],
+    "type": "bool",
+    "default": false,
+    "from": "slot default"
+   },
+   "14542": {
+    "slot": [
+     4889
+    ],
+    "type": "bool",
+    "default": false,
+    "from": "slot default"
+   },
+   "6167": {
+    "slot": [
+     20935
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6168": {
+    "slot": [
+     20936
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6169": {
+    "slot": [
+     20937
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6170": {
+    "slot": [
+     20938
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "14556": {
     "slot": [
@@ -2128,17 +2674,209 @@
     ],
     "type": "bool"
    },
+   "6173": {
+    "slot": [
+     20942
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6182": {
+    "slot": [
+     20953
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6183": {
+    "slot": [
+     20954
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6175": {
+    "slot": [
+     20944
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "6184": {
     "slot": [
      20955
     ],
     "type": "long"
    },
+   "6185": {
+    "slot": [
+     20956
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6176": {
+    "slot": [
+     20945
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6177": {
+    "slot": [
+     20946
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6178": {
+    "slot": [
+     20947
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6179": {
+    "slot": [
+     20948
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6180": {
+    "slot": [
+     20949
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "6181": {
+    "slot": [
+     20950
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "5661": {
     "slot": [
      20951
     ],
     "type": "string"
+   },
+   "25561": {
+    "slot": [
+     4959
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25562": {
+    "slot": [
+     4960
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25563": {
+    "slot": [
+     4961
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25564": {
+    "slot": [
+     4962
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25602": {
+    "slot": [
+     4963
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25603": {
+    "slot": [
+     4964
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25604": {
+    "slot": [
+     4965
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25570": {
+    "slot": [
+     4971
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25569": {
+    "slot": [
+     4970
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25568": {
+    "slot": [
+     4969
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25567": {
+    "slot": [
+     4968
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25566": {
+    "slot": [
+     4967
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25565": {
+    "slot": [
+     4966
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "25554": {
     "slot": [
@@ -2156,6 +2894,64 @@
    }
   },
   "0x0014": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "11846": {
+    "slot": [
+     6667
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "4168": {
     "slot": [
      6592,
@@ -2226,11 +3022,75 @@
      "Channel Announcement"
     ]
    },
+   "11820": {
+    "slot": [
+     6644
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11821": {
+    "slot": [
+     6645
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11847": {
+    "slot": [
+     6668
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "4170": {
+    "slot": [
+     6594
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
    "4171": {
     "slot": [
      6595
     ],
     "type": "int"
+   },
+   "11822": {
+    "slot": [
+     6646
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11823": {
+    "slot": [
+     6647
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11824": {
+    "slot": [
+     6648
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11848": {
+    "slot": [
+     6669
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "4172": {
     "slot": [
@@ -2249,6 +3109,30 @@
      6602
     ],
     "type": "int"
+   },
+   "11825": {
+    "slot": [
+     6649
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11826": {
+    "slot": [
+     6650
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11849": {
+    "slot": [
+     6670
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "4208": {
     "slot": [
@@ -2328,9 +3212,75 @@
      6635
     ],
     "type": "int"
+   },
+   "11827": {
+    "slot": [
+     6651
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
    }
   },
   "0x0015": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "11846": {
+    "slot": [
+     6667
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "4189": {
     "slot": [
      6596,
@@ -2395,11 +3345,123 @@
      "Channel Announcement"
     ]
    },
+   "11829": {
+    "slot": [
+     6653
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11830": {
+    "slot": [
+     6654
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11847": {
+    "slot": [
+     6668
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "4191": {
+    "slot": [
+     6598
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
    "4192": {
     "slot": [
      6599
     ],
     "type": "int"
+   },
+   "11831": {
+    "slot": [
+     6655
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11832": {
+    "slot": [
+     6656
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11833": {
+    "slot": [
+     6657
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11848": {
+    "slot": [
+     6669
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "4193": {
+    "slot": [
+     6603
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "4194": {
+    "slot": [
+     6604
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "4195": {
+    "slot": [
+     6605
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11834": {
+    "slot": [
+     6658
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11835": {
+    "slot": [
+     6659
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   },
+   "11849": {
+    "slot": [
+     6670
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "4212": {
     "slot": [
@@ -2473,9 +3535,109 @@
      6631
     ],
     "type": "int"
+   },
+   "11836": {
+    "slot": [
+     6660
+    ],
+    "type": "int",
+    "default": 38,
+    "from": "slot default"
+   }
+  },
+  "0x0018": {
+   "3183": {
+    "slot": [
+     12851
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "3184": {
+    "slot": [
+     12852
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   }
+  },
+  "0x0019": {
+   "3183": {
+    "slot": [
+     12851
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "3184": {
+    "slot": [
+     12852
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   }
+  },
+  "0x001a": {
+   "3183": {
+    "slot": [
+     12851
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "3184": {
+    "slot": [
+     12852
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    }
   },
   "0x001b": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
    "4076": {
     "slot": [
      12809
@@ -2587,6 +3749,56 @@
    }
   },
   "0x0020": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
    "4158": {
     "slot": [
      6583
@@ -3022,6 +4234,56 @@
    }
   },
   "0x0021": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
    "4151": {
     "slot": [
      6616,
@@ -3414,6 +4676,56 @@
    }
   },
   "0x0022": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
    "4181": {
     "slot": [
      6587
@@ -3824,6 +5136,56 @@
    }
   },
   "0x0023": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
    "4151": {
     "slot": [
      6616,
@@ -4216,6 +5578,14 @@
    }
   },
   "0x0026": {
+   "4300": {
+    "slot": [
+     10207
+    ],
+    "type": "bool",
+    "default": false,
+    "from": "slot default"
+   },
    "4332": {
     "slot": [
      10211
@@ -4262,11 +5632,27 @@
      "step": 25
     }
    },
+   "4315": {
+    "slot": [
+     10208
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
    "4306": {
     "slot": [
      10202
     ],
     "type": "bool"
+   },
+   "4303": {
+    "slot": [
+     10209
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "4305": {
     "slot": [
@@ -4400,6 +5786,46 @@
    }
   },
   "0x0027": {
+   "9183": {
+    "slot": [
+     15001
+    ],
+    "type": "int",
+    "default": 255,
+    "from": "slot default"
+   },
+   "9057": {
+    "slot": [
+     15025
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9056": {
+    "slot": [
+     15024
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9195": {
+    "slot": [
+     15013
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9196": {
+    "slot": [
+     15014
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
    "4540": {
     "slot": [
      15105,
@@ -4418,6 +5844,22 @@
      "Unmute,Or Mute"
     ]
    },
+   "9059": {
+    "slot": [
+     15027
+    ],
+    "type": "int",
+    "default": 20,
+    "from": "slot default"
+   },
+   "9060": {
+    "slot": [
+     15028
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "9061": {
     "slot": [
      15029
@@ -4427,6 +5869,22 @@
      "High",
      "Low"
     ]
+   },
+   "9062": {
+    "slot": [
+     15030
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9063": {
+    "slot": [
+     15031
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
    },
    "4734": {
     "slot": [
@@ -4441,6 +5899,22 @@
      16582
     ],
     "type": "bool"
+   },
+   "9065": {
+    "slot": [
+     15033
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9066": {
+    "slot": [
+     15034
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "4558": {
     "slot": [
@@ -4461,6 +5935,38 @@
      "step": 1
     }
    },
+   "9068": {
+    "slot": [
+     15036
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9069": {
+    "slot": [
+     15037
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9070": {
+    "slot": [
+     15038
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9071": {
+    "slot": [
+     15039
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "4565": {
     "slot": [
      15135,
@@ -4474,6 +5980,111 @@
      16299
     ],
     "type": "bool"
+   },
+   "9073": {
+    "slot": [
+     15041
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "9075": {
+    "slot": [
+     15043
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9076": {
+    "slot": [
+     15044
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9077": {
+    "slot": [
+     15045
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9078": {
+    "slot": [
+     15046
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9080": {
+    "slot": [
+     15048
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "4590": {
+    "slot": [
+     15107,
+     16511
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9081": {
+    "slot": [
+     15049
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9082": {
+    "slot": [
+     15050
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9083": {
+    "slot": [
+     15051
+    ],
+    "type": "int",
+    "default": 3,
+    "from": "slot default"
+   },
+   "9084": {
+    "slot": [
+     15052
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9085": {
+    "slot": [
+     15053
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9086": {
+    "slot": [
+     15054
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "4541": {
     "slot": [
@@ -4500,6 +6111,22 @@
     ],
     "type": "bool"
    },
+   "9167": {
+    "slot": [
+     15064
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9168": {
+    "slot": [
+     15065
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "4607": {
     "slot": [
      15111,
@@ -4512,6 +6139,21 @@
      "Secure Only"
     ]
    },
+   "9087": {
+    "slot": [
+     15055
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "4724": {
+    "slot": [
+     15112,
+     16509
+    ],
+    "type": "ref"
+   },
    "4506": {
     "slot": [
      15113,
@@ -4523,6 +6165,38 @@
      "CQPSK",
      "WIDE"
     ]
+   },
+   "9170": {
+    "slot": [
+     15067
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9171": {
+    "slot": [
+     15068
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9172": {
+    "slot": [
+     15069
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9173": {
+    "slot": [
+     15070
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "4530": {
     "slot": [
@@ -4552,12 +6226,68 @@
     ],
     "type": "bool"
    },
+   "9174": {
+    "slot": [
+     15071
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9176": {
+    "slot": [
+     15073
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9177": {
+    "slot": [
+     15074
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9178": {
+    "slot": [
+     15075
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9181": {
+    "slot": [
+     15078
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9180": {
+    "slot": [
+     15077
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "4511": {
     "slot": [
      15137,
      16466
     ],
     "type": "bool"
+   },
+   "9182": {
+    "slot": [
+     15079
+    ],
+    "type": "int",
+    "default": 3,
+    "from": "slot default"
    },
    "4721": {
     "slot": [
@@ -4594,6 +6324,14 @@
      "Mode Slaved"
     ]
    },
+   "9199": {
+    "slot": [
+     15017
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "4500": {
     "slot": [
      15122,
@@ -4626,6 +6364,22 @@
      "Singletone",
      "DTMF"
     ]
+   },
+   "4612": {
+    "slot": [
+     15125
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "4616": {
+    "slot": [
+     15126
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
    },
    "4517": {
     "slot": [
@@ -4696,6 +6450,56 @@
      "Strapped",
      "Selectable"
     ]
+   }
+  },
+  "0x0028": {
+   "9091": {
+    "slot": [
+     15058
+    ],
+    "type": "int",
+    "default": 32,
+    "from": "slot default"
+   },
+   "9092": {
+    "slot": [
+     15059
+    ],
+    "type": "int",
+    "default": 147,
+    "from": "slot default"
+   },
+   "9093": {
+    "slot": [
+     15060
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9094": {
+    "slot": [
+     15061
+    ],
+    "type": "int",
+    "default": 3077,
+    "from": "slot default"
+   },
+   "9095": {
+    "slot": [
+     15062
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9096": {
+    "slot": [
+     15063
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    }
   },
   "0x0029": {
@@ -4851,6 +6655,38 @@
    }
   },
   "0x002c": {
+   "3752": {
+    "slot": [
+     18154
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3753": {
+    "slot": [
+     18155
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3754": {
+    "slot": [
+     18156
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3755": {
+    "slot": [
+     18157
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "3557": {
     "slot": [
      18058
@@ -5079,6 +6915,14 @@
      "step": 1
     }
    },
+   "3619": {
+    "slot": [
+     18077
+    ],
+    "type": "int",
+    "default": 144,
+    "from": "slot default"
+   },
    "3536": {
     "slot": [
      18039
@@ -5123,11 +6967,27 @@
    }
   },
   "0x002d": {
+   "3704": {
+    "slot": [
+     18151
+    ],
+    "type": "int",
+    "default": 8,
+    "from": "slot default"
+   },
    "14555": {
     "slot": [
      18222
     ],
     "type": "string"
+   },
+   "3705": {
+    "slot": [
+     18152
+    ],
+    "type": "int",
+    "default": 33274,
+    "from": "slot default"
    },
    "25559": {
     "slot": [
@@ -5140,6 +7000,58 @@
      18236
     ],
     "type": "string"
+   }
+  },
+  "0x002e": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
    }
   },
   "0x002f": {
@@ -5223,6 +7135,14 @@
    }
   },
   "0x0034": {
+   "9507": {
+    "slot": [
+     6017
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "9502": {
     "slot": [
      6007
@@ -5295,6 +7215,14 @@
      "step": 1
     }
    },
+   "9523": {
+    "slot": [
+     6019
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "9518": {
     "slot": [
      6020
@@ -5342,6 +7270,14 @@
      "default": 275,
      "step": 25
     }
+   },
+   "9509": {
+    "slot": [
+     6022
+    ],
+    "type": "int",
+    "default": 10,
+    "from": "slot default"
    },
    "9515": {
     "slot": [
@@ -5411,11 +7347,27 @@
     ],
     "type": "bool"
    },
+   "9781": {
+    "slot": [
+     19150
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "9750": {
     "slot": [
      19052
     ],
     "type": "bool"
+   },
+   "9782": {
+    "slot": [
+     19151
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "9752": {
     "slot": [
@@ -5501,6 +7453,14 @@
      "step": 250
     }
    },
+   "9853": {
+    "slot": [
+     19182
+    ],
+    "type": "bool",
+    "default": false,
+    "from": "slot default"
+   },
    "9738": {
     "slot": [
      19128
@@ -5512,6 +7472,14 @@
      19131
     ],
     "type": "bool"
+   },
+   "9852": {
+    "slot": [
+     19181
+    ],
+    "type": "bool",
+    "default": false,
+    "from": "slot default"
    }
   },
   "0x0037": {
@@ -5536,7 +7504,1371 @@
     "type": "string"
    }
   },
+  "0x003a": {
+   "10414": {
+    "slot": [
+     11186
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10415": {
+    "slot": [
+     11187
+    ],
+    "type": "int",
+    "default": 13,
+    "from": "slot default"
+   },
+   "10416": {
+    "slot": [
+     11188
+    ],
+    "type": "int",
+    "default": 16,
+    "from": "slot default"
+   },
+   "10417": {
+    "slot": [
+     11189
+    ],
+    "type": "int",
+    "default": 16,
+    "from": "slot default"
+   },
+   "10350": {
+    "slot": [
+     11122
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10351": {
+    "slot": [
+     11123
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10352": {
+    "slot": [
+     11124
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10353": {
+    "slot": [
+     11125
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10426": {
+    "slot": [
+     11018
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14229": {
+    "slot": [
+     20780
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10354": {
+    "slot": [
+     11126
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10355": {
+    "slot": [
+     11127
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14245": {
+    "slot": [
+     20796
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14316": {
+    "slot": [
+     21012
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10356": {
+    "slot": [
+     11128
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10357": {
+    "slot": [
+     11129
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10358": {
+    "slot": [
+     11130
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10359": {
+    "slot": [
+     11131
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10427": {
+    "slot": [
+     11037
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14230": {
+    "slot": [
+     20781
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10360": {
+    "slot": [
+     11132
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10361": {
+    "slot": [
+     11133
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14246": {
+    "slot": [
+     20797
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14317": {
+    "slot": [
+     21013
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10362": {
+    "slot": [
+     11134
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10363": {
+    "slot": [
+     11135
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10364": {
+    "slot": [
+     11136
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10365": {
+    "slot": [
+     11137
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10428": {
+    "slot": [
+     11038
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14231": {
+    "slot": [
+     20782
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10366": {
+    "slot": [
+     11138
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10367": {
+    "slot": [
+     11139
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14247": {
+    "slot": [
+     20798
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14318": {
+    "slot": [
+     21014
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10368": {
+    "slot": [
+     11140
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10369": {
+    "slot": [
+     11141
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10370": {
+    "slot": [
+     11142
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10371": {
+    "slot": [
+     11143
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10429": {
+    "slot": [
+     11039
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14232": {
+    "slot": [
+     20783
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10372": {
+    "slot": [
+     11144
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10373": {
+    "slot": [
+     11145
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14248": {
+    "slot": [
+     20799
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14319": {
+    "slot": [
+     21015
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10374": {
+    "slot": [
+     11146
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10378": {
+    "slot": [
+     11147
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10382": {
+    "slot": [
+     11148
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10386": {
+    "slot": [
+     11149
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10430": {
+    "slot": [
+     11181
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14233": {
+    "slot": [
+     20784
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10390": {
+    "slot": [
+     11150
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10394": {
+    "slot": [
+     11151
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14249": {
+    "slot": [
+     20800
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14320": {
+    "slot": [
+     21016
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10375": {
+    "slot": [
+     11152
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10379": {
+    "slot": [
+     11153
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10383": {
+    "slot": [
+     11154
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10387": {
+    "slot": [
+     11155
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10431": {
+    "slot": [
+     11182
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14234": {
+    "slot": [
+     20785
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10391": {
+    "slot": [
+     11156
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10395": {
+    "slot": [
+     11157
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14250": {
+    "slot": [
+     21001
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14321": {
+    "slot": [
+     21017
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10376": {
+    "slot": [
+     11158
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10380": {
+    "slot": [
+     11159
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10384": {
+    "slot": [
+     11160
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10388": {
+    "slot": [
+     11161
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10432": {
+    "slot": [
+     11183
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14235": {
+    "slot": [
+     20786
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10392": {
+    "slot": [
+     11162
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10396": {
+    "slot": [
+     11163
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14251": {
+    "slot": [
+     21002
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14322": {
+    "slot": [
+     21018
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10377": {
+    "slot": [
+     11164
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10381": {
+    "slot": [
+     11165
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10385": {
+    "slot": [
+     11166
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10389": {
+    "slot": [
+     11167
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10433": {
+    "slot": [
+     11184
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14236": {
+    "slot": [
+     20787
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10393": {
+    "slot": [
+     11168
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10397": {
+    "slot": [
+     11169
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14252": {
+    "slot": [
+     21003
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14323": {
+    "slot": [
+     21019
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10446": {
+    "slot": [
+     7601
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10447": {
+    "slot": [
+     7602
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10448": {
+    "slot": [
+     7603
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10449": {
+    "slot": [
+     7604
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10452": {
+    "slot": [
+     7607
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14237": {
+    "slot": [
+     20788
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10450": {
+    "slot": [
+     7605
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10451": {
+    "slot": [
+     7606
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14253": {
+    "slot": [
+     21004
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14324": {
+    "slot": [
+     21020
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10453": {
+    "slot": [
+     7608
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10454": {
+    "slot": [
+     7609
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10455": {
+    "slot": [
+     7610
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10456": {
+    "slot": [
+     7611
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10459": {
+    "slot": [
+     7614
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14238": {
+    "slot": [
+     20789
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10457": {
+    "slot": [
+     7612
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10458": {
+    "slot": [
+     7613
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14254": {
+    "slot": [
+     21005
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14325": {
+    "slot": [
+     21021
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10460": {
+    "slot": [
+     7615
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10461": {
+    "slot": [
+     7616
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10462": {
+    "slot": [
+     7617
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10463": {
+    "slot": [
+     7618
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10466": {
+    "slot": [
+     7621
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14239": {
+    "slot": [
+     20790
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10464": {
+    "slot": [
+     7619
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10465": {
+    "slot": [
+     7620
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14255": {
+    "slot": [
+     21006
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14326": {
+    "slot": [
+     21022
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10467": {
+    "slot": [
+     7622
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10468": {
+    "slot": [
+     7623
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10469": {
+    "slot": [
+     7624
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10470": {
+    "slot": [
+     7625
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10473": {
+    "slot": [
+     7628
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14240": {
+    "slot": [
+     20791
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10471": {
+    "slot": [
+     7626
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10472": {
+    "slot": [
+     7627
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14256": {
+    "slot": [
+     21007
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14327": {
+    "slot": [
+     21023
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10474": {
+    "slot": [
+     7629
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10475": {
+    "slot": [
+     7630
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10476": {
+    "slot": [
+     7631
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10477": {
+    "slot": [
+     7632
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10480": {
+    "slot": [
+     7635
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14241": {
+    "slot": [
+     20792
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10478": {
+    "slot": [
+     7633
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10479": {
+    "slot": [
+     7634
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14257": {
+    "slot": [
+     21008
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14328": {
+    "slot": [
+     21024
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10481": {
+    "slot": [
+     7636
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10482": {
+    "slot": [
+     7637
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10483": {
+    "slot": [
+     7638
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10484": {
+    "slot": [
+     7639
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10487": {
+    "slot": [
+     7642
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14242": {
+    "slot": [
+     20793
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10485": {
+    "slot": [
+     7640
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10486": {
+    "slot": [
+     7641
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14258": {
+    "slot": [
+     21009
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14329": {
+    "slot": [
+     21025
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10488": {
+    "slot": [
+     7643
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10489": {
+    "slot": [
+     7644
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10490": {
+    "slot": [
+     7645
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10491": {
+    "slot": [
+     7646
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10494": {
+    "slot": [
+     7649
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14243": {
+    "slot": [
+     20794
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10492": {
+    "slot": [
+     7647
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "10493": {
+    "slot": [
+     7648
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14259": {
+    "slot": [
+     21010
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14330": {
+    "slot": [
+     21026
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "10495": {
+    "slot": [
+     7650
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10496": {
+    "slot": [
+     7651
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10497": {
+    "slot": [
+     7652
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10498": {
+    "slot": [
+     7653
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "13017": {
+    "slot": [
+     7656
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14244": {
+    "slot": [
+     20795
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10499": {
+    "slot": [
+     7654
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "13016": {
+    "slot": [
+     7655
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   },
+   "14260": {
+    "slot": [
+     21011
+    ],
+    "type": "int",
+    "default": 15,
+    "from": "slot default"
+   },
+   "14331": {
+    "slot": [
+     21027
+    ],
+    "type": "int",
+    "default": 4095,
+    "from": "slot default"
+   }
+  },
   "0x003b": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
    "10400": {
     "slot": [
      11172
@@ -5574,7 +8906,147 @@
     "type": "int"
    }
   },
+  "0x003c": {
+   "10414": {
+    "slot": [
+     11186
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10415": {
+    "slot": [
+     11187
+    ],
+    "type": "int",
+    "default": 13,
+    "from": "slot default"
+   },
+   "10416": {
+    "slot": [
+     11188
+    ],
+    "type": "int",
+    "default": 16,
+    "from": "slot default"
+   },
+   "10417": {
+    "slot": [
+     11189
+    ],
+    "type": "int",
+    "default": 16,
+    "from": "slot default"
+   },
+   "10418": {
+    "slot": [
+     11198
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10218": {
+    "slot": [
+     11065
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "14216": {
+    "slot": [
+     20764
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14224": {
+    "slot": [
+     20756
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10216": {
+    "slot": [
+     11049
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10406": {
+    "slot": [
+     11190
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10434": {
+    "slot": [
+     11177
+    ],
+    "type": "int",
+    "default": 65535,
+    "from": "slot default"
+   }
+  },
   "0x003d": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
    "10242": {
     "slot": [
      11101
@@ -5583,11 +9055,43 @@
    }
   },
   "0x003e": {
+   "10313": {
+    "slot": [
+     11040
+    ],
+    "type": "int",
+    "default": 10,
+    "from": "slot default"
+   },
    "10308": {
     "slot": [
      11008
     ],
     "type": "long"
+   },
+   "10207": {
+    "slot": [
+     11042
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10206": {
+    "slot": [
+     11043
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10205": {
+    "slot": [
+     11036
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "10321": {
     "slot": [
@@ -5832,6 +9336,14 @@
      "default": 1000,
      "step": 50
     }
+   },
+   "13019": {
+    "slot": [
+     7658
+    ],
+    "type": "int",
+    "default": 77,
+    "from": "slot default"
    },
    "13018": {
     "slot": [
@@ -6124,6 +9636,54 @@
    }
   },
   "0x0040": {
+   "9189": {
+    "slot": [
+     15007
+    ],
+    "type": "int",
+    "default": 100,
+    "from": "slot default"
+   },
+   "9064": {
+    "slot": [
+     15032
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9185": {
+    "slot": [
+     15003
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "9169": {
+    "slot": [
+     15066
+    ],
+    "type": "int",
+    "default": 659,
+    "from": "slot default"
+   },
+   "4510": {
+    "slot": [
+     15131
+    ],
+    "type": "int",
+    "default": 659,
+    "from": "slot default"
+   },
+   "4508": {
+    "slot": [
+     15132
+    ],
+    "type": "int",
+    "default": 659,
+    "from": "slot default"
+   },
    "9190": {
     "slot": [
      15008
@@ -6141,9 +9701,113 @@
      15010
     ],
     "type": "int"
+   },
+   "9197": {
+    "slot": [
+     15015
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9198": {
+    "slot": [
+     15016
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9199": {
+    "slot": [
+     15017
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9050": {
+    "slot": [
+     15018
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9051": {
+    "slot": [
+     15019
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9052": {
+    "slot": [
+     15020
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "9193": {
+    "slot": [
+     15011
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9194": {
+    "slot": [
+     15012
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9053": {
+    "slot": [
+     15021
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9054": {
+    "slot": [
+     15022
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "9055": {
+    "slot": [
+     15023
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    }
   },
   "0x0047": {
+   "9141": {
+    "slot": [
+     5012
+    ],
+    "type": "string",
+    "default": "",
+    "from": "slot default"
+   },
+   "9143": {
+    "slot": [
+     5014
+    ],
+    "type": "string",
+    "default": "",
+    "from": "slot default"
+   },
    "9146": {
     "slot": [
      5016
@@ -6156,20 +9820,81 @@
     ],
     "type": "int"
    },
+   "12000": {
+    "slot": [
+     5057
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "12025": {
     "slot": [
      5074
     ],
     "type": "bool"
    },
+   "12009": {
+    "slot": [
+     5062
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "12008": {
+    "slot": [
+     5061
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "12007": {
+    "slot": [
+     5060
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "12010": {
+    "slot": [
+     5063
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
    "12023": {
     "slot": [
      5073
     ],
     "type": "string"
+   },
+   "12024": {
+    "slot": [
+     5030
+    ],
+    "type": "int",
+    "default": 20,
+    "from": "slot default"
    }
   },
   "0x0048": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "4858": {
     "slot": [
      7034
@@ -6181,6 +9906,31 @@
      "default": 4,
      "step": 1
     }
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
    },
    "4859": {
     "slot": [
@@ -6211,6 +9961,14 @@
      "None",
      "USA"
     ]
+   },
+   "8908": {
+    "slot": [
+     10109
+    ],
+    "type": "string",
+    "default": "",
+    "from": "slot default"
    }
   },
   "0x004b": {
@@ -6485,6 +10243,42 @@
     "type": "int"
    }
   },
+  "0x0052": {
+   "13306": {
+    "slot": [
+     4715
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "13307": {
+    "slot": [
+     4716
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   }
+  },
+  "0x0053": {
+   "13308": {
+    "slot": [
+     4717
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "13309": {
+    "slot": [
+     4718
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   }
+  },
   "0x0054": {
    "13552": {
     "slot": [
@@ -6576,6 +10370,14 @@
     ],
     "type": "bool"
    },
+   "9806": {
+    "slot": [
+     19164
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "9851": {
     "slot": [
      19117
@@ -6593,6 +10395,34 @@
      "default": 10,
      "step": 10
     }
+   }
+  },
+  "0x0057": {
+   "5054": {
+    "slot": [
+     10002
+    ],
+    "type": "string",
+    "default": "",
+    "from": "slot default"
+   },
+   "5056": {
+    "slot": [
+     10004
+    ],
+    "type": "string",
+    "default": "",
+    "from": "slot default"
+   }
+  },
+  "0x0058": {
+   "7905": {
+    "slot": [
+     12303
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    }
   },
   "0x0059": {
@@ -6674,6 +10504,56 @@
    }
   },
   "0x0073": {
+   "3176": {
+    "slot": [
+     6639,
+     7040,
+     7532,
+     12845,
+     18168,
+     20983
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3177": {
+    "slot": [
+     6640,
+     7533,
+     12846,
+     18169,
+     20984
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "3178": {
+    "slot": [
+     6641,
+     7042,
+     7534,
+     12847,
+     18170,
+     20985
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "3180": {
+    "slot": [
+     6642,
+     7043,
+     7535,
+     18171,
+     20986
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
    "14587": {
     "slot": [
      20957
@@ -6883,6 +10763,64 @@
     }
    }
   },
+  "0x0fa1": {
+   "25400": {
+    "slot": [
+     21040
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25401": {
+    "slot": [
+     21041
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25402": {
+    "slot": [
+     21042
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25403": {
+    "slot": [
+     21043
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25404": {
+    "slot": [
+     21044
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25405": {
+    "slot": [
+     21045
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "25406": {
+    "slot": [
+     21046
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   }
+  },
   "0x0fa2": {
    "4789": {
     "slot": [
@@ -7067,6 +11005,14 @@
      21403
     ],
     "type": "int"
+   },
+   "14727": {
+    "slot": [
+     21409
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "14713": {
     "slot": [
@@ -7442,6 +11388,16 @@
     "type": "bool"
    }
   },
+  "0x0fbf": {
+   "10011": {
+    "slot": [
+     20603
+    ],
+    "type": "string",
+    "default": "",
+    "from": "slot default"
+   }
+  },
   "0x0fc0": {
    "14065": {
     "slot": [
@@ -7476,6 +11432,14 @@
      "default": 1,
      "step": 1
     }
+   }
+  },
+  "0x0fc4": {
+   "14023": {
+    "slot": [
+     19210
+    ],
+    "type": "ref"
    }
   },
   "0x0fc5": {
@@ -7628,9 +11592,49 @@
      19208
     ],
     "type": "long"
+   },
+   "14032": {
+    "slot": [
+     19219
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    }
   },
   "0x0fc6": {
+   "13585": {
+    "slot": [
+     18854
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "13586": {
+    "slot": [
+     18855
+    ],
+    "type": "int",
+    "default": 16,
+    "from": "slot default"
+   },
+   "13587": {
+    "slot": [
+     18856
+    ],
+    "type": "int",
+    "default": 3,
+    "from": "slot default"
+   },
+   "13588": {
+    "slot": [
+     18857
+    ],
+    "type": "int",
+    "default": 3,
+    "from": "slot default"
+   },
    "10946": {
     "slot": [
      18497
@@ -7846,6 +11850,14 @@
      12404
     ],
     "type": "int"
+   },
+   "7603": {
+    "slot": [
+     12403
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    }
   },
   "0x0fcb": {
@@ -7900,6 +11912,42 @@
      "default": 60,
      "step": 1
     }
+   },
+   "8054": {
+    "slot": [
+     10424
+    ],
+    "type": "ref"
+   },
+   "8051": {
+    "slot": [
+     10421
+    ],
+    "type": "ref"
+   },
+   "8055": {
+    "slot": [
+     10425
+    ],
+    "type": "ref"
+   },
+   "8052": {
+    "slot": [
+     10422
+    ],
+    "type": "ref"
+   },
+   "8056": {
+    "slot": [
+     10426
+    ],
+    "type": "ref"
+   },
+   "8053": {
+    "slot": [
+     10423
+    ],
+    "type": "ref"
    },
    "8057": {
     "slot": [
@@ -8010,6 +12058,14 @@
      10433
     ],
     "type": "bool"
+   },
+   "8070": {
+    "slot": [
+     10448
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "8005": {
     "slot": [
@@ -8322,6 +12378,12 @@
      "Manual",
      "Auto"
     ]
+   },
+   "8048": {
+    "slot": [
+     16341
+    ],
+    "type": "ref"
    }
   },
   "0x0fce": {
@@ -8330,6 +12392,16 @@
      10103
     ],
     "type": "string"
+   }
+  },
+  "0x0fcf": {
+   "8909": {
+    "slot": [
+     10102
+    ],
+    "type": "string",
+    "default": "",
+    "from": "slot default"
    }
   },
   "0x0fd1": {
@@ -8397,6 +12469,12 @@
     ],
     "type": "bool"
    },
+   "10780": {
+    "slot": [
+     11272
+    ],
+    "type": "ref"
+   },
    "11691": {
     "slot": [
      11238
@@ -8443,6 +12521,12 @@
      "Secure",
      "Select"
     ]
+   },
+   "10858": {
+    "slot": [
+     11502
+    ],
+    "type": "ref"
    }
   },
   "0x0fd5": {
@@ -8531,6 +12615,14 @@
      18454
     ],
     "type": "other"
+   },
+   "11055": {
+    "slot": [
+     18836
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    }
   },
   "0x0fe0": {
@@ -8610,6 +12702,12 @@
      "Select"
     ]
    },
+   "10775": {
+    "slot": [
+     11341
+    ],
+    "type": "ref"
+   },
    "10673": {
     "slot": [
      11349
@@ -8642,6 +12740,12 @@
      "Secure",
      "Select"
     ]
+   },
+   "10772": {
+    "slot": [
+     11336
+    ],
+    "type": "ref"
    }
   },
   "0x0fe2": {
@@ -8804,6 +12908,12 @@
      "ASTRO 25"
     ]
    },
+   "11349": {
+    "slot": [
+     11280
+    ],
+    "type": "ref"
+   },
    "10612": {
     "slot": [
      11230
@@ -8869,6 +12979,14 @@
     ],
     "type": "bool"
    },
+   "11712": {
+    "slot": [
+     11608
+    ],
+    "type": "bool",
+    "default": true,
+    "from": "slot default"
+   },
    "10513": {
     "slot": [
      11223
@@ -8895,6 +13013,46 @@
    }
   },
   "0x0fe5": {
+   "10933": {
+    "slot": [
+     18681
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10932": {
+    "slot": [
+     18684
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11011": {
+    "slot": [
+     18670
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10930": {
+    "slot": [
+     18672
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11002": {
+    "slot": [
+     18671
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "11282": {
     "slot": [
      18786
@@ -8904,6 +13062,150 @@
      "Narrow",
      "Wide"
     ]
+   },
+   "11281": {
+    "slot": [
+     18785
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11360": {
+    "slot": [
+     18820
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11361": {
+    "slot": [
+     18821
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11005": {
+    "slot": [
+     18673
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11362": {
+    "slot": [
+     18822
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11006": {
+    "slot": [
+     18674
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11007": {
+    "slot": [
+     18675
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11010": {
+    "slot": [
+     18676
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10934": {
+    "slot": [
+     18677
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10931": {
+    "slot": [
+     18678
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11008": {
+    "slot": [
+     18679
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11009": {
+    "slot": [
+     18680
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11283": {
+    "slot": [
+     18787
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11013": {
+    "slot": [
+     18682
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11003": {
+    "slot": [
+     18683
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11284": {
+    "slot": [
+     18788
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11004": {
+    "slot": [
+     18685
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "11358": {
+    "slot": [
+     18818
+    ],
+    "type": "int",
+    "default": 65535,
+    "from": "slot default"
    }
   },
   "0x0fe6": {
@@ -9090,6 +13392,22 @@
      "2.5 kHz"
     ]
    },
+   "11039": {
+    "slot": [
+     18630
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
+   "11041": {
+    "slot": [
+     18631
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
    "11038": {
     "slot": [
      18469
@@ -9164,6 +13482,30 @@
      "12.5 kHz"
     ]
    },
+   "11040": {
+    "slot": [
+     18621
+    ],
+    "type": "int",
+    "default": 4,
+    "from": "slot default"
+   },
+   "10937": {
+    "slot": [
+     18622
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "10936": {
+    "slot": [
+     18623
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "10917": {
     "slot": [
      18465
@@ -9226,11 +13568,35 @@
      "Low"
     ]
    },
+   "10938": {
+    "slot": [
+     18626
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "13676": {
     "slot": [
      18947
     ],
     "type": "bool"
+   },
+   "11045": {
+    "slot": [
+     18625
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "11098": {
+    "slot": [
+     18627
+    ],
+    "type": "int",
+    "default": 10,
+    "from": "slot default"
    },
    "11037": {
     "slot": [
@@ -9381,6 +13747,48 @@
      "default": 1,
      "step": 1
     }
+   },
+   "11337": {
+    "slot": [
+     18739
+    ],
+    "type": "ref"
+   },
+   "11335": {
+    "slot": [
+     18737
+    ],
+    "type": "ref"
+   },
+   "11332": {
+    "slot": [
+     18734
+    ],
+    "type": "ref"
+   },
+   "11333": {
+    "slot": [
+     18735
+    ],
+    "type": "ref"
+   },
+   "11338": {
+    "slot": [
+     18740
+    ],
+    "type": "ref"
+   },
+   "11334": {
+    "slot": [
+     18736
+    ],
+    "type": "ref"
+   },
+   "11336": {
+    "slot": [
+     18738
+    ],
+    "type": "ref"
    },
    "13413": {
     "slot": [
@@ -9537,6 +13945,12 @@
      4017
     ],
     "type": "int"
+   },
+   "11176": {
+    "slot": [
+     18863
+    ],
+    "type": "ref"
    }
   },
   "0x0fe8": {
@@ -9545,6 +13959,16 @@
      13578
     ],
     "type": "string"
+   }
+  },
+  "0x0fea": {
+   "10110": {
+    "slot": [
+     13579
+    ],
+    "type": "string",
+    "default": "",
+    "from": "slot default"
    }
   },
   "0x0feb": {
@@ -9586,6 +14010,16 @@
      20353
     ],
     "type": "string"
+   }
+  },
+  "0x0fee": {
+   "13057": {
+    "slot": [
+     20354
+    ],
+    "type": "string",
+    "default": "",
+    "from": "slot default"
    }
   },
   "0x0fef": {
@@ -9642,6 +14076,12 @@
      "Fixed",
      "Operator Select"
     ]
+   },
+   "9631": {
+    "slot": [
+     8017
+    ],
+    "type": "ref"
    }
   },
   "0x0ff2": {
@@ -9656,6 +14096,14 @@
      "default": 2,
      "step": 1
     }
+   },
+   "3712": {
+    "slot": [
+     18153
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
    },
    "3727": {
     "slot": [
@@ -9676,6 +14124,14 @@
     ],
     "type": "bool"
    },
+   "3726": {
+    "slot": [
+     18161
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "3500": {
     "slot": [
      18002
@@ -9687,6 +14143,12 @@
      4017
     ],
     "type": "int"
+   },
+   "3505": {
+    "slot": [
+     18021
+    ],
+    "type": "ref"
    }
   },
   "0x0ff4": {
@@ -9727,6 +14189,22 @@
      18081
     ],
     "type": "int"
+   },
+   "3691": {
+    "slot": [
+     18144
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "3692": {
+    "slot": [
+     18145
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    }
   },
   "0x0ff8": {
@@ -9783,6 +14261,42 @@
      "default": 60,
      "step": 1
     }
+   },
+   "3549": {
+    "slot": [
+     18138
+    ],
+    "type": "ref"
+   },
+   "3548": {
+    "slot": [
+     18135
+    ],
+    "type": "ref"
+   },
+   "3674": {
+    "slot": [
+     18139
+    ],
+    "type": "ref"
+   },
+   "3746": {
+    "slot": [
+     18136
+    ],
+    "type": "ref"
+   },
+   "3677": {
+    "slot": [
+     18140
+    ],
+    "type": "ref"
+   },
+   "3676": {
+    "slot": [
+     18137
+    ],
+    "type": "ref"
    },
    "3528": {
     "slot": [
@@ -9882,6 +14396,14 @@
      "step": 1
     }
    },
+   "3621": {
+    "slot": [
+     18071
+    ],
+    "type": "int",
+    "default": 2,
+    "from": "slot default"
+   },
    "3598": {
     "slot": [
      18049
@@ -9935,6 +14457,14 @@
      "Auto w/ Carr"
     ]
    },
+   "3622": {
+    "slot": [
+     18072
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
    "3592": {
     "slot": [
      18025
@@ -9962,6 +14492,14 @@
      18022
     ],
     "type": "bool"
+   },
+   "3623": {
+    "slot": [
+     18073
+    ],
+    "type": "int",
+    "default": 6,
+    "from": "slot default"
    },
    "3593": {
     "slot": [
@@ -10004,6 +14542,14 @@
      "default": 53,
      "step": null
     }
+   },
+   "3625": {
+    "slot": [
+     18075
+    ],
+    "type": "int",
+    "default": 10,
+    "from": "slot default"
    },
    "3541": {
     "slot": [
@@ -10224,6 +14770,32 @@
      "step": 5
     }
    },
+   "3793": {
+    "slot": [
+     18201
+    ],
+    "type": "int",
+    "default": 16,
+    "from": "slot default"
+   },
+   "14418": {
+    "slot": [
+     18209
+    ],
+    "type": "ref"
+   },
+   "14419": {
+    "slot": [
+     18210
+    ],
+    "type": "ref"
+   },
+   "14420": {
+    "slot": [
+     18211
+    ],
+    "type": "ref"
+   },
    "3799": {
     "slot": [
      18207
@@ -10305,6 +14877,18 @@
      "default": 3,
      "step": 1
     }
+   },
+   "14429": {
+    "slot": [
+     18217
+    ],
+    "type": "ref"
+   },
+   "14430": {
+    "slot": [
+     18218
+    ],
+    "type": "ref"
    },
    "14433": {
     "slot": [
@@ -10579,11 +15163,25 @@
     ],
     "type": "bool"
    },
+   "4604": {
+    "slot": [
+     16244
+    ],
+    "type": "ref"
+   },
    "4546": {
     "slot": [
      16390
     ],
     "type": "bool"
+   },
+   "4548": {
+    "slot": [
+     16410
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "4547": {
     "slot": [
@@ -10684,6 +15282,15 @@
     ],
     "type": "bool"
    },
+   "4590": {
+    "slot": [
+     15107,
+     16511
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
    "4531": {
     "slot": [
      16515
@@ -10711,6 +15318,14 @@
      16308
     ],
     "type": "int"
+   },
+   "4555": {
+    "slot": [
+     16416
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "4568": {
     "slot": [
@@ -10772,6 +15387,29 @@
      "Clear Only",
      "Secure Only"
     ]
+   },
+   "4552": {
+    "slot": [
+     16417
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "4724": {
+    "slot": [
+     15112,
+     16509
+    ],
+    "type": "ref"
+   },
+   "4703": {
+    "slot": [
+     16556
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    },
    "4506": {
     "slot": [
@@ -11007,6 +15645,28 @@
      "Singletone",
      "DTMF"
     ]
+   },
+   "4612": {
+    "slot": [
+     15125
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "4616": {
+    "slot": [
+     15126
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "4622": {
+    "slot": [
+     16276
+    ],
+    "type": "ref"
    }
   },
   "0x0ffc": {
@@ -11021,6 +15681,14 @@
      7861
     ],
     "type": "bool"
+   },
+   "11589": {
+    "slot": [
+     7866
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
    }
   },
   "0x0ffd": {
@@ -11033,6 +15701,12 @@
      "Cnv",
      "Trk"
     ]
+   },
+   "11515": {
+    "slot": [
+     7503
+    ],
+    "type": "ref"
    }
   },
   "0x0fff": {
@@ -11103,11 +15777,51 @@
     ],
     "type": "int"
    },
+   "6146": {
+    "slot": [
+     14851
+    ],
+    "type": "int",
+    "default": 5,
+    "from": "slot default"
+   },
+   "6147": {
+    "slot": [
+     14852
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "6148": {
+    "slot": [
+     14853
+    ],
+    "type": "string",
+    "default": "",
+    "from": "slot default"
+   },
+   "6149": {
+    "slot": [
+     14854
+    ],
+    "type": "string",
+    "default": "001231",
+    "from": "slot default"
+   },
    "6150": {
     "slot": [
      14855
     ],
     "type": "string"
+   },
+   "6151": {
+    "slot": [
+     14856
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
    },
    "6154": {
     "slot": [
@@ -12408,11 +17122,53 @@
    }
   },
   "0x1006": {
+   "14153": {
+    "slot": [
+     20803
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
+   },
+   "14154": {
+    "slot": [
+     20804
+    ],
+    "type": "int",
+    "default": 16,
+    "from": "slot default"
+   },
+   "14155": {
+    "slot": [
+     20805
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
+   "14156": {
+    "slot": [
+     20806
+    ],
+    "type": "int",
+    "default": 1,
+    "from": "slot default"
+   },
    "14152": {
     "slot": [
      20802
     ],
     "type": "string"
+   }
+  },
+  "0x12be": {
+   "14078": {
+    "slot": [
+     13157
+    ],
+    "type": "int",
+    "default": 0,
+    "from": "slot default"
    }
   },
   "0x12bf": {
@@ -12837,266 +17593,10 @@
   ]
  },
  "untyped": {
-  "0x000a": [
-   9417,
-   9212,
-   9414,
-   9213,
-   9262,
-   9258,
-   9281,
-   9229,
-   9202,
-   9214,
-   9299,
-   9332,
-   9487,
-   9302,
-   9301,
-   9418,
-   9451,
-   9452,
-   9453,
-   9469,
-   9470,
-   25560
-  ],
-  "0x000b": [
-   4869
-  ],
-  "0x000c": [
-   6129,
-   6130,
-   6138,
-   5724,
-   5763,
-   5717,
-   5719,
-   5712,
-   5716,
-   5933,
-   5932,
-   6139,
-   6140,
-   5714,
-   9496,
-   6141,
-   6122,
-   5723,
-   5936,
-   6131,
-   6132,
-   5836,
-   5715,
-   5964,
-   5963,
-   6123,
-   6156,
-   6124,
-   6125,
-   6126,
-   6155,
-   6157,
-   6158,
-   6159,
-   6161,
-   6162,
-   6163,
-   6164,
-   6160,
-   14538,
-   14542,
-   6167,
-   6168,
-   6169,
-   6170,
-   6173,
-   6182,
-   6183,
-   6175,
-   6185,
-   6176,
-   6177,
-   6178,
-   6179,
-   6180,
-   6181,
-   25561,
-   25562,
-   25563,
-   25564,
-   25602,
-   25603,
-   25604,
-   25570,
-   25569,
-   25568,
-   25567,
-   25566,
-   25565
-  ],
-  "0x0014": [
-   3176,
-   3177,
-   3178,
-   3180,
-   11846,
-   11820,
-   11821,
-   11847,
-   4170,
-   11822,
-   11823,
-   11824,
-   11848,
-   11825,
-   11826,
-   11849,
-   11827
-  ],
-  "0x0015": [
-   3176,
-   3177,
-   3178,
-   3180,
-   11846,
-   11829,
-   11830,
-   11847,
-   4191,
-   11831,
-   11832,
-   11833,
-   11848,
-   4193,
-   4194,
-   4195,
-   11834,
-   11835,
-   11849,
-   11836
-  ],
-  "0x0018": [
-   3183,
-   3184
-  ],
-  "0x0019": [
-   3183,
-   3184
-  ],
-  "0x001a": [
-   3183,
-   3184
-  ],
-  "0x001b": [
-   3176,
-   3177,
-   3178
-  ],
-  "0x0020": [
-   3176,
-   3177,
-   3178,
-   3180
-  ],
-  "0x0021": [
-   3176,
-   3177,
-   3178,
-   3180
-  ],
-  "0x0022": [
-   3176,
-   3177,
-   3178,
-   3180
-  ],
-  "0x0023": [
-   3176,
-   3177,
-   3178,
-   3180
-  ],
-  "0x0026": [
-   4300,
-   4315,
-   4303
-  ],
-  "0x0027": [
-   9183,
-   9057,
-   9056,
-   9195,
-   9196,
-   9059,
-   9060,
-   9062,
-   9063,
-   9065,
-   9066,
-   9068,
-   9069,
-   9070,
-   9071,
-   9073,
-   9075,
-   9076,
-   9077,
-   9078,
-   9080,
-   4590,
-   9081,
-   9082,
-   9083,
-   9084,
-   9085,
-   9086,
-   9167,
-   9168,
-   9087,
-   4724,
-   9170,
-   9171,
-   9172,
-   9173,
-   9174,
-   9176,
-   9177,
-   9178,
-   9181,
-   9180,
-   9182,
-   9199,
-   4612,
-   4616
-  ],
-  "0x0028": [
-   9091,
-   9092,
-   9093,
-   9094,
-   9095,
-   9096
-  ],
   "0x002b": [
    9720
   ],
-  "0x002c": [
-   3752,
-   3753,
-   3754,
-   3755,
-   3619
-  ],
-  "0x002d": [
-   3704,
-   3705
-  ],
   "0x002e": [
-   3176,
-   3177,
-   3178,
-   3180,
    3639,
    3655,
    3640,
@@ -13130,402 +17630,25 @@
    3654,
    3670
   ],
-  "0x0034": [
-   9507,
-   9523,
-   9509
-  ],
-  "0x0035": [
-   9781,
-   9782
-  ],
-  "0x0036": [
-   9853,
-   9852
-  ],
-  "0x003a": [
-   10414,
-   10415,
-   10416,
-   10417,
-   10350,
-   10351,
-   10352,
-   10353,
-   10426,
-   14229,
-   10354,
-   10355,
-   14245,
-   14316,
-   10356,
-   10357,
-   10358,
-   10359,
-   10427,
-   14230,
-   10360,
-   10361,
-   14246,
-   14317,
-   10362,
-   10363,
-   10364,
-   10365,
-   10428,
-   14231,
-   10366,
-   10367,
-   14247,
-   14318,
-   10368,
-   10369,
-   10370,
-   10371,
-   10429,
-   14232,
-   10372,
-   10373,
-   14248,
-   14319,
-   10374,
-   10378,
-   10382,
-   10386,
-   10430,
-   14233,
-   10390,
-   10394,
-   14249,
-   14320,
-   10375,
-   10379,
-   10383,
-   10387,
-   10431,
-   14234,
-   10391,
-   10395,
-   14250,
-   14321,
-   10376,
-   10380,
-   10384,
-   10388,
-   10432,
-   14235,
-   10392,
-   10396,
-   14251,
-   14322,
-   10377,
-   10381,
-   10385,
-   10389,
-   10433,
-   14236,
-   10393,
-   10397,
-   14252,
-   14323,
-   10446,
-   10447,
-   10448,
-   10449,
-   10452,
-   14237,
-   10450,
-   10451,
-   14253,
-   14324,
-   10453,
-   10454,
-   10455,
-   10456,
-   10459,
-   14238,
-   10457,
-   10458,
-   14254,
-   14325,
-   10460,
-   10461,
-   10462,
-   10463,
-   10466,
-   14239,
-   10464,
-   10465,
-   14255,
-   14326,
-   10467,
-   10468,
-   10469,
-   10470,
-   10473,
-   14240,
-   10471,
-   10472,
-   14256,
-   14327,
-   10474,
-   10475,
-   10476,
-   10477,
-   10480,
-   14241,
-   10478,
-   10479,
-   14257,
-   14328,
-   10481,
-   10482,
-   10483,
-   10484,
-   10487,
-   14242,
-   10485,
-   10486,
-   14258,
-   14329,
-   10488,
-   10489,
-   10490,
-   10491,
-   10494,
-   14243,
-   10492,
-   10493,
-   14259,
-   14330,
-   10495,
-   10496,
-   10497,
-   10498,
-   13017,
-   14244,
-   10499,
-   13016,
-   14260,
-   14331
-  ],
-  "0x003b": [
-   3176,
-   3177,
-   3178,
-   3180
-  ],
-  "0x003c": [
-   10414,
-   10415,
-   10416,
-   10417,
-   10418,
-   10218,
-   14216,
-   14224,
-   10216,
-   10406,
-   10434
-  ],
-  "0x003d": [
-   3176,
-   3177,
-   3178,
-   3180
-  ],
-  "0x003e": [
-   10313,
-   10207,
-   10206,
-   10205,
-   13019
-  ],
-  "0x0040": [
-   9189,
-   9064,
-   9185,
-   9169,
-   4510,
-   4508,
-   9197,
-   9198,
-   9199,
-   9050,
-   9051,
-   9052,
-   9193,
-   9194,
-   9053,
-   9054,
-   9055
-  ],
-  "0x0047": [
-   9141,
-   9143,
-   12000,
-   12009,
-   12008,
-   12007,
-   12010,
-   12024
-  ],
-  "0x0048": [
-   3176,
-   3178,
-   3180
-  ],
-  "0x0049": [
-   8908
-  ],
-  "0x0052": [
-   13306,
-   13307
-  ],
-  "0x0053": [
-   13308,
-   13309
-  ],
   "0x0055": [
-   9806,
    9736
-  ],
-  "0x0057": [
-   5054,
-   5056
-  ],
-  "0x0058": [
-   7905
   ],
   "0x0064": [
    14279
   ],
-  "0x0073": [
-   3176,
-   3177,
-   3178,
-   3180
-  ],
-  "0x0fa1": [
-   25400,
-   25401,
-   25402,
-   25403,
-   25404,
-   25405,
-   25406
-  ],
-  "0x0fb3": [
-   14727
-  ],
-  "0x0fbf": [
-   10011
-  ],
-  "0x0fc4": [
-   14023
-  ],
-  "0x0fc5": [
-   14032
-  ],
-  "0x0fc6": [
-   13585,
-   13586,
-   13587,
-   13588
-  ],
-  "0x0fca": [
-   7603
-  ],
-  "0x0fcb": [
-   8054,
-   8051,
-   8055,
-   8052,
-   8056,
-   8053
-  ],
   "0x0fcc": [
-   8070,
    8080,
    8081
   ],
   "0x0fcd": [
-   8048,
    4711
-  ],
-  "0x0fcf": [
-   8909
   ],
   "0x0fd2": [
    10865
   ],
-  "0x0fd3": [
-   10780
-  ],
-  "0x0fd4": [
-   10858
-  ],
-  "0x0fdf": [
-   11055
-  ],
-  "0x0fe1": [
-   10775,
-   10772
-  ],
   "0x0fe4": [
-   11349,
-   11712,
    11659,
    11660
-  ],
-  "0x0fe5": [
-   10933,
-   10932,
-   11011,
-   10930,
-   11002,
-   11281,
-   11360,
-   11361,
-   11005,
-   11362,
-   11006,
-   11007,
-   11010,
-   10934,
-   10931,
-   11008,
-   11009,
-   11283,
-   11013,
-   11003,
-   11284,
-   11004,
-   11358
-  ],
-  "0x0fe7": [
-   11039,
-   11041,
-   11040,
-   10937,
-   10936,
-   10938,
-   11045,
-   11098,
-   11337,
-   11335,
-   11332,
-   11333,
-   11338,
-   11334,
-   11336,
-   11176
-  ],
-  "0x0fea": [
-   10110
-  ],
-  "0x0fee": [
-   13057
   ],
   "0x0ff0": [
    9620,
@@ -13535,77 +17658,19 @@
    9606,
    9608,
    9604,
-   9626,
-   9631
+   9626
   ],
   "0x0ff2": [
-   3712,
    3502
   ],
   "0x0ff3": [
-   3725,
-   3726,
-   3505
-  ],
-  "0x0ff7": [
-   3691,
-   3692
-  ],
-  "0x0ff9": [
-   3549,
-   3548,
-   3674,
-   3746,
-   3677,
-   3676
-  ],
-  "0x0ffa": [
-   3621,
-   3622,
-   3623,
-   3625,
-   3793,
-   14418,
-   14419,
-   14420,
-   14429,
-   14430
+   3725
   ],
   "0x0ffb": [
-   4604,
-   4548,
-   9528,
-   4590,
-   4555,
-   4552,
-   4724,
-   4703,
-   4612,
-   4616,
-   4622
-  ],
-  "0x0ffc": [
-   11589
+   9528
   ],
   "0x0ffd": [
-   11515,
    11521
-  ],
-  "0x1004": [
-   6146,
-   6147,
-   6148,
-   6149,
-   6151
-  ],
-  "0x1006": [
-   14153,
-   14154,
-   14155,
-   14156
-  ],
-  "0x12be": [
-   14078
   ]
  }
 }
