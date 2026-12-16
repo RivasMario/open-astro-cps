@@ -2,8 +2,63 @@
 
 > **Single Entry Point for AI Agents (Antigravity `agy`, Claude Code `claude`, Gemini CLI `gemini`, Hermes/Qwen).**  
 > Supersedes `AGENT_HANDOFF_AND_MISSION_BRIEF.md`.  
-> Last updated: **2026-11-24** | Branch: `fix/cps-cli-and-capture-validators`
-> Newest work is the **2026-11-24** Home AI Pipeline section below, followed by **2026-11-01** (Radio 4 flashed; Depot transport RE'd) and **2026-10-30** (winxp-rig).
+> Last updated: **2026-12-15** | Branch: `master`
+> Newest work is the **2026-12-15** Schema Editor section below, then the **2026-11-24** Home AI Pipeline section, followed by **2026-11-01** (Radio 4 flashed; Depot transport RE'd) and **2026-10-30** (winxp-rig).
+
+---
+
+## 🧩 LATEST — 2026-12-15 (Claude, Opus 5.5) — Schema recovered, generic editor built; NEXT = vendor-CPS diff tests
+
+Full detail: [`docs/SESSION_LOG_20261214.md`](SESSION_LOG_20261214.md) (addenda 10–18).
+
+**State.** Every block the fleet uses is in the recovered schema (`schema/block_fields*.json`, values, UI layout,
+rules, reference targets). `open_astro.schema` decodes/encodes any block; the editor is live:
+
+```bash
+export PYTHONPATH=src                       # needed outside pytest
+open-astro blocks backups/205CFR2930.cpg                 # every block: tag, inst, partition, len, known
+open-astro block  backups/205CFR2930.cpg 0x000d --json   # decoded fields (+ nested list entries)
+open-astro set-field backups/205CFR2930.cpg 0x000d "Zone Name" PATROL --path 11513,1 -o scratch/t.cpg
+python -m open_astro.web                                 # then open /editor.html
+```
+
+Edits never overwrite the source (`exports/edited/` by default, gitignored) and partition `0x82` is refused.
+
+**What the editor cannot do yet — your job.** Both need the vendor CPS GUI (PatPort, see the 2026-10-30
+winxp-rig section for where it runs) and are *observation only*: open/save **copies** of Mario's own backups,
+never write a radio, never touch `0x82`.
+
+### Task A — range display scaling (highest value)
+Range fields carry `{min,max,default,step}` (`schema/field_values.json`), but we do not know whether the radio
+stores the number as shown or as `(shown - min) / step`. Fleet stats: 893 values fit both, 358 only the offset
+form, 205 only "as shown", 59 neither. Per field:
+1. Open a backup copy in PatPort, note the value shown for the field.
+2. `open-astro block <copy> <TAG> --json` → the stored `value` of the same field id.
+3. Change it in PatPort to two other values, save as new copies, repeat step 2.
+Start with: `0x0fe6` RFSS Response Time (stored 21, range 25..6375 step 25 → offset form?),
+`0x000b` Maximum Password Length (stored 8, range 1..8), `0x0fa8` ASTRO 25 Data Group ID (10,000,000).
+Then sample one field per distinct `step` value. **Deliver** `schema/range_scaling.json`:
+`{"<tag>": {"<field id>": {"rule": "as_shown" | "offset" | "other", "samples": [[shown, stored], ...], "note": ""}}}`
+plus a test that loads it. Do not change `open_astro/schema` conversion code — Claude wires it in.
+
+### Task B — adding / removing list entries
+Entries can be edited in place but not added/removed. Unknown: header word 0 and the "max" word of the
+`header` framing `[u16 ?][u16 entry_size][u16 max][u16 count]`, the `header6` framing `[u16][u16][u16 count]`
+(entries can carry bytes no field covers: `0x0fd4` 11 vs 5), and which *other* blocks change with a count.
+1. Copy a backup. In PatPort add one zone → save as copy 2; add one channel to it → copy 3; delete one → copy 4.
+2. For each pair: `open-astro blocks` (which blocks changed length / appeared) and
+   `open-astro block --json` on changed tags; diff the JSON (and raw `payload` bytes via `CpgParser`).
+**Deliver** `docs/findings/list_framing.md`: per changed block, before/after header words, count/length deltas,
+every other block that changed and how. Scripts in `scratch/` (gitignored) or `tools/` if reusable.
+
+### Task C — the 22 unframed lists (same method as B)
+Blocks `0x0fd1`, `0x0fcf`, `0x0fb2`, `0x0fee`, `0x0fea` keep raw bytes (`framing: "unknown"`). Edit one entry
+of each in PatPort, diff, and record the layout in the same findings doc.
+
+**Rules:** `git pull --rebase` before every push (several agents push here); log in
+`docs/SESSION_LOG_<date>.md`; keep `pytest` green (769 passing at handoff). Claude keeps the emulator side
+(range conversion functions in PatPort, the 1,461 rules not attached to fields, 34 untargeted references) — do
+not duplicate that.
 
 ---
 

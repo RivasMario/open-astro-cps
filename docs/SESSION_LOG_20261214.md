@@ -412,3 +412,10 @@ value with the range as a hint; no scaling until confirmed per field (bench read
 
 Editor split to three workers: web API (`web/editor_api.py`), web UI (`static/editor.*`), CLI (`blocks`,
 `block`, `set-field`).
+
+## Nineteenth addendum (2026-12-15) — editor shipped (780041f); handoff for vendor-CPS diff tests
+
+Web `/editor.html` + `/api/editor/*` and CLI `blocks` / `block` / `set-field` merged (769 tests). Open items split
+in `docs/NEXT_AGENT_HANDOFF.md` (2026-12-15 section): Tasks A (range scaling samples -> `schema/range_scaling.json`),
+B (list add/remove diffs -> `docs/findings/list_framing.md`), C (22 unframed lists) go to a GUI-capable agent;
+emulator items (range conversion functions, unattached rules, untargeted references) stay with Claude.
