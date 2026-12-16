@@ -166,6 +166,28 @@ class CpgWriter:
                 s0[off + 6 : off + 8] = struct.pack(">H", new_crc)
                 return
 
+    def get_block_payload(self, tag: int, inst: int = 0) -> Optional[bytes]:
+        sname = self._tag_map.get((tag, inst))
+        return bytes(self.streams[sname][6:-2]) if sname else None
+
+    def set_block_payload(self, tag: int, inst: int, payload: bytes, family: str = "portable") -> None:
+        """Replace one block's payload (same length) and fix its CRC + Strm_0 entry.
+
+        Used by the schema-driven editor. Refuses any block the schema places in
+        partition 0x82 (RF alignment soft-pots; see AGENTS.md safety boundary)."""
+        from open_astro.schema import schema
+        blk = schema(family).block(tag)
+        if blk is not None and str(blk.partition).lower() == "0x82":
+            raise PermissionError(f"block 0x{tag:04x} is in partition 0x82; writes are refused")
+        sname = self._tag_map.get((tag, inst))
+        if sname is None:
+            raise KeyError(f"block 0x{tag:04x} instance {inst} not in this file")
+        dec = self.streams[sname]
+        if len(payload) != len(dec) - 8:
+            raise ValueError(f"payload length {len(payload)} != {len(dec) - 8}; resizing not supported")
+        dec[6:-2] = payload
+        self._recompute_stream_crc(sname)
+
     def get_strm0_directory(self) -> List[Dict[str, int]]:
         """
         Return the parsed 10-byte directory records from `DataStg/Strm_0`.
