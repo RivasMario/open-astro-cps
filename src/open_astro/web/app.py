@@ -491,5 +491,8 @@ def channel_edit_preview(req: ChannelEditRequest) -> Dict[str, Any]:
 # --------------------------------------------------------------------------- #
 # Static single-page UI (mounted last so /api/* routes win).
 # --------------------------------------------------------------------------- #
+from .editor_api import router as _editor_router  # noqa: E402
+app.include_router(_editor_router)
+
 if STATIC_DIR.is_dir():
     app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="static")

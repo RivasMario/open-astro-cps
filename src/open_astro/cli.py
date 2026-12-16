@@ -2,6 +2,7 @@
 OpenAstro Command Line Interface (CLI)
 """
 import argparse
+import json
 import os
 import sys
 from .models import RadioCodeplug, Zone, Channel, EncryptionKey
@@ -1306,6 +1307,252 @@ def cmd_write(args):
     print("[+] Write session completed + committed (0106 01 acked)")
 
 
+# --------------------------------------------------------------- schema blocks
+def _blk_objects(path):
+    parser = CpgParser(path)
+    parser.parse()
+    return parser.objects()
+
+
+def _blk_tag(text):
+    try:
+        return int(str(text), 0)
+    except ValueError:
+        print(f"[-] bad tag {text!r} (use e.g. 0x000d)")
+        sys.exit(1)
+
+
+def _blk_is_82(partition):
+    try:
+        return int(str(partition), 0) == 0x82
+    except (TypeError, ValueError):
+        return False
+
+
+def _blk_pick(objs, tag, instance):
+    hits = [o for o in objs if o["tag"] == tag]
+    if not hits:
+        print(f"[-] block 0x{tag:04x} not in file")
+        sys.exit(1)
+    if instance is None:
+        return hits[0]
+    for o in hits:
+        if o["instance"] == instance:
+            return o
+    print(f"[-] block 0x{tag:04x} has no instance {instance} "
+          f"(have: {', '.join(str(o['instance']) for o in hits)})")
+    sys.exit(1)
+
+
+def _blk_info(sch, tag, fid):
+    return sch.value_info(tag, fid) or {}
+
+
+def _blk_range(info):
+    if info.get("type") == "range":
+        r = info["range"]
+        return r.get("min"), r.get("max"), r.get("step") or 1
+    return None
+
+
+def _blk_typestr(info):
+    t = info.get("type")
+    if t == "list":
+        return "list: " + " | ".join(f"{i}={o}" for i, o in enumerate(info.get("options", [])))
+    if t == "range":
+        r = info["range"]
+        return f"range {r.get('min')}..{r.get('max')} step {r.get('step')}"
+    if t == "ref":
+        return f"ref -> {info.get('target')}"
+    return t or ""
+
+
+def cmd_blocks(args):
+    from .schema import schema, flat
+    sch = schema(args.family)
+    try:
+        objs = _blk_objects(args.file)
+    except Exception as e:
+        print(f"[-] {e}")
+        sys.exit(1)
+    rows = []
+    for o in sorted(objs, key=lambda o: (o["tag"], o["instance"])):
+        dec = sch.decode(o["tag"], o["payload"])
+        known = dec.get("known", False)
+        part = o.get("partition")
+        problems = list(dec.get("problems", []))
+        if not o.get("crc_ok", True):
+            problems.append("crc bad")
+        rows.append({"tag": f"0x{o['tag']:04x}", "instance": o["instance"],
+                     "partition": f"0x{part:02x}" if isinstance(part, int) else part,
+                     "length": len(o["payload"]), "known": known,
+                     "fields": len(list(flat(dec["fields"]))) if known else 0,
+                     "problems": problems})
+    if args.json:
+        print(json.dumps(rows, indent=2))
+        return
+    print(f"{'tag':8} {'inst':>4} {'part':6} {'len':>6} {'known':5} {'fields':>6}  problems")
+    for r in rows:
+        print(f"{r['tag']:8} {r['instance']:>4} {str(r['partition']):6} {r['length']:>6} "
+              f"{'yes' if r['known'] else 'no':5} {r['fields']:>6}  {'; '.join(r['problems'])}")
+    print(f"[+] {len(rows)} blocks")
+
+
+def _blk_print(sch, tag, rows, show_all, indent=0):
+    pad = "  " * indent
+    for r in rows:
+        info = _blk_info(sch, tag, r["id"])
+        if r["kind"] != "list" and info.get("type") == "hidden" and not show_all:
+            continue
+        if r["kind"] == "list":
+            print(f"{pad}{r['id']:>6} {r.get('name')}  [list, {r.get('count', len(r.get('entries', [])))} "
+                  f"entries, {r.get('framing')}]")
+            for i, e in enumerate(r.get("entries", [])):
+                print(f"{pad}  [{i}]")
+                _blk_print(sch, tag, e, show_all, indent + 2)
+            continue
+        if r.get("missing"):
+            val = "(missing)"
+        else:
+            val = repr(r.get("value"))
+            if info.get("type") == "list" and isinstance(r.get("value"), int):
+                opts = info.get("options", [])
+                if 0 <= r["value"] < len(opts):
+                    val += f" ({opts[r['value']]})"
+        print(f"{pad}{r['id']:>6} {r.get('name')} = {val}  <{_blk_typestr(info)}>")
+
+
+def cmd_block(args):
+    from .schema import schema
+    sch = schema(args.family)
+    tag = _blk_tag(args.tag)
+    try:
+        o = _blk_pick(_blk_objects(args.file), tag, args.instance)
+    except SystemExit:
+        raise
+    except Exception as e:
+        print(f"[-] {e}")
+        sys.exit(1)
+    dec = sch.decode(tag, o["payload"])
+    if args.json:
+        dec["instance"] = o["instance"]
+        print(json.dumps(dec, indent=2, default=str))
+        return
+    part = o.get("partition")
+    part = f"0x{part:02x}" if isinstance(part, int) else part
+    print(f"block 0x{tag:04x} instance {o['instance']} partition {part} "
+          f"length {len(o['payload'])}")
+    if not dec.get("known"):
+        print("[-] block not in schema")
+        sys.exit(1)
+    _blk_print(sch, tag, dec["fields"], args.all)
+    for pr in dec.get("problems", []):
+        print(f"[!] {pr}")
+
+
+def _blk_walk(rows):
+    for r in rows:
+        yield r
+        for e in r.get("entries", []):
+            yield from _blk_walk(e)
+
+
+def cmd_set_field(args):
+    from .schema import schema
+    sch = schema(args.family)
+    tag = _blk_tag(args.tag)
+    if os.path.abspath(args.output) == os.path.abspath(args.file):
+        print("[-] refusing to overwrite the input file; choose a different -o")
+        sys.exit(1)
+    try:
+        objs = _blk_objects(args.file)
+        o = _blk_pick(objs, tag, args.instance)
+    except SystemExit:
+        raise
+    except Exception as e:
+        print(f"[-] {e}")
+        sys.exit(1)
+    blk = sch.block(tag)
+    if _blk_is_82(o.get("partition")) or (blk is not None and _blk_is_82(blk.partition)):
+        print(f"[-] block 0x{tag:04x} is in partition 0x82 (RF alignment); writes are refused")
+        sys.exit(1)
+    if blk is None:
+        print(f"[-] block 0x{tag:04x} not in schema")
+        sys.exit(1)
+    payload = o["payload"]
+    dec = sch.decode(tag, payload)
+    scalars = [r for r in _blk_walk(dec["fields"]) if r["kind"] != "list"]
+    path = None
+    if args.path:
+        try:
+            path = [int(x, 0) for x in args.path.split(",") if x.strip()]
+        except ValueError:
+            print("[-] --path must be comma-separated ints, e.g. 11513,0")
+            sys.exit(1)
+    try:
+        fid = int(args.field, 0)
+        cands = [r for r in scalars if r["id"] == fid]
+    except ValueError:
+        want = args.field.strip().lower()
+        cands = [r for r in scalars if (r.get("name") or "").lower() == want]
+    if path is not None:
+        cands = [r for r in cands if r["path"] == path]
+    if not cands:
+        print(f"[-] field {args.field!r} not found in block 0x{tag:04x}"
+              + (f" at path {path}" if path is not None else ""))
+        sys.exit(1)
+    if len(cands) > 1:
+        print(f"[-] {args.field!r} is ambiguous ({len(cands)} matches); use --path:")
+        for r in cands:
+            print(f"    id {r['id']}  path {','.join(map(str, r['path']))}  value {r.get('value')!r}")
+        sys.exit(1)
+    row = cands[0]
+    if row.get("missing"):
+        print("[-] field is not present in this payload")
+        sys.exit(1)
+    info = _blk_info(sch, tag, row["id"])
+    old = row.get("value")
+    raw = args.value
+    if "bytes" in row:
+        new = raw
+    else:
+        opts = info.get("options") if info.get("type") == "list" else None
+        new = None
+        try:
+            new = int(raw, 0)
+        except ValueError:
+            if opts:
+                lab = [i for i, x in enumerate(opts) if str(x).lower() == raw.strip().lower()]
+                if lab:
+                    new = lab[0]
+            if new is None:
+                print(f"[-] value {raw!r} is not an integer"
+                      + (f" or option label (options: {', '.join(map(str, opts))})" if opts else ""))
+                sys.exit(1)
+        if opts and not 0 <= new < len(opts):
+            print(f"[-] {new} outside option indexes 0..{len(opts) - 1}")
+            sys.exit(1)
+        rg = _blk_range(info)
+        if rg and rg[0] is not None and rg[1] is not None:
+            lo, hi, step = rg
+            if not (lo <= new <= hi) and not (0 <= new <= (hi - lo) / step):
+                print(f"[-] {new} outside range {lo}..{hi} (step {step})")
+                sys.exit(1)
+    try:
+        newpl = sch.set_field(tag, payload, row["id"], new, tuple(row["path"]))
+        from .parsers.cpg_writer import CpgWriter as _W
+        w = _W(args.file)
+        w.set_block_payload(tag, o["instance"], newpl, args.family)
+        w.write(args.output)
+    except (ValueError, KeyError, PermissionError) as e:
+        print(f"[-] {e}")
+        sys.exit(1)
+    where = f" path {','.join(map(str, row['path']))}" if row["path"] else ""
+    print(f"[+] 0x{tag:04x}[{o['instance']}] {row.get('name')} (id {row['id']}){where}: "
+          f"{old!r} -> {new!r}")
+    print(f"[+] Wrote {args.output}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="OpenAstro: Open Source Motorola ASTRO 25 Codeplug Manager")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -1563,6 +1810,33 @@ def main():
     p_write.add_argument("--timeout", type=float, default=15.0, help="Socket timeout seconds (default: 15.0)")
     p_write.add_argument("--json", action="store_true", help="Output dry-run summary as JSON")
     p_write.set_defaults(func=cmd_write)
+
+    # blocks / block / set-field (schema-driven)
+    p_blocks = subparsers.add_parser("blocks", help="List every block in a .cpg with schema coverage")
+    p_blocks.add_argument("file", help="Path to the .cpg file")
+    p_blocks.add_argument("--family", choices=["portable", "mobile"], default="portable")
+    p_blocks.add_argument("--json", action="store_true", help="Output JSON")
+    p_blocks.set_defaults(func=cmd_blocks)
+
+    p_block = subparsers.add_parser("block", help="Decode one block into named fields via the schema")
+    p_block.add_argument("file", help="Path to the .cpg file")
+    p_block.add_argument("tag", help="Block tag, e.g. 0x000d")
+    p_block.add_argument("--instance", type=lambda x: int(x, 0), default=None)
+    p_block.add_argument("--family", choices=["portable", "mobile"], default="portable")
+    p_block.add_argument("--json", action="store_true", help="Output JSON")
+    p_block.add_argument("--all", action="store_true", help="Include hidden fields")
+    p_block.set_defaults(func=cmd_block)
+
+    p_setf = subparsers.add_parser("set-field", help="Set one schema field in a .cpg block (writes a new file)")
+    p_setf.add_argument("file", help="Source .cpg file (never modified)")
+    p_setf.add_argument("tag", help="Block tag, e.g. 0x000d")
+    p_setf.add_argument("field", help="Field id or exact field name (case-insensitive)")
+    p_setf.add_argument("value", help="New value (int, 0x hex, option label, or text)")
+    p_setf.add_argument("-o", "--output", required=True, help="Output .cpg (must differ from input)")
+    p_setf.add_argument("--instance", type=lambda x: int(x, 0), default=None)
+    p_setf.add_argument("--path", default=None, help="List path, e.g. 11513,0 (list id, entry index, ...)")
+    p_setf.add_argument("--family", choices=["portable", "mobile"], default="portable")
+    p_setf.set_defaults(func=cmd_set_field)
 
     args = parser.parse_args()
     args.func(args)

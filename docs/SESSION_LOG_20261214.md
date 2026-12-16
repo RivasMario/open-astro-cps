@@ -395,3 +395,20 @@ layouts, names, types (portable 1,899/1,899 UI fields; mobile 2,291, 20 control-
 run time), allowed values, no-UI classes, page layout (portable 1,194 placed incl. 78 table columns), tree
 order, dependency rules (330 / 335 formulas on fields), reference targets (56 of 90). What is left is
 structurally out of static reach (table pages, run-time button lists) or needs a mobile radio backup.
+
+## Eighteenth addendum (2026-12-15) — build: schema loader (commit 197b2a5)
+
+`open_astro.schema` decodes/encodes any block from the recovered schema (portable or mobile). Nested lists:
+four framings measured on the fleet — `header` [u16][u16 entry_size][u16 max][u16 count] (161), `header6`
+[u16][u16][u16 count] with entry size = rest/count (179; entries can carry trailing bytes no field covers,
+0x0fd4 11 vs 5), `counted` by a preceding "Quantity" field (15; that field is marked `count_for`, derived), `fill`
+(12); 22 lists stay raw. Fleet: 869 blocks, 14,428 values. Encoding patches bits into a copy, so every
+untouched value round-trips byte for byte (tested on every block of the 4 backups). `CpgWriter.set_block_payload`
+writes a block back (CRC + Strm_0), same length only, refuses partition 0x82.
+
+Range storage is not settled: of 1,515 fleet values with a range, 893 fit both "stored = shown" and
+"shown = min + stored*step", 358 only the second, 205 only the first, 59 neither. Editors show the stored
+value with the range as a hint; no scaling until confirmed per field (bench readback).
+
+Editor split to three workers: web API (`web/editor_api.py`), web UI (`static/editor.*`), CLI (`blocks`,
+`block`, `set-field`).

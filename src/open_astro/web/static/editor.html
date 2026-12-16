@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAstro Codeplug Editor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body class="ed-body">
+  <header>
+    <h1>OpenAstro <span>Codeplug Editor</span></h1>
+    <p class="subtitle">Offline schema-driven .cpg editor &mdash; edits write a new file, never a radio</p>
+    <nav class="topnav"><a href="index.html">&larr; Workbench</a></nav>
+  </header>
+
+  <div class="ed-layout">
+    <aside class="card ed-left">
+      <h2>Codeplug</h2>
+      <label>File path <input id="edPath" type="text" value="backups/205CFR2930.cpg" /></label>
+      <label>Family
+        <select id="edFamily">
+          <option value="portable">portable</option>
+          <option value="mobile">mobile</option>
+        </select>
+      </label>
+      <button id="edLoad">Load blocks</button>
+      <input id="edFilter" type="text" placeholder="filter blocks&hellip;" />
+      <div id="edBlockList" class="block-list"></div>
+    </aside>
+
+    <section class="card ed-main">
+      <h2 id="edTitle">No block selected</h2>
+      <div id="edMsg" class="hint"></div>
+      <div id="edBanner" class="banner-red hidden"></div>
+      <div id="edFields"></div>
+    </section>
+
+    <aside class="card ed-right">
+      <h2>Pending edits <span id="edCount" class="tag">0</span></h2>
+      <div id="edPending" class="pending"></div>
+      <label>Output path (optional) <input id="edOut" type="text" placeholder="default chosen by server" /></label>
+      <div class="row">
+        <button id="edApply" disabled>Apply edits</button>
+        <button id="edClear" class="btn-sec">Clear</button>
+      </div>
+      <div id="edResult"></div>
+    </aside>
+  </div>
+
+  <footer><p>Offline only. Nothing on this page talks to a radio.</p></footer>
+  <script src="editor.js"></script>
+</body>
+</html>

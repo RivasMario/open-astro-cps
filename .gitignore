@@ -86,3 +86,6 @@ rust/open_astro_cli/target/
 # Generated ADP decode artifacts (tools/decode_check.py, export-sdr --audit-adp)
 *_adp_chan_map.csv
 *_adp_decode.wav
+
+# schema editor output (edited copies of personal codeplugs)
+exports/edited/
