@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenAstro CPS — Decomp Progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f4f6f8;--panel:#fff;--panel-2:#eaeef2;--ink:#17202a;--muted:#5d6b79;
+  --rule:#ccd5dd;--rule-soft:#e2e8ed;--accent:#b25f00;--accent-soft:#fbf0d6;
+  --done:#1d6b3f;--done-soft:#e2f3e8;--part:#8a5a00;--part-soft:#fbf0d6;
+  --stop:#97272d;--stop-soft:#fbe4e4;--next:#22546e;--next-soft:#e6eef4;
+  --violet:#5b3d8f;--teal:#0f766e;--slate:#64748b;
+  --f-d:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-b:"Inter",-apple-system,"Segoe UI",sans-serif;
+  --f-m:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c;--panel:#1a2128;--panel-2:#212a33;--ink:#e3e9ee;--muted:#97a5b2;
+  --rule:#333f4b;--rule-soft:#27313b;--accent:#e8a24a;--accent-soft:#2f2611;
+  --done:#6cc48d;--done-soft:#15301f;--part:#e0b35c;--part-soft:#2f2611;
+  --stop:#ef8080;--stop-soft:#331a1c;--next:#7fb6d4;--next-soft:#16242e;
+  --violet:#b49ae0;--teal:#5eead4;--slate:#94a3b8;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#12171c;--panel:#1a2128;--panel-2:#212a33;--ink:#e3e9ee;--muted:#97a5b2;
+  --rule:#333f4b;--rule-soft:#27313b;--accent:#e8a24a;--accent-soft:#2f2611;
+  --done:#6cc48d;--done-soft:#15301f;--part:#e0b35c;--part-soft:#2f2611;
+  --stop:#ef8080;--stop-soft:#331a1c;--next:#7fb6d4;--next-soft:#16242e;
+  --violet:#b49ae0;--teal:#5eead4;--slate:#94a3b8;color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:14.5px;line-height:1.55;
+  padding-block:0 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+
+header{border-bottom:2px solid var(--ink);padding-block:1.5rem 1.1rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.h-left{display:flex;flex-direction:column;gap:.45rem;min-width:0;flex:1}
+.eyebrow{font-family:var(--f-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+h1{font-family:var(--f-d);font-weight:700;font-size:clamp(2.1rem,5.4vw,3.15rem);line-height:.95;margin:0;letter-spacing:.01em}
+.lede{max-width:68ch;color:var(--muted);margin:0}
+.lede b{color:var(--ink);font-weight:600}
+.controls{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.btn{font-family:var(--f-m);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--panel);color:var(--ink);border:1px solid var(--rule);padding:.4rem .7rem;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+h2{font-family:var(--f-d);font-weight:600;font-size:1.5rem;margin:2.3rem 0 .2rem;display:flex;gap:.65rem;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--rule-soft);padding-bottom:.2rem}
+h2 .c{font-family:var(--f-m);font-size:11px;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;font-weight:400}
+.sub{color:var(--muted);margin:.2rem 0 .9rem;max-width:74ch;font-size:13.5px}
+
+.tiles{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-block:1.1rem}
+.tile{background:var(--panel);padding:.75rem .85rem;min-width:0}
+.tile .n{font-family:var(--f-d);font-size:1.85rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.tile .k{font-size:11.5px;color:var(--muted);margin-top:.2rem;line-height:1.3}
+.tile .d{font-family:var(--f-m);font-size:10.5px;margin-top:.25rem;color:var(--done)}
+.tile.ok .n{color:var(--done)}.tile.warn .n{color:var(--part)}.tile.stop .n{color:var(--stop)}.tile.acc .n{color:var(--accent)}
+
+.meter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:.85rem;margin-top:.9rem}
+.meter{background:var(--panel);border:1px solid var(--rule);padding:.8rem .95rem}
+.meter-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.35rem}
+.meter-title{font-family:var(--f-d);font-size:1.12rem;font-weight:600}
+.meter-val{font-family:var(--f-m);font-size:12px;font-variant-numeric:tabular-nums;color:var(--done);font-weight:500}
+.track{height:9px;background:var(--panel-2);border:1px solid var(--rule-soft);overflow:hidden;position:relative}
+.fill{height:100%;background:var(--done);transition:width .35s ease}
+.fill.warn{background:var(--part)}.fill.next{background:var(--next)}.fill.acc{background:var(--accent)}
+.meter-note{font-size:12px;color:var(--muted);margin-top:.35rem}
+
+.stack-wrap{background:var(--panel);border:1px solid var(--rule);padding:1rem 1.1rem;margin-top:.85rem}
+.stack-bar{display:flex;height:22px;width:100%;border:1px solid var(--rule);overflow:hidden;background:var(--panel-2)}
+.stack-seg{height:100%;position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;margin-top:.65rem;font-size:12px;color:var(--muted)}
+.leg-item{display:flex;align-items:center;gap:.38rem;font-family:var(--f-m);font-size:11px}
+.swatch{width:10px;height:10px;display:inline-block;flex-shrink:0}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.8rem}
+@media(max-width:800px){.two-col{grid-template-columns:1fr}}
+
+.panel{background:var(--panel);border:1px solid var(--rule);border-top:3px solid var(--accent);padding:.95rem 1.1rem}
+.panel.ok{border-top-color:var(--done)}
+.panel h3{font-family:var(--f-d);font-size:1.15rem;margin:0 0 .45rem;font-weight:600}
+.panel p,.panel li{font-size:13px;margin:.3rem 0}
+.panel ul{padding-left:1.1rem;margin:.25rem 0 0}
+
+.chain{display:flex;flex-direction:column;margin:.9rem 0}
+.link{display:grid;grid-template-columns:28px 1fr auto;gap:.9rem;align-items:start;border-left:3px solid var(--rule);padding:.65rem 0 .7rem .9rem}
+.link.s-done{border-left-color:var(--done)}.link.s-next{border-left-color:var(--next)}.link.s-part{border-left-color:var(--part)}.link.s-stop{border-left-color:var(--stop)}
+.link .num{font-family:var(--f-m);font-size:12px;color:var(--muted);padding-top:.1rem}
+.link .t{font-family:var(--f-d);font-size:1.12rem;font-weight:600;line-height:1.15}
+.link .t .w{display:block;font-family:var(--f-b);font-size:12.5px;font-weight:400;color:var(--muted);margin-top:.15rem}
+@media(max-width:640px){.link{grid-template-columns:24px 1fr;gap:.5rem}.link .chip{grid-column:2}}
+
+.chip{font-family:var(--f-m);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:.12rem .42rem;border:1px solid currentColor;display:inline-block;white-space:nowrap}
+.chip.done{color:var(--done);background:var(--done-soft)}
+.chip.stop{color:var(--stop);background:var(--stop-soft)}
+.chip.next{color:var(--next);background:var(--next-soft)}
+.chip.part{color:var(--part);background:var(--part-soft)}
+
+.scroll{overflow-x:auto;border:1px solid var(--rule);background:var(--panel);margin-top:.7rem}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:.42rem .6rem;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+th{background:var(--panel-2);font-family:var(--f-m);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.m{font-family:var(--f-m);font-size:11.5px;font-variant-numeric:tabular-nums}
+td.r,th.r{text-align:right}
+.delta{color:var(--done);font-weight:500}
+.bad{color:var(--stop)}
+
+.hbar-cell{width:130px}
+.hbar{height:7px;background:var(--panel-2);overflow:hidden}
+.hbar > span{display:block;height:100%;background:var(--accent)}
+
+.pkt{display:flex;border:1px solid var(--rule);font-family:var(--f-m);font-size:11px;margin:.45rem 0 .25rem;overflow:hidden}
+.pkt > div{padding:.35rem .45rem;border-right:1px solid var(--rule);background:var(--panel-2);text-align:center;min-width:0}
+.pkt > div:last-child{border-right:none}
+.pkt .pf{font-weight:600;color:var(--ink);display:block;font-size:10.5px}
+.pkt .pb{font-size:9.5px;color:var(--muted)}
+.pkt .hi{background:var(--done-soft);color:var(--done)}
+.pkt .acc{background:var(--accent-soft);color:var(--accent)}
+
+.lcd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:#0d1a12;border:2px solid #2b4c36;padding:.45rem;margin:.6rem 0;font-family:var(--f-m)}
+.lcd-key{background:#183322;border:1px solid #2f6142;padding:.35rem .2rem;text-align:center;color:#9ef0b8}
+.lcd-key .lbl{font-weight:700;font-size:13px;letter-spacing:.08em;display:block}
+.lcd-key .hex{font-size:10px;color:#6cc48d;display:block;margin-top:1px}
+.lcd-key .old{font-size:9px;color:#ef8080;text-decoration:line-through;display:block}
+@media(max-width:600px){.lcd{grid-template-columns:repeat(4,1fr)}}
+
+code{font-family:var(--f-m);font-size:.86em;background:var(--panel-2);padding:.05em .28em;border:1px solid var(--rule-soft)}
+a{color:var(--accent);text-underline-offset:2px}
+footer{margin-top:2.6rem;border-top:2px solid var(--ink);padding-top:.85rem;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.fam-m{display:none}
+body.show-mobile .fam-p{display:none}
+body.show-mobile .fam-m{display:initial}
+body.show-mobile tr.fam-m{display:table-row}
+body.show-mobile div.fam-m{display:block}
+body.show-mobile span.fam-m{display:inline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="h-left">
+    <div class="eyebrow">
+      <span>OpenAstro CPS</span>
+      <span>Clean-Room Decomp Dashboard</span>
+      <span>2026-12-17</span>
+      <span>HEAD 7c97b88</span>
+    </div>
+    <h1>Decomp &amp; Schema Progress</h1>
+    <p class="lede">
+      Measured directly from <code>schema/*.json</code>, <code>PatPort.exe</code> (R20), <code>PatMobDepot.exe</code> (R15), and RDK DLLs (<code>cgIsh10c</code>, <code>udcIsh10c</code>, <code>Rdb50c</code>).
+      <b>100% offline-verified</b> — zero vendor binaries committed, zero radio writes, partition <code>0x82</code> untouched.
+    </p>
+  </div>
+  <div class="controls">
+    <button class="btn active" id="btn-p" onclick="setFam('p')">Portable (R20)</button>
+    <button class="btn" id="btn-m" onclick="setFam('m')">Mobile (R15)</button>
+    <button class="btn" id="btn-t" onclick="toggleTheme()">Theme</button>
+  </div>
+</header>
+
+<!-- TOP KPI TILES -->
+<div class="tiles">
+  <div class="tile ok">
+    <div class="n"><span class="fam-p">169</span><span class="fam-m">191</span></div>
+    <div class="k">block builders emulated (0 errors)</div>
+    <div class="d"><span class="fam-p">2,106 fields · 2,103 named</span><span class="fam-m">2,518 fields · 2,514 named</span></div>
+  </div>
+  <div class="tile ok">
+    <div class="n"><span class="fam-p">2,001 / 2,106</span><span class="fam-m">2,391 / 2,518</span></div>
+    <div class="k">fields typed (95.0%)</div>
+    <div class="d"><span class="fam-p">+102 via CList/InfoList</span><span class="fam-m">+100 via CList/InfoList</span></div>
+  </div>
+  <div class="tile ok">
+    <div class="n">99 / 99</div>
+    <div class="k">reference targets known</div>
+    <div class="d">0 name-rule guesses left</div>
+  </div>
+  <div class="tile ok">
+    <div class="n"><span class="fam-p">314 / 314</span><span class="fam-m">353 / 353</span></div>
+    <div class="k">range scaling rules solved</div>
+    <div class="d">100% fleet fit · 0 missing</div>
+  </div>
+  <div class="tile ok">
+    <div class="n">389 / 389</div>
+    <div class="k">fleet list blocks decoded</div>
+    <div class="d">0 unknown · 0 corrupt fill</div>
+  </div>
+  <div class="tile acc">
+    <div class="n">778</div>
+    <div class="k">pytest passed (+19 subtests)</div>
+    <div class="d">0 failures · 30.2s</div>
+  </div>
+</div>
+
+<!-- PROGRESS METERS -->
+<h2>Coverage Meters <span class="c">exact measured ratios</span></h2>
+<div class="meter-grid">
+  <div class="meter">
+    <div class="meter-head">
+      <span class="meter-title">Field Naming (RT_STRING)</span>
+      <span class="meter-val"><span class="fam-p">2,103 / 2,106 (99.9%)</span><span class="fam-m">2,514 / 2,518 (99.8%)</span></span>
+    </div>
+    <div class="track"><div class="fill" style="width:99.86%"></div></div>
+    <div class="meter-note">Field ID equals the programmer's RT_STRING resource ID. Only 3–4 internal IDs lack labels.</div>
+  </div>
+
+  <div class="meter">
+    <div class="meter-head">
+      <span class="meter-title">UI-Linked Field Typing</span>
+      <span class="meter-val"><span class="fam-p">2,001 / 2,001 (100%)</span><span class="fam-m">2,391 / 2,411 (99.2%)</span></span>
+    </div>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+    <div class="meter-note"><span class="fam-p">0 untyped. Only 6 truly hidden settings remain unlinked (rest are nested lists/counts/pointers).</span><span class="fam-m">20 untyped mobile control-head button fields (0x0021/0x0023) filled at runtime.</span></div>
+  </div>
+
+  <div class="meter">
+    <div class="meter-head">
+      <span class="meter-title">Reference Target Resolution</span>
+      <span class="meter-val">99 / 99 (100%)</span>
+    </div>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+    <div class="meter-note">98 measured directly via emulator hooks + 1 runtime-switched target (<code>0x0fe4:11660</code> → Type II / IIi).</div>
+  </div>
+
+  <div class="meter">
+    <div class="meter-head">
+      <span class="meter-title">Range Display Scaling</span>
+      <span class="meter-val"><span class="fam-p">314 / 314 (100%)</span><span class="fam-m">353 / 353 (100%)</span></span>
+    </div>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+    <div class="meter-note">2,422 / 2,422 applicable fleet backup values fit recovered rules with 0 formula errors.</div>
+  </div>
+
+  <div class="meter">
+    <div class="meter-head">
+      <span class="meter-title">Constraint Formula Classification</span>
+      <span class="meter-val"><span class="fam-p">1,772 / 1,791 (98.9%)</span><span class="fam-m">1,750 / 1,769 (98.9%)</span></span>
+    </div>
+    <div class="track"><div class="fill" style="width:98.9%"></div></div>
+    <div class="meter-note"><span class="fam-p">883 attached to codeplug fields (336 direct / 582 transitive f→f). Only 19 runtime callbacks unresolved.</span><span class="fam-m">885 attached to codeplug fields (322 direct / 571 transitive f→f). Only 19 runtime callbacks unresolved.</span></div>
+  </div>
+
+  <div class="meter">
+    <div class="meter-head">
+      <span class="meter-title">Exact UI Page Placement</span>
+      <span class="meter-val"><span class="fam-p">1,213 placed (100% paged)</span><span class="fam-m">1,294 placed (100% paged)</span></span>
+    </div>
+    <div class="track"><div class="fill acc" style="width:100%"></div></div>
+    <div class="meter-note"><span class="fam-p">241 pages, 1,578 slots bound, 0 heuristics. Remaining ~690 fields have zero UI bindings in PatPort.</span><span class="fam-m">263 pages, 1,772 slots bound, 0 heuristics, 66 tree nodes.</span></div>
+  </div>
+</div>
+
+<!-- BEFORE / AFTER SESSION DIFF -->
+<h2>Before vs. After <span class="c">cb39691 (2026-12-15) → 7c97b88 (2026-12-17)</span></h2>
+<div class="scroll">
+<table>
+<thead>
+  <tr><th>Decomp Track</th><th class="r">Before</th><th class="r">After</th><th>Delta / Proof</th></tr>
+</thead>
+<tbody>
+  <tr>
+    <td><b>Range scaling</b> (Portable / Mobile)</td>
+    <td class="m r">0 / 0</td>
+    <td class="m r">314 / 353</td>
+    <td class="m delta">100% solved from udcIsh10c + Rdb50c (0 missing)</td>
+  </tr>
+  <tr>
+    <td><b>Fleet list blocks</b> (4 backups)</td>
+    <td class="m r">22 unk · 12 fill</td>
+    <td class="m r">0 unk · 0 fill</td>
+    <td class="m delta">389 / 389 decoded cleanly (BCD str_len + ILS header)</td>
+  </tr>
+  <tr>
+    <td><b>Typed fields</b> (Portable / Mobile)</td>
+    <td class="m r">1,899 / 2,291</td>
+    <td class="m r">2,001 / 2,391</td>
+    <td class="m delta">+102 P / +100 M · opaque 12→0 · hidden 94→6</td>
+  </tr>
+  <tr>
+    <td><b>Reference targets</b> (both families)</td>
+    <td class="m r">56 / 90</td>
+    <td class="m r">99 / 99</td>
+    <td class="m delta">+43 targets · 0 name-rule or paired-zone guesses</td>
+  </tr>
+  <tr>
+    <td><b>Rules attached to fields</b> (P / M)</td>
+    <td class="m r">330 / 335</td>
+    <td class="m r">883 / 885</td>
+    <td class="m delta">2.68× P / 2.64× M (+65 / +61 dropdown option rules)</td>
+  </tr>
+  <tr>
+    <td><b>Field → Field deps</b> (Portable)</td>
+    <td class="m r">130</td>
+    <td class="m r">336 / 582</td>
+    <td class="m delta">2.58× direct · 4.48× transitive (via operator())</td>
+  </tr>
+  <tr>
+    <td><b>UI layout pages / placed</b> (Portable)</td>
+    <td class="m r">182 / 1,194*</td>
+    <td class="m r">241 / 1,213</td>
+    <td class="m delta">Removed 78 bogus column-slot FPs · 100% page captions</td>
+  </tr>
+  <tr>
+    <td><b>Button / feature tokens</b></td>
+    <td class="m r">0x36 unknown</td>
+    <td class="m r">108 tokens</td>
+    <td class="m delta">0x36 = PROG · 0x0016/17 = LCD menus (not physical btns)</td>
+  </tr>
+</tbody>
+</table>
+</div>
+
+<!-- PIPELINE CHAIN -->
+<h2>Decomp Pipeline <span class="c">where we are end-to-end</span></h2>
+<div class="chain">
+  <div class="link s-done"><div class="num">01</div><div><div class="t">Dispatcher &amp; block type map<span class="w">169 portable + 191 mobile registrations via <code>tools/patport_block_map.py</code></span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">02</div><div><div class="t">Field offsets, MSB, widths &amp; RT_STRING names<span class="w">2,106 portable / 2,518 mobile fields; 0 bit overlaps; <code>schema/block_fields[_mobile].json</code></span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">03</div><div><div class="t">Complete xchg links, allowed values &amp; reference targets<span class="w">CList + UdcIshXchgInfoList + RecRefSync + CDbRecRefIndex hooks; 99/99 refs measured</span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">04</div><div><div class="t">Stored ↔ display range scaling rules<span class="w">Proven straight exchange = raw display value; 20 rule families across 314 P / 353 M fields</span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">05</div><div><div class="t">Constraint formulas &amp; transitive dependency graph<span class="w">x86 dataflow + operator() call graph in <code>tools/field_rules.py</code>; 98.9% classified</span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">06</div><div><div class="t">Exact UI layout (sheet › page › group › label)<span class="w">All 6 CUiWinRep ctors + ConnectCtrl (MFC42 #5802) + ConnectDbField vtable matching</span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">07</div><div><div class="t">List, union &amp; ILS framing specification<span class="w"><code>cgIsh10c.dll</code> spec in <code>docs/findings/list_framing.md</code>; 4-bit BCD + header fix in loader</span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">08</div><div><div class="t">Generic schema-driven editor (CLI + Web)<span class="w"><code>open-astro blocks/block/set-field</code> + <code>/editor.html</code>; in-place edits, 0x82 blocked</span></div></div><span class="chip done">done</span></div>
+  <div class="link s-next"><div class="num">09</div><div><div class="t">Wire range scaling &amp; unified button tokens into editor/CLI<span class="w">Display/invert <code>range_scaling.json</code>; update <code>button_edit.py</code> &amp; Rust <code>button_table.rs</code> to <code>0x0020/22</code></span></div></div><span class="chip next">next</span></div>
+  <div class="link s-next"><div class="num">10</div><div><div class="t">Variable-length list add/remove + full union emulator pass<span class="w">Resize Non-Dist/Dist ILS streams + <code>Strm_0</code>; fix 12-byte ILS header offset &amp; union branch #2 in <code>patport_field_emu.py</code></span></div></div><span class="chip next">next</span></div>
+  <div class="link s-part"><div class="num">11</div><div><div class="t">Hardware verification &amp; 0x0107 wire profile<span class="w">Live CPS <code>0x81</code> write pcap to confirm <code>UnlockSecurity</code> wire frame + OTA ADP + physical Scan press</span></div></div><span class="chip part">bench</span></div>
+</div>
+
+<!-- FIELD RULES STACKED BREAKDOWN -->
+<h2>Constraint Formulas <span class="c">1,791 portable · 1,769 mobile</span></h2>
+<div class="stack-wrap">
+  <div class="fam-p">
+    <div class="stack-bar" title="Portable 1,791 formulas">
+      <div class="stack-seg" style="width:45.67%;background:var(--done)" title="Direct field: 818 (45.7%)"></div>
+      <div class="stack-seg" style="width:3.63%;background:var(--teal)" title="Option item: 65 (3.6%)"></div>
+      <div class="stack-seg" style="width:14.07%;background:var(--next)" title="Record/UI slot: 252 (14.1%)"></div>
+      <div class="stack-seg" style="width:17.48%;background:var(--violet)" title="Helper sub-formula: 313 (17.5%)"></div>
+      <div class="stack-seg" style="width:3.24%;background:var(--accent)" title="Helper runtime: 58 (3.2%)"></div>
+      <div class="stack-seg" style="width:0.89%;background:var(--part)" title="Internal (11) + Range bound (5)"></div>
+      <div class="stack-seg" style="width:13.96%;background:var(--slate)" title="Dead/unused: 250 (14.0%)"></div>
+      <div class="stack-seg" style="width:1.06%;background:var(--stop)" title="Unresolved: 19 (1.1%)"></div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><i class="swatch" style="background:var(--done)"></i>field: 818</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--teal)"></i>option-item: 65</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--next)"></i>record/UI slot: 252</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--violet)"></i>helper sub-formula: 313</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--accent)"></i>helper runtime: 58</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--part)"></i>internal 11 · range 5</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--slate)"></i>dead/unused: 250</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--stop)"></i>unresolved: 19</span>
+    </div>
+  </div>
+  <div class="fam-m">
+    <div class="stack-bar" title="Mobile 1,769 formulas">
+      <div class="stack-seg" style="width:46.58%;background:var(--done)" title="Direct field: 824"></div>
+      <div class="stack-seg" style="width:3.45%;background:var(--teal)" title="Option item: 61"></div>
+      <div class="stack-seg" style="width:15.55%;background:var(--next)" title="Record/UI slot: 275"></div>
+      <div class="stack-seg" style="width:15.66%;background:var(--violet)" title="Helper sub-formula: 277"></div>
+      <div class="stack-seg" style="width:3.22%;background:var(--accent)" title="Helper runtime: 57"></div>
+      <div class="stack-seg" style="width:0.79%;background:var(--part)" title="Internal (9) + Range bound (5)"></div>
+      <div class="stack-seg" style="width:13.68%;background:var(--slate)" title="Dead/unused: 242"></div>
+      <div class="stack-seg" style="width:1.07%;background:var(--stop)" title="Unresolved: 19"></div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><i class="swatch" style="background:var(--done)"></i>field: 824</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--teal)"></i>option-item: 61</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--next)"></i>record/UI slot: 275</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--violet)"></i>helper sub-formula: 277</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--accent)"></i>helper runtime: 57</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--part)"></i>internal 9 · range 5</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--slate)"></i>dead/unused: 242</span>
+      <span class="leg-item"><i class="swatch" style="background:var(--stop)"></i>unresolved: 19</span>
+    </div>
+  </div>
+</div>
+
+<!-- FIELD VALUE TYPES & RANGE SCALING -->
+<div class="two-col">
+  <div>
+    <h2>Range Scaling Rules <span class="c">314 P · 353 M</span></h2>
+    <div class="scroll">
+    <table>
+    <thead><tr><th>Rule</th><th class="r">P</th><th class="r">M</th><th class="hbar-cell">Share (P)</th></tr></thead>
+    <tbody>
+      <tr><td class="m">as_shown</td><td class="m r">145</td><td class="m r">167</td><td><div class="hbar"><span style="width:100%"></span></div></td></tr>
+      <tr><td class="m">scale_mul</td><td class="m r">49</td><td class="m r">48</td><td><div class="hbar"><span style="width:33.8%"></span></div></td></tr>
+      <tr><td class="m">multi_field_transform</td><td class="m r">24</td><td class="m r">28</td><td><div class="hbar"><span style="width:16.6%"></span></div></td></tr>
+      <tr><td class="m">as_shown_sentinel</td><td class="m r">23</td><td class="m r">25</td><td><div class="hbar"><span style="width:15.9%"></span></div></td></tr>
+      <tr><td class="m">scale_mul_zero_default</td><td class="m r">12</td><td class="m r">12</td><td><div class="hbar"><span style="width:8.3%"></span></div></td></tr>
+      <tr><td class="m">scale_mul_zero_sentinel</td><td class="m r">9</td><td class="m r">10</td><td><div class="hbar"><span style="width:6.2%"></span></div></td></tr>
+      <tr><td class="m">neg_minus_12</td><td class="m r">8</td><td class="m r">8</td><td><div class="hbar"><span style="width:5.5%"></span></div></td></tr>
+      <tr><td class="m">scale_div</td><td class="m r">6</td><td class="m r">15</td><td><div class="hbar"><span style="width:4.1%"></span></div></td></tr>
+      <tr><td class="m">signed_int8</td><td class="m r">6</td><td class="m r">6</td><td><div class="hbar"><span style="width:4.1%"></span></div></td></tr>
+      <tr><td class="m">as_shown_zero_remap</td><td class="m r">6</td><td class="m r">5</td><td><div class="hbar"><span style="width:4.1%"></span></div></td></tr>
+      <tr><td class="m">conv_freq_5hz</td><td class="m r">5</td><td class="m r">8</td><td><div class="hbar"><span style="width:3.4%"></span></div></td></tr>
+      <tr><td class="m">as_shown_clamped</td><td class="m r">4</td><td class="m r">4</td><td><div class="hbar"><span style="width:2.8%"></span></div></td></tr>
+      <tr><td class="m">offset_mul / offset_add</td><td class="m r">6</td><td class="m r">6</td><td><div class="hbar"><span style="width:4.1%"></span></div></td></tr>
+      <tr><td class="m">logical_index (+zero)</td><td class="m r">6</td><td class="m r">6</td><td><div class="hbar"><span style="width:4.1%"></span></div></td></tr>
+      <tr><td class="m">apco_failsoft / lookup / retry / ver</td><td class="m r">5</td><td class="m r">5</td><td><div class="hbar"><span style="width:3.4%"></span></div></td></tr>
+    </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div>
+    <h2>Field Types <span class="c">2,106 P · 2,518 M</span></h2>
+    <div class="scroll">
+    <table>
+    <thead><tr><th>Type</th><th class="r">P</th><th class="r">M</th><th class="hbar-cell">Share (P)</th></tr></thead>
+    <tbody>
+      <tr><td class="m">int</td><td class="m r">631</td><td class="m r">971</td><td><div class="hbar"><span style="width:100%;background:var(--next)"></span></div></td></tr>
+      <tr><td class="m">bool</td><td class="m r">539</td><td class="m r">559</td><td><div class="hbar"><span style="width:85.4%;background:var(--next)"></span></div></td></tr>
+      <tr><td class="m">range</td><td class="m r">314</td><td class="m r">353</td><td><div class="hbar"><span style="width:49.8%;background:var(--done)"></span></div></td></tr>
+      <tr><td class="m">list (enum)</td><td class="m r">289</td><td class="m r">269</td><td><div class="hbar"><span style="width:45.8%;background:var(--done)"></span></div></td></tr>
+      <tr><td class="m">ref (all targeted)</td><td class="m r">99</td><td class="m r">99</td><td><div class="hbar"><span style="width:15.7%;background:var(--teal)"></span></div></td></tr>
+      <tr><td class="m">string</td><td class="m r">97</td><td class="m r">101</td><td><div class="hbar"><span style="width:15.4%;background:var(--next)"></span></div></td></tr>
+      <tr><td class="m">long / other / char</td><td class="m r">32</td><td class="m r">39</td><td><div class="hbar"><span style="width:5.1%;background:var(--slate)"></span></div></td></tr>
+      <tr><td class="m">nested list (unlinked)</td><td class="m r">75</td><td class="m r">81</td><td><div class="hbar"><span style="width:11.9%;background:var(--slate)"></span></div></td></tr>
+      <tr><td class="m">block pointer (unlinked)</td><td class="m r">19</td><td class="m r">19</td><td><div class="hbar"><span style="width:3.0%;background:var(--slate)"></span></div></td></tr>
+      <tr><td class="m">hidden setting / count</td><td class="m r">11</td><td class="m r">7</td><td><div class="hbar"><span style="width:1.7%;background:var(--part)"></span></div></td></tr>
+      <tr><td class="m">untyped (runtime btns)</td><td class="m r">0</td><td class="m r">20</td><td><div class="hbar"><span style="width:0%;background:var(--stop)"></span></div></td></tr>
+    </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ILS HEADERS & LIST FRAMING -->
+<h2>ILS Block Framing <span class="c">cgIsh10c.dll · big-endian · verified 425/425 + 200/200</span></h2>
+<div class="two-col">
+  <div class="panel ok">
+    <h3>The 3 ILS Config Headers</h3>
+    <p><b>Non-Distributed ILS (8 B)</b> — 37 P / 44 M blocks (e.g. <code>0x000d</code>, <code>0x0fd1</code>):</p>
+    <div class="pkt">
+      <div style="flex:1" class="hi"><span class="pf">listType = 0</span><span class="pb">0..1 · u16</span></div>
+      <div style="flex:1"><span class="pf">ledSz</span><span class="pb">2..3 · u16</span></div>
+      <div style="flex:1"><span class="pf">maxLeq</span><span class="pb">4..5 · u16</span></div>
+      <div style="flex:1" class="acc"><span class="pf">leq</span><span class="pb">6..7 · u16</span></div>
+      <div style="flex:2"><span class="pf">leq × ledSz</span><span class="pb">entries</span></div>
+    </div>
+    <p><b>Distributed ILS Listlet (6 B)</b> — 38 P / 33 M blocks (e.g. <code>0x0fd4</code>, <code>0x0fcf</code>):</p>
+    <div class="pkt">
+      <div style="flex:2" class="hi"><span class="pf">nextLink (tag, inst)</span><span class="pb">0..3 · u32 (0=tail)</span></div>
+      <div style="flex:1" class="acc"><span class="pf">lleq</span><span class="pb">4..5 · u16</span></div>
+      <div style="flex:3"><span class="pf">lleq × hdr.ledSz</span><span class="pb">entries</span></div>
+    </div>
+    <p><b>Distributed ILS Header Block (12 B)</b> — 38 P / 33 M (e.g. <code>0x0049</code> → <code>0x0fcf</code>):</p>
+    <div class="pkt">
+      <div style="flex:1" class="hi"><span class="pf">type=1</span><span class="pb">0..1</span></div>
+      <div style="flex:1"><span class="pf">ledSz</span><span class="pb">2..3</span></div>
+      <div style="flex:1"><span class="pf">maxLeq</span><span class="pb">4..5</span></div>
+      <div style="flex:1"><span class="pf">maxLLeq</span><span class="pb">6..7</span></div>
+      <div style="flex:2" class="acc"><span class="pf">firstLink</span><span class="pb">8..11 · u32</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Why 22 Lists Were Unknown</h3>
+    <ul>
+      <li><b>12 / 22 — 4-bit BCD length bug:</b> <code>str_len()</code> treated <code>char_type=4</code> as 1 byte/char instead of 0.5 byte/char (<code>0x0fb2</code>, <code>0x0fcf</code>, <code>0x0fee</code>, <code>0x0fea</code>). Also caused 5 corrupt <code>fill</code> hits (<code>0x0057</code>, <code>0x0fbf</code>). <b>Fixed.</b></li>
+      <li><b>10 / 22 — Union truncation:</b> <code>GetUnionMap()</code> returned a zeroed <code>CMap</code>, aborting union builders after branch #1. <code>0x0fd1</code> branch #2 adds 4 bytes (9 B vs 5 B); <code>0x0fd4</code> branch #2 adds 6 bytes (11 B vs 5 B). Also caused 7 corrupt <code>fill</code> hits.</li>
+      <li><b><code>fill</code> framing does not exist</b> in <code>cgIsh10c.dll</code>. All 12 previous <code>fill</code> hits were false positives.</li>
+      <li><b>Pending emulator pass:</b> <code>patport_field_emu.py</code> stubs <code>GetNumCfgBytes()</code> to <code>0</code>, shifting the 38 ILS header blocks left by 12 B (e.g. <code>0x0049:8803</code> is at byte 12, not 0).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CONTROLS & 0x36 DISCOVERY -->
+<h2>Controls &amp; Token <code>0x36</code> Discovery <span class="c">108 unified tokens · schema/feature_tokens.json</span></h2>
+<div class="panel">
+  <h3><code>0x0016</code> / <code>0x0017</code> are LCD Softkey Menus — NOT Physical Buttons</h3>
+  <p><code>PatPort.exe</code> proves all control blocks share <b>one unified 108-token vocabulary</b>. Physical buttons live in <code>0x0020</code> (Conv) and <code>0x0022</code> (Trk) as <code>[BCO_id, token]</code> pairs. Factory <code>205CFR2930.cpg</code> <code>0x0016:0</code> (<code>1e 21 36 37 1c 1a 8e</code>) is the 7-item LCD softkey bar:</p>
+  <div class="lcd">
+    <div class="lcd-key"><span class="lbl">ZONE</span><span class="hex">0x1e</span><span class="old">scan</span></div>
+    <div class="lcd-key"><span class="lbl">SCAN</span><span class="hex">0x21</span><span class="old">talkaround</span></div>
+    <div class="lcd-key"><span class="lbl">PROG</span><span class="hex">0x36</span><span class="old">unknown</span></div>
+    <div class="lcd-key"><span class="lbl">VIEW</span><span class="hex">0x37</span><span class="old">scan-prog</span></div>
+    <div class="lcd-key"><span class="lbl">MUTE</span><span class="hex">0x1c</span><span class="old">call-resp</span></div>
+    <div class="lcd-key"><span class="lbl">DIR</span><span class="hex">0x1a</span><span class="old">cursor-r</span></div>
+    <div class="lcd-key"><span class="lbl">CLCK</span><span class="hex">0x8e</span><span class="old">nuis-del</span></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted)">Also corrected: Light = <code>0x18</code> (not <code>0x2c</code> MSG), Monitor = <code>0x19</code>/<code>0x27</code> (not <code>0x2b</code> STS), Emergency = <code>0x1f</code> (not <code>0x48</code> Hub Monitor), Nuisance Delete = <code>0x3a</code>. <code>button_edit.py</code> and <code>button_table.rs</code> are queued for update (see <code>docs/findings/controls_and_tokens.md</code>).</p>
+</div>
+
+<!-- REMAINING WORK -->
+<h2>What's Left <span class="c">4 engineering tasks + bench capture</span></h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Item</th><th>Kind</th><th>Detail</th></tr></thead>
+<tbody>
+  <tr><td><b>Wire range scaling into editor</b></td><td><span class="chip next">code</span></td><td>Apply <code>schema/range_scaling.json</code> in <code>open_astro.schema</code> + web/CLI editor (display converted values/sentinels, invert on <code>set_field</code>).</td></tr>
+  <tr><td><b>Fix button editor target &amp; tokens</b></td><td><span class="chip next">code</span></td><td>Point <code>button_edit.py</code> &amp; Rust <code>button_table.rs</code> at <code>0x0020/0x0022</code> for physical buttons, label <code>0x0016/0x0017</code> as menus, load <code>schema/feature_tokens.json</code>.</td></tr>
+  <tr><td><b>Variable-length list add/remove</b></td><td><span class="chip next">code</span></td><td>Implement insert/delete + <code>Strm_0</code> resizing in <code>open_astro.schema</code> + <code>CpgWriter</code> per <code>docs/findings/list_framing.md</code> §4.</td></tr>
+  <tr><td><b>Upgrade <code>patport_field_emu.py</code></b></td><td><span class="chip next">decomp</span></td><td>Hook <code>GetNumCfgBytes()</code> (0/6/8/12) + non-zero <code>GetUnionMap()</code> hash size to fix 12 B header-block shift &amp; recover union branch #2 on <code>0x0fd1/0x0fd4/0x0ffd</code>.</td></tr>
+  <tr><td><b>Live <code>0x0107</code> wire capture</b></td><td><span class="chip part">bench</span></td><td>Capture one live CPS <code>0x81</code> write over PPP/RCMP to confirm <code>UnlockSecurity</code> wire bytes + flip <code>WIRE_PROFILE_CONFIRMED = True</code>.</td></tr>
+  <tr><td><b>OTA ADP &amp; physical Scan press</b></td><td><span class="chip part">bench</span></td><td>Verify DSD-FME decrypt with user test key + confirm linked scan list on <code>205CFR2930</code>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<footer>
+  <span>OpenAstro CPS · <a href="SESSION_LOG_20261217.md">SESSION_LOG_20261217</a> · <a href="NEXT_AGENT_HANDOFF.md">NEXT_AGENT_HANDOFF</a> · <a href="findings/list_framing.md">list_framing</a> · <a href="findings/controls_and_tokens.md">controls_and_tokens</a></span>
+  <span>Updated 2026-12-17 · <a href="where_we_are.html">where_we_are</a> · <a href="decode_status_report.html">decode</a> · <a href="feature_coverage_report.html">features</a></span>
+</footer>
+
+</div>
+<script>
+function setFam(f){
+  document.body.classList.toggle('show-mobile', f==='m');
+  document.getElementById('btn-p').classList.toggle('active', f==='p');
+  document.getElementById('btn-m').classList.toggle('active', f==='m');
+}
+function toggleTheme(){
+  const r=document.documentElement;
+  const cur=r.getAttribute('data-theme');
+  if(!cur){
+    r.setAttribute('data-theme', matchMedia('(prefers-color-scheme:dark)').matches ? 'light' : 'dark');
+  }else{
+    r.setAttribute('data-theme', cur==='dark' ? 'light' : 'dark');
+  }
+}
+</script>
+</body>
+</html>
