@@ -55,8 +55,11 @@ def extent_bytes(block):
         r = bits_of(f)
         if r:
             end = max(end, (r[-1] // 8) + 1)
+        elif f["kind"] in ("str", "char"):
+            end = max(end, f["byte_off"] + (f.get("num_chars", f.get("a5", 0)) * f.get("char_type", 8) + 7) // 8)
         else:
-            end = max(end, f["byte_off"] + 1)
+            # list/union starts at byte_off and may contain 0 entries (e.g. empty 6B/8B ILS block)
+            end = max(end, f["byte_off"])
     return end
 
 

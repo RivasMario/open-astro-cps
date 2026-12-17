@@ -303,6 +303,8 @@ def classify_field(rec: dict, slot_ids: list[int], rng: dict) -> dict:
         "unpackStdCpValue",
         "unpackStdCpValueAndFlagInitValueConstraint",
         "unpackAndSetNewRecSlotToFalse",
+        "unpackValueForTrkSysFNEResponseTimer",
+        "unpackValueForTrkSysMaxStoredLocReqst",
     ):
         return {**meta, "rule": "as_shown", "formula": "shown = stored"}
 
@@ -448,6 +450,27 @@ def classify_field(rec: dict, slot_ids: list[int], rng: dict) -> dict:
 
     if un == "unpackIshConvFreqValue":
         return {**meta, "rule": "conv_freq_5hz", "formula": "shown = (stored * 5) / 1_000_000.0"}
+
+    if un == "unpackImmediateForZeroWithFactor":
+        return {
+            **meta, "rule": "scale_mul_zero_sentinel", "factor": uv,
+            "sentinel_stored": 0, "sentinel_label": "Immediate",
+            "formula": f"shown = 'Immediate' if stored == 0 else stored * {uv}",
+        }
+
+    if un == "unpackHomeIDForZero":
+        return {
+            **meta, "rule": "as_shown_sentinel",
+            "sentinel_stored": 0, "sentinel_label": "Home ID",
+            "formula": "shown = 'Home ID' if stored == 0 else stored",
+        }
+
+    if un in ("unpackRebanded800MHzFreq", "unpackApcoCtrlChan", "unpackObtControlOrFailsoftFreq"):
+        return {
+            **meta, "rule": "multi_field_transform",
+            "formula": f"trunking band-plan/rebanded channel# -> MHz via {un}",
+            "note": "requires paired trunking channel table / rebanding flag",
+        }
 
     if un == "unpackAPCOFailsoftTalkGrpChannelNumber":
         return {**meta, "rule": "apco_failsoft_channel_num", "formula": "band-plan channel# -> MHz (0xFFF default)"}

@@ -2,28 +2,28 @@
  "_comment": "Stored <-> display scaling rules for every range field, recovered statically from CudcIshDbCgXchg::Add / UdcIshXchgInfoList::Add transforms and verified against udcIsh10c.dll + Rdb50c.dll (tools/range_scaling.py).",
  "_source": "PatPort.exe",
  "stats": {
-  "total": 314,
+  "total": 376,
   "missing": 0,
   "by_rule": {
-   "scale_mul": 49,
-   "as_shown": 145,
-   "scale_mul_zero_sentinel": 9,
+   "scale_mul": 52,
+   "as_shown": 178,
+   "scale_mul_zero_sentinel": 12,
    "scale_mul_zero_default": 12,
-   "multi_field_transform": 24,
+   "multi_field_transform": 32,
    "offset_mul": 3,
-   "as_shown_sentinel": 23,
+   "as_shown_sentinel": 28,
    "lookup_table": 1,
    "neg_minus_12": 8,
-   "as_shown_zero_remap": 6,
+   "as_shown_zero_remap": 8,
    "ext_time_to_retry_rate": 1,
    "as_shown_clamped": 4,
    "signed_int8": 6,
-   "logical_index_zero_sentinel": 3,
+   "logical_index_zero_sentinel": 5,
    "offset_add": 3,
-   "conv_freq_5hz": 5,
+   "conv_freq_5hz": 6,
    "scale_div": 6,
-   "logical_index": 3,
-   "apco_failsoft_channel_num": 2,
+   "logical_index": 4,
+   "apco_failsoft_channel_num": 6,
    "as_shown_ver_gated": 1
   }
  },
@@ -5922,57 +5922,7 @@
     "user_val": 1,
     "rule": "offset_add",
     "offset": 1,
-    "formula": "shown = stored + 1",
-    "samples": [
-     [
-      1,
-      0
-     ],
-     [
-      2,
-      1
-     ],
-     [
-      3,
-      2
-     ],
-     [
-      4,
-      3
-     ],
-     [
-      5,
-      4
-     ],
-     [
-      6,
-      5
-     ],
-     [
-      7,
-      6
-     ],
-     [
-      8,
-      7
-     ],
-     [
-      9,
-      8
-     ],
-     [
-      11,
-      10
-     ],
-     [
-      13,
-      12
-     ],
-     [
-      14,
-      13
-     ]
-    ]
+    "formula": "shown = stored + 1"
    },
    "10688": {
     "name": "Type II Sys ID - RFSS ID",
@@ -5987,8 +5937,139 @@
     "pack": null,
     "user_val": null,
     "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10761": {
+    "name": "Type II Sys ID - RFSS ID",
+    "range": {
+     "min": 1,
+     "max": 65535,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "11670": {
+    "name": "Site ID (Hex)",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      12,
+      12
+     ],
+     [
+      13,
+      13
+     ]
+    ]
+   },
+   "10875": {
+    "name": "P25 System ID",
+    "range": {
+     "min": 1,
+     "max": 4095,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackAsIs",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown_zero_remap",
+    "zero_maps_to": 1,
+    "formula": "shown = 1 if stored == 0 else stored",
+    "samples": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "14611": {
+    "name": "WACN ID",
+    "range": {
+     "min": 1,
+     "max": 1048574,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      0,
+      0
+     ],
      [
       1,
       1
@@ -6010,54 +6091,166 @@
     "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
     "user_val": 0,
     "rule": "apco_failsoft_channel_num",
-    "formula": "band-plan channel# -> MHz (0xFFF default)",
+    "formula": "band-plan channel# -> MHz (0xFFF default)"
+   },
+   "11778": {
+    "name": "Rebanded F/S ASTRO 25 Rx frequency RB",
+    "range": {
+     "min": 764.00625,
+     "max": 869.99375,
+     "default": 851.00625,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
+    "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
+    "user_val": 0,
+    "rule": "apco_failsoft_channel_num",
+    "formula": "band-plan channel# -> MHz (0xFFF default)"
+   },
+   "11768": {
+    "name": "Rebanded F/S ASTRO 25 Rx Frequency",
+    "range": {
+     "min": 764.00625,
+     "max": 869.99375,
+     "default": 851.00625,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
+    "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
+    "user_val": 0,
+    "rule": "apco_failsoft_channel_num",
+    "formula": "band-plan channel# -> MHz (0xFFF default)"
+   },
+   "11730": {
+    "name": "F/S Type II Rx Frequency",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackRebanded800MHzFreq",
+    "pack": "packRebanded800MHzFreq",
+    "user_val": 11,
+    "rule": "multi_field_transform",
+    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
+    "note": "requires paired trunking channel table / rebanding flag",
     "samples": [
      [
-      "default",
+      null,
       0
      ],
      [
-      "chan#802",
+      null,
       802
      ],
      [
-      "chan#814",
+      null,
       814
      ],
      [
-      "chan#826",
+      null,
       826
      ],
      [
-      "chan#906",
+      null,
       906
      ],
      [
-      "chan#942",
+      null,
       942
      ],
      [
-      "chan#994",
+      null,
       994
      ],
      [
-      "chan#1090",
+      null,
       1090
      ],
      [
-      "chan#1098",
+      null,
       1098
      ],
      [
-      "chan#1152",
+      null,
       1152
      ],
      [
-      "chan#1172",
+      null,
       1172
      ],
      [
-      "chan#1204",
+      null,
+      1204
+     ]
+    ]
+   },
+   "11766": {
+    "name": "Rebanded F/S Type II Rx Frequency",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackRebanded800MHzFreq",
+    "pack": "packRebanded800MHzFreq",
+    "user_val": 11,
+    "rule": "multi_field_transform",
+    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
+    "note": "requires paired trunking channel table / rebanding flag",
+    "samples": [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      802
+     ],
+     [
+      null,
+      814
+     ],
+     [
+      null,
+      826
+     ],
+     [
+      null,
+      906
+     ],
+     [
+      null,
+      942
+     ],
+     [
+      null,
+      994
+     ],
+     [
+      null,
+      1090
+     ],
+     [
+      null,
+      1098
+     ],
+     [
+      null,
+      1152
+     ],
+     [
+      null,
+      1172
+     ],
+     [
+      null,
       1204
      ]
     ]
@@ -6077,13 +6270,116 @@
     "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
     "user_val": 0,
     "rule": "apco_failsoft_channel_num",
-    "formula": "band-plan channel# -> MHz (0xFFF default)",
-    "samples": [
-     [
-      "chan#256",
-      256
-     ]
-    ]
+    "formula": "band-plan channel# -> MHz (0xFFF default)"
+   },
+   "11775": {
+    "name": "Announcement Group ASTRO 25 Failsoft Frequency RB",
+    "range": {
+     "min": 764.00625,
+     "max": 869.99375,
+     "default": 851.00625,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
+    "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
+    "user_val": 0,
+    "rule": "apco_failsoft_channel_num",
+    "formula": "band-plan channel# -> MHz (0xFFF default)"
+   },
+   "11763": {
+    "name": "Rebanded Announcement Group ASTRO 25 Failsoft Frequency",
+    "range": {
+     "min": 764.00625,
+     "max": 869.99375,
+     "default": 851.00625,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
+    "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
+    "user_val": 0,
+    "rule": "apco_failsoft_channel_num",
+    "formula": "band-plan channel# -> MHz (0xFFF default)"
+   },
+   "11690": {
+    "name": "Announcement Group Type II Failsoft Frequency",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackRebanded800MHzFreq",
+    "pack": "packRebanded800MHzFreq",
+    "user_val": 10,
+    "rule": "multi_field_transform",
+    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
+    "note": "requires paired trunking channel table / rebanding flag"
+   },
+   "11761": {
+    "name": "Rebanded Announcement Group Type II Failsoft Frequency",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackRebanded800MHzFreq",
+    "pack": "packRebanded800MHzFreq",
+    "user_val": 10,
+    "rule": "multi_field_transform",
+    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
+    "note": "requires paired trunking channel table / rebanding flag"
+   },
+   "10561": {
+    "name": "Failsoft Frequency",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackRebanded800MHzFreq",
+    "pack": "packRebanded800MHzFreq",
+    "user_val": 10,
+    "rule": "multi_field_transform",
+    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
+    "note": "requires paired trunking channel table / rebanding flag"
+   },
+   "11759": {
+    "name": "Rebanded Failsoft Frequency",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackRebanded800MHzFreq",
+    "pack": "packRebanded800MHzFreq",
+    "user_val": 10,
+    "rule": "multi_field_transform",
+    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
+    "note": "requires paired trunking channel table / rebanding flag"
+   },
+   "11741": {
+    "name": "ASTRO 25 Receive Failsoft Frequency (MHz)",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": "Infinite",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackIshConvFreqValue",
+    "pack": "packIshConvFreqValue",
+    "user_val": 0,
+    "rule": "conv_freq_5hz",
+    "formula": "shown = (stored * 5) / 1_000_000.0"
    }
   },
   "0x0fd4": {
@@ -6102,7 +6398,22 @@
     "rule": "as_shown_sentinel",
     "sentinel_stored": 4095,
     "sentinel_label": "SYS",
-    "formula": "shown = 'SYS' if stored == 4095 else stored",
+    "formula": "shown = 'SYS' if stored == 4095 else stored"
+   },
+   "10857": {
+    "name": "ASTRO 25 Talkgroup",
+    "range": {
+     "min": 1,
+     "max": 65534,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored",
     "samples": [
      [
       1,
@@ -6151,6 +6462,119 @@
      [
       1157,
       1157
+     ]
+    ]
+   },
+   "14601": {
+    "name": "P25 System ID",
+    "range": {
+     "min": 0,
+     "max": 4095,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packOneifInvalid",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "14610": {
+    "name": "WACN ID",
+    "range": {
+     "min": 1,
+     "max": 1048574,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packOneifInvalid",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "0x0fd5": {
+   "10679": {
+    "name": "Announcement Group ",
+    "range": {
+     "min": 0,
+     "max": 65534,
+     "default": "None",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackNoneForFFF",
+    "pack": "packZeroForApcoOrNoneForTypeIIForString",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 4095,
+    "sentinel_label": "None",
+    "formula": "shown = 'None' if stored == 4095 else stored",
+    "alt_zero_sentinel_when_mode4": true,
+    "samples": [
+     [
+      "None",
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2301,
+      2301
+     ],
+     [
+      2765,
+      2765
+     ],
+     [
+      "None",
+      4095
+     ]
+    ]
+   },
+   "14603": {
+    "name": "Announcement Group System ID",
+    "range": {
+     "min": 0,
+     "max": 4095,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packOneifInvalid",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      0,
+      0
      ]
     ]
    }
@@ -6215,6 +6639,46 @@
     "pack": "packOneifInvalid",
     "user_val": 0,
     "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11162": {
+    "name": "Rfss Alias Num",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packApcoRfssAlsNum",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "11163": {
+    "name": "Site Alias Num",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packOneifInvalid",
+    "user_val": 0,
+    "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
      [
@@ -6266,6 +6730,140 @@
       14
      ]
     ]
+   },
+   "13833": {
+    "name": "System ID ",
+    "range": {
+     "min": 1,
+     "max": 4095,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packOneifInvalid",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "13868": {
+    "name": "WACN ID",
+    "range": {
+     "min": 1,
+     "max": 1048574,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packOneifInvalid",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "0x0fdf": {
+   "11269": {
+    "name": "Receive Frequency",
+    "range": {
+     "min": 764.00625,
+     "max": 869.99375,
+     "default": 851.00625,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackApcoCtrlChan",
+    "pack": "packApcoCtrlChan",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackApcoCtrlChan",
+    "note": "requires paired trunking channel table / rebanding flag"
+   },
+   "10968": {
+    "name": "Tx Frequency",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackObtControlOrFailsoftFreq",
+    "pack": "packObtControlOrFailsoftFreq",
+    "user_val": 7,
+    "rule": "multi_field_transform",
+    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackObtControlOrFailsoftFreq",
+    "note": "requires paired trunking channel table / rebanding flag",
+    "samples": [
+     [
+      null,
+      0
+     ],
+     [
+      null,
+      802
+     ],
+     [
+      null,
+      866
+     ],
+     [
+      null,
+      870
+     ],
+     [
+      null,
+      890
+     ],
+     [
+      null,
+      930
+     ],
+     [
+      null,
+      1084
+     ],
+     [
+      null,
+      1102
+     ],
+     [
+      null,
+      1108
+     ],
+     [
+      null,
+      1110
+     ],
+     [
+      null,
+      1116
+     ],
+     [
+      null,
+      1118
+     ]
+    ]
    }
   },
   "0x0fe1": {
@@ -6287,13 +6885,7 @@
      10,
      120
     ],
-    "formula": "shown = clamp(stored * 10, 10, 120)",
-    "samples": [
-     [
-      10,
-      1
-     ]
-    ]
+    "formula": "shown = clamp(stored * 10, 10, 120)"
    },
    "10675": {
     "name": "Revert Talkgroup",
@@ -6308,37 +6900,7 @@
     "pack": null,
     "user_val": null,
     "rule": "as_shown",
-    "formula": "shown = stored",
-    "samples": [
-     [
-      1,
-      1
-     ],
-     [
-      1149,
-      1149
-     ],
-     [
-      1357,
-      1357
-     ],
-     [
-      2797,
-      2797
-     ],
-     [
-      3253,
-      3253
-     ],
-     [
-      3745,
-      3745
-     ],
-     [
-      3923,
-      3923
-     ]
-    ]
+    "formula": "shown = stored"
    },
    "10673": {
     "name": "Revert Ann Group",
@@ -6356,17 +6918,73 @@
     "sentinel_stored": 4095,
     "sentinel_label": "None",
     "formula": "shown = 'None' if stored == 4095 else stored",
-    "alt_zero_sentinel_when_mode4": true,
-    "samples": [
-     [
-      256,
-      256
-     ],
-     [
-      "None",
-      4095
-     ]
-    ]
+    "alt_zero_sentinel_when_mode4": true
+   },
+   "10802": {
+    "name": "Hot Mic Tx Period for Type Apco",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorWithRange10to120",
+    "pack": "packFactor",
+    "user_val": 10,
+    "rule": "scale_mul",
+    "factor": 10,
+    "clamp": [
+     10,
+     120
+    ],
+    "formula": "shown = clamp(stored * 10, 10, 120)"
+   },
+   "10776": {
+    "name": "APCO Default TalkGroup",
+    "range": {
+     "min": 1,
+     "max": 65534,
+     "default": 1,
+     "step": null
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10872": {
+    "name": "Silent Audio Tx Period",
+    "range": {
+     "min": 1,
+     "max": 5,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackZeroToOneOthersAsIs",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown_zero_remap",
+    "zero_maps_to": 1,
+    "formula": "shown = 1 if stored == 0 else stored"
+   },
+   "14602": {
+    "name": "Revert TG System",
+    "range": {
+     "min": 0,
+     "max": 4095,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packOneifInvalid",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
    }
   },
   "0x0fe2": {
@@ -6413,17 +7031,7 @@
     "pack": null,
     "user_val": null,
     "rule": "as_shown",
-    "formula": "shown = stored",
-    "samples": [
-     [
-      1,
-      1
-     ],
-     [
-      120,
-      120
-     ]
-    ]
+    "formula": "shown = stored"
    },
    "11203": {
     "name": "Data Tx Time Type II",
@@ -6438,17 +7046,7 @@
     "pack": "packZeroIfObjNotApplicable",
     "user_val": 0,
     "rule": "as_shown",
-    "formula": "shown = stored",
-    "samples": [
-     [
-      0,
-      0
-     ],
-     [
-      30,
-      30
-     ]
-    ]
+    "formula": "shown = stored"
    },
    "11288": {
     "name": "RFSS Response Time",
@@ -6464,17 +7062,7 @@
     "user_val": 25,
     "rule": "scale_mul",
     "factor": 25,
-    "formula": "shown = stored * 25",
-    "samples": [
-     [
-      0,
-      0
-     ],
-     [
-      525,
-      21
-     ]
-    ]
+    "formula": "shown = stored * 25"
    },
    "11185": {
     "name": "ISP Sequence Length",
@@ -6491,17 +7079,7 @@
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
-    "formula": "shown = 'Infinite' if stored == 0 else stored",
-    "samples": [
-     [
-      "Infinite",
-      0
-     ],
-     [
-      5,
-      5
-     ]
-    ]
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
    },
    "11183": {
     "name": "Frm Sync NID BER Thr",
@@ -6520,17 +7098,7 @@
     "step": 0.1,
     "sentinel_stored": 0,
     "sentinel_label": "Disabled",
-    "formula": "shown = 'Disabled' if stored == 0 else 0.0 + stored * 0.1",
-    "samples": [
-     [
-      3.0,
-      30
-     ],
-     [
-      4.0,
-      40
-     ]
-    ]
+    "formula": "shown = 'Disabled' if stored == 0 else 0.0 + stored * 0.1"
    },
    "11191": {
     "name": "Vocoder BER Thresh",
@@ -6549,17 +7117,257 @@
     "step": 0.1,
     "sentinel_stored": 0,
     "sentinel_label": "Disabled",
-    "formula": "shown = 'Disabled' if stored == 0 else 0.0 + stored * 0.1",
-    "samples": [
-     [
-      0.5,
-      5
-     ],
-     [
-      4.0,
-      40
-     ]
-    ]
+    "formula": "shown = 'Disabled' if stored == 0 else 0.0 + stored * 0.1"
+   },
+   "11204": {
+    "name": "Preamble Length APCO",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 120,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11202": {
+    "name": "Data Tx Time APCO",
+    "range": {
+     "min": 0,
+     "max": 31,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroIfObjNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11286": {
+    "name": "RFSS Debounce Timer",
+    "range": {
+     "min": 1,
+     "max": 10,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11299": {
+    "name": "Fixed End Response Time",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 750,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "11302": {
+    "name": "Apco ISP Sequence Length",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStrOrNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "11186": {
+    "name": "Maximum Slot Size",
+    "range": {
+     "min": 37.5,
+     "max": 150.0,
+     "default": 45.0,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackLogicalIndexToRangeValue",
+    "pack": "packRangeValueToLogicalIndex",
+    "user_val": 18400,
+    "rule": "logical_index",
+    "min": 37.5,
+    "step": null,
+    "formula": "shown = 37.5 + stored * None"
+   },
+   "11184": {
+    "name": "Force Unmute Time",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 1200,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackImmediateForZeroWithFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 25,
+    "sentinel_stored": 0,
+    "sentinel_label": "Immediate",
+    "formula": "shown = 'Immediate' if stored == 0 else stored * 25"
+   },
+   "11188": {
+    "name": "Quick Fade Protect",
+    "range": {
+     "min": 200,
+     "max": 6375,
+     "default": 300,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "11303": {
+    "name": "Apco Frame Sync NID BER Threshold",
+    "range": {
+     "min": 0.0,
+     "max": 25.4,
+     "default": 4.0,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackLogicalIndexToRangeValue",
+    "pack": "packRangeValueToLogicalIndexWithoutReset",
+    "user_val": 18400,
+    "rule": "logical_index_zero_sentinel",
+    "min": 0.0,
+    "step": 0.1,
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else 0.0 + stored * 0.1"
+   },
+   "11304": {
+    "name": "Apco Vocoder BER Threshold ",
+    "range": {
+     "min": 0.0,
+     "max": 25.4,
+     "default": 4.0,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackLogicalIndexToRangeValue",
+    "pack": "packRangeValueToLogicalIndexWithoutReset",
+    "user_val": 18400,
+    "rule": "logical_index_zero_sentinel",
+    "min": 0.0,
+    "step": 0.1,
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else 0.0 + stored * 0.1"
+   },
+   "11187": {
+    "name": "PTT Warning Time",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 750,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDisabledForZeroWithFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 25,
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else stored * 25"
+   },
+   "11182": {
+    "name": "Busy Update Time",
+    "range": {
+     "min": 0,
+     "max": 945,
+     "default": 30,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZeroWithFactor",
+    "pack": "packFactor",
+    "user_val": 15,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 15,
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored * 15"
+   },
+   "11189": {
+    "name": "Resp Pending Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 6,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "11287": {
+    "name": "RFSS ID",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11230": {
+    "name": "Site ID",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
    }
   },
   "0x0fe7": {
@@ -6858,6 +7666,201 @@
      [
       60,
       60
+     ]
+    ]
+   },
+   "13626": {
+    "name": "ARS Retry Timer",
+    "range": {
+     "min": 4,
+     "max": 300,
+     "default": 30,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDisabledForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else stored",
+    "samples": [
+     [
+      30,
+      30
+     ]
+    ]
+   },
+   "13627": {
+    "name": "Data Application Time Between Attempts",
+    "range": {
+     "min": 5,
+     "max": 90,
+     "default": 15,
+     "step": 5
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      15,
+      15
+     ]
+    ]
+   },
+   "13815": {
+    "name": "Auto Reset Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "13818": {
+    "name": "OTAP Retransmission Timer",
+    "range": {
+     "min": 5,
+     "max": 90,
+     "default": 10,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      10,
+      10
+     ]
+    ]
+   },
+   "13823": {
+    "name": "Data Application Number of Attempts",
+    "range": {
+     "min": 1,
+     "max": 10,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      5,
+      5
+     ]
+    ]
+   },
+   "13844": {
+    "name": "Context Activation Holdoff Time",
+    "range": {
+     "min": 0,
+     "max": 60,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      5,
+      5
+     ]
+    ]
+   }
+  },
+  "0x0ff1": {
+   "9632": {
+    "name": "Data Tx Limited Patience Timer",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": "Infinite",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored",
+    "samples": [
+     [
+      "Infinite",
+      0
+     ]
+    ]
+   },
+   "9633": {
+    "name": "Voting Scan Delay Timer",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 5
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroIfObjNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "9643": {
+    "name": "Mixed Conventional Vote Scan Inactivity Timer (min)",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 10,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfObjNotApplicable",
+    "user_val": 10,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      10,
+      10
      ]
     ]
    }
@@ -7463,6 +8466,152 @@
       1
      ]
     ]
+   },
+   "4517": {
+    "name": "One Touch Button 1 Index",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "4518": {
+    "name": "One Touch Button 2 Index",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "4519": {
+    "name": "One Touch Button 3 Index",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "4520": {
+    "name": "One Touch Button 4 Index",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored",
+    "samples": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "0x0ffd": {
+   "11529": {
+    "name": "Tx Network ID",
+    "range": {
+     "min": 0,
+     "max": 4095,
+     "default": 659,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11530": {
+    "name": "Rx Network ID",
+    "range": {
+     "min": 0,
+     "max": 4095,
+     "default": 659,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11528": {
+    "name": "Direct Network ID",
+    "range": {
+     "min": 0,
+     "max": 4095,
+     "default": 659,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11568": {
+    "name": "Sector ID",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 1,
+     "step": null
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
    }
   },
   "0x1005": {

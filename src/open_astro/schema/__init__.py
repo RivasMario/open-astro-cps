@@ -53,8 +53,8 @@ def bit_start(f: Dict[str, Any]) -> int:
 
 
 def str_len(f: Dict[str, Any]) -> int:
-    """Bytes a string field occupies: a5 characters of char_type bits each (4-bit BCD, 8-bit ASCII, 16-bit)."""
-    return (f.get("a5", 0) * f.get("char_type", 8) + 7) // 8
+    """Bytes a string field occupies: num_chars/a5 characters of char_type bits each (4-bit BCD, 8-bit ASCII, 16-bit)."""
+    return (f.get("num_chars", f.get("a5", 0)) * f.get("char_type", 8) + 7) // 8
 
 
 def field_bytes(f: Dict[str, Any]) -> int:
@@ -194,6 +194,10 @@ class Block:
     fields: List[Dict[str, Any]]
     layouts: Dict[int, List[Dict[str, Any]]] = dc_field(default_factory=dict)
     root: int = 0
+    num_cfg_bytes: int = 0
+    is_ils: bool = False
+    is_dist_ils: bool = False
+    is_hdr_blk: bool = False
 
     def extent(self, layout: int) -> int:
         """Size in bytes of one record of `layout` (max end of its scalar fields)."""
@@ -218,12 +222,27 @@ class Schema:
         self.rules = opt("field_rules")
         self.blocks: Dict[str, Block] = {}
         for key, b in self.fields_doc["blocks"].items():
-            blk = Block(tag=key, partition=b.get("partition"), fields=b["fields"])
+            bl = (b.get("blk_layouts") or [{}])[0]
+            blk = Block(
+                tag=key,
+                partition=b.get("partition"),
+                fields=b["fields"],
+                num_cfg_bytes=int(bl.get("num_cfg_bytes") or 0),
+                is_ils=bool(bl.get("is_ils")),
+                is_dist_ils=bool(bl.get("is_dist_ils")),
+                is_hdr_blk=bool(bl.get("is_hdr_blk")),
+            )
             for f in b["fields"]:
                 blk.layouts.setdefault(f["layout"], []).append(f)
-            nested = {f.get("entry_layout") for f in b["fields"] if f["kind"] == "list"}
-            roots = [l for l in blk.layouts if l not in nested]
-            blk.root = min(roots) if roots else 0
+            if bl.get("root_layout") is not None:
+                blk.root = bl["root_layout"]
+            else:
+                nested = {f.get("entry_layout") for f in b["fields"] if f["kind"] == "list"}
+                for f in b["fields"]:
+                    for uo in f.get("union_options", []):
+                        nested.add(uo.get("layout"))
+                roots = [l for l in blk.layouts if l not in nested]
+                blk.root = min(roots) if roots else 0
             self.blocks[key] = blk
 
     @staticmethod
@@ -295,56 +314,99 @@ class Schema:
                     row["missing"] = True
             elif f["kind"] == "list":
                 row.update(self._decode_list(blk, f, fields, rows, buf, off, problems, path))
+            elif f["kind"] == "union":
+                row.update(self._decode_union(blk, f, buf, off, problems, path))
             rows.append(row)
         return rows
+
+    def _decode_union(self, blk: Block, f: Dict[str, Any], buf: bytes, off: int,
+                      problems: List[str], path: Tuple) -> Dict[str, Any]:
+        opts = f.get("union_options") or []
+        out: Dict[str, Any] = {
+            "union_options": [
+                {"key": o.get("key"), "layout": o.get("layout"), "padded_bits": o.get("padded_bits")}
+                for o in opts
+            ]
+        }
+        # For top-level ILS unions (e.g. 0x0fd1, 0x0fd4), match the branch whose list entry size
+        # equals ledSz (from the 8B Non-Dist header or implied by the 6B Dist listlet count).
+        if blk.is_ils and blk.num_cfg_bytes in (6, 8) and off == blk.num_cfg_bytes:
+            target_esz: Optional[int] = None
+            if blk.num_cfg_bytes == 8 and len(buf) >= 8:
+                ltype = int.from_bytes(buf[0:2], "big")
+                if ltype == 0:
+                    target_esz = int.from_bytes(buf[2:4], "big")
+            elif blk.num_cfg_bytes == 6 and len(buf) >= 6:
+                cnt = int.from_bytes(buf[4:6], "big")
+                if cnt and (len(buf) - 6) % cnt == 0:
+                    target_esz = (len(buf) - 6) // cnt
+            chosen = None
+            if target_esz is not None:
+                for o in opts:
+                    ol = o.get("layout")
+                    sub = blk.layouts.get(ol, []) if ol is not None else []
+                    if len(sub) == 1 and sub[0]["kind"] == "list":
+                        el = sub[0].get("entry_layout")
+                        if el is not None and blk.extent(el) == target_esz:
+                            chosen = o
+                            break
+            if chosen is not None and chosen.get("layout") is not None:
+                out["selected"] = chosen["key"]
+                out["fields"] = self._decode_layout(
+                    blk, chosen["layout"], buf, off, problems, path + (f["id"], chosen["key"])
+                )
+        return out
 
     def _decode_list(self, blk, f, siblings, rows, buf, off, problems, path):
         el = f.get("entry_layout")
         size = blk.extent(el) if el is not None else 0
         if not size:
             return {"entries": [], "framing": "unknown entry size"}
-        rest = len(buf) - off
+        # For ILS blocks with exact cfg prefix, the 8B/6B ILS header starts at byte 0 (off - num_cfg_bytes),
+        # while the list field's byte_off points to the first entry right after the header.
+        hdr_off = off - blk.num_cfg_bytes if (blk.is_ils and blk.num_cfg_bytes in (6, 8) and off == blk.num_cfg_bytes) else off
+        rest = len(buf) - hdr_off
+        extra = {"header_offset": hdr_off} if hdr_off != off else {}
         # (a) Non-Distributed ILS header framing: [u16 listType=0][u16 ledSz][u16 maxLeq][u16 leq]
-        #     ledSz may exceed the layout's scalar extent when a union branch carries larger entries (0x0fd1).
+        #     ledSz may exceed the layout's scalar extent when a union branch carries larger entries.
         if rest >= LIST_HEADER:
-            ltype = int.from_bytes(buf[off:off + 2], "big")
-            esz = int.from_bytes(buf[off + 2:off + 4], "big")
-            cnt = int.from_bytes(buf[off + 6:off + 8], "big")
+            ltype = int.from_bytes(buf[hdr_off:hdr_off + 2], "big")
+            esz = int.from_bytes(buf[hdr_off + 2:hdr_off + 4], "big")
+            cnt = int.from_bytes(buf[hdr_off + 6:hdr_off + 8], "big")
             if ltype == 0 and esz >= size and LIST_HEADER + cnt * esz == rest:
-                ents = [self._decode_layout(blk, el, buf, off + LIST_HEADER + i * esz, problems,
+                ents = [self._decode_layout(blk, el, buf, hdr_off + LIST_HEADER + i * esz, problems,
                                             path + (f["id"], i)) for i in range(cnt)]
-                return {"framing": "header", "entry_size": esz, "count": cnt,
-                        "max": int.from_bytes(buf[off + 4:off + 6], "big"), "entries": ents}
+                return {**extra, "framing": "header", "entry_size": esz, "count": cnt,
+                        "max": int.from_bytes(buf[hdr_off + 4:hdr_off + 6], "big"), "entries": ents}
         # (b) Distributed ILS listlet 6-byte header: [u32 nextLink][u16 lleq], then lleq entries.
-        #     Entry size (ledSz) lives in the paired 12-byte ILS Header Block and may exceed
-        #     a single union branch's scalar extent (0x0fd4: 11 vs 5).
         if rest >= 6:
-            cnt = int.from_bytes(buf[off + 4:off + 6], "big")
+            cnt = int.from_bytes(buf[hdr_off + 4:hdr_off + 6], "big")
             if cnt == 0 and rest == 6:
-                return {"framing": "header6", "entry_size": size, "count": 0, "entries": []}
+                return {**extra, "framing": "header6", "entry_size": size, "count": 0, "entries": []}
             if cnt and (rest - 6) % cnt == 0 and (rest - 6) // cnt >= size:
                 esz = (rest - 6) // cnt
-                ents = [self._decode_layout(blk, el, buf, off + 6 + i * esz, problems,
+                ents = [self._decode_layout(blk, el, buf, hdr_off + 6 + i * esz, problems,
                                             path + (f["id"], i)) for i in range(cnt)]
-                return {"framing": "header6", "entry_size": esz, "count": cnt, "entries": ents}
+                return {**extra, "framing": "header6", "entry_size": esz, "count": cnt, "entries": ents}
         # (c) count from a preceding sibling named like a quantity
         cnt, r = None, None
         for cand in reversed(rows):
             if cand.get("name") and COUNT_NAME.search(cand["name"]) and "value" in cand:
                 cnt, r = cand["value"], cand
                 break
-        if cnt is not None and cnt * size <= rest:
+        if cnt is not None and cnt * size <= len(buf) - off:
             r["count_for"] = f["id"]          # this field sets the list's length: derived, not free input
             ents = [self._decode_layout(blk, el, buf, off + i * size, problems, path + (f["id"], i))
                     for i in range(cnt)]
             return {"framing": "counted", "entry_size": size, "count": cnt, "entries": ents}
         # (d) fill the rest of the payload with whole entries
-        if rest >= 0 and rest % size == 0:
+        tail = len(buf) - off
+        if tail >= 0 and tail % size == 0:
             ents = [self._decode_layout(blk, el, buf, off + i * size, problems, path + (f["id"], i))
-                    for i in range(rest // size)]
-            return {"framing": "fill", "entry_size": size, "count": rest // size, "entries": ents}
+                    for i in range(tail // size)]
+            return {"framing": "fill", "entry_size": size, "count": tail // size, "entries": ents}
         problems.append(f"list {f['id']}: {rest} bytes left, entry size {size}")
-        return {"framing": "unknown", "entry_size": size, "entries": [], "raw": buf[off:].hex()}
+        return {**extra, "framing": "unknown", "entry_size": size, "entries": [], "raw": buf[off:].hex()}
 
     # ---------------------------------------------------------------- encode
     def set_field(self, tag: Any, payload: bytes, fid: int, value: Any,
@@ -370,7 +432,16 @@ class Schema:
 
     def _locate_list(self, tag: Any, payload: bytes, list_id: int) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         dec = self.decode(tag, payload)
-        row = next((r for r in dec.get("fields", []) if r["kind"] == "list" and r["id"] == list_id), None)
+        def _find_list(rows):
+            for r in rows:
+                if r["kind"] == "list" and r["id"] == list_id:
+                    return r
+                if r["kind"] == "union" and r.get("fields"):
+                    hit = _find_list(r["fields"])
+                    if hit is not None:
+                        return hit
+            return None
+        row = _find_list(dec.get("fields", []))
         if row is None:
             raise KeyError(f"list field {list_id} not found in block {self.key(tag)}")
         return dec, row
@@ -390,7 +461,7 @@ class Schema:
         fr = row.get("framing")
         esz = int(row.get("entry_size") or 0)
         cnt = int(row.get("count") or 0)
-        off = int(row["offset"])
+        off = int(row.get("header_offset", row["offset"]))
         if fr not in ("header", "header6", "counted") or esz <= 0:
             raise ValueError(f"list {list_id} framing {fr!r} does not support resizing")
         item = bytes(esz) if entry_bytes is None else bytes(entry_bytes)
@@ -427,7 +498,7 @@ class Schema:
         fr = row.get("framing")
         esz = int(row.get("entry_size") or 0)
         cnt = int(row.get("count") or 0)
-        off = int(row["offset"])
+        off = int(row.get("header_offset", row["offset"]))
         if fr not in ("header", "header6", "counted") or esz <= 0:
             raise ValueError(f"list {list_id} framing {fr!r} does not support resizing")
         if not (0 <= index < cnt):
@@ -458,15 +529,21 @@ def _find(rows, fid, path):
             hit = _find(e, fid, path)
             if hit:
                 return hit
+        if r.get("kind") == "union" and r.get("fields"):
+            hit = _find(r["fields"], fid, path)
+            if hit:
+                return hit
     return None
 
 
 def flat(rows: List[Dict[str, Any]]):
-    """All scalar rows of a decoded block, nested list entries included."""
+    """All scalar rows of a decoded block, nested list entries and selected union branches included."""
     for r in rows:
         if r["kind"] == "list":
             for e in r.get("entries", []):
                 yield from flat(e)
+        elif r["kind"] == "union" and r.get("fields"):
+            yield from flat(r["fields"])
         else:
             yield r
 

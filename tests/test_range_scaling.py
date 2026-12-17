@@ -19,7 +19,7 @@ FVM = json.load(open(os.path.join(ROOT, "schema", "field_values_mobile.json"), e
 
 def test_complete_portable_coverage():
     assert RS["stats"]["missing"] == 0
-    assert RS["stats"]["total"] == 314
+    assert RS["stats"]["total"] == 376
     assert RS["stats"]["by_rule"].get("unknown", 0) == 0
     expected = {
         (tag, fid)
@@ -33,7 +33,7 @@ def test_complete_portable_coverage():
 
 def test_complete_mobile_coverage():
     assert RSM["stats"]["missing"] == 0
-    assert RSM["stats"]["total"] == 353
+    assert RSM["stats"]["total"] == 420
     assert RSM["stats"]["by_rule"].get("unknown", 0) == 0
     expected = {
         (tag, fid)
@@ -129,7 +129,9 @@ def test_fleet_values_fit_recovered_rules():
                 if not rinfo or "value" not in row or not isinstance(row["value"], int):
                     continue
                 stored = row["value"]
-                if stored == 0 and rinfo.get("pack") == "packZeroIfObjNotApplicable":
+                if stored == 0 and rinfo.get("pack") in (
+                    "packZeroIfObjNotApplicable", "packOneifInvalid", "packApcoRfssAlsNum"
+                ):
                     continue
                 shown = rs.eval_stored_to_display(rinfo, stored)
                 checked += 1
@@ -172,14 +174,14 @@ def test_schema_to_display_and_to_stored_roundtrip():
     assert eval_to_stored({"rule": "logical_index_zero_sentinel", "min": 0.0, "step": 0.5, "sentinel_stored": 0, "sentinel_label": "Disabled"}, "Disabled") == 0
     assert eval_to_stored({"rule": "logical_index_zero_sentinel", "min": 0.0, "step": 0.5, "sentinel_stored": 0, "sentinel_label": "Disabled"}, 1.5) == 3
 
-    # set_field(..., display=True) on a real backup block (0x0fe6)
+    # set_field(..., display=True) on a real backup block (0x0034:9524 XL Scan Unsquelch Duration, factor 25)
     from open_astro.parsers.cpg_parser import CpgParser
     p = os.path.join(ROOT, "backups", "205CFR2930.cpg")
     if os.path.exists(p):
-        objs = [o for o in CpgParser(p).objects() if o["tag"] == 0x0fe6]
+        objs = [o for o in CpgParser(p).objects() if o["tag"] == 0x0034]
         if objs:
             pl = objs[0]["payload"]
-            patched = sch.set_field(0x0fe6, pl, 11288, 750, display=True)
-            dec = sch.decode(0x0fe6, patched)
-            row = next(r for r in dec["fields"] if r["id"] == 11288)
+            patched = sch.set_field(0x0034, pl, 9524, 750, display=True)
+            dec = sch.decode(0x0034, patched)
+            row = next(r for r in dec["fields"] if r["id"] == 9524)
             assert row["value"] == 30 and row["display"] == 750

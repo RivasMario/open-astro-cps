@@ -26,17 +26,17 @@ def typed(stats):
 
 def test_coverage():
     s = FV["stats"]
-    assert typed(s) == 2001                       # every UI-linked field (incl. CList + UdcIshXchgInfoList)
-    assert s["list"] == 289 and s["range"] == 314 and s["ref"] == 99
-    assert s.get("(ref by name rule)", 0) == 0    # all 99 refs measured from binary APIs
-    assert typed(s) + s["no UI slot"] + s.get("slot, type not recovered", 0) == 2106
+    assert typed(s) == 2335                       # every UI-linked field (incl. CList + UdcIshXchgInfoList + union branches)
+    assert s["list"] == 337 and s["range"] == 376 and s["ref"] == 123
+    assert s.get("(ref by name rule)", 0) == 1    # 0x0fe6:13658 in newly recovered union branch #3
+    assert typed(s) + s["no UI slot"] + s.get("slot, type not recovered", 0) == 2534
 
 
 def test_mobile_coverage():
     s = FVM["stats"]
-    assert typed(s) == 2391
-    assert s["ref"] == 99 and s["(ref target known)"] == 99
-    assert typed(s) + s["no UI slot"] + s["slot, type not recovered"] == 2518
+    assert typed(s) == 2761
+    assert s["ref"] == 122 and s["(ref target known)"] == 122
+    assert typed(s) + s["no UI slot"] + s["slot, type not recovered"] == 2972
 
 
 def test_portable_vs_mobile_values():
@@ -80,8 +80,10 @@ def test_lists_fit_their_field():
         ("0x0036", "9789"), ("0x0036", "9790"), ("0x0036", "9791"),
         ("0x0fbd", "14264"), ("0x0fbd", "14269"), ("0x0fbd", "14274"),
         ("0x0fd0", "11306"), ("0x0fd0", "13406"),
+        ("0x0fd5", "10610"),
         ("0x0fe7", "11030"),
         ("0x0ff1", "9611"), ("0x0ff1", "9624"),
+        ("0x0ffd", "11538"), ("0x0ffd", "11542"), ("0x0ffd", "11552"),
     }
     over = {
         (k, fid)
@@ -129,11 +131,12 @@ def test_range_steps_fit_field():
                 continue
             if (r["max"] - r["min"]) // r["step"] >= 2 ** n:
                 bad.append((k, fid))
-    # The 5 exceptions are 4 split-nibble 0x000a keypress durations + 0x0fc6:11156
-    # (part of the multi-field CList transform unpackObtTableFreq).
+    # The 6 exceptions are 4 split-nibble 0x000a keypress durations, 0x0fc6:11156
+    # (multi-field CList transform unpackObtTableFreq), and 0x0fd1:10761
+    # (8-bit RFSS ID in union branch #2 sharing the 1..65535 Type II Sys ID range).
     assert set(bad) == {
         ("0x000a", "9308"), ("0x000a", "9344"), ("0x000a", "13324"), ("0x000a", "13325"),
-        ("0x0fc6", "11156"),
+        ("0x0fc6", "11156"), ("0x0fd1", "10761"),
     }, bad
 
 
@@ -143,12 +146,12 @@ def test_receive_only_personality_is_bool():
 
 def test_unlinked_classes():
     # Remaining fields with no UI slot after CList + UdcIshXchgInfoList recovery.
-    assert FV["unlinked_classes"] == {"hidden setting": 6, "nested list": 75, "block pointer": 19,
-                                      "count": 5}
+    assert FV["unlinked_classes"] == {"hidden setting": 59, "nested list": 87, "block pointer": 26,
+                                      "count": 6}
     u = FV["unlinked"]
     assert u["0x0018"]["9097"] == "count"            # List Entry Quantity
     assert u["0x000d"]["11513"] == "nested list"     # Zone Chan Text
-    assert sum(len(b) for b in u.values()) == 105
+    assert sum(len(b) for b in u.values()) == 178
 
 
 def test_reference_targets():
@@ -159,4 +162,4 @@ def test_reference_targets():
     assert FV["fields"]["0x002e"]["3639"]["target"] == "Zone Channel Assignment"   # OTAC Zone 1
     assert FV["fields"]["0x0fe4"]["11660"]["target_slots"] == [20350, 13575]       # Trunking Call ID List
     s = FV["stats"]
-    assert s["ref"] == 99 and s["(ref target known)"] == 99
+    assert s["ref"] == 123 and s["(ref target known)"] == 122

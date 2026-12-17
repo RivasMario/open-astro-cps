@@ -14,9 +14,9 @@ NAME = {(k, str(f["id"])): f.get("name") for k, b in BF.items() for f in b["fiel
 
 def test_coverage():
     # Exact UI bindings (ConnectCtrl + CudTblDlg::ConnectDbField + udSetCtrlRepSlot), 0 heuristics.
-    assert UL["stats"]["placed"] == 1213 and UL["stats"]["with page caption"] == 1213
-    assert UL["stats"]["with sheet"] == 1124
-    assert ULM["stats"]["placed"] == 1294 and ULM["stats"]["with page caption"] == 1294
+    assert UL["stats"]["placed"] == 1440 and UL["stats"]["with page caption"] == 1440
+    assert UL["stats"]["with sheet"] == 1347
+    assert ULM["stats"]["placed"] == 1528 and ULM["stats"]["with page caption"] == 1528
 
 
 def test_no_bogus_column_slot_or_label_id_heuristics():

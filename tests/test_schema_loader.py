@@ -57,7 +57,17 @@ def test_previously_unframed_lists_decode():
             if tag in ("0x0fb2", "0x0fcf", "0x0fd1", "0x0fee", "0x0fea", "0x0057", "0x0fbf"):
                 d = S.decode(o["tag"], o["payload"])
                 assert d["problems"] == [], (p, tag, d["problems"])
-                lst = next(r for r in d["fields"] if r["kind"] == "list")
+                def _first_list(rows):
+                    for r in rows:
+                        if r["kind"] == "list":
+                            return r
+                        if r["kind"] == "union" and r.get("fields"):
+                            hit = _first_list(r["fields"])
+                            if hit:
+                                return hit
+                    return None
+                lst = _first_list(d["fields"])
+                assert lst is not None, (p, tag, d["fields"])
                 assert lst["framing"] in ("header", "header6"), (tag, lst["framing"])
                 seen[tag] = (lst["framing"], lst["entry_size"], lst["count"])
     assert seen["0x0fb2"][:2] == ("header6", 4)

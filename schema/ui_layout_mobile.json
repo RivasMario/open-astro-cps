@@ -2,10 +2,10 @@
  "_comment": "Exact UI placement (sheet > page > group > label) from all 6 CUiWinRep ctors, ConnectCtrl, CudTblDlg::ConnectDbField, and udSetCtrlRepSlot (tools/ui_layout.py).",
  "_source": "PatMobDepot.exe",
  "stats": {
-  "placed": 1294,
-  "with page caption": 1294,
-  "with sheet": 1191,
-  "no page found": 1117
+  "placed": 1528,
+  "with page caption": 1528,
+  "with sheet": 1420,
+  "no page found": 1253
  },
  "pages": {
   "161": {
@@ -9183,6 +9183,17 @@
      "via": "udSetCtrlRepSlot"
     }
    ],
+   "9359": [
+    {
+     "dialog": 161,
+     "ctrl": 1,
+     "sheet": null,
+     "page": "VRS-EP Mode Steering",
+     "group": null,
+     "label": "PL Freq (Hz)",
+     "via": "ConnectDbField"
+    }
+   ],
    "9361": [
     {
      "dialog": 1692,
@@ -9247,6 +9258,17 @@
      "via": "ConnectCtrl"
     }
    ],
+   "9367": [
+    {
+     "dialog": 161,
+     "ctrl": 4,
+     "sheet": null,
+     "page": "VRS-EP Mode Steering",
+     "group": null,
+     "label": "Sts/Msg#",
+     "via": "ConnectDbField"
+    }
+   ],
    "9371": [
     {
      "dialog": 1693,
@@ -9267,6 +9289,171 @@
      "group": null,
      "label": "Repeater PPI",
      "via": "ConnectCtrl"
+    }
+   ],
+   "9409": [
+    {
+     "dialog": 161,
+     "ctrl": 4,
+     "sheet": null,
+     "page": "VRS-EP Mode Steering",
+     "group": null,
+     "label": "Sts/Msg#",
+     "via": "ConnectDbField"
+    }
+   ],
+   "9456": [
+    {
+     "dialog": 1703,
+     "ctrl": 19497,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": null,
+     "label": "Output Power",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19497,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": null,
+     "label": "Output Power",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "9457": [
+    {
+     "dialog": 1703,
+     "ctrl": 19495,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": null,
+     "label": "Channel Spacing",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19495,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": null,
+     "label": "Channel Spacing",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "9458": [
+    {
+     "dialog": 1703,
+     "ctrl": 19492,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": null,
+     "label": "Frequency Band",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19492,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": null,
+     "label": "Frequency Band",
+     "via": "udSetCtrlRepSlot"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19498,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": "Simplex Frequency",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19498,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": "Simplex Frequency",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "9461": [
+    {
+     "dialog": 1703,
+     "ctrl": 19492,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": null,
+     "label": "Frequency Band",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19492,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": null,
+     "label": "Frequency Band",
+     "via": "udSetCtrlRepSlot"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19498,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": "Simplex Frequency",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19498,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": "Simplex Frequency",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "9462": [
+    {
+     "dialog": 1703,
+     "ctrl": 19492,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": null,
+     "label": "Frequency Band",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19492,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": null,
+     "label": "Frequency Band",
+     "via": "udSetCtrlRepSlot"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19498,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": "Simplex Frequency",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1703,
+     "ctrl": 19498,
+     "sheet": "Radio Wide",
+     "page": "VRS Personality",
+     "group": "Simplex Frequency",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
     }
    ]
   },
@@ -28291,6 +28478,64 @@
    ]
   },
   "0x0fcd": {
+   "14757": [
+    {
+     "dialog": 1379,
+     "ctrl": 16139,
+     "sheet": "Conventional Personality",
+     "page": "Signaling",
+     "group": null,
+     "label": "System Number",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 19,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "System Number",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1379,
+     "ctrl": 16139,
+     "sheet": "Conventional Personality",
+     "page": "Signaling",
+     "group": null,
+     "label": "System Number",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "14795": [
+    {
+     "dialog": 1379,
+     "ctrl": 16139,
+     "sheet": "Conventional Personality",
+     "page": "Signaling",
+     "group": null,
+     "label": "System Number",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 19,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "System Number",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1379,
+     "ctrl": 16139,
+     "sheet": "Conventional Personality",
+     "page": "Signaling",
+     "group": null,
+     "label": "System Number",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "4571": [
     {
      "dialog": 1373,
@@ -28576,6 +28821,324 @@
      "group": null,
      "label": "MDC RTT Button Access",
      "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4739": [
+    {
+     "dialog": 1392,
+     "ctrl": 16409,
+     "sheet": "Conventional Personality",
+     "page": "Quik-Call II",
+     "group": null,
+     "label": "Quik-Call II Selective Call Decode",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 116,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Quik-Call II Selective Call Decode",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4740": [
+    {
+     "dialog": 1392,
+     "ctrl": 16410,
+     "sheet": "Conventional Personality",
+     "page": "Quik-Call II",
+     "group": null,
+     "label": "Quik-Call II Call Alert Decode",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 117,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Quik-Call II Call Alert Decode",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4741": [
+    {
+     "dialog": 1392,
+     "ctrl": 16411,
+     "sheet": "Conventional Personality",
+     "page": "Quik-Call II",
+     "group": null,
+     "label": "Quik-Call II Unmute Type",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 118,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Quik-Call II Unmute Type",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4742": [
+    {
+     "dialog": 1392,
+     "ctrl": 16413,
+     "sheet": "Conventional Personality",
+     "page": "Quik-Call II",
+     "group": null,
+     "label": "Quik-Call II Selective Call Encode",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 120,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Quik-Call II Selective Call Encode",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4743": [
+    {
+     "dialog": 1392,
+     "ctrl": 16414,
+     "sheet": "Conventional Personality",
+     "page": "Quik-Call II",
+     "group": null,
+     "label": "Quik-Call II Call Alert Encode",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 121,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Quik-Call II Call Alert Encode",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4744": [
+    {
+     "dialog": 1392,
+     "ctrl": 16415,
+     "sheet": "Conventional Personality",
+     "page": "Quik-Call II",
+     "group": null,
+     "label": "Quik-Call II In-Call User Alert Enable",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 119,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Quik-Call II In-Call User Alert Enable",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4748": [
+    {
+     "dialog": 1392,
+     "ctrl": 16416,
+     "sheet": "Conventional Personality",
+     "page": "Quik-Call II",
+     "group": null,
+     "label": "Quik-Call II Call ID List",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 122,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Quik-Call II Call ID List",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1392,
+     "ctrl": 16416,
+     "sheet": "Conventional Personality",
+     "page": "Quik-Call II",
+     "group": null,
+     "label": "Quik-Call II Call ID List",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4749": [
+    {
+     "dialog": 1393,
+     "ctrl": 16421,
+     "sheet": "Conventional Personality",
+     "page": "DTMF",
+     "group": null,
+     "label": "DTMF Call Alert Decode",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 124,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "DTMF Call Alert Decode",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4750": [
+    {
+     "dialog": 1393,
+     "ctrl": 16428,
+     "sheet": "Conventional Personality",
+     "page": "DTMF",
+     "group": null,
+     "label": "DTMF Unmute Type",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 125,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "DTMF Unmute Type",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4751": [
+    {
+     "dialog": 1393,
+     "ctrl": 16423,
+     "sheet": "Conventional Personality",
+     "page": "DTMF",
+     "group": null,
+     "label": "DTMF Selective Call Encode",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 127,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "DTMF Selective Call Encode",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4752": [
+    {
+     "dialog": 1393,
+     "ctrl": 16424,
+     "sheet": "Conventional Personality",
+     "page": "DTMF",
+     "group": null,
+     "label": "DTMF Call Alert Encode",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 128,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "DTMF Call Alert Encode",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4753": [
+    {
+     "dialog": 1393,
+     "ctrl": 16425,
+     "sheet": "Conventional Personality",
+     "page": "DTMF",
+     "group": null,
+     "label": "DTMF In-Call User Alert Enable",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 126,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "DTMF In-Call User Alert Enable",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4757": [
+    {
+     "dialog": 1393,
+     "ctrl": 16426,
+     "sheet": "Conventional Personality",
+     "page": "DTMF",
+     "group": null,
+     "label": "DTMF Call ID List",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 129,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "DTMF Call ID List",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1393,
+     "ctrl": 16426,
+     "sheet": "Conventional Personality",
+     "page": "DTMF",
+     "group": null,
+     "label": "DTMF Call ID List",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4758": [
+    {
+     "dialog": 1379,
+     "ctrl": 16126,
+     "sheet": "Conventional Personality",
+     "page": "Signaling",
+     "group": null,
+     "label": "PTT ID",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 21,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "PTT ID",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4759": [
+    {
+     "dialog": 1393,
+     "ctrl": 16420,
+     "sheet": "Conventional Personality",
+     "page": "DTMF",
+     "group": null,
+     "label": "DTMF Selective Call Decode",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 123,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "DTMF Selective Call Decode",
+     "via": "ConnectDbField"
     }
    ],
    "4761": [
@@ -29300,9 +29863,162 @@
      "label": "Site ID (Decimal)",
      "via": "udSetCtrlRepSlot"
     }
+   ],
+   "10759": [
+    {
+     "dialog": 1822,
+     "ctrl": 3,
+     "sheet": "Trunking Personality",
+     "page": "SmartZone Preferred  Sites Table",
+     "group": null,
+     "label": "Preferred Status",
+     "via": "ConnectDbField"
+    }
+   ],
+   "10761": [
+    {
+     "dialog": 1822,
+     "ctrl": 4,
+     "sheet": "Trunking Personality",
+     "page": "SmartZone Preferred  Sites Table",
+     "group": null,
+     "label": "Type II Sys ID - RFSS ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1822,
+     "ctrl": 4,
+     "sheet": "Trunking Personality",
+     "page": "SmartZone Preferred  Sites Table",
+     "group": null,
+     "label": "Type II Sys ID - RFSS ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10875": [
+    {
+     "dialog": 1822,
+     "ctrl": 5,
+     "sheet": "Trunking Personality",
+     "page": "SmartZone Preferred  Sites Table",
+     "group": null,
+     "label": "P25 System ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1822,
+     "ctrl": 5,
+     "sheet": "Trunking Personality",
+     "page": "SmartZone Preferred  Sites Table",
+     "group": null,
+     "label": "P25 System ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11670": [
+    {
+     "dialog": 1822,
+     "ctrl": 2,
+     "sheet": "Trunking Personality",
+     "page": "SmartZone Preferred  Sites Table",
+     "group": null,
+     "label": "Site ID (Hex)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1822,
+     "ctrl": 2,
+     "sheet": "Trunking Personality",
+     "page": "SmartZone Preferred  Sites Table",
+     "group": null,
+     "label": "Site ID (Hex)",
+     "via": "udSetCtrlRepSlot"
+    }
    ]
   },
   "0x0fd2": {
+   "10526": [
+    {
+     "dialog": 1823,
+     "ctrl": 3,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Failsoft",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 3,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Failsoft",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10556": [
+    {
+     "dialog": 1823,
+     "ctrl": 16,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "OBT Failsoft Enable",
+     "via": "ConnectDbField"
+    }
+   ],
+   "10571": [
+    {
+     "dialog": 1823,
+     "ctrl": 17,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Type II Rx Freq",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 17,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Type II Rx Freq",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10572": [
+    {
+     "dialog": 1823,
+     "ctrl": 19,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Type II Tx Freq",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 19,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Type II Tx Freq",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10584": [
+    {
+     "dialog": 1823,
+     "ctrl": 16,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "OBT Failsoft Enable",
+     "via": "ConnectDbField"
+    }
+   ],
    "10865": [
     {
      "dialog": 1823,
@@ -29343,7 +30059,247 @@
      "via": "udSetCtrlRepSlot"
     }
    ],
+   "11716": [
+    {
+     "dialog": 1823,
+     "ctrl": 27,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S ASTRO 25 Rx Freq (MHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 27,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S ASTRO 25 Rx Freq (MHz)",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11717": [
+    {
+     "dialog": 1823,
+     "ctrl": 29,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S ASTRO 25 Tx Freq (MHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 29,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S ASTRO 25 Tx Freq (MHz)",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11718": [
+    {
+     "dialog": 1823,
+     "ctrl": 25,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Chan Bandwidth (kHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 25,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Chan Bandwidth (kHz)",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11719": [
+    {
+     "dialog": 1823,
+     "ctrl": 24,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Enable",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 24,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Enable",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11720": [
+    {
+     "dialog": 1823,
+     "ctrl": 26,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Tx Deviation (kHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 26,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Tx Deviation (kHz)",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "11727": [
+    {
+     "dialog": 1823,
+     "ctrl": 9,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S ASTRO 25 Rx Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 9,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S ASTRO 25 Rx Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11730": [
+    {
+     "dialog": 1823,
+     "ctrl": 4,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Type II Rx Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 4,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "F/S Type II Rx Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11766": [
+    {
+     "dialog": 1823,
+     "ctrl": 6,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Rebanded F/S Type II Rx Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 6,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Rebanded F/S Type II Rx Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11768": [
+    {
+     "dialog": 1823,
+     "ctrl": 13,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Rebanded F/S ASTRO 25 Rx Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 13,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Rebanded F/S ASTRO 25 Rx Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11771": [
+    {
+     "dialog": 1823,
+     "ctrl": 12,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Rebanded Channel ID Number",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 12,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Rebanded Channel ID Number",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11776": [
+    {
+     "dialog": 1823,
+     "ctrl": 3,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Failsoft",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 3,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Failsoft",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11777": [
+    {
+     "dialog": 1823,
+     "ctrl": 8,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Channel ID Number",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 8,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Channel ID Number",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11778": [
     {
      "dialog": 1823,
      "ctrl": 9,
@@ -29365,6 +30321,231 @@
    ]
   },
   "0x0fd3": {
+   "10500": [
+    {
+     "dialog": 1815,
+     "ctrl": 20500,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": null,
+     "label": "Announcement Group Failsoft",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 47,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Announcement Group Failsoft",
+     "via": "ConnectDbField"
+    }
+   ],
+   "10516": [
+    {
+     "dialog": 1816,
+     "ctrl": 20508,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": null,
+     "label": "Announcement Group Failsoft",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 63,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Announcement Group Failsoft",
+     "via": "ConnectDbField"
+    }
+   ],
+   "10561": [
+    {
+     "dialog": 1815,
+     "ctrl": 20544,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Failsoft Frequency",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 40,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Failsoft Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1815,
+     "ctrl": 20544,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Failsoft Frequency",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10565": [
+    {
+     "dialog": 1816,
+     "ctrl": 20546,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "Type II Receive Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 64,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Type II Receive Failsoft Frequency (MHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1816,
+     "ctrl": 20546,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "Type II Receive Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10566": [
+    {
+     "dialog": 1816,
+     "ctrl": 20548,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "Type II Transmit Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 66,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Type II Transmit Failsoft Frequency (MHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1816,
+     "ctrl": 20548,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "Type II Transmit Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10567": [
+    {
+     "dialog": 1816,
+     "ctrl": 20549,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "Receive Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 59,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Receive Failsoft Frequency (MHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1816,
+     "ctrl": 20549,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "Receive Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10568": [
+    {
+     "dialog": 1816,
+     "ctrl": 20550,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "Transmit Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 61,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Transmit Failsoft Frequency (MHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1816,
+     "ctrl": 20550,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "Transmit Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10621": [
+    {
+     "dialog": 1816,
+     "ctrl": 20508,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": null,
+     "label": "Announcement Group Failsoft",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 63,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Announcement Group Failsoft",
+     "via": "ConnectDbField"
+    }
+   ],
+   "10622": [
+    {
+     "dialog": 1816,
+     "ctrl": 20508,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": null,
+     "label": "Announcement Group Failsoft",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 63,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Announcement Group Failsoft",
+     "via": "ConnectDbField"
+    }
+   ],
    "10780": [
     {
      "dialog": 1815,
@@ -29391,6 +30572,35 @@
      "page": "700/800/900 Failsoft",
      "group": null,
      "label": "Announcement Group Failsoft Channel ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11690": [
+    {
+     "dialog": 1815,
+     "ctrl": 20543,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Announcement Group Type II Failsoft Frequency",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 48,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Announcement Group Type II Failsoft Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1815,
+     "ctrl": 20543,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Announcement Group Type II Failsoft Frequency",
+     "label": null,
      "via": "udSetCtrlRepSlot"
     }
    ],
@@ -29442,6 +30652,316 @@
      "label": "Announcement Group Failsoft",
      "via": "ConnectDbField"
     }
+   ],
+   "11739": [
+    {
+     "dialog": 1816,
+     "ctrl": 20655,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": null,
+     "label": "Channel Bandwidth (kHz)",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 68,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Channel Bandwidth (kHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1816,
+     "ctrl": 20655,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": null,
+     "label": "Channel Bandwidth (kHz)",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11740": [
+    {
+     "dialog": 1816,
+     "ctrl": 20656,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": null,
+     "label": "Transmit Deviation (kHz)",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 69,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Transmit Deviation (kHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1816,
+     "ctrl": 20656,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": null,
+     "label": "Transmit Deviation (kHz)",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11741": [
+    {
+     "dialog": 1816,
+     "ctrl": 20659,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "ASTRO 25 Receive Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 70,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "ASTRO 25 Receive Failsoft Frequency (MHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1816,
+     "ctrl": 20659,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "ASTRO 25 Receive Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11742": [
+    {
+     "dialog": 1816,
+     "ctrl": 20660,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "ASTRO 25 Transmit Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 72,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "ASTRO 25 Transmit Failsoft Frequency (MHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1816,
+     "ctrl": 20660,
+     "sheet": "Trunking Personality",
+     "page": "OBT Failsoft",
+     "group": "ASTRO 25 Transmit Failsoft Frequency (MHz)",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11759": [
+    {
+     "dialog": 1815,
+     "ctrl": 20739,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Rebanded Failsoft Frequency",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 42,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Rebanded Failsoft Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1815,
+     "ctrl": 20739,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Rebanded Failsoft Frequency",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11761": [
+    {
+     "dialog": 1815,
+     "ctrl": 20740,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Rebanded Announcement Group Type II Failsoft Frequency",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 50,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Rebanded Announcement Group Type II Failsoft Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1815,
+     "ctrl": 20740,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Rebanded Announcement Group Type II Failsoft Frequency",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11763": [
+    {
+     "dialog": 1815,
+     "ctrl": 20742,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Rebanded Announcement Group ASTRO 25 Failsoft Frequency",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 56,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Rebanded Announcement Group ASTRO 25 Failsoft Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1815,
+     "ctrl": 20742,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Rebanded Announcement Group ASTRO 25 Failsoft Frequency",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11765": [
+    {
+     "dialog": 1815,
+     "ctrl": 20741,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": null,
+     "label": "Rebanded Announcement Group Failsoft Channel ID",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 55,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Rebanded Announcement Group Failsoft Channel ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1815,
+     "ctrl": 20741,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": null,
+     "label": "Rebanded Announcement Group Failsoft Channel ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11773": [
+    {
+     "dialog": 1815,
+     "ctrl": 20500,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": null,
+     "label": "Announcement Group Failsoft",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 47,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Announcement Group Failsoft",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11774": [
+    {
+     "dialog": 1815,
+     "ctrl": 20547,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": null,
+     "label": "Announcement Group Failsoft Channel ID",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 52,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Announcement Group Failsoft Channel ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1815,
+     "ctrl": 20547,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": null,
+     "label": "Announcement Group Failsoft Channel ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11775": [
+    {
+     "dialog": 1815,
+     "ctrl": 20553,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Announcement Group ASTRO 25 Failsoft Frequency",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 53,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Announcement Group ASTRO 25 Failsoft Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1815,
+     "ctrl": 20553,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": "Announcement Group ASTRO 25 Failsoft Frequency",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
    ]
   },
   "0x0fd4": {
@@ -29485,6 +31005,26 @@
      "via": "udSetCtrlRepSlot"
     }
    ],
+   "10857": [
+    {
+     "dialog": 1823,
+     "ctrl": 1,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "ASTRO 25 Talkgroup",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 1,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "ASTRO 25 Talkgroup",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "10858": [
     {
      "dialog": 1823,
@@ -29515,9 +31055,109 @@
      "label": "Tx Voice/Signal Type",
      "via": "ConnectDbField"
     }
+   ],
+   "11677": [
+    {
+     "dialog": 1823,
+     "ctrl": 22,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Tx Voice/Signal Type",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11678": [
+    {
+     "dialog": 1823,
+     "ctrl": 21,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Secure/Clear Strapping",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 21,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Secure/Clear Strapping",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11679": [
+    {
+     "dialog": 1823,
+     "ctrl": 23,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Key Select",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 23,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "Key Select",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "14601": [
+    {
+     "dialog": 1823,
+     "ctrl": 31,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "P25 System ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1823,
+     "ctrl": 31,
+     "sheet": "Trunking Personality",
+     "page": "Talkgroup Table",
+     "group": null,
+     "label": "P25 System ID",
+     "via": "udSetCtrlRepSlot"
+    }
    ]
   },
   "0x0fd5": {
+   "10595": [
+    {
+     "dialog": 1817,
+     "ctrl": 20520,
+     "sheet": "Trunking Personality",
+     "page": "General",
+     "group": null,
+     "label": "Secure/Clear AG Strapping",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 14,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Secure/Clear AG Strapping",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1817,
+     "ctrl": 20520,
+     "sheet": "Trunking Personality",
+     "page": "General",
+     "group": null,
+     "label": "Secure/Clear AG Strapping",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "10605": [
     {
      "dialog": 1816,
@@ -29544,6 +31184,153 @@
      "page": "OBT Failsoft",
      "group": null,
      "label": "Failsoft Type",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10610": [
+    {
+     "dialog": 1815,
+     "ctrl": 20519,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": null,
+     "label": "Failsoft Type",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 39,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Failsoft Type",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1815,
+     "ctrl": 20519,
+     "sheet": "Trunking Personality",
+     "page": "700/800/900 Failsoft",
+     "group": null,
+     "label": "Failsoft Type",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10618": [
+    {
+     "dialog": 161,
+     "ctrl": 7,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Size Code",
+     "via": "ConnectDbField"
+    }
+   ],
+   "10679": [
+    {
+     "dialog": 1817,
+     "ctrl": 20561,
+     "sheet": "Trunking Personality",
+     "page": "General",
+     "group": null,
+     "label": "Announcement Group ",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 5,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Announcement Group ",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1817,
+     "ctrl": 20561,
+     "sheet": "Trunking Personality",
+     "page": "General",
+     "group": null,
+     "label": "Announcement Group ",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10783": [
+    {
+     "dialog": 1817,
+     "ctrl": 20570,
+     "sheet": "Trunking Personality",
+     "page": "General",
+     "group": null,
+     "label": "AG Key Select",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 16,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "AG Key Select",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1817,
+     "ctrl": 20570,
+     "sheet": "Trunking Personality",
+     "page": "General",
+     "group": null,
+     "label": "AG Key Select",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10786": [
+    {
+     "dialog": 1817,
+     "ctrl": 20522,
+     "sheet": "Trunking Personality",
+     "page": "General",
+     "group": null,
+     "label": "ASTRO AG Strapping",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 13,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "ASTRO AG Strapping",
+     "via": "ConnectDbField"
+    }
+   ],
+   "14603": [
+    {
+     "dialog": 1817,
+     "ctrl": 20759,
+     "sheet": "Trunking Personality",
+     "page": "General",
+     "group": "Announcement Group System ID",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 6,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Announcement Group System ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1817,
+     "ctrl": 20759,
+     "sheet": "Trunking Personality",
+     "page": "General",
+     "group": "Announcement Group System ID",
+     "label": null,
      "via": "udSetCtrlRepSlot"
     }
    ]
@@ -29656,6 +31443,17 @@
      "label": "Site Alias Text",
      "via": "udSetCtrlRepSlot"
     }
+   ],
+   "11164": [
+    {
+     "dialog": 1868,
+     "ctrl": 3,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 Site Alias Table",
+     "group": null,
+     "label": "Site Alias Txt",
+     "via": "udSetCtrlRepSlot"
+    }
    ]
   },
   "0x0fdd": {
@@ -29678,6 +31476,39 @@
      "label": "Site Alias Number",
      "via": "udSetCtrlRepSlot"
     }
+   ],
+   "11162": [
+    {
+     "dialog": 1868,
+     "ctrl": 1,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 Site Alias Table",
+     "group": null,
+     "label": "Rfss Alias Num",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11163": [
+    {
+     "dialog": 1868,
+     "ctrl": 2,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 Site Alias Table",
+     "group": null,
+     "label": "Site Alias Num",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13833": [
+    {
+     "dialog": 1868,
+     "ctrl": 4,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 Site Alias Table",
+     "group": null,
+     "label": "System ID",
+     "via": "udSetCtrlRepSlot"
+    }
    ]
   },
   "0x0fdf": {
@@ -29698,6 +31529,166 @@
      "page": "700_800_900 Control Channels Table",
      "group": null,
      "label": "Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10967": [
+    {
+     "dialog": 1855,
+     "ctrl": 3,
+     "sheet": "Trunking System",
+     "page": "OBT Control Channels Table",
+     "group": null,
+     "label": "Rx Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1855,
+     "ctrl": 3,
+     "sheet": "Trunking System",
+     "page": "OBT Control Channels Table",
+     "group": null,
+     "label": "Rx Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10968": [
+    {
+     "dialog": 1855,
+     "ctrl": 1,
+     "sheet": "Trunking System",
+     "page": "OBT Control Channels Table",
+     "group": null,
+     "label": "Tx Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1855,
+     "ctrl": 1,
+     "sheet": "Trunking System",
+     "page": "OBT Control Channels Table",
+     "group": null,
+     "label": "Tx Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11268": [
+    {
+     "dialog": 1880,
+     "ctrl": 1,
+     "sheet": "Trunking System",
+     "page": "700_800 ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Channel ID Number",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1880,
+     "ctrl": 1,
+     "sheet": "Trunking System",
+     "page": "700_800 ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Channel ID Number",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11269": [
+    {
+     "dialog": 1880,
+     "ctrl": 2,
+     "sheet": "Trunking System",
+     "page": "700_800 ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Receive Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1880,
+     "ctrl": 2,
+     "sheet": "Trunking System",
+     "page": "700_800 ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Receive Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11393": [
+    {
+     "dialog": 1882,
+     "ctrl": 3,
+     "sheet": "Trunking System",
+     "page": "OBT ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Rx Freq (MHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1882,
+     "ctrl": 3,
+     "sheet": "Trunking System",
+     "page": "OBT ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Rx Freq (MHz)",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11394": [
+    {
+     "dialog": 1882,
+     "ctrl": 5,
+     "sheet": "Trunking System",
+     "page": "OBT ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Tx Freq (MHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1882,
+     "ctrl": 5,
+     "sheet": "Trunking System",
+     "page": "OBT ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Tx Freq (MHz)",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11395": [
+    {
+     "dialog": 1882,
+     "ctrl": 1,
+     "sheet": "Trunking System",
+     "page": "OBT ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Chan Bandwidth (kHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1882,
+     "ctrl": 1,
+     "sheet": "Trunking System",
+     "page": "OBT ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Chan Bandwidth (kHz)",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11397": [
+    {
+     "dialog": 1882,
+     "ctrl": 2,
+     "sheet": "Trunking System",
+     "page": "OBT ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Tx Deviation (kHz)",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1882,
+     "ctrl": 2,
+     "sheet": "Trunking System",
+     "page": "OBT ASTRO 25 Control Channels Table",
+     "group": null,
+     "label": "Tx Deviation (kHz)",
      "via": "udSetCtrlRepSlot"
     }
    ]
@@ -29879,6 +31870,84 @@
      "via": "udSetCtrlRepSlot"
     }
    ],
+   "10768": [
+    {
+     "dialog": 1813,
+     "ctrl": 20507,
+     "sheet": "Trunking Personality",
+     "page": "Emergency",
+     "group": null,
+     "label": "Emergency Hot Mic",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 28,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Emergency Hot Mic",
+     "via": "ConnectDbField"
+    }
+   ],
+   "10770": [
+    {
+     "dialog": 1814,
+     "ctrl": 20529,
+     "sheet": "Trunking Personality",
+     "page": "Emergency Revert",
+     "group": null,
+     "label": "Revert TG Key Sel",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 101,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Revert TG Key Sel",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1814,
+     "ctrl": 20529,
+     "sheet": "Trunking Personality",
+     "page": "Emergency Revert",
+     "group": null,
+     "label": "Revert TG Key Sel",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10771": [
+    {
+     "dialog": 1814,
+     "ctrl": 20533,
+     "sheet": "Trunking Personality",
+     "page": "Emergency Revert",
+     "group": null,
+     "label": "TG Secure/Clear Strapping",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 100,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "TG Secure/Clear Strapping",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1814,
+     "ctrl": 20533,
+     "sheet": "Trunking Personality",
+     "page": "Emergency Revert",
+     "group": null,
+     "label": "TG Secure/Clear Strapping",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "10772": [
     {
      "dialog": 1814,
@@ -29977,6 +32046,113 @@
      "via": "udSetCtrlRepSlot"
     }
    ],
+   "10776": [
+    {
+     "dialog": 1814,
+     "ctrl": 20559,
+     "sheet": "Trunking Personality",
+     "page": "Emergency Revert",
+     "group": null,
+     "label": "Revert Talkgroup",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 96,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Revert Talkgroup",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1814,
+     "ctrl": 20559,
+     "sheet": "Trunking Personality",
+     "page": "Emergency Revert",
+     "group": null,
+     "label": "Revert Talkgroup",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10802": [
+    {
+     "dialog": 1813,
+     "ctrl": 20563,
+     "sheet": "Trunking Personality",
+     "page": "Emergency",
+     "group": "Emergency Hot Mic Tx Period ",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 29,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Emergency Hot Mic Tx Period ",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1813,
+     "ctrl": 20563,
+     "sheet": "Trunking Personality",
+     "page": "Emergency",
+     "group": "Emergency Hot Mic Tx Period ",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10871": [
+    {
+     "dialog": 1813,
+     "ctrl": 20735,
+     "sheet": "Trunking Personality",
+     "page": "Emergency",
+     "group": null,
+     "label": "Emergency via Silent Audio",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 32,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Emergency via Silent Audio",
+     "via": "ConnectDbField"
+    }
+   ],
+   "10872": [
+    {
+     "dialog": 1813,
+     "ctrl": 20737,
+     "sheet": "Trunking Personality",
+     "page": "Emergency",
+     "group": "Silent Audio Tx Period",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 33,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Silent Audio Tx Period",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1813,
+     "ctrl": 20737,
+     "sheet": "Trunking Personality",
+     "page": "Emergency",
+     "group": "Silent Audio Tx Period",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "10876": [
     {
      "dialog": 1813,
@@ -29997,6 +32173,55 @@
      "via": "ConnectDbField"
     }
    ],
+   "10877": [
+    {
+     "dialog": 1813,
+     "ctrl": 20763,
+     "sheet": "Trunking Personality",
+     "page": "Emergency",
+     "group": null,
+     "label": "Emergency Button Hot Aux Mic",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 31,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Emergency Button Hot Aux Mic",
+     "via": "ConnectDbField"
+    }
+   ],
+   "14602": [
+    {
+     "dialog": 1814,
+     "ctrl": 20755,
+     "sheet": "Trunking Personality",
+     "page": "Emergency Revert",
+     "group": "Revert TG System",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 98,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Revert TG System",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1814,
+     "ctrl": 20755,
+     "sheet": "Trunking Personality",
+     "page": "Emergency Revert",
+     "group": "Revert TG System",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "14605": [
     {
      "dialog": 1813,
@@ -30014,6 +32239,46 @@
      "page": "Trunking Personality",
      "group": null,
      "label": "Emergency External Switch Hot Aux Mic",
+     "via": "ConnectDbField"
+    }
+   ],
+   "14606": [
+    {
+     "dialog": 1813,
+     "ctrl": 20762,
+     "sheet": "Trunking Personality",
+     "page": "Emergency",
+     "group": null,
+     "label": "Emergency External Switch Hot Aux Mic",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 30,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Emergency External Switch Hot Aux Mic",
+     "via": "ConnectDbField"
+    }
+   ],
+   "14607": [
+    {
+     "dialog": 1813,
+     "ctrl": 20764,
+     "sheet": "Trunking Personality",
+     "page": "Emergency",
+     "group": null,
+     "label": "Auto Exit Emergency Call",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 34,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Auto Exit Emergency Call",
      "via": "ConnectDbField"
     }
    ]
@@ -30330,6 +32595,64 @@
      "via": "ConnectDbField"
     }
    ],
+   "10766": [
+    {
+     "dialog": 1812,
+     "ctrl": 20530,
+     "sheet": "Trunking Personality",
+     "page": "Call / Page",
+     "group": null,
+     "label": "Operation",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 86,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Operation",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1812,
+     "ctrl": 20530,
+     "sheet": "Trunking Personality",
+     "page": "Call / Page",
+     "group": null,
+     "label": "Operation",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "10767": [
+    {
+     "dialog": 1812,
+     "ctrl": 20532,
+     "sheet": "Trunking Personality",
+     "page": "Call / Page",
+     "group": null,
+     "label": "Private Call Type",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 85,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Private Call Type",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1812,
+     "ctrl": 20532,
+     "sheet": "Trunking Personality",
+     "page": "Call / Page",
+     "group": null,
+     "label": "Private Call Type",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "11600": [
     {
      "dialog": 1811,
@@ -30347,6 +32670,57 @@
      "page": "Trunking Personality",
      "group": null,
      "label": "System Wide Transmit",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11653": [
+    {
+     "dialog": 1811,
+     "ctrl": 20509,
+     "sheet": "Trunking Personality",
+     "page": "Advanced",
+     "group": null,
+     "label": "Ignore Site Resource Preference",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 81,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Ignore Site Resource Preference",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11654": [
+    {
+     "dialog": 1811,
+     "ctrl": 20637,
+     "sheet": "Trunking Personality",
+     "page": "Advanced",
+     "group": null,
+     "label": "Dispatcher Interrupt",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 79,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Dispatcher Interrupt",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11655": [
+    {
+     "dialog": 161,
+     "ctrl": 15,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Access Type",
      "via": "ConnectDbField"
     }
    ]
@@ -30608,6 +32982,26 @@
      "via": "ConnectDbField"
     }
    ],
+   "10620": [
+    {
+     "dialog": 1811,
+     "ctrl": 20542,
+     "sheet": "Trunking Personality",
+     "page": "Advanced",
+     "group": null,
+     "label": "Advanced RF AGC",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 74,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Advanced RF AGC",
+     "via": "ConnectDbField"
+    }
+   ],
    "11349": [
     {
      "dialog": 1817,
@@ -30693,6 +33087,75 @@
      "group": null,
      "label": "Call ID List",
      "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11711": [
+    {
+     "dialog": 1812,
+     "ctrl": 20537,
+     "sheet": "Trunking Personality",
+     "page": "Call / Page",
+     "group": null,
+     "label": "Call ID List",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 88,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Call ID List",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1812,
+     "ctrl": 20537,
+     "sheet": "Trunking Personality",
+     "page": "Call / Page",
+     "group": null,
+     "label": "Call ID List",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11799": [
+    {
+     "dialog": 1812,
+     "ctrl": 20753,
+     "sheet": "Trunking Personality",
+     "page": "Call / Page",
+     "group": null,
+     "label": "Trk In-Call User Alert Enable",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 89,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Trk In-Call User Alert Enable",
+     "via": "ConnectDbField"
+    }
+   ],
+   "14600": [
+    {
+     "dialog": 1811,
+     "ctrl": 20754,
+     "sheet": "Trunking Personality",
+     "page": "Advanced",
+     "group": null,
+     "label": "Trunking DTMF Mic Enable",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 84,
+     "sheet": null,
+     "page": "Trunking Personality",
+     "group": null,
+     "label": "Trunking DTMF Mic Enable",
+     "via": "ConnectDbField"
     }
    ]
   },
@@ -30862,6 +33325,84 @@
      "via": "ConnectDbField"
     }
    ],
+   "11173": [
+    {
+     "dialog": 1878,
+     "ctrl": 20951,
+     "sheet": "Trunking System",
+     "page": "Advanced",
+     "group": null,
+     "label": "Default RCM Address",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 55,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Default RCM Address",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1878,
+     "ctrl": 20951,
+     "sheet": "Trunking System",
+     "page": "Advanced",
+     "group": null,
+     "label": "Default RCM Address",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11174": [
+    {
+     "dialog": 1865,
+     "ctrl": 20962,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": null,
+     "label": "Motorola Prop Features",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 68,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Motorola Prop Features",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11182": [
+    {
+     "dialog": 1865,
+     "ctrl": 20968,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Busy Update Time",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 74,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Busy Update Time",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1865,
+     "ctrl": 20968,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Busy Update Time",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "11183": [
     {
      "dialog": 1869,
@@ -30887,6 +33428,35 @@
      "sheet": "Trunking System",
      "page": "Digital",
      "group": "Frm Sync NID BER Thr",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11184": [
+    {
+     "dialog": 1865,
+     "ctrl": 20981,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Force Unmute Time",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 71,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Force Unmute Time",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1865,
+     "ctrl": 20981,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Force Unmute Time",
      "label": null,
      "via": "udSetCtrlRepSlot"
     }
@@ -30920,6 +33490,122 @@
      "via": "udSetCtrlRepSlot"
     }
    ],
+   "11186": [
+    {
+     "dialog": 1865,
+     "ctrl": 21002,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Maximum Slot Size",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 70,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Maximum Slot Size",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1865,
+     "ctrl": 21002,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Maximum Slot Size",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11187": [
+    {
+     "dialog": 1865,
+     "ctrl": 20967,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "PTT Warning Time",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 73,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "PTT Warning Time",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1865,
+     "ctrl": 20967,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "PTT Warning Time",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11188": [
+    {
+     "dialog": 1865,
+     "ctrl": 20979,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Quick Fade Protect",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 72,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Quick Fade Protect",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1865,
+     "ctrl": 20979,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Quick Fade Protect",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11189": [
+    {
+     "dialog": 1865,
+     "ctrl": 20970,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Resp Pending Time",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 75,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Resp Pending Time",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1865,
+     "ctrl": 20970,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Resp Pending Time",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "11191": [
     {
      "dialog": 1869,
@@ -30947,6 +33633,26 @@
      "group": "Vocoder BER Thresh",
      "label": null,
      "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11193": [
+    {
+     "dialog": 1869,
+     "ctrl": 21007,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": null,
+     "label": "Data Enable Type II",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 79,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Data Enable Type II",
+     "via": "ConnectDbField"
     }
    ],
    "11194": [
@@ -30989,6 +33695,46 @@
      "via": "ConnectDbField"
     }
    ],
+   "11199": [
+    {
+     "dialog": 1869,
+     "ctrl": 20991,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": null,
+     "label": "Auto Power Adaption",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 77,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Auto Power Adaption",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11200": [
+    {
+     "dialog": 1869,
+     "ctrl": 21005,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": null,
+     "label": "Digital Modulator Type",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 82,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Digital Modulator Type",
+     "via": "ConnectDbField"
+    }
+   ],
    "11201": [
     {
      "dialog": 1869,
@@ -31007,6 +33753,35 @@
      "group": null,
      "label": "Digital Modulator Type",
      "via": "ConnectDbField"
+    }
+   ],
+   "11202": [
+    {
+     "dialog": 1869,
+     "ctrl": 21009,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": "Data Tx Time Type II",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 83,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Data Tx Time Type II",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1869,
+     "ctrl": 21009,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": "Data Tx Time Type II",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
     }
    ],
    "11203": [
@@ -31038,6 +33813,35 @@
      "via": "udSetCtrlRepSlot"
     }
    ],
+   "11204": [
+    {
+     "dialog": 1869,
+     "ctrl": 20995,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": "Preamble Length",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 81,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Preamble Length",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1869,
+     "ctrl": 20995,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": "Preamble Length",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "11205": [
     {
      "dialog": 1869,
@@ -31063,6 +33867,113 @@
      "sheet": "Trunking System",
      "page": "Digital",
      "group": "Preamble Length",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11206": [
+    {
+     "dialog": 1858,
+     "ctrl": 21021,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "Home System ID",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 8,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Home System ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1858,
+     "ctrl": 21021,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "Home System ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11207": [
+    {
+     "dialog": 1858,
+     "ctrl": 20871,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "Home WACN ID",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 9,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Home WACN ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1858,
+     "ctrl": 20871,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "Home WACN ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11229": [
+    {
+     "dialog": 1878,
+     "ctrl": 20880,
+     "sheet": "Trunking System",
+     "page": "Advanced",
+     "group": null,
+     "label": "Radio Inhibit",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 50,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Radio Inhibit",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11230": [
+    {
+     "dialog": 1865,
+     "ctrl": 21015,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Site ID",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 67,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Site ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1865,
+     "ctrl": 21015,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "Site ID",
      "label": null,
      "via": "udSetCtrlRepSlot"
     }
@@ -31107,6 +34018,140 @@
      "via": "ConnectDbField"
     }
    ],
+   "11250": [
+    {
+     "dialog": 1858,
+     "ctrl": 21031,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "Unit ID Decimal",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 10,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Unit ID Decimal",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1858,
+     "ctrl": 21031,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "Unit ID Decimal",
+     "via": "udSetCtrlRepSlot"
+    },
+    {
+     "dialog": 1858,
+     "ctrl": 21033,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "Unit ID Hex",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 11,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Unit ID Hex",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1858,
+     "ctrl": 21033,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "Unit ID Hex",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11285": [
+    {
+     "dialog": 1879,
+     "ctrl": 20964,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 OmniLink",
+     "group": null,
+     "label": "ASTRO 25 OmniLink",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 96,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "ASTRO 25 OmniLink",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11286": [
+    {
+     "dialog": 1879,
+     "ctrl": 20965,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 OmniLink",
+     "group": "RFSS Debounce Timer",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 97,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "RFSS Debounce Timer",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1879,
+     "ctrl": 20965,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 OmniLink",
+     "group": "RFSS Debounce Timer",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11287": [
+    {
+     "dialog": 1879,
+     "ctrl": 20983,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 OmniLink",
+     "group": "RFSS ID",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 98,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "RFSS ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1879,
+     "ctrl": 20983,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 OmniLink",
+     "group": "RFSS ID",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "11288": [
     {
      "dialog": 1864,
@@ -31132,6 +34177,626 @@
      "sheet": "Trunking System",
      "page": "Type II",
      "group": "RFSS Response Time",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11299": [
+    {
+     "dialog": 1879,
+     "ctrl": 21054,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 OmniLink",
+     "group": "Fixed End Response Time",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 99,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Fixed End Response Time",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1879,
+     "ctrl": 21054,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25 OmniLink",
+     "group": "Fixed End Response Time",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11302": [
+    {
+     "dialog": 1865,
+     "ctrl": 21008,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "ISP Sequence Length",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 69,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "ISP Sequence Length",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1865,
+     "ctrl": 21008,
+     "sheet": "Trunking System",
+     "page": "ASTRO 25",
+     "group": "ISP Sequence Length",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11303": [
+    {
+     "dialog": 1869,
+     "ctrl": 20976,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": "Frm Sync NID BER Thr",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 84,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Frm Sync NID BER Thr",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1869,
+     "ctrl": 20976,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": "Frm Sync NID BER Thr",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11304": [
+    {
+     "dialog": 1869,
+     "ctrl": 20969,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": "Vocoder BER Thresh",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 85,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Vocoder BER Thresh",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1869,
+     "ctrl": 20969,
+     "sheet": "Trunking System",
+     "page": "Digital",
+     "group": "Vocoder BER Thresh",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11344": [
+    {
+     "dialog": 1878,
+     "ctrl": 20949,
+     "sheet": "Trunking System",
+     "page": "Advanced",
+     "group": null,
+     "label": "Remote Monitor / Radio Trace Enable",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 48,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Remote Monitor / Radio Trace Enable",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11345": [
+    {
+     "dialog": 1878,
+     "ctrl": 20950,
+     "sheet": "Trunking System",
+     "page": "Advanced",
+     "group": null,
+     "label": "Tx Base Time",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 49,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Tx Base Time",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13659": [
+    {
+     "dialog": 1887,
+     "ctrl": 21120,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "HPD Home RFSS ID",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 127,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "HPD Home RFSS ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 21120,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "HPD Home RFSS ID",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13660": [
+    {
+     "dialog": 1887,
+     "ctrl": 21098,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "Connect Timeout Length",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 125,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Connect Timeout Length",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 21098,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "Connect Timeout Length",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13661": [
+    {
+     "dialog": 1887,
+     "ctrl": 21133,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "Fade Timer",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 126,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Fade Timer",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 21133,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "Fade Timer",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13662": [
+    {
+     "dialog": 1887,
+     "ctrl": 21130,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": null,
+     "label": "Maximum Number of Connect Retries",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 124,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Maximum Number of Connect Retries",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 21130,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": null,
+     "label": "Maximum Number of Connect Retries",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13664": [
+    {
+     "dialog": 1887,
+     "ctrl": 21104,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": null,
+     "label": "Preferred Max Allowed Data Packet Retransmissions",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 120,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Preferred Max Allowed Data Packet Retransmissions",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 21104,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": null,
+     "label": "Preferred Max Allowed Data Packet Retransmissions",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13665": [
+    {
+     "dialog": 1887,
+     "ctrl": 21102,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": null,
+     "label": "Max Allowed Control Packet Retransmissions",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 122,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Max Allowed Control Packet Retransmissions",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 21102,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": null,
+     "label": "Max Allowed Control Packet Retransmissions",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13666": [
+    {
+     "dialog": 1887,
+     "ctrl": 21106,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "Control Packet Wait for Response Timeout Length",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 123,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Control Packet Wait for Response Timeout Length",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 21106,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "Control Packet Wait for Response Timeout Length",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13667": [
+    {
+     "dialog": 1887,
+     "ctrl": 21109,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": null,
+     "label": "Preferred Data Packet Wait for Response Timeout Length",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 121,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Preferred Data Packet Wait for Response Timeout Length",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 21109,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": null,
+     "label": "Preferred Data Packet Wait for Response Timeout Length",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13669": [
+    {
+     "dialog": 1887,
+     "ctrl": 21114,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "Preferred Window Size for Data Packets",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 119,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Preferred Window Size for Data Packets",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 21114,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "Preferred Window Size for Data Packets",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13674": [
+    {
+     "dialog": 1887,
+     "ctrl": 21121,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "HPD Home Site ID",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 128,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "HPD Home Site ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 21121,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "HPD Home Site ID",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13792": [
+    {
+     "dialog": 1858,
+     "ctrl": 23137,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "HPD Home System ID",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 14,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "HPD Home System ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1858,
+     "ctrl": 23137,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "HPD Home System ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13794": [
+    {
+     "dialog": 1858,
+     "ctrl": 20958,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "HPD Unit ID",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 16,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "HPD Unit ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1858,
+     "ctrl": 20958,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "HPD Unit ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13797": [
+    {
+     "dialog": 1858,
+     "ctrl": 20955,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "HPD Home WACN ID",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 15,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "HPD Home WACN ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1858,
+     "ctrl": 20955,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "HPD Home WACN ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13864": [
+    {
+     "dialog": 1858,
+     "ctrl": 23305,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "HPD System Name",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 13,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "HPD System Name",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1858,
+     "ctrl": 23305,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "HPD System Name",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13865": [
+    {
+     "dialog": 1887,
+     "ctrl": 23307,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "Max Stored Location Requests",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 129,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Max Stored Location Requests",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 23307,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "Max Stored Location Requests",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13866": [
+    {
+     "dialog": 1887,
+     "ctrl": 23310,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "FNE Response Timer",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 130,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "FNE Response Timer",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1887,
+     "ctrl": 23310,
+     "sheet": "Trunking System",
+     "page": "HPD Advanced",
+     "group": "FNE Response Timer",
      "label": null,
      "via": "udSetCtrlRepSlot"
     }
@@ -32438,6 +36103,84 @@
      "via": "ConnectDbField"
     }
    ],
+   "13625": [
+    {
+     "dialog": 1883,
+     "ctrl": 21144,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": null,
+     "label": "Location Data Capable System",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 104,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Location Data Capable System",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13626": [
+    {
+     "dialog": 1884,
+     "ctrl": 21141,
+     "sheet": "Trunking System",
+     "page": "ARS",
+     "group": "ARS Retry Timer",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 117,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "ARS Retry Timer",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1884,
+     "ctrl": 21141,
+     "sheet": "Trunking System",
+     "page": "ARS",
+     "group": "ARS Retry Timer",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13627": [
+    {
+     "dialog": 1883,
+     "ctrl": 21139,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": "Data Application Time Between Attempts",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 107,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Data Application Time Between Attempts",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1883,
+     "ctrl": 21139,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": "Data Application Time Between Attempts",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "13654": [
     {
      "dialog": 1883,
@@ -32478,6 +36221,244 @@
      "via": "ConnectDbField"
     }
    ],
+   "13677": [
+    {
+     "dialog": 1884,
+     "ctrl": 20914,
+     "sheet": "Trunking System",
+     "page": "ARS",
+     "group": null,
+     "label": "Automatic Registration Server Addr Trk Octet1",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1884,
+     "ctrl": 20914,
+     "sheet": "Trunking System",
+     "page": "ARS",
+     "group": null,
+     "label": "Automatic Registration Server Addr Trk Octet1",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13678": [
+    {
+     "dialog": 1884,
+     "ctrl": 20917,
+     "sheet": "Trunking System",
+     "page": "ARS",
+     "group": null,
+     "label": "Automatic Registration Server Addr Trk Octet2",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1884,
+     "ctrl": 20917,
+     "sheet": "Trunking System",
+     "page": "ARS",
+     "group": null,
+     "label": "Automatic Registration Server Addr Trk Octet2",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13679": [
+    {
+     "dialog": 1884,
+     "ctrl": 20942,
+     "sheet": "Trunking System",
+     "page": "ARS",
+     "group": null,
+     "label": "Automatic Registration Server Addr Trk Octet3",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1884,
+     "ctrl": 20942,
+     "sheet": "Trunking System",
+     "page": "ARS",
+     "group": null,
+     "label": "Automatic Registration Server Addr Trk Octet3",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13680": [
+    {
+     "dialog": 1884,
+     "ctrl": 20840,
+     "sheet": "Trunking System",
+     "page": "ARS",
+     "group": null,
+     "label": "Automatic Registration Server Addr Trk Octet4",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 1884,
+     "ctrl": 20840,
+     "sheet": "Trunking System",
+     "page": "ARS",
+     "group": null,
+     "label": "Automatic Registration Server Addr Trk Octet4",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13725": [
+    {
+     "dialog": 1878,
+     "ctrl": 23250,
+     "sheet": "Trunking System",
+     "page": "Advanced",
+     "group": null,
+     "label": "Shuffled Band Plan",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 52,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Shuffled Band Plan",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13813": [
+    {
+     "dialog": 1858,
+     "ctrl": 23251,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "Trunking System Failsoft Connect Tone",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 6,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Trunking System Failsoft Connect Tone",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13814": [
+    {
+     "dialog": 1878,
+     "ctrl": 23254,
+     "sheet": "Trunking System",
+     "page": "Advanced",
+     "group": null,
+     "label": "In-Call Reset",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 60,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "In-Call Reset",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13815": [
+    {
+     "dialog": 1878,
+     "ctrl": 23255,
+     "sheet": "Trunking System",
+     "page": "Advanced",
+     "group": "Auto Reset Time",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 61,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Auto Reset Time",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1878,
+     "ctrl": 23255,
+     "sheet": "Trunking System",
+     "page": "Advanced",
+     "group": "Auto Reset Time",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13816": [
+    {
+     "dialog": 1878,
+     "ctrl": 23259,
+     "sheet": "Trunking System",
+     "page": "Advanced",
+     "group": null,
+     "label": "Non-Adjacent Site Search",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 53,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Non-Adjacent Site Search",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13817": [
+    {
+     "dialog": 1883,
+     "ctrl": 23260,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": null,
+     "label": "OTAP Enable",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 109,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "OTAP Enable",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13818": [
+    {
+     "dialog": 1883,
+     "ctrl": 23261,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": "OTAP Retransmission Timer",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 110,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "OTAP Retransmission Timer",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1883,
+     "ctrl": 23261,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": "OTAP Retransmission Timer",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "13821": [
     {
      "dialog": 1878,
@@ -32496,6 +36477,360 @@
      "group": null,
      "label": "Legacy Transit System",
      "via": "ConnectDbField"
+    }
+   ],
+   "13822": [
+    {
+     "dialog": 1883,
+     "ctrl": 23269,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": null,
+     "label": "Text Messaging Service",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 106,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Text Messaging Service",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13823": [
+    {
+     "dialog": 1883,
+     "ctrl": 23265,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": "Data Application Number of Attempts",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 108,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Data Application Number of Attempts",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1883,
+     "ctrl": 23265,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": "Data Application Number of Attempts",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13826": [
+    {
+     "dialog": 1858,
+     "ctrl": 23279,
+     "sheet": "Trunking System",
+     "page": "General",
+     "group": null,
+     "label": "Intra-WACN Roaming",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 12,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Intra-WACN Roaming",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13827": [
+    {
+     "dialog": 1883,
+     "ctrl": 23281,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": null,
+     "label": "Packet Data Registration Version",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 114,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Packet Data Registration Version",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1883,
+     "ctrl": 23281,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": null,
+     "label": "Packet Data Registration Version",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13828": [
+    {
+     "dialog": 1883,
+     "ctrl": 23282,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": null,
+     "label": "IP Header Compression Enable",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 115,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "IP Header Compression Enable",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13843": [
+    {
+     "dialog": 1883,
+     "ctrl": 23284,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": null,
+     "label": "Random Holdoff Enable",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 111,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Random Holdoff Enable",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13844": [
+    {
+     "dialog": 1883,
+     "ctrl": 23285,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": "Context Activation Holdoff Time",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 112,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Context Activation Holdoff Time",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1883,
+     "ctrl": 23285,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": "Context Activation Holdoff Time",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13845": [
+    {
+     "dialog": 28273,
+     "ctrl": 23298,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Packet Data Secure/Clear Strapping",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 137,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Packet Data Secure/Clear Strapping",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 28273,
+     "ctrl": 23298,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Packet Data Secure/Clear Strapping",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13846": [
+    {
+     "dialog": 28273,
+     "ctrl": 23300,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Packet Data Key Selection",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 138,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Packet Data Key Selection",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 28273,
+     "ctrl": 23300,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Packet Data Key Selection",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13847": [
+    {
+     "dialog": 28273,
+     "ctrl": 23301,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Allow Rx Clear Packet Data",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 139,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Allow Rx Clear Packet Data",
+     "via": "ConnectDbField"
+    }
+   ],
+   "13848": [
+    {
+     "dialog": 28273,
+     "ctrl": 23290,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Encrypted Gateway IP Address 1",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 28273,
+     "ctrl": 23290,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Encrypted Gateway IP Address 1",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13849": [
+    {
+     "dialog": 28273,
+     "ctrl": 23291,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Encrypted Gateway IP Address 2",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 28273,
+     "ctrl": 23291,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Encrypted Gateway IP Address 2",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13850": [
+    {
+     "dialog": 28273,
+     "ctrl": 23292,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Encrypted Gateway IP Address 3",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 28273,
+     "ctrl": 23292,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Encrypted Gateway IP Address 3",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13851": [
+    {
+     "dialog": 28273,
+     "ctrl": 23293,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Encrypted Gateway IP Address 4",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 28273,
+     "ctrl": 23293,
+     "sheet": "Trunking System",
+     "page": "Secure",
+     "group": null,
+     "label": "Encrypted Gateway IP Address 4",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "13863": [
+    {
+     "dialog": 1883,
+     "ctrl": 23303,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": null,
+     "label": "Context Activation Holdoff Mode",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 113,
+     "sheet": null,
+     "page": "Trunking System",
+     "group": null,
+     "label": "Context Activation Holdoff Mode",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1883,
+     "ctrl": 23303,
+     "sheet": "Trunking System",
+     "page": "Data",
+     "group": null,
+     "label": "Context Activation Holdoff Mode",
+     "via": "udSetCtrlRepSlot"
     }
    ]
   },
@@ -32693,6 +37028,35 @@
      "via": "udSetCtrlRepSlot"
     }
    ],
+   "9607": [
+    {
+     "dialog": 1722,
+     "ctrl": 19604,
+     "sheet": "Scan List",
+     "page": "General",
+     "group": null,
+     "label": "Priority 1 Type",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 7,
+     "sheet": null,
+     "page": "Scan List",
+     "group": null,
+     "label": "Priority 1 Type",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1722,
+     "ctrl": 19604,
+     "sheet": "Scan List",
+     "page": "General",
+     "group": null,
+     "label": "Priority 1 Type",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "9608": [
     {
      "dialog": 1722,
@@ -32719,6 +37083,35 @@
      "page": "General",
      "group": null,
      "label": "Priority 2 Member",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "9609": [
+    {
+     "dialog": 1722,
+     "ctrl": 19606,
+     "sheet": "Scan List",
+     "page": "General",
+     "group": null,
+     "label": "Priority 2 Type",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 9,
+     "sheet": null,
+     "page": "Scan List",
+     "group": null,
+     "label": "Priority 2 Type",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1722,
+     "ctrl": 19606,
+     "sheet": "Scan List",
+     "page": "General",
+     "group": null,
+     "label": "Priority 2 Type",
      "via": "udSetCtrlRepSlot"
     }
    ],
@@ -32809,6 +37202,35 @@
      "via": "udSetCtrlRepSlot"
     }
    ],
+   "9627": [
+    {
+     "dialog": 1722,
+     "ctrl": 19608,
+     "sheet": "Scan List",
+     "page": "General",
+     "group": null,
+     "label": "Trunking System Record Num",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 3,
+     "sheet": null,
+     "page": "Scan List",
+     "group": null,
+     "label": "Trunking System Record Num",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1722,
+     "ctrl": 19608,
+     "sheet": "Scan List",
+     "page": "General",
+     "group": null,
+     "label": "Trunking System Record Num",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "9631": [
     {
      "dialog": 1722,
@@ -32836,6 +37258,173 @@
      "group": null,
      "label": "Trunking System Record Num",
      "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "9632": [
+    {
+     "dialog": 1723,
+     "ctrl": 19625,
+     "sheet": "Scan List",
+     "page": "Scan List Advanced Tab",
+     "group": "Data Tx Limited Patience Timer",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 14,
+     "sheet": null,
+     "page": "Scan List",
+     "group": null,
+     "label": "Data Tx Limited Patience Timer",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1723,
+     "ctrl": 19625,
+     "sheet": "Scan List",
+     "page": "Scan List Advanced Tab",
+     "group": "Data Tx Limited Patience Timer",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "9633": [
+    {
+     "dialog": 1723,
+     "ctrl": 19628,
+     "sheet": "Scan List",
+     "page": "Scan List Advanced Tab",
+     "group": "Voting Scan Delay Timer",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 15,
+     "sheet": null,
+     "page": "Scan List",
+     "group": null,
+     "label": "Voting Scan Delay Timer",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1723,
+     "ctrl": 19628,
+     "sheet": "Scan List",
+     "page": "Scan List Advanced Tab",
+     "group": "Voting Scan Delay Timer",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "9634": [
+    {
+     "dialog": 1723,
+     "ctrl": 19630,
+     "sheet": "Scan List",
+     "page": "Scan List Advanced Tab",
+     "group": null,
+     "label": "Display Strongest Voted Channel",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 16,
+     "sheet": null,
+     "page": "Scan List",
+     "group": null,
+     "label": "Display Strongest Voted Channel",
+     "via": "ConnectDbField"
+    }
+   ],
+   "9635": [
+    {
+     "dialog": 1723,
+     "ctrl": 19631,
+     "sheet": "Scan List",
+     "page": "Scan List Advanced Tab",
+     "group": null,
+     "label": "Interference Mitigation",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 17,
+     "sheet": null,
+     "page": "Scan List",
+     "group": null,
+     "label": "Interference Mitigation",
+     "via": "ConnectDbField"
+    }
+   ],
+   "9637": [
+    {
+     "dialog": 1723,
+     "ctrl": 19633,
+     "sheet": "Scan List",
+     "page": "Scan List Advanced Tab",
+     "group": null,
+     "label": "Interference Mitigation Talkaround Member",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 18,
+     "sheet": null,
+     "page": "Scan List",
+     "group": null,
+     "label": "Interference Mitigation Talkaround Member",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1723,
+     "ctrl": 19633,
+     "sheet": "Scan List",
+     "page": "Scan List Advanced Tab",
+     "group": null,
+     "label": "Interference Mitigation Talkaround Member",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "9638": [
+    {
+     "dialog": 1723,
+     "ctrl": 19634,
+     "sheet": "Scan List",
+     "page": "Scan List Advanced Tab",
+     "group": null,
+     "label": "Tx Steering",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 19,
+     "sheet": null,
+     "page": "Scan List",
+     "group": null,
+     "label": "Tx Steering",
+     "via": "ConnectDbField"
+    }
+   ],
+   "9639": [
+    {
+     "dialog": 1722,
+     "ctrl": 19635,
+     "sheet": "Scan List",
+     "page": "General",
+     "group": null,
+     "label": "Multi System Scan",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 2,
+     "sheet": null,
+     "page": "Scan List",
+     "group": null,
+     "label": "Multi System Scan",
+     "via": "ConnectDbField"
     }
    ]
   },
@@ -35210,6 +39799,26 @@
      "via": "ConnectDbField"
     }
    ],
+   "4502": [
+    {
+     "dialog": 1390,
+     "ctrl": 16261,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO Talkgroup Options",
+     "group": null,
+     "label": "ASTRO Sys Talkgroup",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 104,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "ASTRO Sys Talkgroup",
+     "via": "ConnectDbField"
+    }
+   ],
    "4503": [
     {
      "dialog": 1384,
@@ -35428,6 +40037,122 @@
      "via": "ConnectDbField"
     }
    ],
+   "4517": [
+    {
+     "dialog": 1386,
+     "ctrl": 16271,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": "One Touch Button 1 Index",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 109,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "One Touch Button 1 Index",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1386,
+     "ctrl": 16271,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": "One Touch Button 1 Index",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4518": [
+    {
+     "dialog": 1386,
+     "ctrl": 16273,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": "One Touch Button 2 Index",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 111,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "One Touch Button 2 Index",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1386,
+     "ctrl": 16273,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": "One Touch Button 2 Index",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4519": [
+    {
+     "dialog": 1386,
+     "ctrl": 16275,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": "One Touch Button 3 Index",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 113,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "One Touch Button 3 Index",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1386,
+     "ctrl": 16275,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": "One Touch Button 3 Index",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4520": [
+    {
+     "dialog": 1386,
+     "ctrl": 16277,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": "One Touch Button 4 Index",
+     "label": null,
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 115,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "One Touch Button 4 Index",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1386,
+     "ctrl": 16277,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": "One Touch Button 4 Index",
+     "label": null,
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "4523": [
     {
      "dialog": 1371,
@@ -35446,6 +40171,35 @@
      "group": null,
      "label": "Advanced RF AGC",
      "via": "ConnectDbField"
+    }
+   ],
+   "4525": [
+    {
+     "dialog": 1378,
+     "ctrl": 16390,
+     "sheet": "Conventional Personality",
+     "page": "Secure",
+     "group": null,
+     "label": "KMF Profile Index",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 44,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "KMF Profile Index",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1378,
+     "ctrl": 16390,
+     "sheet": "Conventional Personality",
+     "page": "Secure",
+     "group": null,
+     "label": "KMF Profile Index",
+     "via": "udSetCtrlRepSlot"
     }
    ],
    "4527": [
@@ -36517,6 +41271,209 @@
      "via": "udSetCtrlRepSlot"
     }
    ],
+   "4690": [
+    {
+     "dialog": 1384,
+     "ctrl": 16243,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO",
+     "group": null,
+     "label": "ASTRO System ",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 88,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "ASTRO System ",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1384,
+     "ctrl": 16243,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO",
+     "group": null,
+     "label": "ASTRO System ",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4695": [
+    {
+     "dialog": 1390,
+     "ctrl": 16343,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO Talkgroup Options",
+     "group": null,
+     "label": "Selection Type",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 105,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Selection Type",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1390,
+     "ctrl": 16343,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO Talkgroup Options",
+     "group": null,
+     "label": "Selection Type",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4696": [
+    {
+     "dialog": 1390,
+     "ctrl": 16347,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO Talkgroup Options",
+     "group": null,
+     "label": "Conv. Talkgroup Id",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 107,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Conv. Talkgroup Id",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1390,
+     "ctrl": 16347,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO Talkgroup Options",
+     "group": null,
+     "label": "Conv. Talkgroup Id",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4697": [
+    {
+     "dialog": 1390,
+     "ctrl": 16349,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO Talkgroup Options",
+     "group": null,
+     "label": "Conv. Talkgroup List",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 106,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Conv. Talkgroup List",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1390,
+     "ctrl": 16349,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO Talkgroup Options",
+     "group": null,
+     "label": "Conv. Talkgroup List",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4700": [
+    {
+     "dialog": 1371,
+     "ctrl": 16370,
+     "sheet": "Conventional Personality",
+     "page": "Advanced",
+     "group": null,
+     "label": "VRS Revert Zone",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 86,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "VRS Revert Zone",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1371,
+     "ctrl": 16370,
+     "sheet": "Conventional Personality",
+     "page": "Advanced",
+     "group": null,
+     "label": "VRS Revert Zone",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4701": [
+    {
+     "dialog": 1371,
+     "ctrl": 16373,
+     "sheet": "Conventional Personality",
+     "page": "Advanced",
+     "group": null,
+     "label": "VRS Revert Channel",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 87,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "VRS Revert Channel",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1371,
+     "ctrl": 16373,
+     "sheet": "Conventional Personality",
+     "page": "Advanced",
+     "group": null,
+     "label": "VRS Revert Channel",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4706": [
+    {
+     "dialog": 1385,
+     "ctrl": 16378,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO Call",
+     "group": null,
+     "label": "ASTRO Call ID List",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 103,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "ASTRO Call ID List",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1385,
+     "ctrl": 16378,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO Call",
+     "group": null,
+     "label": "ASTRO Call ID List",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
    "4721": [
     {
      "dialog": 1384,
@@ -36646,6 +41603,26 @@
      "via": "ConnectDbField"
     }
    ],
+   "4760": [
+    {
+     "dialog": 1385,
+     "ctrl": 16407,
+     "sheet": "Conventional Personality",
+     "page": "ASTRO Call",
+     "group": null,
+     "label": "ASTRO In-Call User Alert Enable",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 98,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "ASTRO In-Call User Alert Enable",
+     "via": "ConnectDbField"
+    }
+   ],
    "4762": [
     {
      "dialog": 1374,
@@ -36672,6 +41649,142 @@
      "page": "Phone",
      "group": null,
      "label": "Initial Phone Mode",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4767": [
+    {
+     "dialog": 1371,
+     "ctrl": 16402,
+     "sheet": "Conventional Personality",
+     "page": "Advanced",
+     "group": null,
+     "label": "Disable High Pass Filter",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 83,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "Disable High Pass Filter",
+     "via": "ConnectDbField"
+    }
+   ],
+   "4768": [
+    {
+     "dialog": 1386,
+     "ctrl": 16437,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": null,
+     "label": "One Touch Button 1 Feature",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 108,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "One Touch Button 1 Feature",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1386,
+     "ctrl": 16437,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": null,
+     "label": "One Touch Button 1 Feature",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4769": [
+    {
+     "dialog": 1386,
+     "ctrl": 16438,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": null,
+     "label": "One Touch Button 2 Feature",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 110,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "One Touch Button 2 Feature",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1386,
+     "ctrl": 16438,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": null,
+     "label": "One Touch Button 2 Feature",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4770": [
+    {
+     "dialog": 1386,
+     "ctrl": 16439,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": null,
+     "label": "One Touch Button 3 Feature",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 112,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "One Touch Button 3 Feature",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1386,
+     "ctrl": 16439,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": null,
+     "label": "One Touch Button 3 Feature",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "4771": [
+    {
+     "dialog": 1386,
+     "ctrl": 16440,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": null,
+     "label": "One Touch Button 4 Feature",
+     "via": "ConnectCtrl"
+    },
+    {
+     "dialog": 161,
+     "ctrl": 114,
+     "sheet": null,
+     "page": "Conventional Personality",
+     "group": null,
+     "label": "One Touch Button 4 Feature",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1386,
+     "ctrl": 16440,
+     "sheet": "Conventional Personality",
+     "page": "One Touch",
+     "group": null,
+     "label": "One Touch Button 4 Feature",
      "via": "udSetCtrlRepSlot"
     }
    ],
@@ -36804,6 +41917,518 @@
      "group": null,
      "label": "Talkgroup #",
      "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11528": [
+    {
+     "dialog": 1901,
+     "ctrl": 34,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Direct Network ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 34,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Direct Network ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11529": [
+    {
+     "dialog": 1901,
+     "ctrl": 35,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Tx Network ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 35,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Tx Network ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11530": [
+    {
+     "dialog": 1901,
+     "ctrl": 36,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Rx Network ID",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 36,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Rx Network ID",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11531": [
+    {
+     "dialog": 1901,
+     "ctrl": 8,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 8,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11532": [
+    {
+     "dialog": 1901,
+     "ctrl": 16,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 16,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11533": [
+    {
+     "dialog": 1901,
+     "ctrl": 14,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive DPL Invert",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 14,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive DPL Invert",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11534": [
+    {
+     "dialog": 1901,
+     "ctrl": 22,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit DPL Invert",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 22,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit DPL Invert",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11535": [
+    {
+     "dialog": 1901,
+     "ctrl": 13,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive DPL Code",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 12,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive PL Code",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 11,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive PL Freq",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 10,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive Squelch Type",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11538": [
+    {
+     "dialog": 1901,
+     "ctrl": 13,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive DPL Code",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 12,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive PL Code",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 11,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive PL Freq",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 10,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Receive Squelch Type",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11539": [
+    {
+     "dialog": 1901,
+     "ctrl": 21,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit DPL Code",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 20,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit PL Code",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 19,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit PL Freq",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 18,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit Squelch Type",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11542": [
+    {
+     "dialog": 1901,
+     "ctrl": 21,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit DPL Code",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 20,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit PL Code",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 19,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit PL Freq",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 18,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Transmit Squelch Type",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11543": [
+    {
+     "dialog": 1901,
+     "ctrl": 23,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Tx Opt Transmit Dev",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 23,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Tx Opt Transmit Dev",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11544": [
+    {
+     "dialog": 1901,
+     "ctrl": 24,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Tx Opt Transmit Dev T/A",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11545": [
+    {
+     "dialog": 1901,
+     "ctrl": 25,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Tx Opt Channel Spacing",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11546": [
+    {
+     "dialog": 1901,
+     "ctrl": 27,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 27,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11547": [
+    {
+     "dialog": 1901,
+     "ctrl": 33,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA DPL Invert",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 33,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA DPL Invert",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11548": [
+    {
+     "dialog": 1901,
+     "ctrl": 26,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA Direct/Talkaround",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 26,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA Direct/Talkaround",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11549": [
+    {
+     "dialog": 1901,
+     "ctrl": 32,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA DPL Code",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 30,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA PL Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 29,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA Squelch Type",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 31,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA PL Code",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11552": [
+    {
+     "dialog": 1901,
+     "ctrl": 32,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA DPL Code",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 30,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA PL Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 29,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA Squelch Type",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 31,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "TA PL Code",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11567": [
+    {
+     "dialog": 1901,
+     "ctrl": 15,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Itinerant Channel Frequency",
+     "via": "ConnectDbField"
+    },
+    {
+     "dialog": 1901,
+     "ctrl": 15,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "Itinerant Channel Frequency",
+     "via": "udSetCtrlRepSlot"
+    }
+   ],
+   "11586": [
+    {
+     "dialog": 1901,
+     "ctrl": 7,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "User Selectable PL (MPL)",
+     "via": "ConnectDbField"
+    }
+   ],
+   "11587": [
+    {
+     "dialog": 1901,
+     "ctrl": 37,
+     "sheet": "Zone Channel Assignment",
+     "page": "Channel List Table",
+     "group": null,
+     "label": "DVRS Allowed",
+     "via": "ConnectDbField"
     }
    ],
    "11590": [
