@@ -1,0 +1,1043 @@
+{
+ "_comment": "Official ASTRO 25 unified feature token vocabulary and BCO hardware control IDs, recovered directly from PatPort.exe R20 (verified against PatMobDepot.exe R15). Note: 0x0016/0x0017 are Conventional/Trunking LCD Display & Menu softkey items (NOT physical short/long press buttons, which live in 0x0020/0x0022 as [BCO_id, token]).",
+ "_source": "PatPort.exe",
+ "unified_feature_tokens": {
+  "0x00": {
+   "0x001b_hw_features": "Switch 0"
+  },
+  "0x01": {
+   "0x001b_hw_features": "Switch 1",
+   "0x0017_trk_menu": "AXL2"
+  },
+  "0x02": {
+   "0x001b_hw_features": "Switch 2"
+  },
+  "0x03": {
+   "0x001b_hw_features": "Switch 3"
+  },
+  "0x10": {
+   "0x001b_hw_features": "Left Menu Arrow"
+  },
+  "0x11": {
+   "0x001b_hw_features": "Middle Menu"
+  },
+  "0x12": {
+   "0x001b_hw_features": "Right Menu Arrow"
+  },
+  "0x13": {
+   "0x001b_hw_features": "Left Arrow"
+  },
+  "0x14": {
+   "0x001b_hw_features": "Home"
+  },
+  "0x15": {
+   "0x001b_hw_features": "Right Arrow"
+  },
+  "0x16": {
+   "0x001b_hw_features": "PTT"
+  },
+  "0x17": {
+   "0x001b_hw_features": "Volume Adjust"
+  },
+  "0x18": {
+   "0x0020_conv_buttons": "Light",
+   "0x0022_trk_buttons": "Light",
+   "0x001b_hw_features": "Light"
+  },
+  "0x19": {
+   "0x0020_conv_buttons": "Monitor"
+  },
+  "0x1a": {
+   "0x0020_conv_buttons": "TalkAround/Direct",
+   "0x0014_conv_switches": "Talkaround/Direct",
+   "0x0016_conv_menu": "DIR"
+  },
+  "0x1b": {
+   "0x0015_trk_switches": "Tx Inhibit",
+   "0x0016_conv_menu": "TxIN",
+   "0x0017_trk_menu": "TxIN"
+  },
+  "0x1c": {
+   "0x0014_conv_switches": "Mute",
+   "0x0015_trk_switches": "Mute",
+   "0x0016_conv_menu": "MUTE",
+   "0x0017_trk_menu": "MUTE"
+  },
+  "0x1d": {
+   "0x0020_conv_buttons": "Chan/Sub Select",
+   "0x0022_trk_buttons": "Channel Select",
+   "0x0014_conv_switches": "Channel Select",
+   "0x0015_trk_switches": "Channel Select",
+   "0x001b_hw_features": "Channel Select",
+   "0x0016_conv_menu": "CHAN",
+   "0x0017_trk_menu": "CHAN"
+  },
+  "0x1e": {
+   "0x0020_conv_buttons": "Zone/Sys Select",
+   "0x0022_trk_buttons": "Zone Select",
+   "0x0014_conv_switches": "Zone Select",
+   "0x0015_trk_switches": "Zone Select",
+   "0x001b_hw_features": "Zone Select",
+   "0x0016_conv_menu": "ZONE",
+   "0x0017_trk_menu": "ZONE"
+  },
+  "0x1f": {
+   "0x0020_conv_buttons": "Emergency",
+   "0x0022_trk_buttons": "Emergency"
+  },
+  "0x20": {
+   "0x0020_conv_buttons": "Phone",
+   "0x0022_trk_buttons": "Phone",
+   "0x0016_conv_menu": "PHON",
+   "0x0017_trk_menu": "PHON"
+  },
+  "0x21": {
+   "0x0020_conv_buttons": "Scan",
+   "0x0022_trk_buttons": "Scan",
+   "0x0014_conv_switches": "Scan",
+   "0x0015_trk_switches": "Scan",
+   "0x0016_conv_menu": "SCAN",
+   "0x0017_trk_menu": "SCAN"
+  },
+  "0x22": {
+   "0x001b_hw_features": "Keypad Digit"
+  },
+  "0x23": {
+   "0x0020_conv_buttons": "Unprogrammed",
+   "0x0022_trk_buttons": "Unprogrammed",
+   "0x0014_conv_switches": "Unprogrammed",
+   "0x0015_trk_switches": "Unprogrammed",
+   "0x001b_hw_features": "Unprogrammed"
+  },
+  "0x24": {
+   "0x0020_conv_buttons": "Select Call",
+   "0x0022_trk_buttons": "Private Call",
+   "0x0016_conv_menu": "CALL",
+   "0x0017_trk_menu": "CALL"
+  },
+  "0x25": {
+   "0x0020_conv_buttons": "Call Alert",
+   "0x0022_trk_buttons": "Page",
+   "0x0016_conv_menu": "PAGE",
+   "0x0017_trk_menu": "PAGE"
+  },
+  "0x26": {
+   "0x0020_conv_buttons": "Blank",
+   "0x0022_trk_buttons": "Blank",
+   "0x0014_conv_switches": "Clear Tx Select",
+   "0x0015_trk_switches": "Blank",
+   "0x001b_hw_features": "Blank",
+   "0x0016_conv_menu": "NONE",
+   "0x0017_trk_menu": "BLNK/NONE"
+  },
+  "0x27": {
+   "0x0014_conv_switches": "PL Disable",
+   "0x0016_conv_menu": "MON"
+  },
+  "0x28": {
+   "0x0022_trk_buttons": "Site Lock/Unlock",
+   "0x0017_trk_menu": "SITE"
+  },
+  "0x29": {
+   "0x0020_conv_buttons": "Volume Set Tone",
+   "0x0022_trk_buttons": "Volume Set Tone",
+   "0x001b_hw_features": "Volumne Set Tone"
+  },
+  "0x2a": {
+   "0x0014_conv_switches": "Tx Low Power",
+   "0x0015_trk_switches": "Tx Low Power",
+   "0x0016_conv_menu": "PWR",
+   "0x0017_trk_menu": "PWR"
+  },
+  "0x2b": {
+   "0x0020_conv_buttons": "Status",
+   "0x0022_trk_buttons": "Status",
+   "0x0016_conv_menu": "STS",
+   "0x0017_trk_menu": "STS"
+  },
+  "0x2c": {
+   "0x0020_conv_buttons": "Message",
+   "0x0022_trk_buttons": "Message",
+   "0x0016_conv_menu": "MSG",
+   "0x0017_trk_menu": "MSG"
+  },
+  "0x2d": {
+   "0x001b_hw_features": "Soft Power Off"
+  },
+  "0x2e": {
+   "0x0014_conv_switches": "Scan List Prgm",
+   "0x0015_trk_switches": "Scan List Prgm",
+   "0x001b_hw_features": "Scan List Pgrm"
+  },
+  "0x30": {
+   "0x001b_hw_features": "External PTT"
+  },
+  "0x31": {
+   "0x001b_hw_features": "External Audio"
+  },
+  "0x32": {
+   "0x001b_hw_features": "Man Down"
+  },
+  "0x33": {
+   "0x001b_hw_features": "Normal Opt Select"
+  },
+  "0x34": {
+   "0x001b_hw_features": "Vehicle Adapter"
+  },
+  "0x36": {
+   "0x0016_conv_menu": "PROG",
+   "0x0017_trk_menu": "PROG"
+  },
+  "0x37": {
+   "0x0016_conv_menu": "VIEW",
+   "0x0017_trk_menu": "VIEW"
+  },
+  "0x38": {
+   "0x0022_trk_buttons": "Site Displ/Srch",
+   "0x0017_trk_menu": "RSSI"
+  },
+  "0x39": {
+   "0x0016_conv_menu": "PSWD",
+   "0x0017_trk_menu": "PSWD"
+  },
+  "0x3a": {
+   "0x0020_conv_buttons": "Nuisance Delete",
+   "0x0022_trk_buttons": "Nuisance Delete",
+   "0x001b_hw_features": "Nuisance Delete",
+   "0x0016_conv_menu": "NUIS",
+   "0x0017_trk_menu": "NUIS"
+  },
+  "0x3b": {
+   "0x0020_conv_buttons": "Call Response",
+   "0x0022_trk_buttons": "Call Response",
+   "0x001b_hw_features": "Call Response",
+   "0x0016_conv_menu": "RESP",
+   "0x0017_trk_menu": "RESP"
+  },
+  "0x3c": {
+   "0x0020_conv_buttons": "Dynamic Priority",
+   "0x001b_hw_features": "Dynamic Priority",
+   "0x0016_conv_menu": "DYNP",
+   "0x0017_trk_menu": "DYNP"
+  },
+  "0x3d": {
+   "0x0020_conv_buttons": "Keypad Lock",
+   "0x0022_trk_buttons": "Keypad Lock",
+   "0x0014_conv_switches": "Keypad Lock",
+   "0x0015_trk_switches": "Keypad Lock"
+  },
+  "0x3e": {
+   "0x0022_trk_buttons": "Reprogram Request",
+   "0x0017_trk_menu": "RPGM"
+  },
+  "0x3f": {
+   "0x0020_conv_buttons": "MPL"
+  },
+  "0x40": {
+   "0x001b_hw_features": "Channel Increment"
+  },
+  "0x41": {
+   "0x001b_hw_features": "Channel Decrement",
+   "0x0017_trk_menu": "CHDN"
+  },
+  "0x42": {
+   "0x0020_conv_buttons": "ZnUp",
+   "0x0022_trk_buttons": "ZnUp",
+   "0x001b_hw_features": "Zone Increment",
+   "0x0016_conv_menu": "ZNUP",
+   "0x0017_trk_menu": "ZNUP"
+  },
+  "0x43": {
+   "0x0020_conv_buttons": "ZnDn",
+   "0x0022_trk_buttons": "ZnDn",
+   "0x001b_hw_features": "Zone Decrement",
+   "0x0016_conv_menu": "ZNDN",
+   "0x0017_trk_menu": "ZNDN"
+  },
+  "0x44": {
+   "0x001b_hw_features": "No Options"
+  },
+  "0x45": {
+   "0x001b_hw_features": "No Ext Audio"
+  },
+  "0x46": {
+   "0x0020_conv_buttons": "Dim",
+   "0x0022_trk_buttons": "Dim",
+   "0x0016_conv_menu": "DIM",
+   "0x0017_trk_menu": "DIM"
+  },
+  "0x48": {
+   "0x001b_hw_features": "Hub Monitor"
+  },
+  "0x51": {
+   "0x0020_conv_buttons": "Secure/Clear Mode",
+   "0x0022_trk_buttons": "Secure/Clear Mode",
+   "0x0014_conv_switches": "Secure Tx Select",
+   "0x0015_trk_switches": "Secure Tx Select",
+   "0x0016_conv_menu": "SEC",
+   "0x0017_trk_menu": "SEC"
+  },
+  "0x52": {
+   "0x0016_conv_menu": "KSET",
+   "0x0017_trk_menu": "KSET"
+  },
+  "0x53": {
+   "0x0016_conv_menu": "KEY"
+  },
+  "0x54": {
+   "0x0016_conv_menu": "ERAS",
+   "0x0017_trk_menu": "ERAS"
+  },
+  "0x55": {
+   "0x0020_conv_buttons": "Rekey Request",
+   "0x0022_trk_buttons": "Rekey Request",
+   "0x0016_conv_menu": "REKY",
+   "0x0017_trk_menu": "REKY"
+  },
+  "0x56": {
+   "0x0016_conv_menu": "LOGF",
+   "0x0017_trk_menu": "LOGF"
+  },
+  "0x57": {
+   "0x001b_hw_features": "Volume Up"
+  },
+  "0x58": {
+   "0x001b_hw_features": "Volume Down"
+  },
+  "0x62": {
+   "0x0020_conv_buttons": "One Touch 1",
+   "0x0022_trk_buttons": "One Touch 1",
+   "0x0016_conv_menu": "TCH1"
+  },
+  "0x63": {
+   "0x0020_conv_buttons": "One Touch 2",
+   "0x0022_trk_buttons": "One Touch 2",
+   "0x0016_conv_menu": "TCH2"
+  },
+  "0x64": {
+   "0x0020_conv_buttons": "One Touch 3",
+   "0x0022_trk_buttons": "One Touch 3"
+  },
+  "0x65": {
+   "0x0020_conv_buttons": "One Touch 4",
+   "0x0022_trk_buttons": "One Touch 4",
+   "0x0016_conv_menu": "TCH4"
+  },
+  "0x67": {
+   "0x0016_conv_menu": "H/L",
+   "0x0017_trk_menu": "H/L"
+  },
+  "0x69": {
+   "0x0020_conv_buttons": "IP",
+   "0x0022_trk_buttons": "IP",
+   "0x0016_conv_menu": "IP",
+   "0x0017_trk_menu": "IP"
+  },
+  "0x6a": {
+   "0x0016_conv_menu": "LOC",
+   "0x0017_trk_menu": "LOC"
+  },
+  "0x6b": {
+   "0x0016_conv_menu": "COLR"
+  },
+  "0x6c": {
+   "0x0017_trk_menu": "P1"
+  },
+  "0x6d": {
+   "0x0020_conv_buttons": "Rab1",
+   "0x0016_conv_menu": "RAB1"
+  },
+  "0x6e": {
+   "0x0020_conv_buttons": "Rab2",
+   "0x0016_conv_menu": "RAB2"
+  },
+  "0x70": {
+   "0x0016_conv_menu": "VRS",
+   "0x0017_trk_menu": "VRS"
+  },
+  "0x71": {
+   "0x0020_conv_buttons": "Talkgroup",
+   "0x0016_conv_menu": "TGRP"
+  },
+  "0x73": {
+   "0x0020_conv_buttons": "MS1",
+   "0x0022_trk_buttons": "MS1"
+  },
+  "0x74": {
+   "0x0020_conv_buttons": "MS2",
+   "0x0022_trk_buttons": "MS2"
+  },
+  "0x75": {
+   "0x0020_conv_buttons": "MS3",
+   "0x0022_trk_buttons": "MS3"
+  },
+  "0x80": {
+   "0x0016_conv_menu": "TX_2"
+  },
+  "0x82": {
+   "0x0016_conv_menu": "STUN"
+  },
+  "0x83": {
+   "0x0016_conv_menu": "KILL"
+  },
+  "0x8a": {
+   "0x0016_conv_menu": "F/R",
+   "0x0017_trk_menu": "F/R"
+  },
+  "0x8b": {
+   "0x001b_hw_features": "WAP"
+  },
+  "0x8d": {
+   "0x0016_conv_menu": "BATT",
+   "0x0017_trk_menu": "BATT"
+  },
+  "0x8e": {
+   "0x0016_conv_menu": "CLCK",
+   "0x0017_trk_menu": "CLCK"
+  },
+  "0x8f": {
+   "0x001b_hw_features": "Scroll Up"
+  },
+  "0x90": {
+   "0x001b_hw_features": "Scroll Down"
+  },
+  "0x92": {
+   "0x0016_conv_menu": "FPP"
+  },
+  "0x93": {
+   "0x0016_conv_menu": "CLON"
+  },
+  "0x94": {
+   "0x0016_conv_menu": "MYID",
+   "0x0017_trk_menu": "MYID"
+  },
+  "0x95": {
+   "0x0020_conv_buttons": "Zone Bank",
+   "0x0022_trk_buttons": "Zone Bank"
+  },
+  "0x96": {
+   "0x0020_conv_buttons": "Channel Announcement",
+   "0x0022_trk_buttons": "Channel Announcement",
+   "0x0014_conv_switches": "Channel Announcement",
+   "0x0015_trk_switches": "Channel Announcement"
+  },
+  "0x99": {
+   "0x0020_conv_buttons": "RTT",
+   "0x0016_conv_menu": "RTT"
+  },
+  "0x9a": {
+   "0x0016_conv_menu": "SQL"
+  },
+  "0x9c": {
+   "0x0020_conv_buttons": "Voice Mute",
+   "0x0022_trk_buttons": "Voice Mute",
+   "0x0016_conv_menu": "VMUT",
+   "0x0017_trk_menu": "VMUT"
+  },
+  "0x9e": {
+   "0x0020_conv_buttons": "SPKR",
+   "0x0022_trk_buttons": "SPKR",
+   "0x0016_conv_menu": "SPKR",
+   "0x0017_trk_menu": "SPKR"
+  },
+  "0x9f": {
+   "0x001b_hw_features": "Clam Open/Closed"
+  },
+  "0xa0": {
+   "0x0020_conv_buttons": "TMS Quick Text",
+   "0x0022_trk_buttons": "TMS Quick Text"
+  },
+  "0xa1": {
+   "0x0020_conv_buttons": "TMS",
+   "0x0022_trk_buttons": "TMS",
+   "0x0017_trk_menu": "TMS"
+  },
+  "0xa2": {
+   "0x0020_conv_buttons": "User",
+   "0x0022_trk_buttons": "User",
+   "0x0016_conv_menu": "USER"
+  },
+  "0xa3": {
+   "0x0016_conv_menu": "INTC",
+   "0x0017_trk_menu": "INTC"
+  },
+  "0xa5": {
+   "0x0016_conv_menu": "SIG1",
+   "0x0017_trk_menu": "SIG1"
+  },
+  "0xa6": {
+   "0x0017_trk_menu": "SIG2"
+  },
+  "0xc0": {
+   "0x0020_conv_buttons": "TMS Query",
+   "0x0022_trk_buttons": "TMS Query"
+  }
+ },
+ "blocks": {
+  "0x0016": {
+   "name": "Conventional Menu Item Select",
+   "tokens": {
+    "0x1a": [
+     "DIR"
+    ],
+    "0x1b": [
+     "TxIN"
+    ],
+    "0x1c": [
+     "MUTE"
+    ],
+    "0x1d": [
+     "CHAN"
+    ],
+    "0x1e": [
+     "ZONE"
+    ],
+    "0x20": [
+     "PHON"
+    ],
+    "0x21": [
+     "SCAN"
+    ],
+    "0x24": [
+     "CALL"
+    ],
+    "0x25": [
+     "PAGE"
+    ],
+    "0x26": [
+     "NONE"
+    ],
+    "0x27": [
+     "MON"
+    ],
+    "0x2a": [
+     "PWR"
+    ],
+    "0x2b": [
+     "STS"
+    ],
+    "0x2c": [
+     "MSG"
+    ],
+    "0x36": [
+     "PROG"
+    ],
+    "0x37": [
+     "VIEW"
+    ],
+    "0x39": [
+     "PSWD"
+    ],
+    "0x3a": [
+     "NUIS"
+    ],
+    "0x3b": [
+     "RESP"
+    ],
+    "0x3c": [
+     "DYNP"
+    ],
+    "0x42": [
+     "ZNUP"
+    ],
+    "0x43": [
+     "ZNDN"
+    ],
+    "0x46": [
+     "DIM"
+    ],
+    "0x51": [
+     "SEC"
+    ],
+    "0x52": [
+     "KSET"
+    ],
+    "0x53": [
+     "KEY"
+    ],
+    "0x54": [
+     "ERAS"
+    ],
+    "0x55": [
+     "REKY"
+    ],
+    "0x56": [
+     "LOGF"
+    ],
+    "0x62": [
+     "TCH1"
+    ],
+    "0x63": [
+     "TCH2"
+    ],
+    "0x65": [
+     "TCH4"
+    ],
+    "0x67": [
+     "H/L"
+    ],
+    "0x69": [
+     "IP"
+    ],
+    "0x6a": [
+     "LOC"
+    ],
+    "0x6b": [
+     "COLR"
+    ],
+    "0x6d": [
+     "RAB1"
+    ],
+    "0x6e": [
+     "RAB2"
+    ],
+    "0x70": [
+     "VRS"
+    ],
+    "0x71": [
+     "TGRP"
+    ],
+    "0x80": [
+     "TX_2"
+    ],
+    "0x82": [
+     "STUN"
+    ],
+    "0x83": [
+     "KILL"
+    ],
+    "0x8a": [
+     "F/R"
+    ],
+    "0x8d": [
+     "BATT"
+    ],
+    "0x8e": [
+     "CLCK"
+    ],
+    "0x92": [
+     "FPP"
+    ],
+    "0x93": [
+     "CLON"
+    ],
+    "0x94": [
+     "MYID"
+    ],
+    "0x99": [
+     "RTT"
+    ],
+    "0x9a": [
+     "SQL"
+    ],
+    "0x9c": [
+     "VMUT"
+    ],
+    "0x9e": [
+     "SPKR"
+    ],
+    "0xa2": [
+     "USER"
+    ],
+    "0xa3": [
+     "INTC"
+    ],
+    "0xa5": [
+     "SIG1"
+    ]
+   }
+  },
+  "0x0017": {
+   "name": "Trunking Menu Item Select",
+   "tokens": {
+    "0x01": [
+     "AXL2"
+    ],
+    "0x1b": [
+     "TxIN"
+    ],
+    "0x1c": [
+     "MUTE"
+    ],
+    "0x1d": [
+     "CHAN"
+    ],
+    "0x1e": [
+     "ZONE"
+    ],
+    "0x20": [
+     "PHON"
+    ],
+    "0x21": [
+     "SCAN"
+    ],
+    "0x24": [
+     "CALL"
+    ],
+    "0x25": [
+     "PAGE"
+    ],
+    "0x26": [
+     "BLNK",
+     "NONE"
+    ],
+    "0x28": [
+     "SITE"
+    ],
+    "0x2a": [
+     "PWR"
+    ],
+    "0x2b": [
+     "STS"
+    ],
+    "0x2c": [
+     "MSG"
+    ],
+    "0x36": [
+     "PROG"
+    ],
+    "0x37": [
+     "VIEW"
+    ],
+    "0x38": [
+     "RSSI"
+    ],
+    "0x39": [
+     "PSWD"
+    ],
+    "0x3a": [
+     "NUIS"
+    ],
+    "0x3b": [
+     "RESP"
+    ],
+    "0x3c": [
+     "DYNP"
+    ],
+    "0x3e": [
+     "RPGM"
+    ],
+    "0x41": [
+     "CHDN"
+    ],
+    "0x42": [
+     "ZNUP"
+    ],
+    "0x43": [
+     "ZNDN"
+    ],
+    "0x46": [
+     "DIM"
+    ],
+    "0x51": [
+     "SEC"
+    ],
+    "0x52": [
+     "KSET"
+    ],
+    "0x54": [
+     "ERAS"
+    ],
+    "0x55": [
+     "REKY"
+    ],
+    "0x56": [
+     "LOGF"
+    ],
+    "0x67": [
+     "H/L"
+    ],
+    "0x69": [
+     "IP"
+    ],
+    "0x6a": [
+     "LOC"
+    ],
+    "0x6c": [
+     "P1"
+    ],
+    "0x70": [
+     "VRS"
+    ],
+    "0x8a": [
+     "F/R"
+    ],
+    "0x8d": [
+     "BATT"
+    ],
+    "0x8e": [
+     "CLCK"
+    ],
+    "0x94": [
+     "MYID"
+    ],
+    "0x9c": [
+     "VMUT"
+    ],
+    "0x9e": [
+     "SPKR"
+    ],
+    "0xa1": [
+     "TMS"
+    ],
+    "0xa3": [
+     "INTC"
+    ],
+    "0xa5": [
+     "SIG1"
+    ],
+    "0xa6": [
+     "SIG2"
+    ]
+   }
+  },
+  "0x0020": {
+   "name": "Conventional Physical Buttons",
+   "bco_ids": {
+    "0x03": "Orange Button",
+    "0x04": "16 Pos Rotary",
+    "0x60": "Top Side Button",
+    "0x61": "Middle Side Button",
+    "0x62": "Bottom Side Button",
+    "0x94": "RSM Orange Button",
+    "0x86": "Data Button"
+   },
+   "tokens": {
+    "0x18": "Light",
+    "0x19": "Monitor",
+    "0x1a": "TalkAround/Direct",
+    "0x1d": "Chan/Sub Select",
+    "0x1e": "Zone/Sys Select",
+    "0x1f": "Emergency",
+    "0x20": "Phone",
+    "0x21": "Scan",
+    "0x23": "Unprogrammed",
+    "0x24": "Select Call",
+    "0x25": "Call Alert",
+    "0x26": "Blank",
+    "0x29": "Volume Set Tone",
+    "0x2b": "Status",
+    "0x2c": "Message",
+    "0x3a": "Nuisance Delete",
+    "0x3b": "Call Response",
+    "0x3c": "Dynamic Priority",
+    "0x3d": "Keypad Lock",
+    "0x55": "Rekey Request",
+    "0x62": "One Touch 1",
+    "0x63": "One Touch 2",
+    "0x64": "One Touch 3",
+    "0x65": "One Touch 4",
+    "0x6d": "Rab1",
+    "0x6e": "Rab2",
+    "0x71": "Talkgroup",
+    "0x51": "Secure/Clear Mode",
+    "0x96": "Channel Announcement",
+    "0x95": "Zone Bank",
+    "0x99": "RTT",
+    "0x3f": "MPL",
+    "0x9c": "Voice Mute",
+    "0x69": "IP",
+    "0x46": "Dim",
+    "0x9e": "SPKR",
+    "0xa1": "TMS",
+    "0xa0": "TMS Quick Text",
+    "0xc0": "TMS Query",
+    "0xa2": "User",
+    "0x73": "MS1",
+    "0x74": "MS2",
+    "0x75": "MS3",
+    "0x42": "ZnUp",
+    "0x43": "ZnDn"
+   }
+  },
+  "0x0022": {
+   "name": "Trunking Physical Buttons",
+   "bco_ids": {
+    "0x03": "Orange Button",
+    "0x04": "16 Pos Rotary",
+    "0x60": "Top Side Button",
+    "0x61": "Middle Side Button",
+    "0x62": "Bottom Side Button",
+    "0x94": "RSM Orange Button",
+    "0x86": "Data Button"
+   },
+   "tokens": {
+    "0x18": "Light",
+    "0x1d": "Channel Select",
+    "0x1e": "Zone Select",
+    "0x1f": "Emergency",
+    "0x20": "Phone",
+    "0x21": "Scan",
+    "0x23": "Unprogrammed",
+    "0x24": "Private Call",
+    "0x25": "Page",
+    "0x26": "Blank",
+    "0x28": "Site Lock/Unlock",
+    "0x29": "Volume Set Tone",
+    "0x2b": "Status",
+    "0x2c": "Message",
+    "0x38": "Site Displ/Srch",
+    "0x3a": "Nuisance Delete",
+    "0x3b": "Call Response",
+    "0x3e": "Reprogram Request",
+    "0x3d": "Keypad Lock",
+    "0x55": "Rekey Request",
+    "0x62": "One Touch 1",
+    "0x63": "One Touch 2",
+    "0x64": "One Touch 3",
+    "0x65": "One Touch 4",
+    "0x96": "Channel Announcement",
+    "0x51": "Secure/Clear Mode",
+    "0x95": "Zone Bank",
+    "0x9c": "Voice Mute",
+    "0x69": "IP",
+    "0x46": "Dim",
+    "0x9e": "SPKR",
+    "0xa1": "TMS",
+    "0xa0": "TMS Quick Text",
+    "0xc0": "TMS Query",
+    "0xa2": "User",
+    "0x73": "MS1",
+    "0x74": "MS2",
+    "0x75": "MS3",
+    "0x42": "ZnUp",
+    "0x43": "ZnDn"
+   }
+  },
+  "0x0014": {
+   "name": "Conventional Switches",
+   "tokens": {
+    "0x1a": "Talkaround/Direct",
+    "0x23": "Unprogrammed",
+    "0x1d": "Channel Select",
+    "0x1e": "Zone Select",
+    "0x21": "Scan",
+    "0x26": "Clear Tx Select",
+    "0x27": "PL Disable",
+    "0x2a": "Tx Low Power",
+    "0x2e": "Scan List Prgm",
+    "0x1c": "Mute",
+    "0x51": "Secure Tx Select",
+    "0x3d": "Keypad Lock",
+    "0x96": "Channel Announcement"
+   }
+  },
+  "0x0015": {
+   "name": "Trunking Switches",
+   "tokens": {
+    "0x1b": "Tx Inhibit",
+    "0x1d": "Channel Select",
+    "0x1e": "Zone Select",
+    "0x21": "Scan",
+    "0x23": "Unprogrammed",
+    "0x26": "Blank",
+    "0x2a": "Tx Low Power",
+    "0x2e": "Scan List Prgm",
+    "0x1c": "Mute",
+    "0x51": "Secure Tx Select",
+    "0x3d": "Keypad Lock",
+    "0x96": "Channel Announcement"
+   }
+  },
+  "0x001b": {
+   "name": "Hardware Lab Buttons",
+   "bco_ids": {
+    "0x00": "Soft Power Off",
+    "0x01": "PTT",
+    "0x02": "On/Off Rotary",
+    "0x06": "Hub Monitor",
+    "0x10": "Old Ext PTT",
+    "0x11": "Old Ext Audio",
+    "0x12": "Old Man Down",
+    "0x13": "Old Normal Mode",
+    "0x30": "Digit 0",
+    "0x31": "Digit 1",
+    "0x32": "Digit 2",
+    "0x33": "Digit 3",
+    "0x34": "Digit 4",
+    "0x35": "Digit 5",
+    "0x36": "Digit 6",
+    "0x37": "Digit 7",
+    "0x38": "Digit 8",
+    "0x39": "Digit 9",
+    "0x3a": "Digit *",
+    "0x3b": "Digit #",
+    "0x41": "Concen Switch",
+    "0x43": "4 Pos Rocker",
+    "0x50": "HHCH Volume Up",
+    "0x51": "HHCH Volume Dn",
+    "0x52": "HHCH Mode Up",
+    "0x53": "HHCH Mode Dn",
+    "0x70": "HHCH Left Menu",
+    "0x71": "HHCH Mid. Menu",
+    "0x72": "HHCH Right Menu",
+    "0x73": "HHCH Left Arr.",
+    "0x74": "HHCH Home",
+    "0x75": "HHCH Right Arr.",
+    "0x80": "Left Arrow Key",
+    "0x81": "Home Key",
+    "0x82": "Right Arrow Key",
+    "0x83": "Left Menu Key",
+    "0x84": "Middle Menu Key",
+    "0x85": "Right Menu Key",
+    "0xb0": "External PTT",
+    "0xb1": "External Audio",
+    "0xb2": "Man Down",
+    "0xb3": "Normal Mode",
+    "0xb4": "JVA",
+    "0xb5": "Undef 0xB5",
+    "0xb6": "Ext Rf Modem",
+    "0xb9": "No OP/SEL",
+    "0xba": "No Audio",
+    "0x87": "Up Arrow",
+    "0x88": "Down Arrow",
+    "0x86": "WAP",
+    "0x08": "FLIP"
+   },
+   "tokens": {
+    "0x00": "Switch 0",
+    "0x01": "Switch 1",
+    "0x02": "Switch 2",
+    "0x03": "Switch 3",
+    "0x10": "Left Menu Arrow",
+    "0x11": "Middle Menu",
+    "0x12": "Right Menu Arrow",
+    "0x13": "Left Arrow",
+    "0x14": "Home",
+    "0x15": "Right Arrow",
+    "0x16": "PTT",
+    "0x17": "Volume Adjust",
+    "0x18": "Light",
+    "0x1d": "Channel Select",
+    "0x1e": "Zone Select",
+    "0x22": "Keypad Digit",
+    "0x23": "Unprogrammed",
+    "0x26": "Blank",
+    "0x29": "Volumne Set Tone",
+    "0x2d": "Soft Power Off",
+    "0x2e": "Scan List Pgrm",
+    "0x30": "External PTT",
+    "0x31": "External Audio",
+    "0x32": "Man Down",
+    "0x33": "Normal Opt Select",
+    "0x34": "Vehicle Adapter",
+    "0x3a": "Nuisance Delete",
+    "0x3b": "Call Response",
+    "0x3c": "Dynamic Priority",
+    "0x40": "Channel Increment",
+    "0x41": "Channel Decrement",
+    "0x42": "Zone Increment",
+    "0x43": "Zone Decrement",
+    "0x44": "No Options",
+    "0x45": "No Ext Audio",
+    "0x48": "Hub Monitor",
+    "0x57": "Volume Up",
+    "0x58": "Volume Down",
+    "0x8f": "Scroll Up",
+    "0x90": "Scroll Down",
+    "0x8b": "WAP",
+    "0x9f": "Clam Open/Closed"
+   }
+  }
+ }
+}

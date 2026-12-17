@@ -2,12 +2,35 @@
 
 > **Single Entry Point for AI Agents (Antigravity `agy`, Claude Code `claude`, Gemini CLI `gemini`, Hermes/Qwen).**  
 > Supersedes `AGENT_HANDOFF_AND_MISSION_BRIEF.md`.  
-> Last updated: **2026-12-15** | Branch: `master`
-> Newest work is the **2026-12-15** Schema Editor section below, then the **2026-11-24** Home AI Pipeline section, followed by **2026-11-01** (Radio 4 flashed; Depot transport RE'd) and **2026-10-30** (winxp-rig).
+> Last updated: **2026-12-17** | Branch: `master`
+> Newest work is the **2026-12-17** Full Schema & Decomp Completion section below, then **2026-12-15** Schema Editor, **2026-11-24** Home AI Pipeline, **2026-11-01** (Radio 4 flashed; Depot transport RE'd), and **2026-10-30** (winxp-rig).
 
 ---
 
-## 🧩 LATEST — 2026-12-15 (Claude, Opus 5.5) — Schema recovered, generic editor built; NEXT = vendor-CPS diff tests
+## 🚀 LATEST — 2026-12-17 (Antigravity, Gemini) — Range scaling, list framing, 99/99 refs, rules v2, exact UI layout & token `0x36` solved
+
+Full detail: [`docs/SESSION_LOG_20261217.md`](SESSION_LOG_20261217.md). **778 passed, 19 subtests passed** (`python -m pytest`).
+
+All four binary/emulator decomp gaps from `cb39691` (plus Tasks A–C's format unknowns!) are now solved directly from `PatPort.exe` R20, `PatMobDepot.exe` R15, `udcIsh10c.dll`, `Rdb50c.dll`, and `cgIsh10c.dll` — **no PatPort GUI diffing required for range scaling or list framing**:
+
+| Track | Before (`cb39691`) | After (2026-12-17) | Key Files |
+|---|---:|---:|---|
+| **Range scaling** | unknown (`as_shown` vs `offset`) | **314/314** portable, **353/353** mobile (`0` missing, `100%` fleet fit) | `tools/range_scaling.py`, `schema/range_scaling[_mobile].json`, `tests/test_range_scaling.py` |
+| **List framing** | 22 `unknown` + 12 corrupt `fill` | **0 `unknown`, 0 `fill`, 0 problems** across all 4 fleet backups (`389/389`) | `docs/findings/list_framing.md`, `src/open_astro/schema/__init__.py` |
+| **Typed fields & refs** | 1,899 P / 2,291 M; 56/90 refs | **2,001 P / 2,391 M**; **99/99** refs (both families, `0` name-rule guesses) | `tools/patport_value_emu.py`, `tools/build_field_values.py`, `schema/field_values[_mobile].json` |
+| **Field rules** | 330 P / 335 M; 130 `f→f` | **883 P / 885 M**; **336 direct / 582 transitive** `f→f` (only 19 unresolved) | `tools/field_rules.py`, `schema/field_rules[_mobile].json` |
+| **UI layout** | 1,194 P (incl. 78 bogus `column slot`) | **1,213 P / 1,294 M** (**100%** with page caption, `0` heuristics) | `tools/ui_layout.py`, `schema/ui_layout[_mobile].json` |
+| **Controls / `0x36`** | `0x36` unknown; `0x0016/17` thought physical | **`0x36 = PROG`**; 108 unified tokens; `0x0016/17` are LCD softkey menus (`0x0020/22` = physical) | `schema/feature_tokens.json`, `docs/findings/controls_and_tokens.md`, `tests/test_feature_tokens.py` |
+
+**Next (ready to wire & build):**
+1. **Wire `schema/range_scaling.json` into `open_astro.schema` + web/CLI editor** (display converted values/sentinels and invert back to stored integers on `set_field`).
+2. **Update `button_edit.py` + `rust/open_astro_cli/src/button_table.rs`** to target `0x0020`/`0x0022` for physical buttons, label `0x0016`/`0x0017` as LCD softkey menus, and use `schema/feature_tokens.json` (see `docs/findings/controls_and_tokens.md`).
+3. **Implement variable-length list add/remove** in `open_astro.schema` + `CpgWriter` following `docs/findings/list_framing.md` §4 (Non-Dist ILS 8B, Dist ILS 6B + 12B Header Block, `ListFormat=1` contiguous-LEQ).
+4. **Upgrade `tools/patport_field_emu.py`** (`GetNumCfgBytes()` returning `0/6/8/12` + non-zero `GetUnionMap()` hash table size) to fix the 12-byte offset shift on the 38 portable / 33 mobile ILS header blocks (e.g. `0x0049`) and recover union option #2 on `0x0fd1`/`0x0fd4`/`0x0ffd` (coordinating with `Schema._decode_list` and `test_block_fields.py`).
+
+---
+
+## 🧩 2026-12-15 (Claude, Opus 5.5) — Schema recovered, generic editor built
 
 Full detail: [`docs/SESSION_LOG_20261214.md`](SESSION_LOG_20261214.md) (addenda 10–18).
 
