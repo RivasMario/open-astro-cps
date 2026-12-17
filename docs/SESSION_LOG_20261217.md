@@ -71,6 +71,33 @@ Agent: Antigravity (`agy`, Gemini). Scope: Took over the PatPort/PatMobDepot/RDK
 
 ---
 
-## 7. Verification
+## 7. Addendum — Follow-up Wiring, CFBF Resize & Full ILS/Union Emulator (`4d653d1`, `a36dfa1`, `c55bdae`)
 
-- `python -m pytest -q`: **778 passed, 19 subtests passed** (30.18s; up from 769 at handoff).
+Completed all 4 offline follow-up tasks from §1–§6:
+
+1. **Range scaling wired into `Schema`, CLI, and web editor (`a36dfa1`):**
+   - Added `eval_to_display()`, `eval_to_stored()`, `Schema.scaling_info/to_display/to_stored`, `row["display"]` on decode, and `display: bool = False` on `Schema.set_field()`.
+   - Wired `r["scaling"]` + `Edit.display` in `src/open_astro/web/editor_api.py`, `[shown: ...]` display in `open-astro block`, and `--display` flag in `open-astro set-field`.
+2. **Button editor updated to `0x0020`/`0x0022` & unified tokens (`4d653d1`):**
+   - Updated `src/open_astro/parsers/button_edit.py`, `src/open_astro/cli.py`, `src/open_astro/web/app.py`, `rust/open_astro_cli/src/button_table.rs`, and `rust/open_astro_cli/src/web_ui.rs` to target `0x0020` (Conv) / `0x0022` (Trk) stride-2 `[BCO_id, token]` pairs using the 108-token `schema/feature_tokens.json` vocabulary, keeping `0x0016`/`0x0017` labeled as LCD softkey menus and backward-compatible `short`/`long` aliases.
+3. **Variable-length list add/remove + CFBF v3 writer (`a36dfa1`):**
+   - Added pure-Python MS-CFB v3 writer `src/open_astro/parsers/cfbf_writer.py` (512 B sectors, 64 B mini-sectors, balanced BST with MS-CFB §2.6.4 name ordering).
+   - Added `allow_resize: bool = False` to `CpgWriter.set_block_payload()` (updates stream header length, CRCs, and `Strm_0` CRC; stays in-place via `olefile` when unchanged, rebuilds via `write_cfbf()` when resized; still refuses `0x82`).
+   - Added `Schema.add_list_entry()` and `Schema.remove_list_entry()` for `header` (8 B Non-Dist ILS), `header6` (6 B Dist ILS), and `counted` (`ListFormat=1`). Pinned in `tests/test_list_resize.py` (full add/remove zone round-trip on `205CFR2930.cpg` `0x000D`, 100% CRCs valid, all other streams byte-identical).
+4. **Upgraded `tools/patport_field_emu.py` + regenerated all downstream schemas (`c55bdae`):**
+   - Emulated real `CcgIshBlkLayout` / `CcgIshILSBlkLayout` (`GetNumCfgBytes()` → `0/6/8/12`), `CgIshListAttribStruct`, `CcgIshUnionFieldLayout` / `CcgIshUnionLayoutOpt`, and initialized `GetUnionMap()` (`m_nHashTableSize=17`, eliminating `#DE` union truncation).
+   - Updated `Schema` (`Block` metadata, `hdr_off = off - num_cfg_bytes` for ILS lists, `_decode_union` branch selection by `ledSz` on `0x0fd1`/`0x0fd4`) and `tools/check_block_fields.py` (`fits=138, too_long=0, overlap=0`).
+   - Classified 7 newly surfaced union-branch range callbacks in `tools/range_scaling.py` (`unpackImmediateForZeroWithFactor`, `unpackHomeIDForZero`, `unpackValueForTrkSysFNEResponseTimer`, `unpackValueForTrkSysMaxStoredLocReqst`, `unpackRebanded800MHzFreq`, `unpackApcoCtrlChan`, `unpackObtControlOrFailsoftFreq`).
+   - **Final counts (0 errors, 0 bit overlaps, 0 fleet decode problems):**
+     - `block_fields`: **2,534** P (`2,528` named) / **2,972** M (`2,965` named); `0x0049` verified at byte `12`/`13` (exact 31 B), `0x0ffd` `5 → 34`, `0x0fd4` `5 → 13`, `0x0fd1` `4 → 11`, `0x003c` `11 → 100`.
+     - `field_values`: **2,335** P / **2,761** M typed; **122/123** P (1 name rule: `0x0fe6:13658`) / **122/122** M refs known.
+     - `range_scaling`: **376/376** P / **420/420** M (`0` missing, `0` unknown).
+     - `ui_layout`: **1,440** P / **1,528** M placed (**100%** with page caption).
+     - Fleet list decoding: **425/425** (`182 header`, `228 header6`, `15 counted`, `0 unknown`, `0 fill`, `0 problems`).
+
+---
+
+## 8. Verification
+
+- `python -m pytest -q`: **779 passed, 19 subtests passed** (0 failures; up from 769 at handoff).
+- `cargo test --quiet` (`rust/open_astro_cli`): **62 passed, 0 failed**.

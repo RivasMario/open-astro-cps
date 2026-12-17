@@ -7,26 +7,25 @@
 
 ---
 
-## 🚀 LATEST — 2026-12-17 (Antigravity, Gemini) — Range scaling, list framing, 99/99 refs, rules v2, exact UI layout & token `0x36` solved
+## 🚀 LATEST — 2026-12-17 (Antigravity, Gemini) — Full offline schema recovery, ILS/union emulator, range scaling, button editor & CFBF list resize complete
 
-Full detail: [`docs/SESSION_LOG_20261217.md`](SESSION_LOG_20261217.md). **778 passed, 19 subtests passed** (`python -m pytest`).
+Full detail: [`docs/SESSION_LOG_20261217.md`](SESSION_LOG_20261217.md) and [`docs/decomp_progress.html`](decomp_progress.html). **779 passed, 19 subtests passed** (`python -m pytest`) + **62 passed** (`cargo test` in `rust/open_astro_cli`).
 
-All four binary/emulator decomp gaps from `cb39691` (plus Tasks A–C's format unknowns!) are now solved directly from `PatPort.exe` R20, `PatMobDepot.exe` R15, `udcIsh10c.dll`, `Rdb50c.dll`, and `cgIsh10c.dll` — **no PatPort GUI diffing required for range scaling or list framing**:
+All offline binary/emulator decomp gaps AND all 4 follow-up engineering tasks from `cb39691` are now complete — verified directly against `PatPort.exe` R20, `PatMobDepot.exe` R15, and RDK DLLs (`udcIsh10c.dll`, `Rdb50c.dll`, `cgIsh10c.dll`):
 
-| Track | Before (`cb39691`) | After (2026-12-17) | Key Files |
+| Track | Before (`cb39691`) | After (2026-12-17, `c55bdae`) | Key Files |
 |---|---:|---:|---|
-| **Range scaling** | unknown (`as_shown` vs `offset`) | **314/314** portable, **353/353** mobile (`0` missing, `100%` fleet fit) | `tools/range_scaling.py`, `schema/range_scaling[_mobile].json`, `tests/test_range_scaling.py` |
-| **List framing** | 22 `unknown` + 12 corrupt `fill` | **0 `unknown`, 0 `fill`, 0 problems** across all 4 fleet backups (`389/389`) | `docs/findings/list_framing.md`, `src/open_astro/schema/__init__.py` |
-| **Typed fields & refs** | 1,899 P / 2,291 M; 56/90 refs | **2,001 P / 2,391 M**; **99/99** refs (both families, `0` name-rule guesses) | `tools/patport_value_emu.py`, `tools/build_field_values.py`, `schema/field_values[_mobile].json` |
+| **Block fields (ILS + unions)** | 2,106 P / 2,518 M (12B shift, truncated unions) | **2,534 P / 2,972 M** (`0` overlaps, `0` too-long, `0` errors; `2,528 P / 2,965 M` named) | `tools/patport_field_emu.py`, `schema/block_fields[_mobile].json`, `tools/check_block_fields.py` |
+| **Range scaling (wired)** | unknown (`as_shown` vs `offset`) | **376/376** portable, **420/420** mobile (`0` missing, `0` unknown); wired into `Schema`, CLI `--display`, & web API | `tools/range_scaling.py`, `schema/range_scaling[_mobile].json`, `src/open_astro/schema/__init__.py` |
+| **List framing & resize** | 22 `unknown` + 12 corrupt `fill`; fixed-size only | **425/425** decoded (`0 unknown`, `0 fill`, `0 problems`); `add_list_entry`/`remove_list_entry` + pure-Python CFBF v3 rebuilder | `src/open_astro/parsers/cfbf_writer.py`, `cpg_writer.py`, `docs/findings/list_framing.md`, `tests/test_list_resize.py` |
+| **Typed fields & refs** | 1,899 P / 2,291 M; 56/90 refs | **2,335 P / 2,761 M** typed; **122/123 P** (1 name rule on new `0x0fe6:13658`) / **122/122 M** refs known | `tools/patport_value_emu.py`, `tools/build_field_values.py`, `schema/field_values[_mobile].json` |
 | **Field rules** | 330 P / 335 M; 130 `f→f` | **883 P / 885 M**; **336 direct / 582 transitive** `f→f` (only 19 unresolved) | `tools/field_rules.py`, `schema/field_rules[_mobile].json` |
-| **UI layout** | 1,194 P (incl. 78 bogus `column slot`) | **1,213 P / 1,294 M** (**100%** with page caption, `0` heuristics) | `tools/ui_layout.py`, `schema/ui_layout[_mobile].json` |
-| **Controls / `0x36`** | `0x36` unknown; `0x0016/17` thought physical | **`0x36 = PROG`**; 108 unified tokens; `0x0016/17` are LCD softkey menus (`0x0020/22` = physical) | `schema/feature_tokens.json`, `docs/findings/controls_and_tokens.md`, `tests/test_feature_tokens.py` |
+| **UI layout** | 1,194 P (incl. 78 bogus `column slot`) | **1,440 P / 1,528 M** (**100%** with page caption, `0` heuristics) | `tools/ui_layout.py`, `schema/ui_layout[_mobile].json` |
+| **Controls / buttons** | `0x36` unknown; targeted `0x0016/17` | **`0x36 = PROG`**; 108 unified tokens; Python & Rust editors updated to `0x0020/22` stride-2 `[BCO_id, token]` | `schema/feature_tokens.json`, `button_edit.py`, `rust/open_astro_cli/src/button_table.rs`, `docs/findings/controls_and_tokens.md` |
 
-**Next (ready to wire & build):**
-1. **Wire `schema/range_scaling.json` into `open_astro.schema` + web/CLI editor** (display converted values/sentinels and invert back to stored integers on `set_field`).
-2. **Update `button_edit.py` + `rust/open_astro_cli/src/button_table.rs`** to target `0x0020`/`0x0022` for physical buttons, label `0x0016`/`0x0017` as LCD softkey menus, and use `schema/feature_tokens.json` (see `docs/findings/controls_and_tokens.md`).
-3. **Implement variable-length list add/remove** in `open_astro.schema` + `CpgWriter` following `docs/findings/list_framing.md` §4 (Non-Dist ILS 8B, Dist ILS 6B + 12B Header Block, `ListFormat=1` contiguous-LEQ).
-4. **Upgrade `tools/patport_field_emu.py`** (`GetNumCfgBytes()` returning `0/6/8/12` + non-zero `GetUnionMap()` hash table size) to fix the 12-byte offset shift on the 38 portable / 33 mobile ILS header blocks (e.g. `0x0049`) and recover union option #2 on `0x0fd1`/`0x0fd4`/`0x0ffd` (coordinating with `Schema._decode_list` and `test_block_fields.py`).
+**Remaining (bench / hardware captures only — all offline schema & editor work is done):**
+1. **Live `0x0107` wire capture:** Capture one live CPS `0x81` write over PPP/RCMP to confirm `UnlockSecurity` wire bytes and flip `unlock_session.WIRE_PROFILE_CONFIRMED = True`.
+2. **OTA ADP & physical Scan press:** Verify DSD-FME decrypt with user test key + confirm linked scan list on `205CFR2930`.
 
 ---
 

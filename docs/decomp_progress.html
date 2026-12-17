@@ -147,7 +147,7 @@ body.show-mobile span.fam-m{display:inline}
       <span>OpenAstro CPS</span>
       <span>Clean-Room Decomp Dashboard</span>
       <span>2026-12-17</span>
-      <span>HEAD 7c97b88</span>
+      <span>HEAD c55bdae</span>
     </div>
     <h1>Decomp &amp; Schema Progress</h1>
     <p class="lede">
@@ -167,32 +167,32 @@ body.show-mobile span.fam-m{display:inline}
   <div class="tile ok">
     <div class="n"><span class="fam-p">169</span><span class="fam-m">191</span></div>
     <div class="k">block builders emulated (0 errors)</div>
-    <div class="d"><span class="fam-p">2,106 fields · 2,103 named</span><span class="fam-m">2,518 fields · 2,514 named</span></div>
+    <div class="d"><span class="fam-p">2,534 fields · 2,528 named</span><span class="fam-m">2,972 fields · 2,965 named</span></div>
   </div>
   <div class="tile ok">
-    <div class="n"><span class="fam-p">2,001 / 2,106</span><span class="fam-m">2,391 / 2,518</span></div>
-    <div class="k">fields typed (95.0%)</div>
-    <div class="d"><span class="fam-p">+102 via CList/InfoList</span><span class="fam-m">+100 via CList/InfoList</span></div>
+    <div class="n"><span class="fam-p">2,335 / 2,534</span><span class="fam-m">2,761 / 2,972</span></div>
+    <div class="k">fields typed (92.1% / 92.9%)</div>
+    <div class="d"><span class="fam-p">+428 fields via ILS/unions</span><span class="fam-m">+454 fields via ILS/unions</span></div>
   </div>
   <div class="tile ok">
-    <div class="n">99 / 99</div>
+    <div class="n"><span class="fam-p">122 / 123</span><span class="fam-m">122 / 122</span></div>
     <div class="k">reference targets known</div>
-    <div class="d">0 name-rule guesses left</div>
+    <div class="d"><span class="fam-p">1 name rule (0x0fe6:13658)</span><span class="fam-m">0 name-rule guesses left</span></div>
   </div>
   <div class="tile ok">
-    <div class="n"><span class="fam-p">314 / 314</span><span class="fam-m">353 / 353</span></div>
+    <div class="n"><span class="fam-p">376 / 376</span><span class="fam-m">420 / 420</span></div>
     <div class="k">range scaling rules solved</div>
-    <div class="d">100% fleet fit · 0 missing</div>
+    <div class="d">0 missing · 0 unknown · wired</div>
   </div>
   <div class="tile ok">
-    <div class="n">389 / 389</div>
+    <div class="n">425 / 425</div>
     <div class="k">fleet list blocks decoded</div>
-    <div class="d">0 unknown · 0 corrupt fill</div>
+    <div class="d">0 unknown · 0 fill · resizable</div>
   </div>
   <div class="tile acc">
-    <div class="n">778</div>
-    <div class="k">pytest passed (+19 subtests)</div>
-    <div class="d">0 failures · 30.2s</div>
+    <div class="n">779 + 62</div>
+    <div class="k">pytest + Rust tests passed</div>
+    <div class="d">+19 subtests · 0 failures</div>
   </div>
 </div>
 
@@ -202,37 +202,37 @@ body.show-mobile span.fam-m{display:inline}
   <div class="meter">
     <div class="meter-head">
       <span class="meter-title">Field Naming (RT_STRING)</span>
-      <span class="meter-val"><span class="fam-p">2,103 / 2,106 (99.9%)</span><span class="fam-m">2,514 / 2,518 (99.8%)</span></span>
+      <span class="meter-val"><span class="fam-p">2,528 / 2,534 (99.8%)</span><span class="fam-m">2,965 / 2,972 (99.8%)</span></span>
     </div>
-    <div class="track"><div class="fill" style="width:99.86%"></div></div>
-    <div class="meter-note">Field ID equals the programmer's RT_STRING resource ID. Only 3–4 internal IDs lack labels.</div>
+    <div class="track"><div class="fill" style="width:99.76%"></div></div>
+    <div class="meter-note">Field ID equals the programmer's RT_STRING resource ID. Only 6–7 internal IDs lack labels.</div>
   </div>
 
   <div class="meter">
     <div class="meter-head">
       <span class="meter-title">UI-Linked Field Typing</span>
-      <span class="meter-val"><span class="fam-p">2,001 / 2,001 (100%)</span><span class="fam-m">2,391 / 2,411 (99.2%)</span></span>
+      <span class="meter-val"><span class="fam-p">2,335 / 2,356 (99.1%)</span><span class="fam-m">2,761 / 2,781 (99.3%)</span></span>
     </div>
-    <div class="track"><div class="fill" style="width:100%"></div></div>
-    <div class="meter-note"><span class="fam-p">0 untyped. Only 6 truly hidden settings remain unlinked (rest are nested lists/counts/pointers).</span><span class="fam-m">20 untyped mobile control-head button fields (0x0021/0x0023) filled at runtime.</span></div>
+    <div class="track"><div class="fill" style="width:99.2%"></div></div>
+    <div class="meter-note"><span class="fam-p">21 untyped runtime/union slots; 178 unlinked (87 nested lists, 59 hidden, 26 pointers, 6 counts).</span><span class="fam-m">20 untyped mobile control-head/runtime slots; 191 unlinked (95 nested lists, 64 hidden, 30 pointers, 2 counts).</span></div>
   </div>
 
   <div class="meter">
     <div class="meter-head">
       <span class="meter-title">Reference Target Resolution</span>
-      <span class="meter-val">99 / 99 (100%)</span>
+      <span class="meter-val"><span class="fam-p">122 / 123 (99.2%)</span><span class="fam-m">122 / 122 (100%)</span></span>
     </div>
-    <div class="track"><div class="fill" style="width:100%"></div></div>
-    <div class="meter-note">98 measured directly via emulator hooks + 1 runtime-switched target (<code>0x0fe4:11660</code> → Type II / IIi).</div>
+    <div class="track"><div class="fill" style="width:99.6%"></div></div>
+    <div class="meter-note">Measured directly via emulator hooks + 1 runtime-switched target (<code>0x0fe4:11660</code> → Type II / IIi). Only <code>0x0fe6:13658</code> (union branch #3) uses name-rule inference.</div>
   </div>
 
   <div class="meter">
     <div class="meter-head">
       <span class="meter-title">Range Display Scaling</span>
-      <span class="meter-val"><span class="fam-p">314 / 314 (100%)</span><span class="fam-m">353 / 353 (100%)</span></span>
+      <span class="meter-val"><span class="fam-p">376 / 376 (100%)</span><span class="fam-m">420 / 420 (100%)</span></span>
     </div>
     <div class="track"><div class="fill" style="width:100%"></div></div>
-    <div class="meter-note">2,422 / 2,422 applicable fleet backup values fit recovered rules with 0 formula errors.</div>
+    <div class="meter-note">0 missing, 0 unknown (incl. 7 union-branch callbacks). Wired into <code>Schema</code>, CLI <code>--display</code>, and web editor API.</div>
   </div>
 
   <div class="meter">
@@ -247,15 +247,15 @@ body.show-mobile span.fam-m{display:inline}
   <div class="meter">
     <div class="meter-head">
       <span class="meter-title">Exact UI Page Placement</span>
-      <span class="meter-val"><span class="fam-p">1,213 placed (100% paged)</span><span class="fam-m">1,294 placed (100% paged)</span></span>
+      <span class="meter-val"><span class="fam-p">1,440 placed (100% paged)</span><span class="fam-m">1,528 placed (100% paged)</span></span>
     </div>
     <div class="track"><div class="fill acc" style="width:100%"></div></div>
-    <div class="meter-note"><span class="fam-p">241 pages, 1,578 slots bound, 0 heuristics. Remaining ~690 fields have zero UI bindings in PatPort.</span><span class="fam-m">263 pages, 1,772 slots bound, 0 heuristics, 66 tree nodes.</span></div>
+    <div class="meter-note"><span class="fam-p">241 pages, 1,578 slots bound, 1,347 with sheet, 0 heuristics.</span><span class="fam-m">263 pages, 1,772 slots bound, 1,420 with sheet, 0 heuristics.</span></div>
   </div>
 </div>
 
 <!-- BEFORE / AFTER SESSION DIFF -->
-<h2>Before vs. After <span class="c">cb39691 (2026-12-15) → 7c97b88 (2026-12-17)</span></h2>
+<h2>Before vs. After <span class="c">cb39691 (2026-12-15) → c55bdae (2026-12-17)</span></h2>
 <div class="scroll">
 <table>
 <thead>
@@ -263,28 +263,34 @@ body.show-mobile span.fam-m{display:inline}
 </thead>
 <tbody>
   <tr>
+    <td><b>Block fields</b> (Portable / Mobile)</td>
+    <td class="m r">2,106 / 2,518</td>
+    <td class="m r">2,534 / 2,972</td>
+    <td class="m delta">+428 P / +454 M · real ILS cfg offsets (0/6/8/12) + full unions</td>
+  </tr>
+  <tr>
     <td><b>Range scaling</b> (Portable / Mobile)</td>
     <td class="m r">0 / 0</td>
-    <td class="m r">314 / 353</td>
-    <td class="m delta">100% solved from udcIsh10c + Rdb50c (0 missing)</td>
+    <td class="m r">376 / 420</td>
+    <td class="m delta">100% solved from udcIsh10c + Rdb50c (0 missing, 0 unknown)</td>
   </tr>
   <tr>
     <td><b>Fleet list blocks</b> (4 backups)</td>
     <td class="m r">22 unk · 12 fill</td>
     <td class="m r">0 unk · 0 fill</td>
-    <td class="m delta">389 / 389 decoded cleanly (BCD str_len + ILS header)</td>
+    <td class="m delta">425 / 425 decoded cleanly (182 hdr, 228 hdr6, 15 counted)</td>
   </tr>
   <tr>
     <td><b>Typed fields</b> (Portable / Mobile)</td>
     <td class="m r">1,899 / 2,291</td>
-    <td class="m r">2,001 / 2,391</td>
-    <td class="m delta">+102 P / +100 M · opaque 12→0 · hidden 94→6</td>
+    <td class="m r">2,335 / 2,761</td>
+    <td class="m delta">+436 P / +470 M via CList/InfoList + union branches</td>
   </tr>
   <tr>
-    <td><b>Reference targets</b> (both families)</td>
+    <td><b>Reference targets</b> (P / M)</td>
     <td class="m r">56 / 90</td>
-    <td class="m r">99 / 99</td>
-    <td class="m delta">+43 targets · 0 name-rule or paired-zone guesses</td>
+    <td class="m r">122/123 · 122/122</td>
+    <td class="m delta">+66 P targets · only 0x0fe6:13658 inferred by name rule</td>
   </tr>
   <tr>
     <td><b>Rules attached to fields</b> (P / M)</td>
@@ -301,14 +307,14 @@ body.show-mobile span.fam-m{display:inline}
   <tr>
     <td><b>UI layout pages / placed</b> (Portable)</td>
     <td class="m r">182 / 1,194*</td>
-    <td class="m r">241 / 1,213</td>
+    <td class="m r">241 / 1,440</td>
     <td class="m delta">Removed 78 bogus column-slot FPs · 100% page captions</td>
   </tr>
   <tr>
     <td><b>Button / feature tokens</b></td>
     <td class="m r">0x36 unknown</td>
     <td class="m r">108 tokens</td>
-    <td class="m delta">0x36 = PROG · 0x0016/17 = LCD menus (not physical btns)</td>
+    <td class="m delta">0x36 = PROG · Python &amp; Rust editors updated to 0x0020/22</td>
   </tr>
 </tbody>
 </table>
@@ -318,15 +324,15 @@ body.show-mobile span.fam-m{display:inline}
 <h2>Decomp Pipeline <span class="c">where we are end-to-end</span></h2>
 <div class="chain">
   <div class="link s-done"><div class="num">01</div><div><div class="t">Dispatcher &amp; block type map<span class="w">169 portable + 191 mobile registrations via <code>tools/patport_block_map.py</code></span></div></div><span class="chip done">done</span></div>
-  <div class="link s-done"><div class="num">02</div><div><div class="t">Field offsets, MSB, widths &amp; RT_STRING names<span class="w">2,106 portable / 2,518 mobile fields; 0 bit overlaps; <code>schema/block_fields[_mobile].json</code></span></div></div><span class="chip done">done</span></div>
-  <div class="link s-done"><div class="num">03</div><div><div class="t">Complete xchg links, allowed values &amp; reference targets<span class="w">CList + UdcIshXchgInfoList + RecRefSync + CDbRecRefIndex hooks; 99/99 refs measured</span></div></div><span class="chip done">done</span></div>
-  <div class="link s-done"><div class="num">04</div><div><div class="t">Stored ↔ display range scaling rules<span class="w">Proven straight exchange = raw display value; 20 rule families across 314 P / 353 M fields</span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">02</div><div><div class="t">Field offsets, ILS headers, unions &amp; RT_STRING names<span class="w">2,534 portable / 2,972 mobile fields; 0 bit overlaps; <code>schema/block_fields[_mobile].json</code></span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">03</div><div><div class="t">Complete xchg links, allowed values &amp; reference targets<span class="w">CList + UdcIshXchgInfoList + RecRefSync + CDbRecRefIndex hooks; 122/123 P &amp; 122/122 M refs measured</span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">04</div><div><div class="t">Stored ↔ display range scaling rules<span class="w">Proven straight exchange = raw display value; 376 P / 420 M fields (0 missing, 0 unknown)</span></div></div><span class="chip done">done</span></div>
   <div class="link s-done"><div class="num">05</div><div><div class="t">Constraint formulas &amp; transitive dependency graph<span class="w">x86 dataflow + operator() call graph in <code>tools/field_rules.py</code>; 98.9% classified</span></div></div><span class="chip done">done</span></div>
   <div class="link s-done"><div class="num">06</div><div><div class="t">Exact UI layout (sheet › page › group › label)<span class="w">All 6 CUiWinRep ctors + ConnectCtrl (MFC42 #5802) + ConnectDbField vtable matching</span></div></div><span class="chip done">done</span></div>
-  <div class="link s-done"><div class="num">07</div><div><div class="t">List, union &amp; ILS framing specification<span class="w"><code>cgIsh10c.dll</code> spec in <code>docs/findings/list_framing.md</code>; 4-bit BCD + header fix in loader</span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">07</div><div><div class="t">List, union &amp; ILS framing specification<span class="w"><code>cgIsh10c.dll</code> spec in <code>docs/findings/list_framing.md</code>; 4-bit BCD + header + union branch selection</span></div></div><span class="chip done">done</span></div>
   <div class="link s-done"><div class="num">08</div><div><div class="t">Generic schema-driven editor (CLI + Web)<span class="w"><code>open-astro blocks/block/set-field</code> + <code>/editor.html</code>; in-place edits, 0x82 blocked</span></div></div><span class="chip done">done</span></div>
-  <div class="link s-next"><div class="num">09</div><div><div class="t">Wire range scaling &amp; unified button tokens into editor/CLI<span class="w">Display/invert <code>range_scaling.json</code>; update <code>button_edit.py</code> &amp; Rust <code>button_table.rs</code> to <code>0x0020/22</code></span></div></div><span class="chip next">next</span></div>
-  <div class="link s-next"><div class="num">10</div><div><div class="t">Variable-length list add/remove + full union emulator pass<span class="w">Resize Non-Dist/Dist ILS streams + <code>Strm_0</code>; fix 12-byte ILS header offset &amp; union branch #2 in <code>patport_field_emu.py</code></span></div></div><span class="chip next">next</span></div>
+  <div class="link s-done"><div class="num">09</div><div><div class="t">Wire range scaling &amp; unified button tokens into editor/CLI<span class="w">Display/invert <code>range_scaling.json</code>; updated <code>button_edit.py</code> &amp; Rust <code>button_table.rs</code> to <code>0x0020/22</code></span></div></div><span class="chip done">done</span></div>
+  <div class="link s-done"><div class="num">10</div><div><div class="t">Variable-length list add/remove + full union emulator pass<span class="w">Pure-Python CFBF v3 rebuilder + <code>add_list_entry</code>/<code>remove_list_entry</code>; real 0/6/8/12 ILS offsets &amp; union branches</span></div></div><span class="chip done">done</span></div>
   <div class="link s-part"><div class="num">11</div><div><div class="t">Hardware verification &amp; 0x0107 wire profile<span class="w">Live CPS <code>0x81</code> write pcap to confirm <code>UnlockSecurity</code> wire frame + OTA ADP + physical Scan press</span></div></div><span class="chip part">bench</span></div>
 </div>
 
@@ -382,48 +388,48 @@ body.show-mobile span.fam-m{display:inline}
 <!-- FIELD VALUE TYPES & RANGE SCALING -->
 <div class="two-col">
   <div>
-    <h2>Range Scaling Rules <span class="c">314 P · 353 M</span></h2>
+    <h2>Range Scaling Rules <span class="c">376 P · 420 M</span></h2>
     <div class="scroll">
     <table>
     <thead><tr><th>Rule</th><th class="r">P</th><th class="r">M</th><th class="hbar-cell">Share (P)</th></tr></thead>
     <tbody>
-      <tr><td class="m">as_shown</td><td class="m r">145</td><td class="m r">167</td><td><div class="hbar"><span style="width:100%"></span></div></td></tr>
-      <tr><td class="m">scale_mul</td><td class="m r">49</td><td class="m r">48</td><td><div class="hbar"><span style="width:33.8%"></span></div></td></tr>
-      <tr><td class="m">multi_field_transform</td><td class="m r">24</td><td class="m r">28</td><td><div class="hbar"><span style="width:16.6%"></span></div></td></tr>
-      <tr><td class="m">as_shown_sentinel</td><td class="m r">23</td><td class="m r">25</td><td><div class="hbar"><span style="width:15.9%"></span></div></td></tr>
-      <tr><td class="m">scale_mul_zero_default</td><td class="m r">12</td><td class="m r">12</td><td><div class="hbar"><span style="width:8.3%"></span></div></td></tr>
-      <tr><td class="m">scale_mul_zero_sentinel</td><td class="m r">9</td><td class="m r">10</td><td><div class="hbar"><span style="width:6.2%"></span></div></td></tr>
-      <tr><td class="m">neg_minus_12</td><td class="m r">8</td><td class="m r">8</td><td><div class="hbar"><span style="width:5.5%"></span></div></td></tr>
-      <tr><td class="m">scale_div</td><td class="m r">6</td><td class="m r">15</td><td><div class="hbar"><span style="width:4.1%"></span></div></td></tr>
-      <tr><td class="m">signed_int8</td><td class="m r">6</td><td class="m r">6</td><td><div class="hbar"><span style="width:4.1%"></span></div></td></tr>
-      <tr><td class="m">as_shown_zero_remap</td><td class="m r">6</td><td class="m r">5</td><td><div class="hbar"><span style="width:4.1%"></span></div></td></tr>
-      <tr><td class="m">conv_freq_5hz</td><td class="m r">5</td><td class="m r">8</td><td><div class="hbar"><span style="width:3.4%"></span></div></td></tr>
-      <tr><td class="m">as_shown_clamped</td><td class="m r">4</td><td class="m r">4</td><td><div class="hbar"><span style="width:2.8%"></span></div></td></tr>
-      <tr><td class="m">offset_mul / offset_add</td><td class="m r">6</td><td class="m r">6</td><td><div class="hbar"><span style="width:4.1%"></span></div></td></tr>
-      <tr><td class="m">logical_index (+zero)</td><td class="m r">6</td><td class="m r">6</td><td><div class="hbar"><span style="width:4.1%"></span></div></td></tr>
-      <tr><td class="m">apco_failsoft / lookup / retry / ver</td><td class="m r">5</td><td class="m r">5</td><td><div class="hbar"><span style="width:3.4%"></span></div></td></tr>
+      <tr><td class="m">as_shown</td><td class="m r">178</td><td class="m r">196</td><td><div class="hbar"><span style="width:100%"></span></div></td></tr>
+      <tr><td class="m">scale_mul</td><td class="m r">52</td><td class="m r">54</td><td><div class="hbar"><span style="width:29.2%"></span></div></td></tr>
+      <tr><td class="m">multi_field_transform</td><td class="m r">32</td><td class="m r">37</td><td><div class="hbar"><span style="width:18.0%"></span></div></td></tr>
+      <tr><td class="m">as_shown_sentinel</td><td class="m r">28</td><td class="m r">35</td><td><div class="hbar"><span style="width:15.7%"></span></div></td></tr>
+      <tr><td class="m">scale_mul_zero_default</td><td class="m r">12</td><td class="m r">12</td><td><div class="hbar"><span style="width:6.7%"></span></div></td></tr>
+      <tr><td class="m">scale_mul_zero_sentinel</td><td class="m r">12</td><td class="m r">13</td><td><div class="hbar"><span style="width:6.7%"></span></div></td></tr>
+      <tr><td class="m">neg_minus_12</td><td class="m r">8</td><td class="m r">8</td><td><div class="hbar"><span style="width:4.5%"></span></div></td></tr>
+      <tr><td class="m">scale_div</td><td class="m r">6</td><td class="m r">15</td><td><div class="hbar"><span style="width:3.4%"></span></div></td></tr>
+      <tr><td class="m">signed_int8</td><td class="m r">6</td><td class="m r">6</td><td><div class="hbar"><span style="width:3.4%"></span></div></td></tr>
+      <tr><td class="m">as_shown_zero_remap</td><td class="m r">8</td><td class="m r">7</td><td><div class="hbar"><span style="width:4.5%"></span></div></td></tr>
+      <tr><td class="m">conv_freq_5hz</td><td class="m r">6</td><td class="m r">8</td><td><div class="hbar"><span style="width:3.4%"></span></div></td></tr>
+      <tr><td class="m">as_shown_clamped</td><td class="m r">4</td><td class="m r">4</td><td><div class="hbar"><span style="width:2.2%"></span></div></td></tr>
+      <tr><td class="m">offset_mul / offset_add</td><td class="m r">6</td><td class="m r">7</td><td><div class="hbar"><span style="width:3.4%"></span></div></td></tr>
+      <tr><td class="m">logical_index (+zero)</td><td class="m r">9</td><td class="m r">9</td><td><div class="hbar"><span style="width:5.1%"></span></div></td></tr>
+      <tr><td class="m">apco_failsoft / lookup / retry / ver</td><td class="m r">9</td><td class="m r">9</td><td><div class="hbar"><span style="width:5.1%"></span></div></td></tr>
     </tbody>
     </table>
     </div>
   </div>
 
   <div>
-    <h2>Field Types <span class="c">2,106 P · 2,518 M</span></h2>
+    <h2>Field Types <span class="c">2,534 P · 2,972 M</span></h2>
     <div class="scroll">
     <table>
     <thead><tr><th>Type</th><th class="r">P</th><th class="r">M</th><th class="hbar-cell">Share (P)</th></tr></thead>
     <tbody>
-      <tr><td class="m">int</td><td class="m r">631</td><td class="m r">971</td><td><div class="hbar"><span style="width:100%;background:var(--next)"></span></div></td></tr>
-      <tr><td class="m">bool</td><td class="m r">539</td><td class="m r">559</td><td><div class="hbar"><span style="width:85.4%;background:var(--next)"></span></div></td></tr>
-      <tr><td class="m">range</td><td class="m r">314</td><td class="m r">353</td><td><div class="hbar"><span style="width:49.8%;background:var(--done)"></span></div></td></tr>
-      <tr><td class="m">list (enum)</td><td class="m r">289</td><td class="m r">269</td><td><div class="hbar"><span style="width:45.8%;background:var(--done)"></span></div></td></tr>
-      <tr><td class="m">ref (all targeted)</td><td class="m r">99</td><td class="m r">99</td><td><div class="hbar"><span style="width:15.7%;background:var(--teal)"></span></div></td></tr>
-      <tr><td class="m">string</td><td class="m r">97</td><td class="m r">101</td><td><div class="hbar"><span style="width:15.4%;background:var(--next)"></span></div></td></tr>
-      <tr><td class="m">long / other / char</td><td class="m r">32</td><td class="m r">39</td><td><div class="hbar"><span style="width:5.1%;background:var(--slate)"></span></div></td></tr>
-      <tr><td class="m">nested list (unlinked)</td><td class="m r">75</td><td class="m r">81</td><td><div class="hbar"><span style="width:11.9%;background:var(--slate)"></span></div></td></tr>
-      <tr><td class="m">block pointer (unlinked)</td><td class="m r">19</td><td class="m r">19</td><td><div class="hbar"><span style="width:3.0%;background:var(--slate)"></span></div></td></tr>
-      <tr><td class="m">hidden setting / count</td><td class="m r">11</td><td class="m r">7</td><td><div class="hbar"><span style="width:1.7%;background:var(--part)"></span></div></td></tr>
-      <tr><td class="m">untyped (runtime btns)</td><td class="m r">0</td><td class="m r">20</td><td><div class="hbar"><span style="width:0%;background:var(--stop)"></span></div></td></tr>
+      <tr><td class="m">int</td><td class="m r">739</td><td class="m r">1,079</td><td><div class="hbar"><span style="width:100%;background:var(--next)"></span></div></td></tr>
+      <tr><td class="m">bool</td><td class="m r">608</td><td class="m r">625</td><td><div class="hbar"><span style="width:82.3%;background:var(--next)"></span></div></td></tr>
+      <tr><td class="m">range</td><td class="m r">376</td><td class="m r">420</td><td><div class="hbar"><span style="width:50.9%;background:var(--done)"></span></div></td></tr>
+      <tr><td class="m">list (enum)</td><td class="m r">337</td><td class="m r">331</td><td><div class="hbar"><span style="width:45.6%;background:var(--done)"></span></div></td></tr>
+      <tr><td class="m">ref (targeted)</td><td class="m r">123</td><td class="m r">122</td><td><div class="hbar"><span style="width:16.6%;background:var(--teal)"></span></div></td></tr>
+      <tr><td class="m">string</td><td class="m r">98</td><td class="m r">103</td><td><div class="hbar"><span style="width:13.3%;background:var(--next)"></span></div></td></tr>
+      <tr><td class="m">long / other / char</td><td class="m r">54</td><td class="m r">81</td><td><div class="hbar"><span style="width:7.3%;background:var(--slate)"></span></div></td></tr>
+      <tr><td class="m">nested list (unlinked)</td><td class="m r">87</td><td class="m r">95</td><td><div class="hbar"><span style="width:11.8%;background:var(--slate)"></span></div></td></tr>
+      <tr><td class="m">block pointer (unlinked)</td><td class="m r">26</td><td class="m r">30</td><td><div class="hbar"><span style="width:3.5%;background:var(--slate)"></span></div></td></tr>
+      <tr><td class="m">hidden setting / count</td><td class="m r">65</td><td class="m r">66</td><td><div class="hbar"><span style="width:8.8%;background:var(--part)"></span></div></td></tr>
+      <tr><td class="m">untyped (runtime/union)</td><td class="m r">21</td><td class="m r">20</td><td><div class="hbar"><span style="width:2.8%;background:var(--stop)"></span></div></td></tr>
     </tbody>
     </table>
     </div>
@@ -463,9 +469,9 @@ body.show-mobile span.fam-m{display:inline}
     <h3>Why 22 Lists Were Unknown</h3>
     <ul>
       <li><b>12 / 22 — 4-bit BCD length bug:</b> <code>str_len()</code> treated <code>char_type=4</code> as 1 byte/char instead of 0.5 byte/char (<code>0x0fb2</code>, <code>0x0fcf</code>, <code>0x0fee</code>, <code>0x0fea</code>). Also caused 5 corrupt <code>fill</code> hits (<code>0x0057</code>, <code>0x0fbf</code>). <b>Fixed.</b></li>
-      <li><b>10 / 22 — Union truncation:</b> <code>GetUnionMap()</code> returned a zeroed <code>CMap</code>, aborting union builders after branch #1. <code>0x0fd1</code> branch #2 adds 4 bytes (9 B vs 5 B); <code>0x0fd4</code> branch #2 adds 6 bytes (11 B vs 5 B). Also caused 7 corrupt <code>fill</code> hits.</li>
+      <li><b>10 / 22 — Union truncation:</b> <code>GetUnionMap()</code> returned a zeroed <code>CMap</code>, aborting union builders after branch #1. <code>0x0fd1</code> branch #2 adds 4 bytes (9 B vs 5 B); <code>0x0fd4</code> branch #2 adds 6 bytes (11 B vs 5 B). <b>Fixed</b> — <code>_decode_union</code> selects the branch matching <code>ledSz</code>.</li>
       <li><b><code>fill</code> framing does not exist</b> in <code>cgIsh10c.dll</code>. All 12 previous <code>fill</code> hits were false positives.</li>
-      <li><b>Pending emulator pass:</b> <code>patport_field_emu.py</code> stubs <code>GetNumCfgBytes()</code> to <code>0</code>, shifting the 38 ILS header blocks left by 12 B (e.g. <code>0x0049:8803</code> is at byte 12, not 0).</li>
+      <li><b>Emulator pass complete:</b> <code>patport_field_emu.py</code> now returns exact <code>GetNumCfgBytes()</code> (0/6/8/12) and an initialized <code>CMap</code>; all 38 portable / 33 mobile ILS header blocks (e.g. <code>0x0049:8803</code> at byte 12) and union branches (<code>0x0ffd</code> 5→34, <code>0x003c</code> 11→100) are exact.</li>
     </ul>
   </div>
 </div>
@@ -484,19 +490,19 @@ body.show-mobile span.fam-m{display:inline}
     <div class="lcd-key"><span class="lbl">DIR</span><span class="hex">0x1a</span><span class="old">cursor-r</span></div>
     <div class="lcd-key"><span class="lbl">CLCK</span><span class="hex">0x8e</span><span class="old">nuis-del</span></div>
   </div>
-  <p style="font-size:12px;color:var(--muted)">Also corrected: Light = <code>0x18</code> (not <code>0x2c</code> MSG), Monitor = <code>0x19</code>/<code>0x27</code> (not <code>0x2b</code> STS), Emergency = <code>0x1f</code> (not <code>0x48</code> Hub Monitor), Nuisance Delete = <code>0x3a</code>. <code>button_edit.py</code> and <code>button_table.rs</code> are queued for update (see <code>docs/findings/controls_and_tokens.md</code>).</p>
+  <p style="font-size:12px;color:var(--muted)">Also corrected: Light = <code>0x18</code> (not <code>0x2c</code> MSG), Monitor = <code>0x19</code>/<code>0x27</code> (not <code>0x2b</code> STS), Emergency = <code>0x1f</code> (not <code>0x48</code> Hub Monitor), Nuisance Delete = <code>0x3a</code>. <b>Updated</b> in both <code>button_edit.py</code> and Rust <code>button_table.rs</code> (<code>4d653d1</code>).</p>
 </div>
 
 <!-- REMAINING WORK -->
-<h2>What's Left <span class="c">4 engineering tasks + bench capture</span></h2>
+<h2>What's Left <span class="c">all offline work done · bench capture only</span></h2>
 <div class="scroll">
 <table>
 <thead><tr><th>Item</th><th>Kind</th><th>Detail</th></tr></thead>
 <tbody>
-  <tr><td><b>Wire range scaling into editor</b></td><td><span class="chip next">code</span></td><td>Apply <code>schema/range_scaling.json</code> in <code>open_astro.schema</code> + web/CLI editor (display converted values/sentinels, invert on <code>set_field</code>).</td></tr>
-  <tr><td><b>Fix button editor target &amp; tokens</b></td><td><span class="chip next">code</span></td><td>Point <code>button_edit.py</code> &amp; Rust <code>button_table.rs</code> at <code>0x0020/0x0022</code> for physical buttons, label <code>0x0016/0x0017</code> as menus, load <code>schema/feature_tokens.json</code>.</td></tr>
-  <tr><td><b>Variable-length list add/remove</b></td><td><span class="chip next">code</span></td><td>Implement insert/delete + <code>Strm_0</code> resizing in <code>open_astro.schema</code> + <code>CpgWriter</code> per <code>docs/findings/list_framing.md</code> §4.</td></tr>
-  <tr><td><b>Upgrade <code>patport_field_emu.py</code></b></td><td><span class="chip next">decomp</span></td><td>Hook <code>GetNumCfgBytes()</code> (0/6/8/12) + non-zero <code>GetUnionMap()</code> hash size to fix 12 B header-block shift &amp; recover union branch #2 on <code>0x0fd1/0x0fd4/0x0ffd</code>.</td></tr>
+  <tr><td><b>Wire range scaling into editor</b></td><td><span class="chip done">done</span></td><td>Applied <code>schema/range_scaling.json</code> in <code>open_astro.schema</code>, CLI <code>--display</code>, and web editor API (<code>a36dfa1</code>).</td></tr>
+  <tr><td><b>Fix button editor target &amp; tokens</b></td><td><span class="chip done">done</span></td><td>Updated <code>button_edit.py</code> &amp; Rust <code>button_table.rs</code> to <code>0x0020/0x0022</code> stride-2 <code>[BCO_id, token]</code> with <code>schema/feature_tokens.json</code> (<code>4d653d1</code>).</td></tr>
+  <tr><td><b>Variable-length list add/remove</b></td><td><span class="chip done">done</span></td><td>Added pure-Python CFBF v3 rebuilder + <code>add_list_entry</code>/<code>remove_list_entry</code> + <code>CpgWriter(allow_resize=True)</code> (<code>a36dfa1</code>).</td></tr>
+  <tr><td><b>Upgrade <code>patport_field_emu.py</code></b></td><td><span class="chip done">done</span></td><td>Hooked <code>GetNumCfgBytes()</code> (0/6/8/12) + initialized <code>GetUnionMap()</code> CMap; recovered +428 P / +454 M fields &amp; full union branches (<code>c55bdae</code>).</td></tr>
   <tr><td><b>Live <code>0x0107</code> wire capture</b></td><td><span class="chip part">bench</span></td><td>Capture one live CPS <code>0x81</code> write over PPP/RCMP to confirm <code>UnlockSecurity</code> wire bytes + flip <code>WIRE_PROFILE_CONFIRMED = True</code>.</td></tr>
   <tr><td><b>OTA ADP &amp; physical Scan press</b></td><td><span class="chip part">bench</span></td><td>Verify DSD-FME decrypt with user test key + confirm linked scan list on <code>205CFR2930</code>.</td></tr>
 </tbody>
