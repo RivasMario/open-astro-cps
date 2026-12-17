@@ -413,9 +413,11 @@ def buttons_info(path: str) -> Dict[str, Any]:
 
     try:
         patcher = ButtonPatcher.from_file(str(cpg))
-        short_toks = patcher.current_tokens("short")
-        long_toks = patcher.current_tokens("long")
+        conv_toks = patcher.current_tokens("conv")
+        trk_toks = patcher.current_tokens("trk")
         count = patcher.button_count()
+        menu_conv = [function_label(t) for t in patcher.current_menu_items("conv")]
+        menu_trk = [function_label(t) for t in patcher.current_menu_items("trk")]
     except ButtonPatchError as exc:
         raise ApiError(f"could not read buttons: {exc}")
     except Exception as exc:
@@ -425,12 +427,14 @@ def buttons_info(path: str) -> Dict[str, Any]:
     for slug, (idx, desc) in sorted(BUTTON_POSITIONS.items(), key=lambda kv: kv[1][0]):
         if idx >= count:
             continue
-        s_tok = short_toks[idx] if idx < len(short_toks) else None
-        l_tok = long_toks[idx] if idx < len(long_toks) else None
+        s_tok = conv_toks[idx] if idx < len(conv_toks) else None
+        l_tok = trk_toks[idx] if idx < len(trk_toks) else None
         rows.append({
             "slug": slug,
             "index": idx,
             "description": desc,
+            "conv": function_label(s_tok) if s_tok is not None else None,
+            "trk": function_label(l_tok) if l_tok is not None else None,
             "short": function_label(s_tok) if s_tok is not None else None,
             "long": function_label(l_tok) if l_tok is not None else None,
         })
@@ -439,6 +443,8 @@ def buttons_info(path: str) -> Dict[str, Any]:
         "path": str(cpg.relative_to(REPO_ROOT)).replace("\\", "/"),
         "button_count": count,
         "buttons": rows,
+        "menu_conv": menu_conv,
+        "menu_trk": menu_trk,
         "transmitted": False,
     }
 

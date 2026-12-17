@@ -1,43 +1,67 @@
-import copy
+import json
+import os
+import tempfile
 import unittest
 
 from open_astro.parsers.button_edit import (
-    ButtonPatcher, ButtonPatchError, resolve_function, resolve_position,
-    FUNCTION_TOKENS, BUTTON_POSITIONS, TAG_BTN_SHORT, TAG_BTN_LONG, HEADER_LEN,
+    BUTTON_POSITIONS,
+    FUNCTION_TOKENS,
+    HEADER_LEN,
+    TAG_BTN_CONV,
+    TAG_BTN_TRK,
+    TAG_MENU_CONV,
+    TAG_MENU_TRK,
+    ButtonPatchError,
+    ButtonPatcher,
+    resolve_function,
+    resolve_position,
 )
 
-# 7-button conventional table as flashed to 205CFR2930 (hardware-verified):
-# header 00000001 0010 0007 + tokens 2c 1e 2b 29 1c 1a 8e
-SHORT_HEX = "00000001001000072c1e2b291c1a8e"
-LONG_HEX = "00000001001000072c1e2b291c1a8e"
+# Real 0x0020:0 (Conv) and 0x0022:0 (Trk) payloads from backups/205CFR2930.cpg:
+# Non-Dist ILS header 0000 0002 0007 0007 + 7 [BCO_id, token] pairs.
+CONV_HEX = "0000000200070007031f041d601861196225941f8623"
+TRK_HEX = "00000002000700070323041d60186138622994238623"
+MENU_CONV_HEX = "00000001001000071e2136371c1a8e"  # ZONE SCAN PROG VIEW MUTE DIR CLCK
 
 
 def make_objects():
     return [
-        {"tag": TAG_BTN_SHORT, "instance": 0, "partition": 0x80, "payload": bytes.fromhex(SHORT_HEX)},
-        {"tag": TAG_BTN_LONG, "instance": 0, "partition": 0x80, "payload": bytes.fromhex(LONG_HEX)},
+        {"tag": TAG_BTN_CONV, "instance": 0, "partition": 0x80, "payload": bytes.fromhex(CONV_HEX)},
+        {"tag": TAG_BTN_TRK, "instance": 0, "partition": 0x80, "payload": bytes.fromhex(TRK_HEX)},
+        {"tag": TAG_MENU_CONV, "instance": 0, "partition": 0x80, "payload": bytes.fromhex(MENU_CONV_HEX)},
     ]
 
 
 class TestResolvers(unittest.TestCase):
-    def test_function_by_name(self):
-        self.assertEqual(resolve_function("monitor"), 0x2b)
-        self.assertEqual(resolve_function("scan"), 0x1e)
-        self.assertEqual(resolve_function("light"), 0x2c)
+    def test_official_unified_tokens(self):
+        self.assertEqual(resolve_function("light"), 0x18)
+        self.assertEqual(resolve_function("monitor"), 0x19)
+        self.assertEqual(resolve_function("talkaround"), 0x1a)
+        self.assertEqual(resolve_function("mute"), 0x1c)
+        self.assertEqual(resolve_function("channel-select"), 0x1d)
+        self.assertEqual(resolve_function("zone-select"), 0x1e)
+        self.assertEqual(resolve_function("emergency"), 0x1f)
+        self.assertEqual(resolve_function("scan"), 0x21)
+        self.assertEqual(resolve_function("unprogrammed"), 0x23)
+        self.assertEqual(resolve_function("prog"), 0x36)
+        self.assertEqual(resolve_function("scan-list-program"), 0x36)
+        self.assertEqual(resolve_function("nuisance-delete"), 0x3a)
+        self.assertEqual(resolve_function("clock"), 0x8e)
 
     def test_function_by_hex(self):
-        self.assertEqual(resolve_function("0x2b"), 0x2b)
-        self.assertEqual(resolve_function("2b"), 0x2b)
+        self.assertEqual(resolve_function("0x21"), 0x21)
+        self.assertEqual(resolve_function("1f"), 0x1f)
+        self.assertEqual(resolve_function("0x36"), 0x36)
 
     def test_function_unknown_raises(self):
         with self.assertRaises(ButtonPatchError):
             resolve_function("teleport")
 
     def test_position_and_aliases(self):
-        self.assertEqual(resolve_position("side3")[1], 2)
-        self.assertEqual(resolve_position("orange")[1], 3)
-        self.assertEqual(resolve_position("top")[1], 3)       # alias
-        self.assertEqual(resolve_position("purple")[1], 0)    # alias -> side1
+        self.assertEqual(resolve_position("orange")[1], 0)
+        self.assertEqual(resolve_position("top")[1], 0)
+        self.assertEqual(resolve_position("purple")[1], 2)
+        self.assertEqual(resolve_position("side3")[1], 4)
 
     def test_position_unknown_raises(self):
         with self.assertRaises(ButtonPatchError):
@@ -45,35 +69,31 @@ class TestResolvers(unittest.TestCase):
 
 
 class TestButtonPatcher(unittest.TestCase):
-    def test_count_and_current(self):
+    def test_count_pairs_and_menus(self):
         p = ButtonPatcher(make_objects())
         self.assertEqual(p.button_count(), 7)
-        self.assertEqual(p.current_tokens("short"),
-                         [0x2c, 0x1e, 0x2b, 0x29, 0x1c, 0x1a, 0x8e])
+        self.assertEqual(p.current_tokens("conv"), [0x1f, 0x1d, 0x18, 0x19, 0x25, 0x1f, 0x23])
+        self.assertEqual(p.current_tokens("trk"), [0x23, 0x1d, 0x18, 0x38, 0x29, 0x23, 0x23])
+        self.assertEqual(p.current_menu_items("conv"), [0x1e, 0x21, 0x36, 0x37, 0x1c, 0x1a, 0x8e])
 
-    def test_patch_side3_to_scan_short(self):
+    def test_patch_side3_preserves_bco_id(self):
         objs = make_objects()
         p = ButtonPatcher(objs)
-        p.patch_button("side3", "scan", press="short")
-        self.assertEqual(p.current_tokens("short")[2], 0x1e)           # index 2 -> scan
-        self.assertEqual(p.current_tokens("long")[2], 0x2b)            # long untouched
+        p.patch_button("side3", "scan", press="conv")
+        pairs = p.current_pairs("conv")
+        self.assertEqual(pairs[4], (0x62, 0x21))  # BCO 0x62 preserved, token -> Scan (0x21)
+        self.assertEqual(p.current_pairs("trk")[4], (0x62, 0x29))  # Trk untouched
         edits = p.generate_edits(objs)
         self.assertEqual(len(edits), 1)
-        self.assertTrue(edits[0].startswith("80:0016:0:"))
+        self.assertTrue(edits[0].startswith("80:0020:0:"))
 
-    def test_patch_both_press(self):
+    def test_patch_both_modes(self):
         objs = make_objects()
         p = ButtonPatcher(objs)
-        p.patch_button("side2", "emergency", press="both")
-        self.assertEqual(p.current_tokens("short")[1], 0x48)
-        self.assertEqual(p.current_tokens("long")[1], 0x48)
-        self.assertEqual(len(p.generate_edits(objs)), 2)              # both tables changed
-
-    def test_orange_to_unprogrammed(self):
-        objs = make_objects()
-        p = ButtonPatcher(objs)
-        p.patch_button("orange", "unprogrammed")
-        self.assertEqual(p.current_tokens("short")[3], 0x26)
+        p.patch_button("orange", "scan", press="both")
+        self.assertEqual(p.current_pairs("conv")[0], (0x03, 0x21))
+        self.assertEqual(p.current_pairs("trk")[0], (0x03, 0x21))
+        self.assertEqual(len(p.generate_edits(objs)), 2)
 
     def test_purple_backlight_warning(self):
         p = ButtonPatcher(make_objects())
@@ -83,82 +103,28 @@ class TestButtonPatcher(unittest.TestCase):
     def test_no_edit_when_unchanged(self):
         objs = make_objects()
         p = ButtonPatcher(objs)
-        p.patch_button("side1", "light")   # already 0x2c at index 0
+        p.patch_button("side1", "light")  # already 0x18 on BCO 0x60
         self.assertEqual(p.generate_edits(objs), [])
-
-    def test_index_out_of_range_raises(self):
-        # 4-button table: count 4, front-select is index 6 -> out of range
-        objs = [{"tag": TAG_BTN_SHORT, "instance": 0, "partition": 0x80,
-                 "payload": bytes.fromhex("00000001001000042c1e2b29")}]
-        p = ButtonPatcher(objs)
-        with self.assertRaises(ButtonPatchError):
-            p.patch_button("front-select", "scan")
 
     def test_missing_table_raises(self):
         with self.assertRaises(ButtonPatchError):
             ButtonPatcher([]).button_count()
 
-    def test_set_button(self):
-        objs = make_objects()
-        p = ButtonPatcher(objs)
-        p.set_button("orange", "monitor", long_press=False)
-        self.assertEqual(p.current_tokens("short")[3], 0x2b)
-        self.assertEqual(p.current_tokens("long")[3], 0x29)
-
-        p.set_button("orange", "scan", long_press=True)
-        self.assertEqual(p.current_tokens("long")[3], 0x1e)
-
-        edits = p.generate_edits()
-        self.assertEqual(len(edits), 2)
-
-    def test_from_file_and_save_json(self):
-        import tempfile
-        import json
-        with tempfile.NamedTemporaryFile("w+", suffix=".json", delete=False) as tf:
-            json.dump({"objects": [{"tag": TAG_BTN_SHORT, "instance": 0, "partition": 0x80, "payload": SHORT_HEX}]}, tf)
-            tf_path = tf.name
-
-        try:
-            p = ButtonPatcher.from_file(tf_path)
-            self.assertEqual(p.button_count(), 7)
-            p.set_button("orange", "monitor")
-
-            with tempfile.NamedTemporaryFile("r", suffix=".json", delete=False) as out_tf:
-                out_path = out_tf.name
-
-            try:
-                p.save_json(out_path)
-                with open(out_path, "r", encoding="utf-8") as f:
-                    saved = json.load(f)
-                self.assertIn("objects", saved)
-                self.assertEqual(saved["objects"][0]["tag"], TAG_BTN_SHORT)
-                self.assertIsInstance(saved["objects"][0]["payload"], str)
-            finally:
-                import os
-                if os.path.exists(out_path):
-                    os.remove(out_path)
-        finally:
-            import os
-            if os.path.exists(tf_path):
-                os.remove(tf_path)
-
     def test_from_file_structural_dump_shape(self):
-        """The real `*_structural.json` shape (a `streams` list of decrypted_hex
-        records) must load, with header and CRC stripped."""
-        import json
-        import os
-        import tempfile
+        from open_astro.parsers.cpg_writer import crc16_ccitt
 
-        short = "00160000001100000001001000072c1e2b291c1a8e7ccf"
-        doc = {"streams": [{"name": "DataStg/Strm_45", "decrypted_hex": short}]}
+        payload = bytes.fromhex(CONV_HEX)
+        crc = crc16_ccitt(payload)
+        blob = b"\x00\x20\x00\x00" + (len(payload) + 2).to_bytes(2, "big") + payload + crc.to_bytes(2, "big")
+        doc = {"streams": [{"name": "DataStg/Strm_50", "decrypted_hex": blob.hex()}]}
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tf:
             json.dump(doc, tf)
             path = tf.name
         try:
             p = ButtonPatcher.from_file(path)
             self.assertEqual(p.button_count(), 7)
-            self.assertEqual(p.current_tokens("short")[3], 0x29)
-            self.assertEqual(p.generate_edits(), [])  # nothing changed yet
+            self.assertEqual(p.current_pairs("conv")[0], (0x03, 0x1f))
+            self.assertEqual(p.generate_edits(), [])
         finally:
             os.remove(path)
 

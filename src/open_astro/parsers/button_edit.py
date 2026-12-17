@@ -1,71 +1,115 @@
-"""Offline button-assignment editing for ASTRO 25 conventional codeplugs.
+"""Offline button-assignment and softkey-menu editing for ASTRO 25 codeplugs.
 
-Patches the conventional button FUNCTION tables:
-  * 0x0016:0  Conventional Short Press
-  * 0x0017:0  Conventional Long Press
+Verified directly against PatPort.exe R20 and PatMobDepot.exe R15 (see
+`docs/findings/controls_and_tokens.md` and `schema/feature_tokens.json`):
 
-Each is a `CcgIshListField` array: an 8-byte header (u32 stride = 0x00000001,
-u16 field-type = 0x0010, u16 count) followed by `count` one-byte function tokens,
-one per physical control index.
+  * `0x0020:0` — Conventional Physical Buttons (Non-Dist ILS 8-byte header,
+    `ledSz = 2`, 7 `[BCO_id, feature_token]` pairs).
+  * `0x0022:0` — Trunking Physical Buttons (same `[BCO_id, feature_token]` layout).
+  * `0x0016:0` — Conventional LCD Display & Menu Softkey Items (`ledSz = 1`).
+  * `0x0017:0` — Trunking LCD Display & Menu Softkey Items (`ledSz = 1`).
 
-NOTE: this supersedes the stale "0x003C:0 / 13-byte stride" note in older
-roadmap/memory text. The verified tables (docs/depot_controls_analysis.md,
-reconstructed from PatPortDepot.exe and confirmed on hardware via the
-flash_radio_adp.py payload `2c1e2b291c1a8e`) are 0x0016:0 / 0x0017:0 with
-1-byte entries. Rotary/toggle switch tables (0x0020:0 / 0x0022:0) are a
-separate structure and out of scope here.
+All control blocks share ONE unified ASTRO 25 feature token vocabulary (108
+tokens in `schema/feature_tokens.json`).
 """
 from __future__ import annotations
 
+import json
+import re
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-TAG_BTN_SHORT = 0x0016
-TAG_BTN_LONG = 0x0017
-HEADER_LEN = 8  # u32 stride + u16 field-type + u16 count
+TAG_BTN_CONV = 0x0020
+TAG_BTN_TRK = 0x0022
+TAG_MENU_CONV = 0x0016
+TAG_MENU_TRK = 0x0017
 
-# Function tokens (hex values), reverse-engineered from PatPortDepot.exe
-# (0x553800-0x554000 / 0x56d670-0x56da00); see docs/depot_controls_analysis.md.
-# These are the ON-WIRE byte values written into the token array (NOT the UI
-# dropdown ordinals an older roadmap note listed, e.g. "Light=6").
-#
-# The momentary (0x0016/0x0017) tables use a DIFFERENT vocabulary from the
-# switch tables (0x0020/0x0022): Light is 0x2c here but 0x18 there, Monitor
-# 0x2b vs 0x19, Emergency 0x48 vs 0x1f. Do not cross the two sets.
+# Backward-compatible aliases (previously pointed to 0x0016/0x0017 softkey menus).
+TAG_BTN_SHORT = TAG_BTN_CONV
+TAG_BTN_LONG = TAG_BTN_TRK
+
+HEADER_LEN = 8  # Non-Dist ILS: [u16 listType=0][u16 ledSz][u16 maxLeq][u16 leq]
+
+# Canonical slugs -> on-wire feature token from PatPort.exe R20 / schema/feature_tokens.json.
 FUNCTION_TOKENS: Dict[str, int] = {
-    "unprogrammed": 0x26,
-    "blank": 0x18,
-    "light": 0x2c,
-    "monitor": 0x2b,
-    "tx-low-power": 0x29,
-    "emergency": 0x48,
-    "scan": 0x1e,
+    "unprogrammed": 0x23,
+    "blank": 0x26,
+    "light": 0x18,
+    "monitor": 0x19,
+    "talkaround": 0x1a,
+    "direct": 0x1a,
+    "mute": 0x1c,
+    "channel-select": 0x1d,
+    "zone-select": 0x1e,
+    "emergency": 0x1f,
+    "scan": 0x21,
+    "call-alert": 0x25,
+    "page": 0x25,
+    "pl-disable": 0x27,
+    "volume-set-tone": 0x29,
+    "tx-low-power": 0x2a,
+    "status": 0x2b,
+    "message": 0x2c,
+    "prog": 0x36,
+    "scan-list-program": 0x36,
+    "view": 0x37,
+    "site-display-search": 0x38,
+    "nuisance-delete": 0x3a,
+    "hub-monitor": 0x48,
+    "clock": 0x8e,
     "zone-up": 0x01,
     "zone-down": 0x02,
-    "zone-select": 0x23,
-    "channel-select": 0x1d,
-    "call-response": 0x1c,
-    "cursor-right": 0x1a,
-    "talkaround": 0x21,
-    "nuisance-delete": 0x8e,
-    "scan-list-program": 0x37,
-    "power-switch": 0x19,
 }
-TOKEN_NAMES: Dict[int, str] = {v: k for k, v in FUNCTION_TOKENS.items()}
 
-# Physical control slug -> (index into the 0x0016/0x0017 token array, description).
+# Load any additional official labels from schema/feature_tokens.json (without overwriting canonical slugs).
+_SCHEMA_TOKENS_PATH = Path(__file__).resolve().parents[3] / "schema" / "feature_tokens.json"
+_OFFICIAL_LABELS: Dict[int, str] = {}
+if _SCHEMA_TOKENS_PATH.exists():
+    try:
+        _ft_doc = json.load(open(_SCHEMA_TOKENS_PATH, encoding="utf-8"))
+        for _hex_k, _by_blk in _ft_doc.get("unified_feature_tokens", {}).items():
+            _tok = int(_hex_k, 16)
+            _pref = (
+                _by_blk.get("0x0020_conv_buttons")
+                or _by_blk.get("0x0022_trk_buttons")
+                or _by_blk.get("0x0016_conv_menu")
+                or _by_blk.get("0x0017_trk_menu")
+                or next(iter(_by_blk.values()), None)
+            )
+            if isinstance(_pref, list) and _pref:
+                _pref = _pref[0]
+            if isinstance(_pref, str):
+                _OFFICIAL_LABELS[_tok] = _pref
+                _slug = re.sub(r"[^a-z0-9]+", "-", _pref.lower()).strip("-")
+                if _slug and _slug not in FUNCTION_TOKENS:
+                    FUNCTION_TOKENS[_slug] = _tok
+    except Exception:
+        pass
+
+TOKEN_NAMES: Dict[int, str] = {}
+for _name, _tok in FUNCTION_TOKENS.items():
+    TOKEN_NAMES.setdefault(_tok, _name)
+
+# Physical control slug -> (index in 0x0020/0x0022, human description).
 BUTTON_POSITIONS: Dict[str, Tuple[int, str]] = {
-    "side1": (0, "Side Button 1 (Purple)"),
-    "side2": (1, "Side Button 2 (1-Dot)"),
-    "side3": (2, "Side Button 3 (2-Dot)"),
-    "orange": (3, "Top Orange/Red Button"),
-    "front-left": (4, "Front Keypad Left Arrow"),
-    "front-right": (5, "Front Keypad Right Arrow"),
-    "front-select": (6, "Front Keypad Select / Home"),
+    "orange": (0, "Top Orange Button (BCO 0x03)"),
+    "rotary": (1, "Rotary / 16-Pos Selector (BCO 0x04)"),
+    "side1": (2, "Side Button 1 / Purple (BCO 0x60)"),
+    "side2": (3, "Side Button 2 / 1-Dot (BCO 0x61)"),
+    "side3": (4, "Side Button 3 / 2-Dot (BCO 0x62)"),
+    "rsm-orange": (5, "RSM Orange Button (BCO 0x94)"),
+    "data": (6, "Data / Accessory Button (BCO 0x86)"),
 }
-BUTTON_ALIASES = {"top": "orange", "purple": "side1", "red": "orange"}
-
-# Remapping the purple side button is suppressed by the LCD controller on
-# Model III radios (hardwired to the display backlight) -- warn, don't block.
+BUTTON_BCO_IDS: Dict[str, int] = {
+    "orange": 0x03,
+    "rotary": 0x04,
+    "side1": 0x60,
+    "side2": 0x61,
+    "side3": 0x62,
+    "rsm-orange": 0x94,
+    "data": 0x86,
+}
+BUTTON_ALIASES = {"top": "orange", "red": "orange", "purple": "side1"}
 BACKLIGHT_SUPPRESSED = {"side1"}
 
 
@@ -74,22 +118,25 @@ class ButtonPatchError(Exception):
 
 
 def resolve_function(name_or_value: str) -> int:
-    """Map a function name ('monitor') or hex byte ('0x2b' / '2b') to a token int."""
+    """Map a function slug ('monitor', 'scan', 'prog') or hex byte ('0x21' / '21') to a token int."""
     key = str(name_or_value).strip().lower()
     if key in FUNCTION_TOKENS:
         return FUNCTION_TOKENS[key]
+    slug = re.sub(r"[^a-z0-9]+", "-", key).strip("-")
+    if slug in FUNCTION_TOKENS:
+        return FUNCTION_TOKENS[slug]
     try:
         val = int(key, 16) if (key.startswith("0x") or any(c in "abcdef" for c in key)) else int(key, 0)
     except ValueError:
         raise ButtonPatchError(
-            f"unknown function '{name_or_value}' (use a name like 'monitor' or a hex byte like 0x2b)")
+            f"unknown function '{name_or_value}' (use a name like 'scan' or a hex byte like 0x21)")
     if not (0 <= val <= 0xFF):
         raise ButtonPatchError(f"function token 0x{val:x} out of byte range")
     return val
 
 
 def resolve_position(slug: str) -> Tuple[str, int, str]:
-    """Return (canonical_slug, index, description) for a button position slug/alias."""
+    """Return (canonical_slug, index, description) for a physical button slug/alias."""
     key = str(slug).strip().lower()
     key = BUTTON_ALIASES.get(key, key)
     if key not in BUTTON_POSITIONS:
@@ -99,15 +146,34 @@ def resolve_position(slug: str) -> Tuple[str, int, str]:
 
 
 def function_label(token: int) -> str:
-    name = TOKEN_NAMES.get(token)
+    name = TOKEN_NAMES.get(token) or _OFFICIAL_LABELS.get(token)
     return f"{name} (0x{token:02x})" if name else f"0x{token:02x} (unknown)"
 
 
+def _normalize_mode(mode: str) -> List[Tuple[str, int]]:
+    m = mode.strip().lower()
+    if m in ("conv", "short"):
+        return [("conv", TAG_BTN_CONV)]
+    if m in ("trk", "trunking", "long"):
+        return [("trk", TAG_BTN_TRK)]
+    if m == "both":
+        return [("conv", TAG_BTN_CONV), ("trk", TAG_BTN_TRK)]
+    raise ButtonPatchError("mode/press must be 'conv'/'short', 'trk'/'long', or 'both'")
+
+
+def _entry_stride(pl: bytes, default: int) -> int:
+    if len(pl) >= 4:
+        led = int.from_bytes(pl[2:4], "big")
+        if led in (1, 2):
+            return led
+    return default
+
+
 class ButtonPatcher:
-    """Patch conventional button function tables (0x0016 / 0x0017) in object lists."""
+    """Patch physical button tables (`0x0020` Conv / `0x0022` Trk, `[BCO_id, token]` pairs)
+    and LCD softkey menu tables (`0x0016` Conv / `0x0017` Trk, 1-byte tokens)."""
 
     def __init__(self, objects: List[Dict[str, Any]]):
-        # objects: list of dicts with keys tag, instance, partition, payload(bytes)
         self.objects = [dict(o) for o in objects]
         self._original_objects = [
             {
@@ -119,15 +185,7 @@ class ButtonPatcher:
 
     @classmethod
     def from_file(cls, path: str) -> "ButtonPatcher":
-        """Load codeplug objects from a .cpg file or structural JSON dump.
-
-        Accepts both structural-dump shapes: the flat ``{"objects": [...]}``
-        form and the ``*_structural.json`` form written by ``CpgParser`` (a
-        ``streams`` list whose entries carry ``decrypted_hex``). Each stream
-        payload is ``<tag:2><instance:2><len:2><payload><crc:2>`` with ``len``
-        covering the payload *and* the trailing CRC, so the CRC is stripped.
-        """
-        import json
+        """Load codeplug objects from a .cpg file or structural JSON dump."""
         import os
         from .cpg_parser import CpgParser
 
@@ -158,7 +216,7 @@ class ButtonPatcher:
                         "tag": tag,
                         "instance": inst,
                         "partition": 0x80,
-                        "payload": blob[6:-2],  # strip 8-byte-free header + CRC
+                        "payload": blob[6:-2],
                     })
             else:
                 objs = data.get("objects", data)
@@ -171,8 +229,6 @@ class ButtonPatcher:
         return cls(objs)
 
     def save_json(self, path: str) -> None:
-        """Save patched objects to a structural JSON file."""
-        import json
         serializable = []
         for o in self.objects:
             entry = dict(o)
@@ -189,16 +245,35 @@ class ButtonPatcher:
         return None
 
     def button_count(self) -> int:
-        obj = self._find(TAG_BTN_SHORT) or self._find(TAG_BTN_LONG)
+        obj = self._find(TAG_BTN_CONV) or self._find(TAG_BTN_TRK)
         if not obj:
-            raise ButtonPatchError("no button table (0x0016/0x0017) present in objects")
+            raise ButtonPatchError("no physical button table (0x0020/0x0022) present in objects")
         pl = obj["payload"]
         if len(pl) < HEADER_LEN:
             raise ButtonPatchError("button table too short to hold a header")
         return int.from_bytes(pl[6:8], "big")
 
+    def current_pairs(self, mode: str = "conv") -> List[Tuple[int, int]]:
+        """Return `[(bco_id, token), ...]` for `0x0020` (conv) or `0x0022` (trk)."""
+        targets = _normalize_mode(mode)
+        tag = targets[0][1]
+        obj = self._find(tag)
+        if not obj:
+            return []
+        pl = obj["payload"]
+        stride = _entry_stride(pl, 2)
+        count = int.from_bytes(pl[6:8], "big")
+        if stride == 2:
+            return [(pl[HEADER_LEN + 2 * i], pl[HEADER_LEN + 2 * i + 1]) for i in range(count)]
+        return [(0, pl[HEADER_LEN + i]) for i in range(count)]
+
     def current_tokens(self, press: str = "short") -> List[int]:
-        tag = TAG_BTN_SHORT if press == "short" else TAG_BTN_LONG
+        """Return the feature token bytes for `conv`/`short` (`0x0020`) or `trk`/`long` (`0x0022`)."""
+        return [tok for _, tok in self.current_pairs(press)]
+
+    def current_menu_items(self, mode: str = "conv") -> List[int]:
+        """Return LCD softkey menu token bytes from `0x0016` (conv) or `0x0017` (trk)."""
+        tag = TAG_MENU_CONV if mode.strip().lower() in ("conv", "short") else TAG_MENU_TRK
         obj = self._find(tag)
         if not obj:
             return []
@@ -207,36 +282,41 @@ class ButtonPatcher:
         return list(pl[HEADER_LEN:HEADER_LEN + count])
 
     def set_button(self, position: str, function: str, long_press: bool = False) -> List[str]:
-        """Set button assignment for short or long press."""
-        press = "long" if long_press else "short"
-        return self.patch_button(position, function, press=press)
+        """Set a physical button assignment (`long_press=False` -> Conv 0x0020, `True` -> Trk 0x0022)."""
+        return self.patch_button(position, function, press="trk" if long_press else "conv")
 
     def patch_button(self, position: str, function: str, press: str = "short") -> List[str]:
-        """Set `position` to `function` for short/long/both press. Returns note strings."""
+        """Set `position` to `function` for conv/short (`0x0020`), trk/long (`0x0022`), or both."""
         slug, idx, desc = resolve_position(position)
         token = resolve_function(function)
-        presses = ["short", "long"] if press == "both" else [press]
-        if any(p not in ("short", "long") for p in presses):
-            raise ButtonPatchError("press must be 'short', 'long', or 'both'")
+        want_bco = BUTTON_BCO_IDS[slug]
+        targets = _normalize_mode(press)
 
         notes: List[str] = []
         touched = False
-        for p in presses:
-            tag = TAG_BTN_SHORT if p == "short" else TAG_BTN_LONG
+        for label, tag in targets:
             obj = self._find(tag)
             if not obj:
-                notes.append(f"no {p}-press table (0x{tag:04x}) present; skipped")
+                notes.append(f"no {label} button table (0x{tag:04x}) present; skipped")
                 continue
             pl = bytearray(obj["payload"])
+            stride = _entry_stride(pl, 2)
             count = int.from_bytes(pl[6:8], "big")
-            if idx >= count:
-                raise ButtonPatchError(
-                    f"{slug} is index {idx} but the {p}-press table has only {count} entries")
-            pl[HEADER_LEN + idx] = token
+            if stride == 2:
+                hit = next((i for i in range(count) if pl[HEADER_LEN + 2 * i] == want_bco), None)
+                if hit is None:
+                    raise ButtonPatchError(
+                        f"{slug} (BCO 0x{want_bco:02x}) not present in {label} table (0x{tag:04x})")
+                pl[HEADER_LEN + 2 * hit + 1] = token
+            else:
+                if idx >= count:
+                    raise ButtonPatchError(
+                        f"{slug} is index {idx} but the {label} table has only {count} entries")
+                pl[HEADER_LEN + idx] = token
             obj["payload"] = bytes(pl)
             touched = True
         if not touched:
-            raise ButtonPatchError("no button table was present to patch")
+            raise ButtonPatchError("no physical button table (0x0020/0x0022) was present to patch")
         if slug in BACKLIGHT_SUPPRESSED:
             notes.append(
                 f"{desc} is hardwired to the LCD backlight on Model III radios; the LCD "
@@ -244,14 +324,14 @@ class ButtonPatcher:
         return notes
 
     def generate_edits(self, original_objects: Optional[List[Dict[str, Any]]] = None) -> List[str]:
-        """Emit `--edit PART:TAG:INST:HEX` strings for objects that changed."""
+        """Emit `--edit PART:TAG:INST:HEX` strings for modified button/menu tables."""
         if original_objects is None:
             original_objects = getattr(self, "_original_objects", [])
         orig = {(o.get("tag"), o.get("instance", 0)): o.get("payload") for o in original_objects}
         edits: List[str] = []
         for o in self.objects:
             key = (o.get("tag"), o.get("instance", 0))
-            if key[0] not in (TAG_BTN_SHORT, TAG_BTN_LONG):
+            if key[0] not in (TAG_BTN_CONV, TAG_BTN_TRK, TAG_MENU_CONV, TAG_MENU_TRK):
                 continue
             if orig.get(key) is not None and orig[key] != o.get("payload"):
                 part = o.get("partition", 0x80)

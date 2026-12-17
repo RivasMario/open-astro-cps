@@ -556,7 +556,7 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
       <div class="tree-item" onclick="toggleNode('sub-buttons','buttons',this)"><span class="tbtn" id="btn-sub-buttons">[+]</span> Buttons &amp; Scan Lists</div>
       <div class="tree-sub hidden" id="sub-buttons">
         <div class="tree-leaf" onclick="showPane('buttons')">Scan Lists (0x0FF1)</div>
-        <div class="tree-leaf" onclick="showPane('buttons')">Button Assignments (0x0016 / 0x0017)</div>
+        <div class="tree-leaf" onclick="showPane('buttons')">Button Assignments (0x0020 / 0x0022)</div>
       </div>
 
       <div class="tree-item" onclick="toggleNode('sub-adp','adp',this)"><span class="tbtn" id="btn-sub-adp">[+]</span> Secure / ADP Keys</div>
@@ -611,7 +611,7 @@ pub fn handle_http_request(req: &str) -> Vec<u8> {
 
       <div id="pane-buttons" class="pane hidden">
         <div class="card">
-          <h2>Buttons &amp; Controls (0x0016 Short / 0x0017 Long Press)</h2>
+          <h2>Buttons &amp; Controls (0x0020 Conv / 0x0022 Trunking)</h2>
           <p style="margin:0 0 8px;color:var(--muted);">Each row writes one function token into the conventional button table. Changes are saved to the codeplug JSON and can be replayed to the radio.</p>
           <div style="margin-bottom:8px;display:flex;gap:6px;align-items:center;">
             <button onclick="saveButtons('short')">Save Short Press</button>
@@ -1349,14 +1349,14 @@ mod tests {
         let doc: serde_json::Value =
             serde_json::from_str(&std::fs::read_to_string(&copy).unwrap()).unwrap();
         let (tables, _) = crate::button_table::parse_tables(&doc).unwrap();
-        assert_eq!(tables[0].tokens[2], 0x1e, "side3 short should now be scan");
+        assert_eq!(tables[0].tokens[4], 0x21, "side3 conv should now be scan (0x21)");
 
         // Every stream the handler rewrote must carry a valid CRC. (Some other
         // streams in this fixture are already CRC-bad; only tables are touched.)
         let mut checked = 0;
         for s in doc["streams"].as_array().unwrap() {
             let Some(h) = s.get("decrypted_hex").and_then(|v| v.as_str()) else { continue };
-            if !(h.starts_with("0016") || h.starts_with("0017")) { continue; }
+            if !(h.starts_with("0020") || h.starts_with("0022")) { continue; }
             let blob = hex::decode(h).unwrap();
             let crc = u16::from_be_bytes([blob[blob.len() - 2], blob[blob.len() - 1]]);
             assert_eq!(crate::rcmp_crc::crc16_ccitt(&blob[6..blob.len() - 2]), crc);
