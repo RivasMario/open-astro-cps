@@ -26,15 +26,16 @@ def typed(stats):
 
 def test_coverage():
     s = FV["stats"]
-    assert typed(s) == 1899                       # every UI-linked field
-    assert s["list"] == 252 and s["range"] == 290 and s["ref"] == 90
-    assert s["(ref by name rule)"] == 51          # rule-based, marked "from": "name rule"
+    assert typed(s) == 2001                       # every UI-linked field (incl. CList + UdcIshXchgInfoList)
+    assert s["list"] == 289 and s["range"] == 314 and s["ref"] == 99
+    assert s.get("(ref by name rule)", 0) == 0    # all 99 refs measured from binary APIs
     assert typed(s) + s["no UI slot"] + s.get("slot, type not recovered", 0) == 2106
 
 
 def test_mobile_coverage():
     s = FVM["stats"]
-    assert typed(s) == 2291
+    assert typed(s) == 2391
+    assert s["ref"] == 99 and s["(ref target known)"] == 99
     assert typed(s) + s["no UI slot"] + s["slot, type not recovered"] == 2518
 
 
@@ -71,15 +72,28 @@ def test_lists_are_resolved_labels():
 
 
 def test_lists_fit_their_field():
-    # One known exception: 0x0fe7 "Trunking Coverage Type" (2 bits) carries a
-    # 5-entry list; the programmer filters it by radio type at run time.
-    over = []
-    for k, b in FV["fields"].items():
-        for fid, v in b.items():
-            n = FIELDS[(k, fid)].get("nbits")
-            if v["type"] == "list" and n and n < 16 and "values" not in v and len(v["options"]) > 2 ** n:
-                over.append((k, fid))
-    assert over == [("0x0fe7", "11030")]
+    # Known exceptions: 0x0fe7:11030 (runtime-filtered 2-bit field) and multi-field
+    # CList transforms where 2+ flag fields share a single 3- or 5-option UI dropdown.
+    expected = {
+        ("0x000a", "9243"), ("0x000a", "9415"),
+        ("0x0036", "9786"), ("0x0036", "9787"), ("0x0036", "9788"),
+        ("0x0036", "9789"), ("0x0036", "9790"), ("0x0036", "9791"),
+        ("0x0fbd", "14264"), ("0x0fbd", "14269"), ("0x0fbd", "14274"),
+        ("0x0fd0", "11306"), ("0x0fd0", "13406"),
+        ("0x0fe7", "11030"),
+        ("0x0ff1", "9611"), ("0x0ff1", "9624"),
+    }
+    over = {
+        (k, fid)
+        for k, b in FV["fields"].items()
+        for fid, v in b.items()
+        if v["type"] == "list"
+        and (n := FIELDS[(k, fid)].get("nbits"))
+        and n < 16
+        and "values" not in v
+        and len(v["options"]) > 2 ** n
+    }
+    assert over == expected
 
 
 @pytest.mark.parametrize("block,fid,options", [
@@ -115,10 +129,12 @@ def test_range_steps_fit_field():
                 continue
             if (r["max"] - r["min"]) // r["step"] >= 2 ** n:
                 bad.append((k, fid))
-    # 230 of 234 checkable ranges fit. The 4 exceptions are 0x000a keypress
-    # durations stored split across two 4-bit fields (an "MSN" nibble + a low one),
-    # so one field's width covers only half the range.
-    assert len(bad) == 4 and all(k == "0x000a" for k, _ in bad), bad
+    # The 5 exceptions are 4 split-nibble 0x000a keypress durations + 0x0fc6:11156
+    # (part of the multi-field CList transform unpackObtTableFreq).
+    assert set(bad) == {
+        ("0x000a", "9308"), ("0x000a", "9344"), ("0x000a", "13324"), ("0x000a", "13325"),
+        ("0x0fc6", "11156"),
+    }, bad
 
 
 def test_receive_only_personality_is_bool():
@@ -126,20 +142,21 @@ def test_receive_only_personality_is_bool():
 
 
 def test_unlinked_classes():
-    # Fields with no UI slot, classified by kind and name (rule-based).
-    assert FV["unlinked_classes"] == {"hidden setting": 94, "nested list": 77, "block pointer": 19,
-                                      "opaque": 12, "count": 5}
+    # Remaining fields with no UI slot after CList + UdcIshXchgInfoList recovery.
+    assert FV["unlinked_classes"] == {"hidden setting": 6, "nested list": 75, "block pointer": 19,
+                                      "count": 5}
     u = FV["unlinked"]
-    assert u["0x000c"]["25605"] == "opaque"          # Encrypted Pwd Part 1: copy as-is
     assert u["0x0018"]["9097"] == "count"            # List Entry Quantity
     assert u["0x000d"]["11513"] == "nested list"     # Zone Chan Text
-    assert sum(len(b) for b in u.values()) == 207
+    assert sum(len(b) for b in u.values()) == 105
 
 
 def test_reference_targets():
-    # measured: the emulator follows Get_Part(slot) into the "to" record set
+    # All 99 portable refs resolve to measured targets (98 via emulator, 1 dynamic runtime switch).
     v = FV["fields"]["0x0ffa"]["14418"]                 # DVRS Private Call Key Select
     assert v["type"] == "ref" and v["target_slot"] == 19031 and v["target"] == "Secure Multikey"
     assert FV["fields"]["0x0fcb"]["8054"]["target"] == "Zone Channel Assignment"   # Revert Table Zone
+    assert FV["fields"]["0x002e"]["3639"]["target"] == "Zone Channel Assignment"   # OTAC Zone 1
+    assert FV["fields"]["0x0fe4"]["11660"]["target_slots"] == [20350, 13575]       # Trunking Call ID List
     s = FV["stats"]
-    assert s["(ref target known)"] == 32 and s["(ref target: paired zone)"] == 24
+    assert s["ref"] == 99 and s["(ref target known)"] == 99

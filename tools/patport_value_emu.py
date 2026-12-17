@@ -341,10 +341,54 @@ class ValueEmu:
                     tk.partof[h] = (o, slot)
                 self.w(uc, r, struct.pack("<I", h))
                 return r
+            if name == "?Get@Am_Object@@QBEABVAm_Value@@G@Z":
+                slot = a(0) & 0xFFFF
+                o = h_of(ecx)
+                p = self._alloc_raw(uc, 16)
+                if slot >= 0x400:
+                    h = tk.objs.get(o, {}).get("parts", {}).get(slot) if o in tk.objs else None
+                    if not h:
+                        h = tk.new("obj")
+                        tk.partof[h] = (o, slot)
+                    self.w(uc, p, struct.pack("<II", 0x1001, h))
+                else:
+                    self.w(uc, p, struct.pack("<II", 0, 0))
+                return p
+            if name == "?GetNumberOfRecords@CDbRecSet@@QBEIXZ":
+                return 1
+            if name == "?GetRecord@CDbRecSet@@QBE?AVAm_Object@@H@Z":
+                r = a(0)
+                o = h_of(ecx)
+                h = tk.new("obj")
+                if o in tk.partof:
+                    tk.partof[h] = tk.partof[o]
+                self.w(uc, r, struct.pack("<I", h))
+                return r
+            if name.startswith("?Make@CDbRecRefIndex@@SA"):
+                r, to_rs, _, nm = a(0), a(1), a(2), a(3)
+                h = tk.new("recref")
+                tk.made[h] = {"kind": "recref", "target_slot": tk.partof.get(to_rs, (None, None))[1],
+                              "tag": self.cstr(uc, nm) if nm and nm > 0x400000 else None}
+                self.w(uc, r, struct.pack("<I", h))
+                log.append(("recref", h))
+                return r
             if name.startswith("?dbRdkSetUpReferenceFromRecordToAnotherRecord@@"):
                 frm, to, slot = h_of(a(0)), h_of(a(1)), a(2) & 0xFFFF
-                tk.refs[slot] = {"from_slot": tk.partof.get(frm, (None, None))[1],
-                                 "target_slot": tk.partof.get(to, (None, None))[1]}
+                ts = tk.partof.get(to, (None, None))[1]
+                if ts is not None or slot not in tk.refs:
+                    tk.refs[slot] = {"from_slot": tk.partof.get(frm, (None, None))[1], "target_slot": ts}
+                return 0
+            if name.startswith(("?dbRdkSetUpListRecRefSyncInNonRec@@", "?dbRdkSetUpListRecRefSyncInRecords@@")):
+                frm, to, slot = h_of(a(0)), h_of(a(1)), a(2) & 0xFFFF
+                ts = tk.partof.get(to, (None, None))[1]
+                if ts is not None or slot not in tk.refs:
+                    tk.refs[slot] = {"from_slot": tk.partof.get(frm, (None, None))[1], "target_slot": ts}
+                return 0
+            if name.startswith("?dbRdkSetUpListRecRefSyncInChildRecords@@"):
+                frm, child_slot, to, slot = h_of(a(0)), a(1) & 0xFFFF, h_of(a(2)), a(3) & 0xFFFF
+                ts = tk.partof.get(to, (None, None))[1]
+                if ts is not None or slot not in tk.refs:
+                    tk.refs[slot] = {"from_slot": child_slot, "target_slot": ts}
                 return 0
             if name == "?Create@Am_Object@@QAE?AV1@PBD@Z":
                 r, nm = a(0), a(1)
@@ -377,16 +421,24 @@ class ValueEmu:
                 return ecx
             if name in ("??0Am_Object@@QAE@ABVAm_Value@@@Z", "??0CDbRange@@QAE@PAVAm_Wrapper@@@Z",
                         "??0CDbListInfo@@QAE@PAVAm_Wrapper@@@Z", "??0CDbRange@@QAE@ABVAm_Value@@@Z",
-                        "??0CDbRecSet@@QAE@PAVAm_Wrapper@@@Z",
+                        "??0CDbRecSet@@QAE@PAVAm_Wrapper@@@Z", "??4CDbRecSet@@QAEAAV0@PAVAm_Wrapper@@@Z",
+                        "??0CDbRecSet@@QAE@ABVAm_Value@@@Z", "??4CDbRecSet@@QAEAAV0@ABVAm_Value@@@Z",
+                        "??0CDbRecRefIndex@@QAE@PAVAm_Wrapper@@@Z", "??4CDbRecRefIndex@@QAEAAV0@PAVAm_Wrapper@@@Z",
+                        "??0CDbRecRefIndex@@QAE@ABVAm_Value@@@Z", "??4CDbRecRefIndex@@QAEAAV0@ABVAm_Value@@@Z",
                         "??0CDbListInfo@@QAE@ABVAm_Value@@@Z"):
                 src = a(0)
                 h = self.d(uc, src + 4) if name.endswith("ABVAm_Value@@@Z") else src   # Am_Value: [type][value]
                 self.w(uc, ecx, struct.pack("<I", h))
                 return ecx
+            if name in ("??0CDbRecSet@@QAE@ABV0@@Z", "??4CDbRecSet@@QAEAAV0@ABV0@@Z",
+                        "??0CDbRecRefIndex@@QAE@ABV0@@Z", "??4CDbRecRefIndex@@QAEAAV0@ABV0@@Z"):
+                self.w(uc, ecx, struct.pack("<I", h_of(a(0))))
+                return ecx
             if name == "??BAm_Value_List@@QBEPAVAm_Wrapper@@XZ":
                 return lh_of(ecx)
             if name in ("??BAm_Object@@QBEPAVAm_Wrapper@@XZ", "??BCDbRange@@QBEPAVAm_Wrapper@@XZ",
-                        "??BCDbListInfo@@QBEPAVAm_Wrapper@@XZ"):
+                        "??BCDbListInfo@@QBEPAVAm_Wrapper@@XZ", "??BCDbRecSet@@QBEPAVAm_Wrapper@@XZ",
+                        "??BCDbRecRefIndex@@QBEPAVAm_Wrapper@@XZ"):
                 return h_of(ecx)
             if name.startswith(("?Set_Inherit_Rule@Am_Object", "?Set_Part@Am_Object")):
                 return ecx
@@ -525,42 +577,217 @@ def function_starts(pe):
 
 
 def xchg_links(pe):
-    """field id -> [slot ids] from CudcIshDbCgXchg::Add(field, slot, layout, block, ...)."""
+    """field id -> [slot ids] from CudcIshDbCgXchg::Add, UdcIshXchgInfoList::Add,
+    CList<UINT>/CList<USHORT> overloads, and UdcIshXchgListTransform."""
+    import bisect
+    from collections import Counter
+
     base = pe.OPTIONAL_HEADER.ImageBase
     links = defaultdict(set)
-    for va in sites_of(pe, XCHG_ADD):
-        ins = []
-        for st in range(va - 80, va - 4):
-            x = list(_MD.disasm(pe.get_data(st - base, va + 6 - st), st))
-            if x and x[-1].address == va:
-                ins = x
-                break
-        pushes = [x.op_str for x in ins[:-1] if x.mnemonic == "push"]
-        imm = [int(p, 0) if re.fullmatch(r"0x[0-9a-f]+|\d+", p) else None for p in pushes[-2:]]
-        if len(imm) == 2 and None not in imm:
-            links[imm[1]].add(imm[0])        # last push = first arg = field id
+    imm_re = re.compile(r"^(0x[0-9a-f]+|\d+)$")
+    ebp_re = re.compile(r"\[ebp\s*([+-])\s*(0x[0-9a-f]+|\d+)\]")
+
+    def p_imm(s):
+        m = imm_re.match(s.strip())
+        return int(m.group(1), 0) if m else None
+
+    def p_ebp(s):
+        m = ebp_re.search(s)
+        if not m:
+            return None
+        v = int(m.group(2), 0)
+        return v if m.group(1) == "+" else -v
+
+    # 1. Scalar (field_id, slot_id) overloads on both CudcIshDbCgXchg and UdcIshXchgInfoList
+    for pre in (XCHG_ADD, "?Add@UdcIshXchgInfoList@@QAEXIGPBVCcgIshCpLayout@@G"):
+        for va in sites_of(pe, pre):
+            ins = []
+            for st in range(va - 80, va - 4):
+                x = list(_MD.disasm(pe.get_data(st - base, va + 6 - st), st))
+                if x and x[-1].address == va:
+                    ins = x
+                    break
+            pushes = [x.op_str for x in ins[:-1] if x.mnemonic == "push"]
+            imm = [p_imm(p) for p in pushes[-2:]]
+            if len(imm) == 2 and None not in imm:
+                links[imm[1]].add(imm[0])        # last push = first arg = field id
+
+    # 2. CList<UINT>/CList<USHORT> overloads + UdcIshXchgListTransform
+    data, tva = _text(pe)
+    thunks, imp = _thunks(pe)
+    by_name = defaultdict(list)
+    prefixes = ("?Add@CudcIshDbCgXchg@@", "?Add@UdcIshXchgInfoList@@", "??0UdcIshXchgListTransform@@")
+    for a, n in imp.items():
+        if "CList" in n and any(n.startswith(p) for p in prefixes):
+            nd, i = b"\xff\x15" + struct.pack("<I", a), 0
+            while (i := data.find(nd, i)) >= 0:
+                by_name[n].append(tva + i)
+                i += 6
+    thunk_to_name = {a: n for a, n in thunks.items() if "CList" in n and any(n.startswith(p) for p in prefixes)}
+    src_a, tg_a = _call_targets(pe)
+    for s, t in zip(src_a, tg_a):
+        ti = int(t)
+        if ti in thunk_to_name:
+            by_name[thunk_to_name[ti]].append(int(s))
+
+    starts = function_starts(pe)
+    fn_clist = defaultdict(list)
+    for n, vas in by_name.items():
+        for va in sorted(set(vas)):
+            k = bisect.bisect_right(starts, va) - 1
+            fn_clist[starts[k] if k >= 0 else 0].append((va, n))
+
+    fn_ins = {}
+    method_sigs = Counter()
+    for fn, items in fn_clist.items():
+        end_va = max(va for va, _ in items) + 0x80
+        ins = list(_MD.disasm(pe.get_data(fn - base, end_va - fn), fn))
+        fn_ins[fn] = ins
+        call_map = {va: n for va, n in items}
+        lvars = set()
+        for i, x in enumerate(ins):
+            if x.address not in call_map:
+                continue
+            cname = call_map[x.address]
+            pushes = []
+            for j in range(i - 1, max(-1, i - 30), -1):
+                if ins[j].mnemonic == "call":
+                    break
+                if ins[j].mnemonic == "push":
+                    pushes.append((j, ins[j].op_str.strip()))
+
+            def lea_off(p_idx, p_op):
+                for kk in range(p_idx - 1, max(-1, p_idx - 10), -1):
+                    if ins[kk].mnemonic == "lea" and ins[kk].op_str.startswith(p_op + ","):
+                        return p_ebp(ins[kk].op_str)
+                return None
+
+            idxs = (1, 2) if "UdcIshXchgListTransform" in cname else (
+                (0, 1) if "QAEXABV?$CList@II@@ABV?$CList@GG@@" in cname else (
+                    (0,) if "QAEXABV?$CList@II@@G" in cname else (1,)
+                )
+            )
+            for idx in idxs:
+                if idx < len(pushes):
+                    o = lea_off(*pushes[idx])
+                    if o is not None:
+                        lvars.add(o)
+        for i in range(1, len(ins)):
+            if ins[i].mnemonic == "call" and ins[i - 1].mnemonic == "lea" and ins[i - 1].op_str.startswith("ecx, [ebp"):
+                if p_ebp(ins[i - 1].op_str) in lvars:
+                    pm = ins[i - 2].mnemonic if i >= 2 else ""
+                    po = ins[i - 2].op_str if i >= 2 else ""
+                    method_sigs[(ins[i].op_str, pm, "0xa" if po == "0xa" else ("IMM" if p_imm(po) is not None else po))] += 1
+
+    ctors = {t for (t, pm, po) in method_sigs if pm == "push" and po == "0xa"}
+    addtails = {t for (t, pm, po) in method_sigs if pm == "push" and po != "0xa"} - ctors
+    dtors = {t for (t, pm, _) in method_sigs if pm != "push"} - ctors - addtails
+
+    for fn, items in sorted(fn_clist.items()):
+        ins = fn_ins[fn]
+        lists = defaultdict(list)
+        local_vals, reg_vals = {}, {}
+        call_map = {va: n for va, n in items}
+        for i, x in enumerate(ins):
+            m, op = x.mnemonic, x.op_str
+            if m == "mov":
+                parts = [p.strip() for p in op.split(",")]
+                if len(parts) == 2:
+                    dst, src = parts
+                    doff, soff, simm = p_ebp(dst), p_ebp(src), p_imm(src)
+                    if doff is not None and simm is not None:
+                        local_vals[doff] = simm
+                    elif dst in ("eax", "ebx", "ecx", "edx", "esi", "edi"):
+                        if simm is not None:
+                            reg_vals[dst] = ("imm", simm)
+                        elif soff is not None:
+                            reg_vals[dst] = ("local", soff, local_vals.get(soff))
+                        else:
+                            reg_vals.pop(dst, None)
+            elif m == "call":
+                if i >= 1 and ins[i - 1].mnemonic == "lea" and ins[i - 1].op_str.startswith("ecx, [ebp"):
+                    off = p_ebp(ins[i - 1].op_str)
+                    if off is not None:
+                        if op in ctors or op in dtors:
+                            lists[off] = []
+                        elif op in addtails and i >= 2 and ins[i - 2].mnemonic == "push":
+                            p_op = ins[i - 2].op_str.strip()
+                            iv = p_imm(p_op)
+                            if iv is not None:
+                                lists[off].append(iv)
+                            elif p_op in reg_vals:
+                                rv = reg_vals[p_op]
+                                if rv[0] == "imm":
+                                    lists[off].append(rv[1])
+                                elif rv[0] == "local" and rv[2] is not None:
+                                    lists[off].append(rv[2])
+                if x.address in call_map:
+                    cname = call_map[x.address]
+                    pushes = []
+                    for j in range(i - 1, max(-1, i - 30), -1):
+                        if ins[j].mnemonic == "call":
+                            break
+                        if ins[j].mnemonic == "push":
+                            pushes.append((j, ins[j].op_str.strip()))
+
+                    def res_arg(p_idx, p_op):
+                        iv = p_imm(p_op)
+                        if iv is not None:
+                            return ("imm", iv)
+                        for kk in range(p_idx - 1, max(-1, p_idx - 10), -1):
+                            if ins[kk].mnemonic == "lea" and ins[kk].op_str.startswith(p_op + ","):
+                                o = p_ebp(ins[kk].op_str)
+                                if o is not None:
+                                    return ("list", list(lists.get(o, [])))
+                        return ("unk", None)
+
+                    fids, slots = [], []
+                    if "UdcIshXchgListTransform" in cname and len(pushes) >= 3:
+                        a1, a2 = res_arg(*pushes[1]), res_arg(*pushes[2])
+                        fids = a1[1] if a1[0] == "list" else []
+                        slots = a2[1] if a2[0] == "list" else []
+                    elif len(pushes) >= 2:
+                        a0, a1 = res_arg(*pushes[0]), res_arg(*pushes[1])
+                        if "QAEXABV?$CList@II@@ABV?$CList@GG@@" in cname:
+                            fids = a0[1] if a0[0] == "list" else []
+                            slots = a1[1] if a1[0] == "list" else []
+                        elif "QAEXABV?$CList@II@@G" in cname:
+                            fids = a0[1] if a0[0] == "list" else []
+                            slots = [a1[1]] if a1[0] == "imm" else []
+                        elif "QAEXIABV?$CList@GG@@" in cname:
+                            fids = [a0[1]] if a0[0] == "imm" else []
+                            slots = a1[1] if a1[0] == "list" else []
+                    for f in fids:
+                        for s in slots:
+                            links[f].add(s & 0xFFFF)
     return links
 
 
 REF_SETUP = "?dbRdkSetUpReferenceFromRecordToAnotherRecord@@"
+REF_SYNC_SETUPS = (
+    ("?dbRdkSetUpReferenceFromRecordToAnotherRecord@@", 3),
+    ("?dbRdkSetUpListRecRefSyncInNonRec@@", 3),
+    ("?dbRdkSetUpListRecRefSyncInRecords@@", 3),
+    ("?dbRdkSetUpListRecRefSyncInChildRecords@@", 4),
+)
 
 
 def ref_slots(pe):
-    """Slots set up by dbRdkSetUpReferenceFromRecordToAnotherRecord(rec, rec, slot, int, name):
-    the field holds an index into another record list (keys, zones, scan lists ...).
-    Static: the slot is an immediate push (third from last)."""
+    """Slots set up by dbRdkSetUpReferenceFromRecordToAnotherRecord or
+    dbRdkSetUpListRecRefSync{InNonRec,InRecords,InChildRecords}."""
     base = pe.OPTIONAL_HEADER.ImageBase
     out = set()
-    for va in sites_of(pe, REF_SETUP):
-        ins = []
-        for st in range(va - 60, va - 4):
-            x = list(_MD.disasm(pe.get_data(st - base, va + 6 - st), st))
-            if x and x[-1].address == va:
-                ins = x
-                break
-        pushes = [x.op_str for x in ins if x.mnemonic == "push"]
-        if len(pushes) >= 3 and re.fullmatch(r"0x[0-9a-f]+|\d+", pushes[-3]):
-            out.add(int(pushes[-3], 0))
+    for pre, arg_pos in REF_SYNC_SETUPS:
+        for va in sites_of(pe, pre):
+            ins = []
+            for st in range(va - 90, va - 4):
+                x = list(_MD.disasm(pe.get_data(st - base, va + 6 - st), st))
+                if x and x[-1].address == va:
+                    ins = x
+                    break
+            pushes = [x.op_str for x in ins if x.mnemonic == "push"]
+            if len(pushes) >= arg_pos and re.fullmatch(r"0x[0-9a-f]+|\d+", pushes[-arg_pos]):
+                out.add(int(pushes[-arg_pos], 0) & 0xFFFF)
     return sorted(out)
 
 
@@ -577,7 +804,9 @@ def main(argv):
     starts = function_starts(pe)
     import bisect
     fns = set()
-    for pre in ("?Make@CDbListInfo@@SA", "?Make@CDbRange@@SA", "?Add_Part@Am_Object@@", REF_SETUP):
+    ref_pres = tuple(p for p, _ in REF_SYNC_SETUPS) + ("?Make@CDbRecRefIndex@@SA",)
+    pres = ref_pres if "--refs-only" in argv else ("?Make@CDbListInfo@@SA", "?Make@CDbRange@@SA", "?Add_Part@Am_Object@@") + ref_pres
+    for pre in pres:
         for s in sites_of(pe, pre):
             k = bisect.bisect_right(starts, s) - 1
             if k >= 0:

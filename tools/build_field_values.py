@@ -66,6 +66,11 @@ def type_of(h, made, objs):
             if any(not isinstance(x, (str, int)) for x in items):
                 out["unresolved_items"] = sum(1 for x in items if not isinstance(x, (str, int)))
             return out
+        if m["kind"] == "recref":
+            out = {"type": "ref"}
+            if m.get("target_slot") is not None:
+                out["target_slot"] = m["target_slot"]
+            return out
         vals = [decode_value(v) for v in m["values"]]
         # Order (min, max, default, step) read from the data: e.g. "Data Application Number of
         # Attempts" = (1, 10, 5, 1); "XL Scan Unsquelch Duration" = (0, 6375, 875, 25) in an
@@ -127,11 +132,21 @@ def main(argv):
         roots = {n["root_slot"]: n["label"] for n in lay.get("tree", []) if n.get("root_slot")}
         snames = {int(k): v for k, v in lay.get("slot_names", {}).items()}
 
+    # Dynamic runtime-switched reference targets (e.g. slot 11233 Trunking Call ID List Item Name
+    # picks 20350 for Type II/APCO or 13575 for Type IIi at PatPort.exe 0xf857d1..0xf85881).
+    DYNAMIC_REF_TARGETS = {11233: [20350, 13575]}
+
     def target_of(slots):
         for s in slots:
             t = ref_t.get(str(s), {}).get("target_slot")
             if t is not None:
                 return {"target_slot": t, "target": roots.get(t) or snames.get(t)}
+        for s in slots:
+            if s in DYNAMIC_REF_TARGETS:
+                ts = DYNAMIC_REF_TARGETS[s]
+                names = [roots.get(t) or snames.get(t) for t in ts]
+                return {"target_slots": ts, "target": " / ".join(n or str(t) for t, n in zip(ts, names)),
+                        "target_from": "runtime switch (binary-verified)"}
         return {}
     slot_type = defaultdict(list)
     for o in objs.values():
@@ -182,7 +197,11 @@ def main(argv):
                 untyped.setdefault(key, []).append(f["id"])
                 stats["slot, type not recovered"] += 1
                 continue
-            best = next((t for t in types if t["type"] in ("list", "range")), types[0])
+            best = next((t for t in types if t["type"] in ("list", "range", "ref")), types[0])
+            if best["type"] == "ref" and best.get("target_slot") is not None:
+                t = best["target_slot"]
+                best["target"] = roots.get(t) or snames.get(t)
+                stats["(ref target known)"] += 1
             res.setdefault(key, {})[fid] = {"slot": slots, **best}
             stats[best["type"]] += 1
     doc = {

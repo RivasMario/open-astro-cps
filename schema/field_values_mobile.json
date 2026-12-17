@@ -2,21 +2,19 @@
  "_comment": "Allowed values per field, from the programmer's own option lists and ranges (tools/patport_value_emu.py + tools/build_field_values.py). Keys: block, then field id from block_fields.json.",
  "_source": "fv_raw_mobile.json",
  "stats": {
-  "bool": 554,
-  "(typed from slot default)": 852,
-  "no UI slot": 207,
-  "list": 234,
-  "int": 973,
-  "range": 325,
-  "long": 16,
-  "string": 87,
+  "bool": 559,
+  "(typed from slot default)": 850,
+  "no UI slot": 107,
+  "list": 269,
+  "int": 971,
+  "range": 353,
+  "long": 19,
+  "string": 101,
   "slot, type not recovered": 20,
-  "ref": 90,
-  "(ref target known)": 32,
-  "(ref by name rule)": 51,
-  "other": 11,
-  "char": 1,
-  "(ref target: paired zone)": 24
+  "ref": 99,
+  "(ref target known)": 99,
+  "other": 19,
+  "char": 1
  },
  "fields": {
   "0x000a": {
@@ -506,6 +504,13 @@
     ],
     "type": "bool"
    },
+   "9473": {
+    "slot": [
+     4666,
+     4701
+    ],
+    "type": "bool"
+   },
    "9225": {
     "slot": [
      4503
@@ -888,6 +893,32 @@
      4817
     ],
     "type": "bool"
+   },
+   "9444": {
+    "slot": [
+     4680,
+     4704
+    ],
+    "type": "range",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    }
+   },
+   "9445": {
+    "slot": [
+     4681,
+     4705
+    ],
+    "type": "range",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    }
    },
    "9447": {
     "slot": [
@@ -2411,11 +2442,29 @@
     "default": 0,
     "from": "slot default"
    },
+   "9430": {
+    "slot": [
+     13538,
+     13562
+    ],
+    "type": "bool"
+   },
    "13390": {
     "slot": [
      20907
     ],
     "type": "bool"
+   },
+   "9431": {
+    "slot": [
+     13539,
+     20987
+    ],
+    "type": "list",
+    "options": [
+     "Standard",
+     "Advanced"
+    ]
    },
    "9424": {
     "slot": [
@@ -2524,7 +2573,7 @@
      13565
     ],
     "type": "string",
-    "default": "0x50009aa0",
+    "default": "0x5000a740",
     "from": "slot default"
    },
    "13378": {
@@ -3058,6 +3107,18 @@
    }
   },
   "0x0011": {
+   "9253": {
+    "slot": [
+     4540
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Siren/PA",
+     "PA Only",
+     "SS2000-SM"
+    ]
+   },
    "9248": {
     "slot": [
      4586
@@ -3065,6 +3126,39 @@
     "type": "int",
     "default": 0,
     "from": "slot default"
+   },
+   "9222": {
+    "slot": [
+     4539
+    ],
+    "type": "list",
+    "options": [
+     "Wail",
+     "Yelp",
+     "Airhorn"
+    ]
+   },
+   "9224": {
+    "slot": [
+     4539
+    ],
+    "type": "list",
+    "options": [
+     "Wail",
+     "Yelp",
+     "Airhorn"
+    ]
+   },
+   "9223": {
+    "slot": [
+     4539
+    ],
+    "type": "list",
+    "options": [
+     "Wail",
+     "Yelp",
+     "Airhorn"
+    ]
    },
    "9250": {
     "slot": [
@@ -3083,6 +3177,18 @@
      4538
     ],
     "type": "bool"
+   },
+   "9252": {
+    "slot": [
+     4540
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Siren/PA",
+     "PA Only",
+     "SS2000-SM"
+    ]
    },
    "9251": {
     "slot": [
@@ -3117,6 +3223,18 @@
      "default": 11,
      "step": 1
     }
+   },
+   "25536": {
+    "slot": [
+     4540
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Siren/PA",
+     "PA Only",
+     "SS2000-SM"
+    ]
    }
   },
   "0x0012": {
@@ -3915,6 +4033,46 @@
     "type": "int",
     "default": 38,
     "from": "slot default"
+   }
+  },
+  "0x0016": {
+   "4313": {
+    "slot": [
+     7018
+    ],
+    "type": "list",
+    "options": [
+     "ZONE"
+    ]
+   },
+   "4832": {
+    "slot": [
+     7018
+    ],
+    "type": "list",
+    "options": [
+     "ZONE"
+    ]
+   }
+  },
+  "0x0017": {
+   "10283": {
+    "slot": [
+     7020
+    ],
+    "type": "list",
+    "options": [
+     "ZONE"
+    ]
+   },
+   "10325": {
+    "slot": [
+     7020
+    ],
+    "type": "list",
+    "options": [
+     "ZONE"
+    ]
    }
   },
   "0x0018": {
@@ -5794,9 +5952,9 @@
      15107,
      16511
     ],
-    "type": "int",
-    "default": 1,
-    "from": "slot default"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "9081": {
     "slot": [
@@ -6122,19 +6280,25 @@
    },
    "4612": {
     "slot": [
-     15125
+     15125,
+     16262,
+     16263,
+     16281
     ],
-    "type": "int",
-    "default": 1,
-    "from": "slot default"
+    "type": "ref",
+    "target_slot": 12500,
+    "target": "MDC Repeater ID Table"
    },
    "4616": {
     "slot": [
-     15126
+     15126,
+     16264,
+     16265,
+     16283
     ],
-    "type": "int",
-    "default": 1,
-    "from": "slot default"
+    "type": "ref",
+    "target_slot": 12500,
+    "target": "MDC Repeater ID Table"
    },
    "4517": {
     "slot": [
@@ -6413,7 +6577,8 @@
      19074
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 18000,
+    "target": "ASTRO System"
    }
   },
   "0x002c": {
@@ -6812,256 +6977,256 @@
      18088
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3655": {
     "slot": [
      18104
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3639",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3640": {
     "slot": [
      18089
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3656": {
     "slot": [
      18105
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3640",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3641": {
     "slot": [
      18090
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3657": {
     "slot": [
      18106
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3641",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3642": {
     "slot": [
      18091
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3658": {
     "slot": [
      18107
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3642",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3643": {
     "slot": [
      18092
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3659": {
     "slot": [
      18108
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3643",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3644": {
     "slot": [
      18093
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3660": {
     "slot": [
      18109
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3644",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3645": {
     "slot": [
      18094
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3661": {
     "slot": [
      18110
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3645",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3646": {
     "slot": [
      18095
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3662": {
     "slot": [
      18111
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3646",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3647": {
     "slot": [
      18096
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3663": {
     "slot": [
      18112
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3647",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3648": {
     "slot": [
      18097
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3664": {
     "slot": [
      18113
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3648",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3649": {
     "slot": [
      18098
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3665": {
     "slot": [
      18114
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3649",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3650": {
     "slot": [
      18099
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3666": {
     "slot": [
      18115
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3650",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3651": {
     "slot": [
      18100
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3667": {
     "slot": [
      18116
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3651",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3652": {
     "slot": [
      18101
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3668": {
     "slot": [
      18117
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3652",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3653": {
     "slot": [
      18102
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3669": {
     "slot": [
      18118
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3653",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3654": {
     "slot": [
      18103
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "3670": {
     "slot": [
      18119
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 3654",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    }
   },
   "0x002f": {
@@ -7424,6 +7589,30 @@
      "Hardware",
      "Advanced Digital Privacy"
     ]
+   },
+   "9728": {
+    "slot": [
+     19071,
+     19091,
+     19108
+    ],
+    "type": "bool"
+   },
+   "9716": {
+    "slot": [
+     19071,
+     19091,
+     19108
+    ],
+    "type": "bool"
+   },
+   "9724": {
+    "slot": [
+     19071,
+     19091,
+     19108
+    ],
+    "type": "bool"
    }
   },
   "0x0036": {
@@ -7469,6 +7658,128 @@
     ],
     "type": "bool",
     "default": false,
+    "from": "slot default"
+   },
+   "9786": {
+    "slot": [
+     19137,
+     19138,
+     19139
+    ],
+    "type": "list",
+    "options": [
+     "Neither",
+     "Key Name",
+     "Keyset Name"
+    ]
+   },
+   "9787": {
+    "slot": [
+     19137,
+     19138,
+     19139
+    ],
+    "type": "list",
+    "options": [
+     "Neither",
+     "Key Name",
+     "Keyset Name"
+    ]
+   },
+   "9788": {
+    "slot": [
+     19137,
+     19138,
+     19139
+    ],
+    "type": "list",
+    "options": [
+     "Neither",
+     "Key Name",
+     "Keyset Name"
+    ]
+   },
+   "9791": {
+    "slot": [
+     19137,
+     19138,
+     19139
+    ],
+    "type": "list",
+    "options": [
+     "Neither",
+     "Key Name",
+     "Keyset Name"
+    ]
+   },
+   "9790": {
+    "slot": [
+     19137,
+     19138,
+     19139
+    ],
+    "type": "list",
+    "options": [
+     "Neither",
+     "Key Name",
+     "Keyset Name"
+    ]
+   },
+   "9789": {
+    "slot": [
+     19137,
+     19138,
+     19139
+    ],
+    "type": "list",
+    "options": [
+     "Neither",
+     "Key Name",
+     "Keyset Name"
+    ]
+   },
+   "9815": {
+    "slot": [
+     19156,
+     19157,
+     19158,
+     19159
+    ],
+    "type": "int",
+    "default": 65535,
+    "from": "slot default"
+   },
+   "9816": {
+    "slot": [
+     19156,
+     19157,
+     19158,
+     19159
+    ],
+    "type": "int",
+    "default": 65535,
+    "from": "slot default"
+   },
+   "9817": {
+    "slot": [
+     19156,
+     19157,
+     19158,
+     19159
+    ],
+    "type": "int",
+    "default": 65535,
+    "from": "slot default"
+   },
+   "9818": {
+    "slot": [
+     19156,
+     19157,
+     19158,
+     19159
+    ],
+    "type": "int",
+    "default": 65535,
     "from": "slot default"
    },
    "9738": {
@@ -10304,6 +10615,30 @@
      "default": 0,
      "step": 1
     }
+   },
+   "13557": {
+    "slot": [
+     20505
+    ],
+    "type": "string"
+   },
+   "13558": {
+    "slot": [
+     20505
+    ],
+    "type": "string"
+   },
+   "13559": {
+    "slot": [
+     20505
+    ],
+    "type": "string"
+   },
+   "13560": {
+    "slot": [
+     20505
+    ],
+    "type": "string"
    }
   },
   "0x0055": {
@@ -10384,7 +10719,8 @@
      19114
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 10400,
+    "target": "MDC System"
    },
    "9851": {
     "slot": [
@@ -10869,6 +11205,20 @@
      "default": "Toggle",
      "step": null
     }
+   },
+   "13342": {
+    "slot": [
+     4766,
+     4795
+    ],
+    "type": "long"
+   },
+   "13343": {
+    "slot": [
+     4768,
+     4798
+    ],
+    "type": "long"
    }
   },
   "0x0062": {
@@ -11027,7 +11377,8 @@
      20869
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 20851,
+    "target": "MPL Entry"
    },
    "14280": {
     "slot": [
@@ -13705,6 +14056,30 @@
    }
   },
   "0x0fa6": {
+   "13856": {
+    "slot": [
+     21802
+    ],
+    "type": "string"
+   },
+   "13857": {
+    "slot": [
+     21802
+    ],
+    "type": "string"
+   },
+   "13858": {
+    "slot": [
+     21802
+    ],
+    "type": "string"
+   },
+   "13859": {
+    "slot": [
+     21802
+    ],
+    "type": "string"
+   },
    "13862": {
     "slot": [
      21808
@@ -14344,6 +14719,110 @@
     ]
    }
   },
+  "0x0fba": {
+   "13636": {
+    "slot": [
+     18900,
+     18901,
+     18902,
+     18903,
+     18904,
+     18905
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13638": {
+    "slot": [
+     18900,
+     18901,
+     18902,
+     18903,
+     18904,
+     18905
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13641": {
+    "slot": [
+     18900,
+     18901,
+     18902,
+     18903,
+     18904,
+     18905
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13640": {
+    "slot": [
+     18900,
+     18901,
+     18902,
+     18903,
+     18904,
+     18905
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13639": {
+    "slot": [
+     18900,
+     18901,
+     18902,
+     18903,
+     18904,
+     18905
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   },
+   "13637": {
+    "slot": [
+     18900,
+     18901,
+     18902,
+     18903,
+     18904,
+     18905
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    }
+   }
+  },
   "0x0fbc": {
    "14263": {
     "slot": [
@@ -14353,6 +14832,90 @@
    }
   },
   "0x0fbd": {
+   "14269": {
+    "slot": [
+     20854,
+     20857,
+     20860,
+     20863
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "PL",
+     "DPL"
+    ]
+   },
+   "14272": {
+    "slot": [
+     20854,
+     20857,
+     20860,
+     20863
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "PL",
+     "DPL"
+    ]
+   },
+   "14264": {
+    "slot": [
+     20853,
+     20856,
+     20859,
+     20862
+    ],
+    "type": "list",
+    "options": [
+     "CSQ",
+     "PL",
+     "DPL"
+    ]
+   },
+   "14267": {
+    "slot": [
+     20853,
+     20856,
+     20859,
+     20862
+    ],
+    "type": "list",
+    "options": [
+     "CSQ",
+     "PL",
+     "DPL"
+    ]
+   },
+   "14274": {
+    "slot": [
+     20855,
+     20858,
+     20861,
+     20864
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "PL",
+     "DPL"
+    ]
+   },
+   "14277": {
+    "slot": [
+     20855,
+     20858,
+     20861,
+     20864
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "PL",
+     "DPL"
+    ]
+   },
    "14273": {
     "slot": [
      20866
@@ -14423,6 +14986,18 @@
    }
   },
   "0x0fbf": {
+   "10009": {
+    "slot": [
+     20605
+    ],
+    "type": "string"
+   },
+   "10010": {
+    "slot": [
+     20605
+    ],
+    "type": "string"
+   },
    "10011": {
     "slot": [
      20603
@@ -14669,6 +15244,19 @@
     ],
     "type": "bool"
    },
+   "11155": {
+    "slot": [
+     18499,
+     18500
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
    "11049": {
     "slot": [
      18498
@@ -14693,11 +15281,63 @@
      "50.00"
     ]
    },
+   "11152": {
+    "slot": [
+     18499,
+     18500
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "11149": {
+    "slot": [
+     18499,
+     18500
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
+   "11146": {
+    "slot": [
+     18499,
+     18500
+    ],
+    "type": "list",
+    "options": [
+     "Disabled",
+     "Resp Only",
+     "List Only",
+     "Unlimited"
+    ]
+   },
    "10940": {
     "slot": [
      18485
     ],
     "type": "bool"
+   },
+   "11143": {
+    "slot": [
+     18487,
+     18488
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 1919,
+     "default": 1,
+     "step": null
+    }
    },
    "11046": {
     "slot": [
@@ -14723,11 +15363,63 @@
      "50.00"
     ]
    },
+   "11140": {
+    "slot": [
+     18487,
+     18488
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 1919,
+     "default": 1,
+     "step": null
+    }
+   },
+   "11137": {
+    "slot": [
+     18487,
+     18488
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 1919,
+     "default": 1,
+     "step": null
+    }
+   },
+   "11134": {
+    "slot": [
+     18487,
+     18488
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 1919,
+     "default": 1,
+     "step": null
+    }
+   },
    "10947": {
     "slot": [
      18501
     ],
     "type": "bool"
+   },
+   "11156": {
+    "slot": [
+     18503,
+     18504
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 65534,
+     "default": 1,
+     "step": 1
+    }
    },
    "11050": {
     "slot": [
@@ -14753,11 +15445,57 @@
      "50.00"
     ]
    },
+   "11153": {
+    "slot": [
+     18503,
+     18504
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 65534,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "11150": {
+    "slot": [
+     18503,
+     18504
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 65534,
+     "default": 1,
+     "step": 1
+    }
+   },
+   "11147": {
+    "slot": [
+     18503,
+     18504
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 65534,
+     "default": 1,
+     "step": 1
+    }
+   },
    "10941": {
     "slot": [
      18489
     ],
     "type": "bool"
+   },
+   "11144": {
+    "slot": [
+     18491,
+     18492
+    ],
+    "type": "other"
    },
    "11047": {
     "slot": [
@@ -14783,11 +15521,39 @@
      "50.00"
     ]
    },
+   "11141": {
+    "slot": [
+     18491,
+     18492
+    ],
+    "type": "other"
+   },
+   "11138": {
+    "slot": [
+     18491,
+     18492
+    ],
+    "type": "other"
+   },
+   "11135": {
+    "slot": [
+     18491,
+     18492
+    ],
+    "type": "other"
+   },
    "10948": {
     "slot": [
      18505
     ],
     "type": "bool"
+   },
+   "11157": {
+    "slot": [
+     18507,
+     18508
+    ],
+    "type": "other"
    },
    "11051": {
     "slot": [
@@ -14813,11 +15579,45 @@
      "50.00"
     ]
    },
+   "11154": {
+    "slot": [
+     18507,
+     18508
+    ],
+    "type": "other"
+   },
+   "11151": {
+    "slot": [
+     18507,
+     18508
+    ],
+    "type": "other"
+   },
+   "11148": {
+    "slot": [
+     18507,
+     18508
+    ],
+    "type": "other"
+   },
    "10942": {
     "slot": [
      18493
     ],
     "type": "bool"
+   },
+   "11145": {
+    "slot": [
+     18495,
+     18496
+    ],
+    "type": "range",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    }
    },
    "11048": {
     "slot": [
@@ -14842,6 +15642,45 @@
      "40.00",
      "50.00"
     ]
+   },
+   "11142": {
+    "slot": [
+     18495,
+     18496
+    ],
+    "type": "range",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    }
+   },
+   "11139": {
+    "slot": [
+     18495,
+     18496
+    ],
+    "type": "range",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    }
+   },
+   "11136": {
+    "slot": [
+     18495,
+     18496
+    ],
+    "type": "range",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    }
    }
   },
   "0x0fc7": {
@@ -14966,8 +15805,8 @@
      10421
     ],
     "type": "ref",
-    "target": "channel within the zone in field 8054",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "8055": {
     "slot": [
@@ -14982,8 +15821,8 @@
      10422
     ],
     "type": "ref",
-    "target": "channel within the zone in field 8055",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "8056": {
     "slot": [
@@ -14998,8 +15837,8 @@
      10423
     ],
     "type": "ref",
-    "target": "channel within the zone in field 8056",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "8057": {
     "slot": [
@@ -15312,6 +16151,150 @@
     ],
     "type": "int"
    },
+   "8072": {
+    "slot": [
+     10401,
+     10403,
+     10406,
+     10407,
+     10442,
+     10443,
+     10451,
+     10452,
+     10453,
+     10454,
+     10455,
+     10456,
+     10457
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    }
+   },
+   "8066": {
+    "slot": [
+     10401,
+     10403,
+     10406,
+     10407,
+     10442,
+     10443,
+     10451,
+     10452,
+     10453,
+     10454,
+     10455,
+     10456,
+     10457
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    }
+   },
+   "8058": {
+    "slot": [
+     10401,
+     10403,
+     10406,
+     10407,
+     10442,
+     10443,
+     10451,
+     10452,
+     10453,
+     10454,
+     10455,
+     10456,
+     10457
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    }
+   },
+   "8064": {
+    "slot": [
+     10401,
+     10403,
+     10406,
+     10407,
+     10442,
+     10443,
+     10451,
+     10452,
+     10453,
+     10454,
+     10455,
+     10456,
+     10457
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    }
+   },
+   "8027": {
+    "slot": [
+     10401,
+     10403,
+     10406,
+     10407,
+     10442,
+     10443,
+     10451,
+     10452,
+     10453,
+     10454,
+     10455,
+     10456,
+     10457
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    }
+   },
+   "8063": {
+    "slot": [
+     10401,
+     10403,
+     10406,
+     10407,
+     10442,
+     10443,
+     10451,
+     10452,
+     10453,
+     10454,
+     10455,
+     10456,
+     10457
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    }
+   },
    "8060": {
     "slot": [
      10404
@@ -15324,21 +16307,69 @@
      "step": null
     }
    },
+   "8026": {
+    "slot": [
+     10401,
+     10403,
+     10406,
+     10407,
+     10442,
+     10443,
+     10451,
+     10452,
+     10453,
+     10454,
+     10455,
+     10456,
+     10457
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    }
+   },
+   "8025": {
+    "slot": [
+     10401,
+     10403,
+     10406,
+     10407,
+     10442,
+     10443,
+     10451,
+     10452,
+     10453,
+     10454,
+     10455,
+     10456,
+     10457
+    ],
+    "type": "range",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    }
+   },
    "8080": {
     "slot": [
      10461
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "8081": {
     "slot": [
      10462
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 8080",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "8085": {
     "slot": [
@@ -15460,7 +16491,8 @@
      16554
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 12407,
+    "target": "MDC Call List"
    }
   },
   "0x0fce": {
@@ -15479,6 +16511,104 @@
     "type": "string",
     "default": "",
     "from": "slot default"
+   }
+  },
+  "0x0fd0": {
+   "11255": {
+    "slot": [
+     18694,
+     18695,
+     18696,
+     18697,
+     18698,
+     18791
+    ],
+    "type": "list",
+    "options": [
+     "6.250",
+     "12.500",
+     "25.000"
+    ]
+   },
+   "11306": {
+    "slot": [
+     18694,
+     18695,
+     18696,
+     18697,
+     18698,
+     18791
+    ],
+    "type": "list",
+    "options": [
+     "6.250",
+     "12.500",
+     "25.000"
+    ]
+   },
+   "13406": {
+    "slot": [
+     18694,
+     18695,
+     18696,
+     18697,
+     18698,
+     18791
+    ],
+    "type": "list",
+    "options": [
+     "6.250",
+     "12.500",
+     "25.000"
+    ]
+   },
+   "11256": {
+    "slot": [
+     18694,
+     18695,
+     18696,
+     18697,
+     18698,
+     18791
+    ],
+    "type": "list",
+    "options": [
+     "6.250",
+     "12.500",
+     "25.000"
+    ]
+   },
+   "11257": {
+    "slot": [
+     18694,
+     18695,
+     18696,
+     18697,
+     18698,
+     18791
+    ],
+    "type": "list",
+    "options": [
+     "6.250",
+     "12.500",
+     "25.000"
+    ]
+   },
+   "11258": {
+    "slot": [
+     18694,
+     18695,
+     18696,
+     18697,
+     18698,
+     18791
+    ],
+    "type": "list",
+    "options": [
+     "6.250",
+     "12.500",
+     "25.000"
+    ]
    }
   },
   "0x0fd1": {
@@ -15531,7 +16661,8 @@
      11503
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 18693,
+    "target": "Trunking System"
    },
    "11727": {
     "slot": [
@@ -16114,14 +17245,20 @@
      11309
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 8000,
+    "target": "Scan List"
    },
    "11660": {
     "slot": [
      11233
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slots": [
+     20350,
+     13575
+    ],
+    "target": "Type II Trunking Call List / Trunking Call List",
+    "target_from": "runtime switch (binary-verified)"
    }
   },
   "0x0fe5": {
@@ -16321,6 +17458,13 @@
    }
   },
   "0x0fe6": {
+   "11017": {
+    "slot": [
+     18610,
+     18611
+    ],
+    "type": "long"
+   },
    "10921": {
     "slot": [
      18543
@@ -16686,6 +17830,16 @@
      "Low"
     ]
    },
+   "10916": {
+    "slot": [
+     18528,
+     18529,
+     18530
+    ],
+    "type": "ref",
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
+   },
    "10938": {
     "slot": [
      18626
@@ -16707,6 +17861,26 @@
     "type": "int",
     "default": 1,
     "from": "slot default"
+   },
+   "11109": {
+    "slot": [
+     18528,
+     18529,
+     18530
+    ],
+    "type": "ref",
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
+   },
+   "11108": {
+    "slot": [
+     18528,
+     18529,
+     18530
+    ],
+    "type": "ref",
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "11098": {
     "slot": [
@@ -17170,16 +18344,16 @@
      8003
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 7500,
+    "target": "Zone Channel Assignment"
    },
    "9618": {
     "slot": [
      8002
     ],
     "type": "ref",
-    "from": "name rule",
-    "target": "channel within the zone in field 9620",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    }
   },
   "0x0ff1": {
@@ -17188,6 +18362,20 @@
      8011
     ],
     "type": "bool"
+   },
+   "9624": {
+    "slot": [
+     8015,
+     8021
+    ],
+    "type": "list",
+    "options": [
+     "Conventional",
+     "Subfleet",
+     "Priority Mon",
+     "Talkgroup",
+     "Voting Scan"
+    ]
    },
    "9603": {
     "slot": [
@@ -17217,33 +18405,51 @@
      "Operator Select"
     ]
    },
+   "9611": {
+    "slot": [
+     8015,
+     8021
+    ],
+    "type": "list",
+    "options": [
+     "Conventional",
+     "Subfleet",
+     "Priority Mon",
+     "Talkgroup",
+     "Voting Scan"
+    ]
+   },
    "9606": {
     "slot": [
      8008
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 8001,
+    "target": "Scan List"
    },
    "9608": {
     "slot": [
      8010
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 8001,
+    "target": "Scan List"
    },
    "9604": {
     "slot": [
      8006
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 8001,
+    "target": "Scan List"
    },
    "9626": {
     "slot": [
      8007
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 8001,
+    "target": "Scan List"
    },
    "9631": {
     "slot": [
@@ -17291,7 +18497,8 @@
      18164
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    }
   },
   "0x0ff3": {
@@ -17300,7 +18507,8 @@
      18166
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "3504": {
     "slot": [
@@ -17473,8 +18681,8 @@
      18135
     ],
     "type": "ref",
-    "target": "channel within the zone in field 3549",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3674": {
     "slot": [
@@ -17489,8 +18697,8 @@
      18136
     ],
     "type": "ref",
-    "target": "channel within the zone in field 3674",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3677": {
     "slot": [
@@ -17505,8 +18713,8 @@
      18137
     ],
     "type": "ref",
-    "target": "channel within the zone in field 3677",
-    "target_from": "paired zone field (name rule)"
+    "target_slot": 7501,
+    "target": "Zone Channel Assignment"
    },
    "3528": {
     "slot": [
@@ -18440,7 +19648,8 @@
      16302
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 8000,
+    "target": "Scan List"
    },
    "4670": {
     "slot": [
@@ -18503,9 +19712,9 @@
      15107,
      16511
     ],
-    "type": "int",
-    "default": 1,
-    "from": "slot default"
+    "type": "ref",
+    "target_slot": 19031,
+    "target": "Secure Multikey"
    },
    "4531": {
     "slot": [
@@ -18837,19 +20046,25 @@
    },
    "4612": {
     "slot": [
-     15125
+     15125,
+     16262,
+     16263,
+     16281
     ],
-    "type": "int",
-    "default": 1,
-    "from": "slot default"
+    "type": "ref",
+    "target_slot": 12500,
+    "target": "MDC Repeater ID Table"
    },
    "4616": {
     "slot": [
-     15126
+     15126,
+     16264,
+     16265,
+     16283
     ],
-    "type": "int",
-    "default": 1,
-    "from": "slot default"
+    "type": "ref",
+    "target_slot": 12500,
+    "target": "MDC Repeater ID Table"
    },
    "4622": {
     "slot": [
@@ -18885,14 +20100,17 @@
     "slot": [
      7503
     ],
-    "type": "ref"
+    "type": "ref",
+    "target_slot": 16200,
+    "target": "Conventional Personality"
    },
    "11521": {
     "slot": [
      7502
     ],
     "type": "ref",
-    "from": "name rule"
+    "target_slot": 11212,
+    "target": "Trunking Personality"
    },
    "11590": {
     "slot": [
@@ -19045,9 +20263,33 @@
     ],
     "type": "string"
    },
+   "12002": {
+    "slot": [
+     14861
+    ],
+    "type": "string"
+   },
+   "12004": {
+    "slot": [
+     14861
+    ],
+    "type": "string"
+   },
    "12029": {
     "slot": [
      14864
+    ],
+    "type": "string"
+   },
+   "12030": {
+    "slot": [
+     14865
+    ],
+    "type": "string"
+   },
+   "12031": {
+    "slot": [
+     14865
     ],
     "type": "string"
    }
@@ -20338,33 +21580,10 @@
  },
  "unlinked": {
   "0x000a": {
-   "9245": "hidden setting",
-   "9473": "hidden setting",
-   "9444": "hidden setting",
-   "9445": "hidden setting"
-  },
-  "0x000c": {
-   "9430": "hidden setting",
-   "9431": "hidden setting"
+   "9245": "hidden setting"
   },
   "0x000d": {
    "11513": "nested list"
-  },
-  "0x0011": {
-   "9253": "hidden setting",
-   "9222": "hidden setting",
-   "9224": "hidden setting",
-   "9223": "hidden setting",
-   "9252": "hidden setting",
-   "25536": "hidden setting"
-  },
-  "0x0016": {
-   "4313": "hidden setting",
-   "4832": "nested list"
-  },
-  "0x0017": {
-   "10283": "hidden setting",
-   "10325": "nested list"
   },
   "0x0018": {
    "3181": "nested list"
@@ -20412,23 +21631,8 @@
   "0x0033": {
    "5107": "nested list"
   },
-  "0x0035": {
-   "9728": "hidden setting",
-   "9716": "hidden setting",
-   "9724": "hidden setting"
-  },
   "0x0036": {
-   "9786": "hidden setting",
-   "9787": "hidden setting",
-   "9788": "hidden setting",
-   "9791": "hidden setting",
-   "9790": "hidden setting",
-   "9789": "hidden setting",
-   "9792": "count",
-   "9815": "hidden setting",
-   "9816": "hidden setting",
-   "9817": "hidden setting",
-   "9818": "hidden setting"
+   "9792": "count"
   },
   "0x0037": {
    "14044": "nested list"
@@ -20476,10 +21680,6 @@
    "7800": "nested list"
   },
   "0x0054": {
-   "13557": "hidden setting",
-   "13558": "hidden setting",
-   "13559": "hidden setting",
-   "13560": "hidden setting",
    "13555": "nested list"
   },
   "0x0055": {
@@ -20500,10 +21700,6 @@
   "0x005f": {
    "9860": "nested list"
   },
-  "0x0061": {
-   "13342": "hidden setting",
-   "13343": "hidden setting"
-  },
   "0x006c": {
    "14722": "nested list"
   },
@@ -20514,10 +21710,6 @@
    "12035": "nested list"
   },
   "0x0fa6": {
-   "13856": "hidden setting",
-   "13857": "hidden setting",
-   "13858": "hidden setting",
-   "13859": "hidden setting",
    "13860": "nested list"
   },
   "0x0fa7": {
@@ -20554,29 +21746,15 @@
    "13644": "nested list"
   },
   "0x0fba": {
-   "13636": "hidden setting",
-   "13638": "hidden setting",
-   "13641": "hidden setting",
-   "13640": "hidden setting",
-   "13639": "hidden setting",
-   "13637": "hidden setting",
    "13635": "nested list"
   },
   "0x0fbc": {
    "14262": "nested list"
   },
   "0x0fbd": {
-   "14269": "hidden setting",
-   "14272": "hidden setting",
-   "14264": "hidden setting",
-   "14267": "hidden setting",
-   "14274": "hidden setting",
-   "14277": "hidden setting",
    "14262": "nested list"
   },
   "0x0fbf": {
-   "10009": "hidden setting",
-   "10010": "hidden setting",
    "10007": "nested list"
   },
   "0x0fc1": {
@@ -20588,32 +21766,6 @@
   "0x0fc4": {
    "14012": "nested list"
   },
-  "0x0fc6": {
-   "11155": "hidden setting",
-   "11152": "hidden setting",
-   "11149": "hidden setting",
-   "11146": "hidden setting",
-   "11143": "hidden setting",
-   "11140": "hidden setting",
-   "11137": "hidden setting",
-   "11134": "hidden setting",
-   "11156": "hidden setting",
-   "11153": "hidden setting",
-   "11150": "hidden setting",
-   "11147": "hidden setting",
-   "11144": "hidden setting",
-   "11141": "hidden setting",
-   "11138": "hidden setting",
-   "11135": "hidden setting",
-   "11157": "hidden setting",
-   "11154": "hidden setting",
-   "11151": "hidden setting",
-   "11148": "hidden setting",
-   "11145": "hidden setting",
-   "11142": "hidden setting",
-   "11139": "hidden setting",
-   "11136": "hidden setting"
-  },
   "0x0fc7": {
    "7602": "nested list"
   },
@@ -20621,15 +21773,7 @@
    "7602": "nested list"
   },
   "0x0fcc": {
-   "8072": "hidden setting",
-   "8066": "hidden setting",
-   "8058": "hidden setting",
-   "8064": "hidden setting",
-   "8027": "hidden setting",
-   "8063": "hidden setting",
-   "8034": "block pointer",
-   "8026": "hidden setting",
-   "8025": "hidden setting"
+   "8034": "block pointer"
   },
   "0x0fce": {
    "8900": "nested list"
@@ -20638,12 +21782,6 @@
    "8900": "nested list"
   },
   "0x0fd0": {
-   "11255": "hidden setting",
-   "11306": "hidden setting",
-   "13406": "hidden setting",
-   "11256": "hidden setting",
-   "11257": "hidden setting",
-   "11258": "hidden setting",
    "11254": "nested list"
   },
   "0x0fd1": {
@@ -20689,17 +21827,11 @@
    "11657": "block pointer",
    "11658": "block pointer"
   },
-  "0x0fe6": {
-   "11017": "hidden setting"
-  },
   "0x0fe7": {
    "11350": "block pointer",
    "11351": "block pointer",
    "11352": "block pointer",
    "11353": "block pointer",
-   "10916": "hidden setting",
-   "11109": "hidden setting",
-   "11108": "hidden setting",
    "11354": "block pointer",
    "11355": "block pointer",
    "11356": "block pointer"
@@ -20718,10 +21850,6 @@
   },
   "0x0ff0": {
    "9622": "nested list"
-  },
-  "0x0ff1": {
-   "9624": "hidden setting",
-   "9611": "hidden setting"
   },
   "0x0ff2": {
    "3709": "nested list"
@@ -20747,12 +21875,6 @@
   },
   "0x0fff": {
    "11506": "nested list"
-  },
-  "0x1004": {
-   "12002": "hidden setting",
-   "12004": "hidden setting",
-   "12030": "hidden setting",
-   "12031": "hidden setting"
   },
   "0x1005": {
    "8257": "hidden setting",
@@ -20786,8 +21908,8 @@
   ]
  },
  "unlinked_classes": {
-  "hidden setting": 104,
-  "nested list": 83,
+  "hidden setting": 6,
+  "nested list": 81,
   "block pointer": 19,
   "count": 1
  }
