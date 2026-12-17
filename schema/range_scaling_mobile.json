@@ -1,0 +1,5747 @@
+{
+ "_comment": "Stored <-> display scaling rules for every range field, recovered statically from CudcIshDbCgXchg::Add / UdcIshXchgInfoList::Add transforms and verified against udcIsh10c.dll + Rdb50c.dll (tools/range_scaling.py).",
+ "_source": "PatMobDepot.exe",
+ "stats": {
+  "total": 353,
+  "missing": 0,
+  "by_rule": {
+   "scale_mul": 48,
+   "as_shown": 167,
+   "scale_mul_zero_sentinel": 10,
+   "scale_mul_zero_default": 12,
+   "offset_mul": 3,
+   "as_shown_sentinel": 25,
+   "lookup_table": 1,
+   "neg_minus_12": 8,
+   "multi_field_transform": 28,
+   "as_shown_zero_remap": 5,
+   "scale_div": 15,
+   "ext_time_to_retry_rate": 1,
+   "as_shown_clamped": 4,
+   "signed_int8": 6,
+   "logical_index_zero_sentinel": 3,
+   "offset_add": 3,
+   "conv_freq_5hz": 8,
+   "logical_index": 3,
+   "apco_failsoft_channel_num": 2,
+   "as_shown_ver_gated": 1
+  }
+ },
+ "fields": {
+  "0x000a": {
+   "9344": {
+    "name": "Short Keypress Duration for Emergency",
+    "range": {
+     "min": 50,
+     "max": 750,
+     "default": 50,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorForShortKeypress",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "9308": {
+    "name": "Long Keypress Duration",
+    "range": {
+     "min": 250,
+     "max": 3750,
+     "default": 1000,
+     "step": 250
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 250,
+    "rule": "scale_mul",
+    "factor": 250,
+    "formula": "shown = stored * 250"
+   },
+   "9309": {
+    "name": "Minimum Alert Tone Volume",
+    "range": {
+     "min": 0,
+     "max": 200,
+     "default": 128,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packFieldValueSameAsUserValIfObjNotApplicable",
+    "user_val": 128,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9300": {
+    "name": "Channel Delay",
+    "range": {
+     "min": 0,
+     "max": 7,
+     "default": 2,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9328": {
+    "name": "Radio Wide Time Out Timer Row 1 Time",
+    "range": {
+     "min": 0,
+     "max": 465,
+     "default": "Infinite",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
+    "pack": "packZeroIfStringWithFactor",
+    "user_val": 15,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 15,
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored * 15"
+   },
+   "9329": {
+    "name": "Radio Wide Time Out Timer Row 2 Time",
+    "range": {
+     "min": 0,
+     "max": 465,
+     "default": 30,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
+    "pack": "packZeroIfStringWithFactor",
+    "user_val": 15,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 15,
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored * 15"
+   },
+   "9330": {
+    "name": "Radio Wide Time Out Timer Row 3 Time",
+    "range": {
+     "min": 0,
+     "max": 465,
+     "default": 60,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
+    "pack": "packZeroIfStringWithFactor",
+    "user_val": 15,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 15,
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored * 15"
+   },
+   "9331": {
+    "name": "Radio Wide Time Out Timer Row 4 Time",
+    "range": {
+     "min": 0,
+     "max": 465,
+     "default": 120,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
+    "pack": "packZeroIfStringWithFactor",
+    "user_val": 15,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 15,
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored * 15"
+   },
+   "8812": {
+    "name": "Dialing Row 1 Initial Delay",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 1500,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactorWithReset",
+    "user_val": 25,
+    "rule": "scale_mul_zero_default",
+    "factor": 25,
+    "zero_maps_to": 25,
+    "formula": "shown = 25 if stored == 0 else stored * 25"
+   },
+   "8807": {
+    "name": "Dialing Row 1 Digit Duration",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 125,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "8816": {
+    "name": "Dialing Row 1 Interdigit Delay",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 75,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactorWithReset",
+    "user_val": 25,
+    "rule": "scale_mul_zero_default",
+    "factor": 25,
+    "zero_maps_to": 25,
+    "formula": "shown = 25 if stored == 0 else stored * 25"
+   },
+   "8813": {
+    "name": "Dialing Row 2 Initial Delay",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 250,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactorWithReset",
+    "user_val": 25,
+    "rule": "scale_mul_zero_default",
+    "factor": 25,
+    "zero_maps_to": 25,
+    "formula": "shown = 25 if stored == 0 else stored * 25"
+   },
+   "8808": {
+    "name": "Dialing Row 2 Digit Duration",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 150,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "8817": {
+    "name": "Dialing Row 2 Interdigit Delay",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 100,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactorWithReset",
+    "user_val": 25,
+    "rule": "scale_mul_zero_default",
+    "factor": 25,
+    "zero_maps_to": 25,
+    "formula": "shown = 25 if stored == 0 else stored * 25"
+   },
+   "8814": {
+    "name": "Dialing Row 3 Initial Delay",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 350,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactorWithReset",
+    "user_val": 25,
+    "rule": "scale_mul_zero_default",
+    "factor": 25,
+    "zero_maps_to": 25,
+    "formula": "shown = 25 if stored == 0 else stored * 25"
+   },
+   "8809": {
+    "name": "Dialing Row 3 Digit Duration",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 125,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "8818": {
+    "name": "Dialing Row 3 Interdigit Delay",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 75,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactorWithReset",
+    "user_val": 25,
+    "rule": "scale_mul_zero_default",
+    "factor": 25,
+    "zero_maps_to": 25,
+    "formula": "shown = 25 if stored == 0 else stored * 25"
+   },
+   "8815": {
+    "name": "Dialing Row 4 Initial Delay",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 350,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactorWithReset",
+    "user_val": 25,
+    "rule": "scale_mul_zero_default",
+    "factor": 25,
+    "zero_maps_to": 25,
+    "formula": "shown = 25 if stored == 0 else stored * 25"
+   },
+   "8810": {
+    "name": "Dialing Row 4 Digit Duration",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 125,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "8819": {
+    "name": "Dialing Row 4 Interdigit Delay",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 75,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactorWithReset",
+    "user_val": 25,
+    "rule": "scale_mul_zero_default",
+    "factor": 25,
+    "zero_maps_to": 25,
+    "formula": "shown = 25 if stored == 0 else stored * 25"
+   },
+   "8811": {
+    "name": "DTMF Digital Hang Time",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 1000,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "8820": {
+    "name": "DTMF Pause Time",
+    "range": {
+     "min": 500,
+     "max": 4000,
+     "default": 1000,
+     "step": 500
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorPlusOne",
+    "pack": "packFactorMinusOne",
+    "user_val": 500,
+    "rule": "offset_mul",
+    "add_before_mul": 1,
+    "factor": 500,
+    "formula": "shown = (stored + 1) * 500"
+   },
+   "9305": {
+    "name": "Home Mode Zone",
+    "range": {
+     "min": 0,
+     "max": 50,
+     "default": 1,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackSelectedForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Selected",
+    "formula": "shown = 'Selected' if stored == 0 else stored"
+   },
+   "9304": {
+    "name": "Home Mode Channel",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9298": {
+    "name": "CCID Delay Timer",
+    "range": {
+     "min": 0,
+     "max": 75,
+     "default": 20,
+     "step": 5
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packZeroIfObjNotApplicableWithFactor",
+    "user_val": 5,
+    "rule": "scale_mul",
+    "factor": 5,
+    "formula": "shown = stored * 5"
+   },
+   "9303": {
+    "name": "External Alarm Delay",
+    "range": {
+     "min": 0,
+     "max": 15,
+     "default": 7,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9306": {
+    "name": "Horn Duration",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 4,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "9307": {
+    "name": "Lights Duration",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "9295": {
+    "name": "Alert Tone Volume Offset",
+    "range": {
+     "min": -18,
+     "max": 25,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackSpecialRangeFromIndex",
+    "pack": "packSpecialRangeToIndex",
+    "user_val": null,
+    "rule": "lookup_table",
+    "table_min": -26,
+    "table_step": 1,
+    "table_stored_values": [
+     130,
+     135,
+     140,
+     145,
+     150,
+     155,
+     160,
+     165,
+     170,
+     175,
+     180,
+     185,
+     190,
+     195,
+     200,
+     205,
+     210,
+     215,
+     220,
+     225,
+     230,
+     235,
+     240,
+     245,
+     250,
+     255,
+     0,
+     5,
+     10,
+     15,
+     20,
+     25,
+     30,
+     35,
+     40,
+     45,
+     50,
+     55,
+     60,
+     65,
+     70,
+     75,
+     80,
+     85,
+     90,
+     95,
+     100,
+     105,
+     110,
+     115,
+     120,
+     125
+    ],
+    "formula": "shown = idx - 26 where table_stored_values[idx] == stored"
+   },
+   "9381": {
+    "name": "Rotary Light Time",
+    "range": {
+     "min": 0,
+     "max": 60,
+     "default": 15,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackCosmoDisplayLightTimer",
+    "pack": "packZeroIfObjNotApplicableWithFactor",
+    "user_val": 5,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 5,
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored * 5"
+   },
+   "9419": {
+    "name": "Busmon Options",
+    "range": {
+     "min": 0,
+     "max": 65535,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroIfObjNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9428": {
+    "name": "Internal Microphone Fixed Gain",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackNegationOfValMinusTwelve",
+    "pack": "packAbsValOfDbValMinusTwelve",
+    "user_val": 0,
+    "rule": "neg_minus_12",
+    "formula": "shown = 12 - stored"
+   },
+   "9429": {
+    "name": "External Microphone Fixed Gain",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackNegationOfValMinusTwelve",
+    "pack": "packAbsValOfDbValMinusTwelve",
+    "user_val": 0,
+    "rule": "neg_minus_12",
+    "formula": "shown = 12 - stored"
+   },
+   "9444": {
+    "name": "Tx Gain Control Output",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackSpecialRangeFromIndexForTxGainCtrl",
+    "pack": "packSpecialRangeToIndexForTxGainCtrl",
+    "user_val": null,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackSpecialRangeFromIndexForTxGainCtrl / packSpecialRangeToIndexForTxGainCtrl (db_xform_1_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "9445": {
+    "name": "Tx Gain Control Total",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackSpecialRangeFromIndexForTxGainCtrl",
+    "pack": "packSpecialRangeToIndexForTxGainCtrl",
+    "user_val": null,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackSpecialRangeFromIndexForTxGainCtrl / packSpecialRangeToIndexForTxGainCtrl (db_xform_1_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "13270": {
+    "name": "Subnet Masking 1",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13271": {
+    "name": "Subnet Masking 2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13272": {
+    "name": "Subnet Masking 3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13273": {
+    "name": "Subnet Masking 4",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13277": {
+    "name": "Default Ready Timer",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 10,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackAsIs",
+    "pack": "packAsIs",
+    "user_val": 0,
+    "rule": "as_shown_zero_remap",
+    "zero_maps_to": 1,
+    "formula": "shown = 1 if stored == 0 else stored"
+   },
+   "13285": {
+    "name": "Context Activation Holdoff Timer",
+    "range": {
+     "min": 1,
+     "max": 300,
+     "default": 300,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackAsIs",
+    "pack": "packAsIs",
+    "user_val": 0,
+    "rule": "as_shown_zero_remap",
+    "zero_maps_to": 300,
+    "formula": "shown = 300 if stored == 0 else stored"
+   },
+   "13260": {
+    "name": "Analog Fixed Gain (Int)",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackNegationOfValMinusTwelve",
+    "pack": "packAbsValOfDbValMinusTwelve",
+    "user_val": 0,
+    "rule": "neg_minus_12",
+    "formula": "shown = 12 - stored"
+   },
+   "13261": {
+    "name": "Securenet Fixed Gain (Int)",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackNegationOfValMinusTwelve",
+    "pack": "packAbsValOfDbValMinusTwelve",
+    "user_val": 0,
+    "rule": "neg_minus_12",
+    "formula": "shown = 12 - stored"
+   },
+   "13263": {
+    "name": "Analog Fixed Gain (Ext)",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackNegationOfValMinusTwelve",
+    "pack": "packAbsValOfDbValMinusTwelve",
+    "user_val": 12,
+    "rule": "neg_minus_12",
+    "formula": "shown = 12 - stored"
+   },
+   "13264": {
+    "name": "Securenet Fixed Gain (Ext)",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackNegationOfValMinusTwelve",
+    "pack": "packAbsValOfDbValMinusTwelve",
+    "user_val": 12,
+    "rule": "neg_minus_12",
+    "formula": "shown = 12 - stored"
+   },
+   "13262": {
+    "name": "Digital Fixed Gain (Int)",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackNegationOfValMinusTwelve",
+    "pack": "packAbsValOfDbValMinusTwelve",
+    "user_val": 0,
+    "rule": "neg_minus_12",
+    "formula": "shown = 12 - stored"
+   },
+   "13265": {
+    "name": "Digital Fixed Gain (Ext)",
+    "range": {
+     "min": -12,
+     "max": 12,
+     "default": 0,
+     "step": 3
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackNegationOfValMinusTwelve",
+    "pack": "packAbsValOfDbValMinusTwelve",
+    "user_val": 12,
+    "rule": "neg_minus_12",
+    "formula": "shown = 12 - stored"
+   },
+   "13278": {
+    "name": "Packet Data Activate Wait Timer",
+    "range": {
+     "min": 1,
+     "max": 300,
+     "default": 60,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13279": {
+    "name": "Context Renewal Timer",
+    "range": {
+     "min": 1,
+     "max": 120,
+     "default": 30,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13292": {
+    "name": "Transmit Power Level Itinerant",
+    "range": {
+     "min": 2.0,
+     "max": 3.0,
+     "default": 2.0,
+     "step": 0.5
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 10,
+    "rule": "scale_div",
+    "divisor": 10,
+    "formula": "shown = stored / 10.0"
+   },
+   "13328": {
+    "name": "Short Keypress Duration",
+    "range": {
+     "min": 0,
+     "max": 750,
+     "default": 0,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorForShortKeypress",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "13371": {
+    "name": "Auto Power-Off",
+    "range": {
+     "min": 0,
+     "max": 14,
+     "default": "Disabled",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAutoPowerOff",
+    "pack": "packZeroIfStringWithFactor",
+    "user_val": 2,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 2,
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else stored * 2"
+   },
+   "13369": {
+    "name": "Emergency Alarm Receive Display Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 10,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13370": {
+    "name": "Emergency Alarm Receive Retry Ignore Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 20,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9019": {
+    "name": "Audible Emergency Beacon",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": "Disabled",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDisabledForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else stored"
+   },
+   "9020": {
+    "name": "Emergency Alarm Retry Rate",
+    "range": {
+     "min": 4,
+     "max": 64,
+     "default": "Disabled",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackExtTimeToRetryRate",
+    "pack": "packRetryRateToExtTime",
+    "user_val": 0,
+    "rule": "ext_time_to_retry_rate",
+    "formula": "v = floor((stored + 17) * 9.5 * 0.025 + 0.5); shown = 'Disabled' if v <= 4 else v"
+   },
+   "13389": {
+    "name": "Max Stored Location Requests",
+    "range": {
+     "min": 0,
+     "max": 10,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13387": {
+    "name": "Power Management Wake Up Delay",
+    "range": {
+     "min": 0,
+     "max": 10,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13388": {
+    "name": "LCP Echo Request Attempt Count",
+    "range": {
+     "min": 2,
+     "max": 10,
+     "default": 3,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13391": {
+    "name": "Long Keypress Duration for Emergency",
+    "range": {
+     "min": 0,
+     "max": 3750,
+     "default": 1000,
+     "step": 250
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 250,
+    "rule": "scale_mul",
+    "factor": 250,
+    "formula": "shown = stored * 250"
+   },
+   "14522": {
+    "name": "Minimum Audio Volume",
+    "range": {
+     "min": 0,
+     "max": 200,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackMinimumVolumeValidRange",
+    "pack": "packAsIs",
+    "user_val": 0,
+    "rule": "as_shown_clamped",
+    "clamp": [
+     0,
+     200
+    ],
+    "formula": "shown = min(stored, 200)"
+   },
+   "14552": {
+    "name": "Intercom Timeout Timer (sec)",
+    "range": {
+     "min": 0,
+     "max": 120,
+     "default": "Disabled",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackWithFactorAndAssignDisabledIfZero",
+    "pack": "packZeroIfStringWithFactor",
+    "user_val": 10,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 10,
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else stored * 10"
+   },
+   "14564": {
+    "name": "Fixed Alert Tone Volume Setting",
+    "range": {
+     "min": 1,
+     "max": 200,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackAsIs",
+    "pack": "packMinIfObjInApplicable",
+    "user_val": 0,
+    "rule": "as_shown_zero_remap",
+    "zero_maps_to": 1,
+    "formula": "shown = 1 if stored == 0 else stored"
+   },
+   "14566": {
+    "name": "Maximum Number of TCP IP Header Compression Contexts",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packAsIs",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14569": {
+    "name": "Maximum Time Between Full Headers",
+    "range": {
+     "min": 0,
+     "max": 1275,
+     "default": 600,
+     "step": 5
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackForFieldMaxTime",
+    "pack": "packAsIs",
+    "user_val": 0,
+    "rule": "as_shown_clamped",
+    "clamp": [
+     0,
+     1275
+    ],
+    "formula": "shown = min(stored, 1275)"
+   },
+   "14579": {
+    "name": "Maximum Audio Volume",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 255,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14578": {
+    "name": "Maximum Alert Tone Volume",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 255,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMaxIfObjInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14580": {
+    "name": "Individual Unit Call Alert Level",
+    "range": {
+     "min": 0,
+     "max": 200,
+     "default": "Disabled",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDisabledForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else stored"
+   },
+   "14585": {
+    "name": "Power Off Keypress Duration",
+    "range": {
+     "min": 0,
+     "max": 5000,
+     "default": 0,
+     "step": 500
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 500,
+    "rule": "scale_mul",
+    "factor": 500,
+    "formula": "shown = stored * 500"
+   },
+   "14584": {
+    "name": "Time Source Variation",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 67,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packAsIs",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "25544": {
+    "name": "Authentication UDP Port",
+    "range": {
+     "min": 49152,
+     "max": 65535,
+     "default": 49165,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x000b": {
+   "4847": {
+    "name": "General  Zone Text Size",
+    "range": {
+     "min": 0,
+     "max": 14,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "4838": {
+    "name": "Channel Text Size",
+    "range": {
+     "min": 0,
+     "max": 14,
+     "default": 3,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "4845": {
+    "name": "Slow Scroll Rate",
+    "range": {
+     "min": 250,
+     "max": 6250,
+     "default": 1000,
+     "step": 250
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "4842": {
+    "name": "Fast Scroll Rate",
+    "range": {
+     "min": 250,
+     "max": 6250,
+     "default": 250,
+     "step": 250
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "4844": {
+    "name": "Slow Scroll Count",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 3,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "4837": {
+    "name": "Alternating Display Time",
+    "range": {
+     "min": 250,
+     "max": 6250,
+     "default": 1000,
+     "step": 250
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "4846": {
+    "name": "Temporary Message Display Time",
+    "range": {
+     "min": 250,
+     "max": 6250,
+     "default": 1000,
+     "step": 250
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "4856": {
+    "name": "Display Light Time",
+    "range": {
+     "min": 0,
+     "max": 60,
+     "default": 15,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
+    "pack": "packZeroIfStringWithFactor",
+    "user_val": 1,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 1,
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored * 1"
+   },
+   "4843": {
+    "name": "Maximum Password Length",
+    "range": {
+     "min": 1,
+     "max": 8,
+     "default": 8,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "pack8IfRadioLockEnabAndHardwareCryptoCap",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "4841": {
+    "name": "Man Channel Change Timer",
+    "range": {
+     "min": 0,
+     "max": 7,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "4840": {
+    "name": "End Of Voice Timer",
+    "range": {
+     "min": 0,
+     "max": 7,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "5664": {
+    "name": "Menu Inactivity Time out",
+    "range": {
+     "min": 2,
+     "max": 120,
+     "default": "Infinite",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackMenuInactiveTimeValue",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   }
+  },
+  "0x000c": {
+   "9432": {
+    "name": "Analog Treble Control",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackHexToNeg",
+    "pack": "packHexIfNeg",
+    "user_val": 0,
+    "rule": "signed_int8",
+    "formula": "shown = stored - 256 if stored > 128 else stored"
+   },
+   "9433": {
+    "name": "Digital Treble Control",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackHexToNeg",
+    "pack": "packHexIfNeg",
+    "user_val": 0,
+    "rule": "signed_int8",
+    "formula": "shown = stored - 256 if stored > 128 else stored"
+   },
+   "9434": {
+    "name": "Securenet Treble Control",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackHexToNeg",
+    "pack": "packHexIfNeg",
+    "user_val": 0,
+    "rule": "signed_int8",
+    "formula": "shown = stored - 256 if stored > 128 else stored"
+   },
+   "9435": {
+    "name": "Analog Bass Control",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackHexToNeg",
+    "pack": "packHexIfNeg",
+    "user_val": 0,
+    "rule": "signed_int8",
+    "formula": "shown = stored - 256 if stored > 128 else stored"
+   },
+   "9436": {
+    "name": "Digital Bass Control",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackHexToNeg",
+    "pack": "packHexIfNeg",
+    "user_val": 0,
+    "rule": "signed_int8",
+    "formula": "shown = stored - 256 if stored > 128 else stored"
+   },
+   "9437": {
+    "name": "Securenet Bass Control",
+    "range": {
+     "min": -32,
+     "max": 32,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackHexToNeg",
+    "pack": "packHexIfNeg",
+    "user_val": 0,
+    "rule": "signed_int8",
+    "formula": "shown = stored - 256 if stored > 128 else stored"
+   },
+   "9475": {
+    "name": "Subscriber IP Addr Octet1",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 192,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9476": {
+    "name": "Subscriber IP Addr Octet2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 168,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9477": {
+    "name": "Subscriber IP Addr Octet3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 128,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9478": {
+    "name": "Subscriber IP Addr Octet4",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9479": {
+    "name": "Mobile Computer IP Addr Octet1",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 192,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9480": {
+    "name": "Mobile Computer IP Addr Octet2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 168,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9481": {
+    "name": "Mobile Computer IP Addr Octet3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 128,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9482": {
+    "name": "Mobile Computer IP Addr Octet4",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 2,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13378": {
+    "name": "Mobile Computer IP Addr 2 Octet1",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 192,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13379": {
+    "name": "Mobile Computer IP Addr 2 Octet2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 168,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13380": {
+    "name": "Mobile Computer IP Addr 2 Octet3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 128,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13381": {
+    "name": "Mobile Computer IP Addr 2 Octet4",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 3,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13382": {
+    "name": "Mobile Computer IP Addr 3 Octet1",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 192,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13383": {
+    "name": "Mobile Computer IP Addr 3 Octet2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 168,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13384": {
+    "name": "Mobile Computer IP Addr 3 Octet3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 128,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13385": {
+    "name": "Mobile Computer IP Addr 3 Octet4",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 4,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9044": {
+    "name": "DVRS Mobile Subscriber IP Address Octet1",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 192,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9045": {
+    "name": "DVRS Mobile Subscriber IP Address Octet2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 168,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9046": {
+    "name": "DVRS Mobile Subscriber IP Address Octet3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 129,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9047": {
+    "name": "DVRS Mobile Subscriber IP Address Octet4",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9048": {
+    "name": "DVRS DVR IP Address Octet1",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 192,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9049": {
+    "name": "DVRS DVR IP Address Octet2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 168,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14517": {
+    "name": "DVRS DVR IP Address Octet3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 129,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14518": {
+    "name": "DVRS DVR IP Address Octet4",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 2,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0011": {
+   "9327": {
+    "name": "Default PA Volume Level",
+    "range": {
+     "min": 0,
+     "max": 15,
+     "default": 11,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0026": {
+   "4333": {
+    "name": "Latch Enable Time",
+    "range": {
+     "min": 0.0,
+     "max": 6.0,
+     "default": 2.0,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackLogicalIndexToRangeValue",
+    "pack": "packRangeValueToLogicalIndex",
+    "user_val": 10200,
+    "rule": "logical_index_zero_sentinel",
+    "min": 0.0,
+    "step": 0.5,
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else 0.0 + stored * 0.5"
+   },
+   "4327": {
+    "name": "Smart PTT Retry Timer",
+    "range": {
+     "min": 0,
+     "max": 5000,
+     "default": 275,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "4325": {
+    "name": "Smart PTT Quick Key Timer",
+    "range": {
+     "min": 100,
+     "max": 5000,
+     "default": 500,
+     "step": 100
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   }
+  },
+  "0x0027": {
+   "9067": {
+    "name": "Test Auto Access Code Select",
+    "range": {
+     "min": 1,
+     "max": 256,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackPlusConstant",
+    "pack": "packMinusConstant",
+    "user_val": 1,
+    "rule": "offset_add",
+    "offset": 1,
+    "formula": "shown = stored + 1"
+   },
+   "4517": {
+    "name": "One Touch Button 1 Index",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "4518": {
+    "name": "One Touch Button 2 Index",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "4519": {
+    "name": "One Touch Button 3 Index",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "4520": {
+    "name": "One Touch Button 4 Index",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0029": {
+   "9098": {
+    "name": "Test Channel Table Tx Channel Increment",
+    "range": {
+     "min": 100.0,
+     "max": 950.0,
+     "default": 801.0,
+     "step": 5e-06
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackIshConvFreqValue",
+    "pack": "packIshConvFreqValue",
+    "user_val": 0,
+    "rule": "conv_freq_5hz",
+    "formula": "shown = (stored * 5) / 1_000_000.0"
+   },
+   "9099": {
+    "name": "Test Channel Table Rx Channel Increment",
+    "range": {
+     "min": 100.0,
+     "max": 950.0,
+     "default": 801.0,
+     "step": 5e-06
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackIshConvFreqValue",
+    "pack": "packIshConvFreqValue",
+    "user_val": 0,
+    "rule": "conv_freq_5hz",
+    "formula": "shown = (stored * 5) / 1_000_000.0"
+   }
+  },
+  "0x002a": {
+   "3553": {
+    "name": "Peripheral Byte 1",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 254,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3554": {
+    "name": "Peripheral Byte 2",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 254,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3555": {
+    "name": "Peripheral Byte 3",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 254,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3556": {
+    "name": "Peripheral Byte 4",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 254,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x002c": {
+   "3607": {
+    "name": "OTACR Command Limited Patience Time (ms)",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 6375,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packZeroIfObjNotApplicableWithFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "3532": {
+    "name": "Frame Sync Seek Period",
+    "range": {
+     "min": 0,
+     "max": 5000,
+     "default": 750,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "3533": {
+    "name": "Tx Long Random Range",
+    "range": {
+     "min": 50,
+     "max": 5000,
+     "default": 2000,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "3534": {
+    "name": "Tx Resp Random Range",
+    "range": {
+     "min": 50,
+     "max": 1000,
+     "default": 1000,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "3535": {
+    "name": "Tx Short Random Range",
+    "range": {
+     "min": 50,
+     "max": 500,
+     "default": 50,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "3559": {
+    "name": "CAI Data Max Packet Size",
+    "range": {
+     "min": 16,
+     "max": 512,
+     "default": 512,
+     "step": 16
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3562": {
+    "name": "CAI Data Max Tx Attempts",
+    "range": {
+     "min": 2,
+     "max": 10,
+     "default": 4,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3561": {
+    "name": "CAI Data Response Timer",
+    "range": {
+     "min": 100,
+     "max": 5000,
+     "default": 3300,
+     "step": 100
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 100,
+    "rule": "scale_mul",
+    "factor": 100,
+    "formula": "shown = stored * 100"
+   },
+   "3560": {
+    "name": "CAI Data Min Response Timer",
+    "range": {
+     "min": 50,
+     "max": 2000,
+     "default": 700,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "3729": {
+    "name": "Group ID 1",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3730": {
+    "name": "Group ID 2",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3731": {
+    "name": "Group ID 3",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3732": {
+    "name": "Group ID 4",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3733": {
+    "name": "Group ID 5",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3734": {
+    "name": "Group ID 6",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3735": {
+    "name": "Group ID 7",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3736": {
+    "name": "Group ID 8",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3536": {
+    "name": "Tx Limited Patience",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": "Infinite",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "3760": {
+    "name": "ARP Cache Depth",
+    "range": {
+     "min": 0,
+     "max": 50,
+     "default": 10,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3761": {
+    "name": "ARP Cache Time (hrs)",
+    "range": {
+     "min": 0,
+     "max": 24,
+     "default": "Infinite",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   }
+  },
+  "0x0034": {
+   "9521": {
+    "name": "Voice Rx/Tx Hold Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 3,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9522": {
+    "name": "Scan Time Between Priority Samples",
+    "range": {
+     "min": 250,
+     "max": 6375,
+     "default": 550,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packZeroIfObjNotApplicableWithFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "9520": {
+    "name": "Monitor Hold Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 6,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9518": {
+    "name": "Scan Detect Time For Carrier Squelch",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 150,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packZeroIfObjNotApplicableWithFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "9519": {
+    "name": "Scan Detect Time For PL",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 300,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packZeroIfObjNotApplicableWithFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "9524": {
+    "name": "XL Scan Unsquelch Duration",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 875,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "9516": {
+    "name": "Non-XL Scan Unsquelch Duration",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 275,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "9515": {
+    "name": "Failsoft Hold Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 6,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDisabledForZero",
+    "pack": "packZeroForStrOrNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else stored"
+   },
+   "9517": {
+    "name": "System Search Time",
+    "range": {
+     "min": 1,
+     "max": 255,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroIfObjNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9525": {
+    "name": "RSSI Voting Threshold",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 86,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "9527": {
+    "name": "Data Rx/Tx Hold Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 3,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0036": {
+   "9744": {
+    "name": "Key ID Transmit Hangtime (ms)",
+    "range": {
+     "min": 0,
+     "max": 10000,
+     "default": 3000,
+     "step": 250
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 250,
+    "rule": "scale_mul",
+    "factor": 250,
+    "formula": "shown = stored * 250"
+   },
+   "9743": {
+    "name": "Key ID Receive Hangtime (ms)",
+    "range": {
+     "min": 0,
+     "max": 10000,
+     "default": 3000,
+     "step": 250
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 250,
+    "rule": "scale_mul",
+    "factor": 250,
+    "formula": "shown = stored * 250"
+   }
+  },
+  "0x0037": {
+   "9814": {
+    "name": "CKR #",
+    "range": {
+     "min": 0,
+     "max": 4095,
+     "default": "Blank",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroForStrOrNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x003e": {
+   "10299": {
+    "name": "Auto Dial Holdoff",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 2000,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packZeroIfObjNotApplicableWithFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "10319": {
+    "name": "VOC RSSI Acceptable Threshold",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 52,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10320": {
+    "name": "VOC Site Lock Time",
+    "range": {
+     "min": 15,
+     "max": 255,
+     "default": 60,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10318": {
+    "name": "VOC Pended Emergency Time",
+    "range": {
+     "min": 500,
+     "max": 6000,
+     "default": 500,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "10317": {
+    "name": "VOC Activation Time",
+    "range": {
+     "min": 500,
+     "max": 6000,
+     "default": 500,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "10334": {
+    "name": "ASTRO 25 Front Porch (Labtool)",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 56,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "pack0x38IfObjIsZero",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10341": {
+    "name": "ASTRO 25 PA Sync (Labtool)",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 58,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "pack0x3AIfObjIsZero",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10329": {
+    "name": "Indv Call Max Target Ring Time",
+    "range": {
+     "min": 60,
+     "max": 120,
+     "default": 61,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStrForZeroElseUnpackAsIs",
+    "pack": "packZeroForStrElsePackAsIs",
+    "user_val": 0,
+    "rule": "as_shown_zero_remap",
+    "zero_maps_to": 60,
+    "formula": "shown = 60 if stored == 0 else stored"
+   },
+   "10330": {
+    "name": "Private Call Max Init Ring",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 30,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStrOrNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "13020": {
+    "name": "Max Tx Attempts",
+    "range": {
+     "min": 2,
+     "max": 10,
+     "default": 4,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13021": {
+    "name": "Tx Limited Patience",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": "Infinite",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "13022": {
+    "name": "Response Timer",
+    "range": {
+     "min": 100,
+     "max": 5000,
+     "default": 3300,
+     "step": 100
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 100,
+    "rule": "scale_mul",
+    "factor": 100,
+    "formula": "shown = stored * 100"
+   },
+   "13023": {
+    "name": "Min Response Timer",
+    "range": {
+     "min": 50,
+     "max": 2000,
+     "default": 700,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "13025": {
+    "name": "Tx Long Random Range",
+    "range": {
+     "min": 50,
+     "max": 5000,
+     "default": 2000,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul_zero_default",
+    "factor": 50,
+    "zero_maps_to": 2000,
+    "formula": "shown = 2000 if stored == 0 else stored * 50"
+   },
+   "13026": {
+    "name": "Tx Resp Random Range",
+    "range": {
+     "min": 50,
+     "max": 1000,
+     "default": 1000,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul_zero_default",
+    "factor": 50,
+    "zero_maps_to": 1000,
+    "formula": "shown = 1000 if stored == 0 else stored * 50"
+   },
+   "13018": {
+    "name": "Desense Timer",
+    "range": {
+     "min": 0,
+     "max": 30,
+     "default": 10,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValueAndFlagInitValueConstraint",
+    "pack": "packZeroForStrOrNotApplicable",
+    "user_val": 11000,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13027": {
+    "name": "Frame Sync Seek Period",
+    "range": {
+     "min": 0,
+     "max": 5000,
+     "default": 750,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul_zero_default",
+    "factor": 50,
+    "zero_maps_to": 0,
+    "formula": "shown = 0 if stored == 0 else stored * 50"
+   },
+   "13029": {
+    "name": "Tx Short Random Range",
+    "range": {
+     "min": 50,
+     "max": 500,
+     "default": 50,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDefaultForZeroElseUnpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul_zero_default",
+    "factor": 50,
+    "zero_maps_to": 0,
+    "formula": "shown = 0 if stored == 0 else stored * 50"
+   }
+  },
+  "0x003f": {
+   "10312": {
+    "name": "RSSI Acceptable Threshold",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 52,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10309": {
+    "name": "RSSI Good Threshold",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 64,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10310": {
+    "name": "RSSI Excellent Threshold",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 70,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10311": {
+    "name": "RSSI OSW Counter",
+    "range": {
+     "min": 60,
+     "max": 255,
+     "default": 80,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10300": {
+    "name": "Failsoft Inactivity",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 120,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10301": {
+    "name": "Filter Constant K1",
+    "range": {
+     "min": 0,
+     "max": 9,
+     "default": 9,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10302": {
+    "name": "Filter Constant K2",
+    "range": {
+     "min": 0,
+     "max": 9,
+     "default": 8,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10303": {
+    "name": "Filter Constant K3",
+    "range": {
+     "min": 0,
+     "max": 9,
+     "default": 8,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10304": {
+    "name": "Filter Threshold Constant T1",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 20,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10305": {
+    "name": "Filter Threshold Constant T2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 26,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10306": {
+    "name": "Filter Threshold Constant T3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 32,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10307": {
+    "name": "Full Spectrum Control Channel Scan Timer ",
+    "range": {
+     "min": 5,
+     "max": 31,
+     "default": 10,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10333": {
+    "name": "RSSI OSP Counter",
+    "range": {
+     "min": 40,
+     "max": 255,
+     "default": 102,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10338": {
+    "name": "Internal Radio Holdoff",
+    "range": {
+     "min": 0,
+     "max": 60,
+     "default": 10,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10337": {
+    "name": "Holdoff Delay",
+    "range": {
+     "min": 5,
+     "max": 60,
+     "default": 10,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10335": {
+    "name": "RSSI Very Good Threshold",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 77,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0043": {
+   "14527": {
+    "name": "HPD Second LO Injection Default Frequency",
+    "range": {
+     "min": 100.0,
+     "max": 900.0,
+     "default": 859.2,
+     "step": 5e-06
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackIshConvFreqValue",
+    "pack": "packIshConvFreqValue",
+    "user_val": 0,
+    "rule": "conv_freq_5hz",
+    "formula": "shown = (stored * 5) / 1_000_000.0"
+   }
+  },
+  "0x0048": {
+   "4858": {
+    "name": "Num Of Prefix Chars",
+    "range": {
+     "min": 1,
+     "max": 6,
+     "default": 4,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValSubtractOne",
+    "pack": "packFieldValueSameAsUserVal",
+    "user_val": null,
+    "rule": "offset_add",
+    "offset": -1,
+    "formula": "shown = stored - 1"
+   }
+  },
+  "0x004b": {
+   "9492": {
+    "name": "Second LO Injection Default Frequency",
+    "range": {
+     "min": 100.0,
+     "max": 900.0,
+     "default": 859.2,
+     "step": 5e-06
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackIshConvFreqValue",
+    "pack": "packIshConvFreqValue",
+    "user_val": 0,
+    "rule": "conv_freq_5hz",
+    "formula": "shown = (stored * 5) / 1_000_000.0"
+   }
+  },
+  "0x0050": {
+   "7801": {
+    "name": "Repeater ID",
+    "range": {
+     "min": 1,
+     "max": 39321,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0054": {
+   "13552": {
+    "name": "WAN Port",
+    "range": {
+     "min": 0,
+     "max": 65535,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13553": {
+    "name": "LAN Port",
+    "range": {
+     "min": 0,
+     "max": 65535,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0055": {
+   "9737": {
+    "name": "Remote Key-up Time Constant",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0056": {
+   "13289": {
+    "name": "Transmit Power Level Low A",
+    "range": {
+     "min": 3.5,
+     "max": 120.0,
+     "default": 16.5,
+     "step": 0.5
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 10,
+    "rule": "scale_div",
+    "divisor": 10,
+    "formula": "shown = stored / 10.0"
+   },
+   "13288": {
+    "name": "Transmit Power Level High A",
+    "range": {
+     "min": 3.5,
+     "max": 120.0,
+     "default": 33.0,
+     "step": 0.5
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 10,
+    "rule": "scale_div",
+    "divisor": 10,
+    "formula": "shown = stored / 10.0"
+   },
+   "13291": {
+    "name": "Transmit Power Level Low B",
+    "range": {
+     "min": 3.5,
+     "max": 120.0,
+     "default": 19.0,
+     "step": 0.5
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 10,
+    "rule": "scale_div",
+    "divisor": 10,
+    "formula": "shown = stored / 10.0"
+   },
+   "13290": {
+    "name": "Transmit Power Level High B",
+    "range": {
+     "min": 3.5,
+     "max": 120.0,
+     "default": 38.5,
+     "step": 0.5
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 10,
+    "rule": "scale_div",
+    "divisor": 10,
+    "formula": "shown = stored / 10.0"
+   }
+  },
+  "0x005f": {
+   "9861": {
+    "name": "Tone (Hz)",
+    "range": {
+     "min": 300.0,
+     "max": 3000.0,
+     "default": 300.0,
+     "step": 0.1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 10,
+    "rule": "scale_div",
+    "divisor": 10,
+    "formula": "shown = stored / 10.0"
+   }
+  },
+  "0x0061": {
+   "13341": {
+    "name": "Auxiliary Control 1 Momentary Duration",
+    "range": {
+     "min": 0,
+     "max": 20000,
+     "default": "Toggle",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackToggleForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Toggle",
+    "formula": "shown = 'Toggle' if stored == 0 else stored"
+   }
+  },
+  "0x0066": {
+   "5605": {
+    "name": "Custom Red",
+    "range": {
+     "min": 0,
+     "max": 100,
+     "default": 40,
+     "step": 5
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "5615": {
+    "name": "Custom Green",
+    "range": {
+     "min": 0,
+     "max": 100,
+     "default": 100,
+     "step": 5
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0068": {
+   "14183": {
+    "name": "FNE Response Timer",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 6,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroIfObjNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14184": {
+    "name": "Registration Retries",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroIfObjNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13045": {
+    "name": "RSSI Acceptable Threshold",
+    "range": {
+     "min": -115.0,
+     "max": -20.0,
+     "default": -105.0,
+     "step": 0.01
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackHPDRSSIThreshold",
+    "pack": "packHPDRSSIThreshold",
+    "user_val": 0,
+    "rule": "scale_div",
+    "divisor": -100.0,
+    "formula": "shown = stored / -100.0"
+   },
+   "13046": {
+    "name": "RSSI Good Threshold",
+    "range": {
+     "min": -115.0,
+     "max": -20.0,
+     "default": -95.0,
+     "step": 0.01
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackHPDRSSIThreshold",
+    "pack": "packHPDRSSIThreshold",
+    "user_val": 0,
+    "rule": "scale_div",
+    "divisor": -100.0,
+    "formula": "shown = stored / -100.0"
+   },
+   "13047": {
+    "name": "RSSI Very Good Threshold",
+    "range": {
+     "min": -115.0,
+     "max": -20.0,
+     "default": -70.0,
+     "step": 0.01
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackHPDRSSIThreshold",
+    "pack": "packHPDRSSIThreshold",
+    "user_val": 0,
+    "rule": "scale_div",
+    "divisor": -100.0,
+    "formula": "shown = stored / -100.0"
+   },
+   "13048": {
+    "name": "RSSI Excellent Threshold",
+    "range": {
+     "min": -115.0,
+     "max": -20.0,
+     "default": -50.0,
+     "step": 0.01
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackHPDRSSIThreshold",
+    "pack": "packHPDRSSIThreshold",
+    "user_val": 0,
+    "rule": "scale_div",
+    "divisor": -100.0,
+    "formula": "shown = stored / -100.0"
+   },
+   "13049": {
+    "name": "Intermediate Random Hold-off Timer",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 3,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0074": {
+   "12036": {
+    "name": "FCC Narrow Banding Start Frequency",
+    "range": {
+     "min": 150.8,
+     "max": 512.0,
+     "default": 150.8,
+     "step": 5e-06
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackIshConvFreqValue",
+    "pack": "packIshConvFreqValue",
+    "user_val": 0,
+    "rule": "conv_freq_5hz",
+    "formula": "shown = (stored * 5) / 1_000_000.0"
+   },
+   "12037": {
+    "name": "FCC Narrow Banding End Frequency",
+    "range": {
+     "min": 150.8,
+     "max": 512.0,
+     "default": 150.8,
+     "step": 5e-06
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackIshConvFreqValue",
+    "pack": "packIshConvFreqValue",
+    "user_val": 0,
+    "rule": "conv_freq_5hz",
+    "formula": "shown = (stored * 5) / 1_000_000.0"
+   }
+  },
+  "0x0fa7": {
+   "13841": {
+    "name": "Broadcast Data L2ID",
+    "range": {
+     "min": 0,
+     "max": 16777215,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0fa8": {
+   "13836": {
+    "name": "ASTRO 25 Data Group ID",
+    "range": {
+     "min": 10000000,
+     "max": 16777214,
+     "default": 10000000,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0fb4": {
+   "14750": {
+    "name": "Auto Reset Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14743": {
+    "name": "Long Tone Duration",
+    "range": {
+     "min": 6,
+     "max": 33,
+     "default": 9,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14744": {
+    "name": "Tone A Frequency",
+    "range": {
+     "min": 288.5,
+     "max": 3086.0,
+     "default": 358.6,
+     "step": 0.1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 10,
+    "rule": "scale_div",
+    "divisor": 10,
+    "formula": "shown = stored / 10.0"
+   },
+   "14745": {
+    "name": "Tone B Frequency",
+    "range": {
+     "min": 288.5,
+     "max": 3086.0,
+     "default": 903.2,
+     "step": 0.1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 10,
+    "rule": "scale_div",
+    "divisor": 10,
+    "formula": "shown = stored / 10.0"
+   },
+   "14746": {
+    "name": "Tone C Frequency",
+    "range": {
+     "min": 288.5,
+     "max": 3086.0,
+     "default": 288.5,
+     "step": 0.1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 10,
+    "rule": "scale_div",
+    "divisor": 10,
+    "formula": "shown = stored / 10.0"
+   },
+   "14747": {
+    "name": "Tone D Frequency",
+    "range": {
+     "min": 288.5,
+     "max": 3086.0,
+     "default": 288.5,
+     "step": 0.1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 10,
+    "rule": "scale_div",
+    "divisor": 10,
+    "formula": "shown = stored / 10.0"
+   },
+   "14748": {
+    "name": "System Pretime",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 500,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackQCIIPretime",
+    "pack": "packQCIIPretime",
+    "user_val": 0,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "14759": {
+    "name": "Limited Patience",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   }
+  },
+  "0x0fb5": {
+   "14788": {
+    "name": "Auto Reset Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14786": {
+    "name": "System Pretime",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 500,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "14789": {
+    "name": "Reset Duration",
+    "range": {
+     "min": 0.2,
+     "max": 33.0,
+     "default": 2.5,
+     "step": 0.1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorDbl",
+    "pack": "packFactorDbl",
+    "user_val": 40,
+    "rule": "scale_div",
+    "divisor": 40,
+    "formula": "shown = stored / 40.0"
+   },
+   "14791": {
+    "name": "Ack Pretime",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 900,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "14793": {
+    "name": "Tx Tone Duration",
+    "range": {
+     "min": 25,
+     "max": 6400,
+     "default": 100,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorPlusOne",
+    "pack": "packFactorMinusOne",
+    "user_val": 25,
+    "rule": "offset_mul",
+    "add_before_mul": 1,
+    "factor": 25,
+    "formula": "shown = (stored + 1) * 25"
+   },
+   "14794": {
+    "name": "Tx Tone Interval",
+    "range": {
+     "min": 25,
+     "max": 6400,
+     "default": 50,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorPlusOne",
+    "pack": "packFactorMinusOne",
+    "user_val": 25,
+    "rule": "offset_mul",
+    "add_before_mul": 1,
+    "factor": 25,
+    "formula": "shown = (stored + 1) * 25"
+   },
+   "14798": {
+    "name": "Limited Patience",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   }
+  },
+  "0x0fb9": {
+   "13651": {
+    "name": "TX Channel Frequency",
+    "range": {
+     "min": 794.0125,
+     "max": 824.99375,
+     "default": 806.0625,
+     "step": 0.00625
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackIshConvFreqValue",
+    "pack": "packIshConvFreqValue",
+    "user_val": 0,
+    "rule": "conv_freq_5hz",
+    "formula": "shown = (stored * 5) / 1_000_000.0"
+   },
+   "13652": {
+    "name": "RX Channel Frequency",
+    "range": {
+     "min": 764.0125,
+     "max": 869.99375,
+     "default": 851.0625,
+     "step": 0.00625
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackIshConvFreqValue",
+    "pack": "packIshConvFreqValue",
+    "user_val": 0,
+    "rule": "conv_freq_5hz",
+    "formula": "shown = (stored * 5) / 1_000_000.0"
+   }
+  },
+  "0x0fba": {
+   "13636": {
+    "name": "Band Plan Channel Identifier",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackBandPlanMaxChanList",
+    "pack": "packBandPlanMaxChanList",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackBandPlanMaxChanList / packBandPlanMaxChanList (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "13638": {
+    "name": "Channel Spacing",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackBandPlanMaxChanList",
+    "pack": "packBandPlanMaxChanList",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackBandPlanMaxChanList / packBandPlanMaxChanList (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "13641": {
+    "name": "Band Plan Channel Bandwidth (KHz)",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackBandPlanMaxChanList",
+    "pack": "packBandPlanMaxChanList",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackBandPlanMaxChanList / packBandPlanMaxChanList (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "13640": {
+    "name": "MSU Transmit Offset Sign",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackBandPlanMaxChanList",
+    "pack": "packBandPlanMaxChanList",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackBandPlanMaxChanList / packBandPlanMaxChanList (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "13639": {
+    "name": "MSU Transmit Offset (MHz)",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackBandPlanMaxChanList",
+    "pack": "packBandPlanMaxChanList",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackBandPlanMaxChanList / packBandPlanMaxChanList (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "13637": {
+    "name": "Base Frequency",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackBandPlanMaxChanList",
+    "pack": "packBandPlanMaxChanList",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackBandPlanMaxChanList / packBandPlanMaxChanList (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   }
+  },
+  "0x0fbe": {
+   "9906": {
+    "name": "Tone Pretime (ms)",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 250,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "9905": {
+    "name": "Tone Duration (ms)",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 500,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   }
+  },
+  "0x0fc1": {
+   "7701": {
+    "name": "Message Alias Number",
+    "range": {
+     "min": 1,
+     "max": 16,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAndSetNewRecSlotToFalse",
+    "pack": "packAsIs",
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0fc2": {
+   "7901": {
+    "name": "Status Alias Number",
+    "range": {
+     "min": 1,
+     "max": 16,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAndSetNewRecSlotToFalse",
+    "pack": "packAsIs",
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0fc5": {
+   "14006": {
+    "name": "Registration Number of Attempts",
+    "range": {
+     "min": 1,
+     "max": 10,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14004": {
+    "name": "OTAR Inactivity Timer",
+    "range": {
+     "min": 1,
+     "max": 168,
+     "default": 72,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14007": {
+    "name": "Registration Time Between Attempts",
+    "range": {
+     "min": 5,
+     "max": 90,
+     "default": 15,
+     "step": 5
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14014": {
+    "name": "KMF IP Address Octet 1",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14015": {
+    "name": "KMF IP Address Octet 2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14016": {
+    "name": "KMF IP Address Octet 3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14017": {
+    "name": "KMF IP Address Octet 4",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0fc6": {
+   "11143": {
+    "name": "Obt Rx Bandsplit Start 1 Step Value",
+    "range": {
+     "min": 0,
+     "max": 1919,
+     "default": 1,
+     "step": null
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11140": {
+    "name": "Obt Rx Bandsplit 1 Start Osw Value",
+    "range": {
+     "min": 0,
+     "max": 1919,
+     "default": 1,
+     "step": null
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11137": {
+    "name": "Obt Rx Bandsplit 1 Start Channel Value",
+    "range": {
+     "min": 0,
+     "max": 1919,
+     "default": 1,
+     "step": null
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11134": {
+    "name": "Obt Rx Bandsplit 1 End Channel Value",
+    "range": {
+     "min": 0,
+     "max": 1919,
+     "default": 1,
+     "step": null
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11156": {
+    "name": "Obt Tx Bandsplit Start 2 Step Value",
+    "range": {
+     "min": 0,
+     "max": 65534,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11153": {
+    "name": "Obt Tx Bandsplit 2 Start Osw Value",
+    "range": {
+     "min": 0,
+     "max": 65534,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11150": {
+    "name": "Obt Tx Bandsplit 2 Start Channel Value",
+    "range": {
+     "min": 0,
+     "max": 65534,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11147": {
+    "name": "Obt Tx Bandsplit 2 End Channel Value",
+    "range": {
+     "min": 0,
+     "max": 65534,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11145": {
+    "name": "Obt Rx Bandsplit Start 3 Step Value",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11142": {
+    "name": "Obt Rx Bandsplit 3 Start Osw Value",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11139": {
+    "name": "Obt Rx Bandsplit 3 Start Channel Value",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "11136": {
+    "name": "Obt Rx Bandsplit 3 End Channel Value",
+    "range": {
+     "min": 851.0,
+     "max": 869.9875,
+     "default": 851.0125,
+     "step": 0.0125
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackObtTableFreq",
+    "pack": "packObtTableFreq",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   }
+  },
+  "0x0fc9": {
+   "7609": {
+    "name": "Call ID",
+    "range": {
+     "min": 0,
+     "max": 65535,
+     "default": "Unassigned",
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackUnassignedForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Unassigned",
+    "formula": "shown = 'Unassigned' if stored == 0 else stored"
+   }
+  },
+  "0x0fcb": {
+   "8050": {
+    "name": "Emer Limited Patience",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroIfObjNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "8057": {
+    "name": "Impolite Retries",
+    "range": {
+     "min": 1,
+     "max": 15,
+     "default": 15,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "8065": {
+    "name": "Polite Retries",
+    "range": {
+     "min": 0,
+     "max": 15,
+     "default": 5,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteFor15",
+    "pack": "pack15ForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 15,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 15 else stored"
+   },
+   "8062": {
+    "name": "MDC Hot Mic Tx Period",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 10,
+    "rule": "scale_mul",
+    "factor": 10,
+    "formula": "shown = stored * 10"
+   },
+   "8082": {
+    "name": "Emergency Remote Monitor Tx Base Time",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "8083": {
+    "name": "Emergency Remote Monitor Rx Base Time",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0fcc": {
+   "8069": {
+    "name": "Tx Base Time",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackRemoteMonValidRange",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown_clamped",
+    "clamp": [
+     10,
+     120
+    ],
+    "out_of_range_maps_to": 10,
+    "formula": "shown = stored if 10 <= stored <= 120 else 10"
+   },
+   "8068": {
+    "name": "Rx Base Time",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackRemoteMonValidRange",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown_clamped",
+    "clamp": [
+     10,
+     120
+    ],
+    "out_of_range_maps_to": 10,
+    "formula": "shown = stored if 10 <= stored <= 120 else 10"
+   },
+   "8075": {
+    "name": "Primary ID",
+    "range": {
+     "min": 1,
+     "max": 57070,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "8076": {
+    "name": "Secondary ID",
+    "range": {
+     "min": 0,
+     "max": 250539758,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "8077": {
+    "name": "Variable ID",
+    "range": {
+     "min": 0,
+     "max": 3822,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "8049": {
+    "name": "MDC DOS Coast Time",
+    "range": {
+     "min": 0.0,
+     "max": 1134.75,
+     "default": 267.0,
+     "step": 4.45
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackLogicalIndexToRangeValue",
+    "pack": "packRangeValueToLogicalIndex",
+    "user_val": 10400,
+    "rule": "logical_index",
+    "min": 0.0,
+    "step": 4.45,
+    "formula": "shown = 0.0 + stored * 4.45"
+   },
+   "8071": {
+    "name": "Auto Reset Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "8072": {
+    "name": "CP System Pretime",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackPretimeAndPreambles",
+    "pack": "packPretimeAndPreambles",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "8066": {
+    "name": "CP RAC Pretm",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackPretimeAndPreambles",
+    "pack": "packPretimeAndPreambles",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "8058": {
+    "name": "Mdc lab Inter-Packet Time",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackPretimeAndPreambles",
+    "pack": "packPretimeAndPreambles",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "8064": {
+    "name": "Preambles",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackPretimeAndPreambles",
+    "pack": "packPretimeAndPreambles",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "8027": {
+    "name": "RAC Preambles",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackPretimeAndPreambles",
+    "pack": "packPretimeAndPreambles",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "8063": {
+    "name": "Inter-Packet Preambles",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackPretimeAndPreambles",
+    "pack": "packPretimeAndPreambles",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "8060": {
+    "name": "Limited Patience",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "8026": {
+    "name": "CP Mdc Ack Pretime",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackPretimeAndPreambles",
+    "pack": "packPretimeAndPreambles",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   },
+   "8025": {
+    "name": "Ack Preambles",
+    "range": {
+     "min": 0,
+     "max": 6350,
+     "default": 100,
+     "step": 50
+    },
+    "exchange": "xform_clist",
+    "unpack": "unpackPretimeAndPreambles",
+    "pack": "packPretimeAndPreambles",
+    "user_val": 0,
+    "rule": "multi_field_transform",
+    "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
+    "note": "multi-field/multi-slot CList exchange transform"
+   }
+  },
+  "0x0fd1": {
+   "10689": {
+    "name": "Site ID (Decimal)",
+    "range": {
+     "min": 1,
+     "max": 64,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackPlusConstant",
+    "pack": "packMinusConstant",
+    "user_val": 1,
+    "rule": "offset_add",
+    "offset": 1,
+    "formula": "shown = stored + 1"
+   },
+   "10688": {
+    "name": "Type II Sys ID - RFSS ID",
+    "range": {
+     "min": 1,
+     "max": 65535,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0fd2": {
+   "11727": {
+    "name": "F/S ASTRO 25 Rx Frequency",
+    "range": {
+     "min": 764.00625,
+     "max": 869.99375,
+     "default": 851.00625,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
+    "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
+    "user_val": 0,
+    "rule": "apco_failsoft_channel_num",
+    "formula": "band-plan channel# -> MHz (0xFFF default)"
+   }
+  },
+  "0x0fd3": {
+   "11691": {
+    "name": "Announcement Group ASTRO 25 Failsoft Frequency",
+    "range": {
+     "min": 764.00625,
+     "max": 869.99375,
+     "default": 851.00625,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
+    "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
+    "user_val": 0,
+    "rule": "apco_failsoft_channel_num",
+    "formula": "band-plan channel# -> MHz (0xFFF default)"
+   }
+  },
+  "0x0fd4": {
+   "10672": {
+    "name": "Talkgroup",
+    "range": {
+     "min": 1,
+     "max": 65534,
+     "default": 1,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackSysForFFF",
+    "pack": "packFFFForString",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 4095,
+    "sentinel_label": "SYS",
+    "formula": "shown = 'SYS' if stored == 4095 else stored"
+   }
+  },
+  "0x0fd7": {
+   "11101": {
+    "name": "Message Alias Number",
+    "range": {
+     "min": 1,
+     "max": 16,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAndSetNewRecSlotToFalse",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0fda": {
+   "11103": {
+    "name": "Status Alias Number",
+    "range": {
+     "min": 1,
+     "max": 16,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackAndSetNewRecSlotToFalse",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0fdd": {
+   "11102": {
+    "name": "Site Alias Number",
+    "range": {
+     "min": 1,
+     "max": 128,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packOneifInvalid",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0fe1": {
+   "10691": {
+    "name": "Emergency Hot Mic Tx Period ",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorWithRange10to120",
+    "pack": "packFactor",
+    "user_val": 10,
+    "rule": "scale_mul",
+    "factor": 10,
+    "clamp": [
+     10,
+     120
+    ],
+    "formula": "shown = clamp(stored * 10, 10, 120)"
+   },
+   "10675": {
+    "name": "Revert Talkgroup",
+    "range": {
+     "min": 1,
+     "max": 65534,
+     "default": 1,
+     "step": null
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "10673": {
+    "name": "Revert Ann Group",
+    "range": {
+     "min": 1,
+     "max": 4095,
+     "default": 4095,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackNoneForFFF",
+    "pack": "packFFFForString",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 4095,
+    "sentinel_label": "None",
+    "formula": "shown = 'None' if stored == 4095 else stored",
+    "alt_zero_sentinel_when_mode4": true
+   }
+  },
+  "0x0fe2": {
+   "10665": {
+    "name": "Retry Counter",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 1,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
+    "pack": "packZeroIfStringWithFactor",
+    "user_val": 1,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 1,
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored * 1"
+   }
+  },
+  "0x0fe6": {
+   "11205": {
+    "name": "Preamble Length",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 120,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11203": {
+    "name": "Data Tx Time Type II",
+    "range": {
+     "min": 0,
+     "max": 31,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroIfObjNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11288": {
+    "name": "RFSS Response Time",
+    "range": {
+     "min": 25,
+     "max": 6375,
+     "default": 525,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "11185": {
+    "name": "ISP Sequence Length",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStrOrNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "11183": {
+    "name": "Frm Sync NID BER Thr",
+    "range": {
+     "min": 0.0,
+     "max": 25.4,
+     "default": 4.0,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackLogicalIndexToRangeValue",
+    "pack": "packRangeValueToLogicalIndexWithoutReset",
+    "user_val": 18400,
+    "rule": "logical_index_zero_sentinel",
+    "min": 0.0,
+    "step": 0.1,
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else 0.0 + stored * 0.1"
+   },
+   "11191": {
+    "name": "Vocoder BER Thresh",
+    "range": {
+     "min": 0.0,
+     "max": 25.4,
+     "default": 4.0,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackLogicalIndexToRangeValue",
+    "pack": "packRangeValueToLogicalIndexWithoutReset",
+    "user_val": 18400,
+    "rule": "logical_index_zero_sentinel",
+    "min": 0.0,
+    "step": 0.1,
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else 0.0 + stored * 0.1"
+   }
+  },
+  "0x0fe7": {
+   "11097": {
+    "name": "Trk Coverage Site ID",
+    "range": {
+     "min": 0,
+     "max": 63,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11093": {
+    "name": "One Touch Index 1",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11094": {
+    "name": "One Touch Index 2",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11095": {
+    "name": "One Touch Index 3",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "11096": {
+    "name": "One Touch Index 4",
+    "range": {
+     "min": 1,
+     "max": 100,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13413": {
+    "name": "WAN IP Address 1",
+    "range": {
+     "min": 0,
+     "max": 223,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13414": {
+    "name": "WAN IP Address 2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13415": {
+    "name": "WAN IP Address 3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13416": {
+    "name": "WAN IP Address 4",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13417": {
+    "name": "Subnet Masking 1",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13418": {
+    "name": "Subnet Masking 2",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13419": {
+    "name": "Subnet Masking 3",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13420": {
+    "name": "Subnet Masking 4",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 0,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13424": {
+    "name": "Queue Dwell Timer",
+    "range": {
+     "min": 15,
+     "max": 120,
+     "default": 60,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0ff2": {
+   "3510": {
+    "name": "Talkgroup ID",
+    "range": {
+     "min": 0,
+     "max": 65535,
+     "default": 2,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0ff9": {
+   "3538": {
+    "name": "Limited Patience Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 60,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroIfObjNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3528": {
+    "name": "Impolite Retries",
+    "range": {
+     "min": 1,
+     "max": 15,
+     "default": 15,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3530": {
+    "name": "Polite Retries",
+    "range": {
+     "min": 0,
+     "max": 15,
+     "default": 5,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteFor15",
+    "pack": "pack15ForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 15,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 15 else stored"
+   },
+   "3539": {
+    "name": "Hot Mic Tx Period",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packTenIfObjNotApplicableWithFactor",
+    "user_val": 10,
+    "rule": "scale_mul",
+    "factor": 10,
+    "formula": "shown = stored * 10"
+   },
+   "3527": {
+    "name": "TX Multiplier",
+    "range": {
+     "min": 0,
+     "max": 3,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packZeroIfObjNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3779": {
+    "name": "Silent Audio Tx Period",
+    "range": {
+     "min": 1,
+     "max": 5,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackZeroToOneOthersAsIs",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown_zero_remap",
+    "zero_maps_to": 1,
+    "formula": "shown = 1 if stored == 0 else stored"
+   }
+  },
+  "0x0ffa": {
+   "3600": {
+    "name": "Preamble Length",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 80,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3599": {
+    "name": "Talkgroup ID",
+    "range": {
+     "min": 1,
+     "max": 4094,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3567": {
+    "name": "Scan Signal Time",
+    "range": {
+     "min": 0.0,
+     "max": 637.5,
+     "default": 30.0,
+     "step": 2.5
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackLogicalIndexToRangeValue",
+    "pack": "packRangeValueToLogicalIndex",
+    "user_val": 18000,
+    "rule": "logical_index",
+    "min": 0.0,
+    "step": 2.5,
+    "formula": "shown = 0.0 + stored * 2.5"
+   },
+   "3568": {
+    "name": "Scan Voice Detect Time",
+    "range": {
+     "min": 0,
+     "max": 6375,
+     "default": 500,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactorWithReset",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "3593": {
+    "name": "Tx Base Time",
+    "range": {
+     "min": 10,
+     "max": 120,
+     "default": 10,
+     "step": 10
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3525": {
+    "name": "Auto Reset Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3529": {
+    "name": "Limited Patience",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 53,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "3524": {
+    "name": "Talkgroup Hang Time",
+    "range": {
+     "min": 0.0,
+     "max": 6.375,
+     "default": 0.0,
+     "step": 0.025
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackLogicalIndexToRangeValue",
+    "pack": "packRangeValueToLogicalIndex",
+    "user_val": 18000,
+    "rule": "logical_index",
+    "min": 0.0,
+    "step": 0.025,
+    "formula": "shown = 0.0 + stored * 0.025"
+   },
+   "3764": {
+    "name": "Queue Dwell Timer (secs)",
+    "range": {
+     "min": 15,
+     "max": 120,
+     "default": 60,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3781": {
+    "name": "Data Scan Preamble Length",
+    "range": {
+     "min": 0,
+     "max": 100,
+     "default": 20,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDisabledForZero",
+    "pack": "packZeroForStrOrNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else stored"
+   },
+   "3791": {
+    "name": "ARS Retry Timer",
+    "range": {
+     "min": 4,
+     "max": 300,
+     "default": 30,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackDisabledForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Disabled",
+    "formula": "shown = 'Disabled' if stored == 0 else stored"
+   },
+   "3792": {
+    "name": "Data Application Time Between Attempts",
+    "range": {
+     "min": 5,
+     "max": 90,
+     "default": 15,
+     "step": 5
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "3799": {
+    "name": "DVRS Busy Update Time",
+    "range": {
+     "min": 0,
+     "max": 945,
+     "default": 30,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZeroWithFactor",
+    "pack": "packFactor",
+    "user_val": 15,
+    "rule": "scale_mul_zero_sentinel",
+    "factor": 15,
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored * 15"
+   },
+   "14417": {
+    "name": "DVRS Resp Pending Time",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 6,
+     "step": null
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackInfiniteForZero",
+    "pack": "packZeroForStr",
+    "user_val": 0,
+    "rule": "as_shown_sentinel",
+    "sentinel_stored": 0,
+    "sentinel_label": "Infinite",
+    "formula": "shown = 'Infinite' if stored == 0 else stored"
+   },
+   "14428": {
+    "name": "DVRS Activation Wait Timer",
+    "range": {
+     "min": 1,
+     "max": 10,
+     "default": 3,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14433": {
+    "name": "Data Application Number of Attempts",
+    "range": {
+     "min": 1,
+     "max": 10,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackCpValIfCpVerGreaterThanUsrValElseUnpackOne",
+    "pack": "packAsIs",
+    "user_val": 18,
+    "rule": "as_shown_ver_gated",
+    "min_cp_ver": 18,
+    "fallback": 1,
+    "formula": "shown = stored if cp_ver > 18 else 1"
+   },
+   "14441": {
+    "name": "OTAP Retransmission Timer",
+    "range": {
+     "min": 5,
+     "max": 90,
+     "default": 10,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "14444": {
+    "name": "TA After DVRS No Communication Retries",
+    "range": {
+     "min": 1,
+     "max": 5,
+     "default": 5,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packDefaultIfObjNotApplicable",
+    "user_val": 5,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  },
+  "0x0ffb": {
+   "4670": {
+    "name": "Echo Mute Time",
+    "range": {
+     "min": 0,
+     "max": 1500,
+     "default": 0,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packZeroIfObjNotApplicableWithFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   },
+   "4538": {
+    "name": "XL Delay Following Key ID",
+    "range": {
+     "min": 0,
+     "max": 200,
+     "default": 50,
+     "step": 50
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 50,
+    "rule": "scale_mul",
+    "factor": 50,
+    "formula": "shown = stored * 50"
+   }
+  },
+  "0x1005": {
+   "8298": {
+    "name": "Number of ModOpt Bytes",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 29,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packNumModOptBytes",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "8276": {
+    "name": "Maximum Modes Allowed",
+    "range": {
+     "min": 0,
+     "max": 255,
+     "default": 255,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "8299": {
+    "name": "Number Of System Enhancement Bytes",
+    "range": {
+     "min": 0,
+     "max": 25,
+     "default": 12,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packNumSysEnhBytes",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   }
+  }
+ }
+}
