@@ -17,6 +17,7 @@ absolute bits ``byte_off*8 + (7 - msb)`` .. ``+ nbits``, MSB first, big-endian.
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass, field as dc_field
 from functools import lru_cache
@@ -64,6 +65,127 @@ def field_bytes(f: Dict[str, Any]) -> int:
     return 0
 
 
+# -------------------------------------------------------------------- scaling
+def eval_to_display(rule_info: Dict[str, Any], stored: int) -> Any:
+    """Convert a raw stored integer to its CPS display value using a recovered scaling rule."""
+    r = rule_info.get("rule")
+    if r in (None, "as_shown", "as_shown_ver_gated"):
+        return stored
+    if r == "scale_mul":
+        shown = stored * rule_info["factor"]
+        if "clamp" in rule_info:
+            lo, hi = rule_info["clamp"]
+            shown = max(lo, min(hi, shown))
+        return shown
+    if r == "scale_mul_zero_default":
+        return rule_info["zero_maps_to"] if stored == 0 else stored * rule_info["factor"]
+    if r == "scale_mul_zero_sentinel":
+        if stored == rule_info["sentinel_stored"]:
+            return rule_info["sentinel_label"]
+        return stored * rule_info["factor"]
+    if r == "scale_div":
+        return stored / float(rule_info["divisor"])
+    if r == "offset_mul":
+        return (stored + rule_info["add_before_mul"]) * rule_info["factor"]
+    if r == "offset_add":
+        return stored + rule_info["offset"]
+    if r == "logical_index":
+        return round(rule_info["min"] + stored * rule_info["step"], 6)
+    if r == "logical_index_zero_sentinel":
+        if stored == rule_info["sentinel_stored"]:
+            return rule_info["sentinel_label"]
+        return round(rule_info["min"] + stored * rule_info["step"], 6)
+    if r == "as_shown_sentinel":
+        if stored == rule_info["sentinel_stored"]:
+            return rule_info["sentinel_label"]
+        if rule_info.get("alt_zero_sentinel_when_mode4") and stored == 0:
+            return "None"
+        return stored
+    if r == "as_shown_zero_remap":
+        return rule_info["zero_maps_to"] if stored == 0 else stored
+    if r == "as_shown_clamped":
+        lo, hi = rule_info["clamp"]
+        if "out_of_range_maps_to" in rule_info:
+            return stored if lo <= stored <= hi else rule_info["out_of_range_maps_to"]
+        return max(lo, min(hi, stored))
+    if r == "neg_minus_12":
+        return 12 - stored
+    if r == "signed_int8":
+        return stored - 256 if stored > 128 else stored
+    if r == "lookup_table":
+        tbl = rule_info["table_stored_values"]
+        return tbl.index(stored) + rule_info["table_min"] if stored in tbl else None
+    if r == "ext_time_to_retry_rate":
+        v = math.floor((stored + 17) * 9.5 * 0.025 + 0.5)
+        return "Disabled" if v <= 4 else v
+    if r == "conv_freq_5hz":
+        return (stored * 5) / 1_000_000.0
+    if r == "apco_failsoft_channel_num":
+        return "default" if stored in (0, 0xFFF) else f"chan#{stored}"
+    return stored
+
+
+def eval_to_stored(rule_info: Dict[str, Any], display: Any) -> int:
+    """Invert a CPS display value (number or sentinel label) back to a raw stored integer."""
+    r = rule_info.get("rule")
+    if r in (None, "as_shown", "as_shown_ver_gated", "as_shown_zero_remap", "as_shown_clamped"):
+        return int(display)
+    if r == "as_shown_sentinel":
+        if isinstance(display, str) and display.strip().lower() == str(rule_info["sentinel_label"]).lower():
+            return int(rule_info["sentinel_stored"])
+        return int(display)
+    if r == "scale_mul":
+        fac = rule_info["factor"]
+        v = int(round(float(display)))
+        if v % fac != 0:
+            raise ValueError(f"display value {display} is not a multiple of step/factor {fac}")
+        return v // fac
+    if r == "scale_mul_zero_default":
+        fac = rule_info["factor"]
+        v = int(round(float(display)))
+        if v % fac != 0:
+            raise ValueError(f"display value {display} is not a multiple of factor {fac}")
+        return v // fac
+    if r == "scale_mul_zero_sentinel":
+        if isinstance(display, str) and display.strip().lower() == str(rule_info["sentinel_label"]).lower():
+            return int(rule_info["sentinel_stored"])
+        fac = rule_info["factor"]
+        v = int(round(float(display)))
+        if v % fac != 0:
+            raise ValueError(f"display value {display} is not a multiple of factor {fac}")
+        return v // fac
+    if r == "scale_div":
+        return int(round(float(display) * float(rule_info["divisor"])))
+    if r == "offset_mul":
+        fac = rule_info["factor"]
+        v = int(round(float(display)))
+        if v % fac != 0:
+            raise ValueError(f"display value {display} is not a multiple of factor {fac}")
+        return (v // fac) - rule_info["add_before_mul"]
+    if r == "offset_add":
+        return int(display) - int(rule_info["offset"])
+    if r == "logical_index":
+        return int(round((float(display) - float(rule_info["min"])) / float(rule_info["step"])))
+    if r == "logical_index_zero_sentinel":
+        if isinstance(display, str) and display.strip().lower() == str(rule_info["sentinel_label"]).lower():
+            return int(rule_info["sentinel_stored"])
+        return int(round((float(display) - float(rule_info["min"])) / float(rule_info["step"])))
+    if r == "neg_minus_12":
+        return 12 - int(display)
+    if r == "signed_int8":
+        v = int(display)
+        return (256 + v) & 0xFF if v < 0 else v
+    if r == "lookup_table":
+        idx = int(display) - int(rule_info["table_min"])
+        tbl = rule_info["table_stored_values"]
+        if not (0 <= idx < len(tbl)):
+            raise ValueError(f"display value {display} outside lookup table")
+        return int(tbl[idx])
+    if r == "conv_freq_5hz":
+        return int(round(float(display) * 1_000_000.0 / 5.0))
+    raise ValueError(f"scaling rule {r!r} cannot be inverted automatically")
+
+
 # ------------------------------------------------------------------------- schema
 @dataclass
 class Block:
@@ -91,6 +213,7 @@ class Schema:
         opt = lambda n: load(n) if (schema_dir / f"{n}{sfx}.json").exists() else {}
         self.fields_doc = load("block_fields")
         self.values = opt("field_values")
+        self.scaling = opt("range_scaling")
         self.layout = opt("ui_layout")
         self.rules = opt("field_rules")
         self.blocks: Dict[str, Block] = {}
@@ -117,6 +240,17 @@ class Schema:
             return v
         u = self.values.get("unlinked", {}).get(k, {})
         return {"type": "hidden", "class": u[str(fid)]} if str(fid) in u else {}
+
+    def scaling_info(self, tag: Any, fid: int) -> Dict[str, Any]:
+        return self.scaling.get("fields", {}).get(self.key(tag), {}).get(str(fid), {})
+
+    def to_display(self, tag: Any, fid: int, stored: int) -> Any:
+        info = self.scaling_info(tag, fid)
+        return eval_to_display(info, stored) if info else stored
+
+    def to_stored(self, tag: Any, fid: int, display: Any) -> int:
+        info = self.scaling_info(tag, fid)
+        return eval_to_stored(info, display) if info else int(display)
 
     def placement(self, tag: Any, fid: int) -> List[Dict[str, Any]]:
         return self.layout.get("fields", {}).get(self.key(tag), {}).get(str(fid), [])
@@ -145,7 +279,11 @@ class Schema:
                 n = f.get("nbits") or 0
                 st = base * 8 + bit_start(f)
                 if n and st + n <= len(buf) * 8:
-                    row.update(bits=n, bit=st, value=get_bits(buf, st, n))
+                    val = get_bits(buf, st, n)
+                    row.update(bits=n, bit=st, value=val)
+                    sc = self.scaling_info(blk.tag, f["id"])
+                    if sc and sc.get("rule") != "multi_field_transform":
+                        row["display"] = eval_to_display(sc, val)
                 else:
                     row["missing"] = True
             elif f["kind"] in ("str", "char"):
@@ -210,15 +348,17 @@ class Schema:
 
     # ---------------------------------------------------------------- encode
     def set_field(self, tag: Any, payload: bytes, fid: int, value: Any,
-                  path: Tuple = ()) -> bytes:
-        """Return a copy of `payload` with field `fid` (at list `path`, if nested) set."""
+                  path: Tuple = (), display: bool = False) -> bytes:
+        """Return a copy of `payload` with field `fid` (at list `path`, if nested) set.
+        When `display=True`, converts a CPS display value (or sentinel string) to raw stored bits."""
         dec = self.decode(tag, payload)
         row = _find(dec.get("fields", []), fid, list(path))
         if row is None:
             raise KeyError(f"field {fid} at {list(path)} not in block {self.key(tag)}")
         buf = bytearray(payload)
         if "bit" in row:
-            set_bits(buf, row["bit"], row["bits"], int(value))
+            raw_val = self.to_stored(tag, fid, value) if display else int(value)
+            set_bits(buf, row["bit"], row["bits"], raw_val)
         elif "bytes" in row:
             raw = str(value).encode("latin1")
             if len(raw) >= row["bytes"]:
@@ -226,6 +366,87 @@ class Schema:
             buf[row["offset"]:row["offset"] + row["bytes"]] = raw.ljust(row["bytes"], b"\0")
         else:
             raise ValueError(f"field {fid} is not a settable scalar")
+        return bytes(buf)
+
+    def _locate_list(self, tag: Any, payload: bytes, list_id: int) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        dec = self.decode(tag, payload)
+        row = next((r for r in dec.get("fields", []) if r["kind"] == "list" and r["id"] == list_id), None)
+        if row is None:
+            raise KeyError(f"list field {list_id} not found in block {self.key(tag)}")
+        return dec, row
+
+    def add_list_entry(
+        self,
+        tag: Any,
+        payload: bytes,
+        list_id: int,
+        entry_bytes: Optional[bytes] = None,
+        index: Optional[int] = None,
+        max_entries: Optional[int] = None,
+    ) -> bytes:
+        """Insert one entry into a `header` (Non-Dist ILS 8B), `header6` (Dist ILS 6B),
+        or `counted` (`ListFormat=1`) list field and return the resized payload bytes."""
+        dec, row = self._locate_list(tag, payload, list_id)
+        fr = row.get("framing")
+        esz = int(row.get("entry_size") or 0)
+        cnt = int(row.get("count") or 0)
+        off = int(row["offset"])
+        if fr not in ("header", "header6", "counted") or esz <= 0:
+            raise ValueError(f"list {list_id} framing {fr!r} does not support resizing")
+        item = bytes(esz) if entry_bytes is None else bytes(entry_bytes)
+        if len(item) != esz:
+            raise ValueError(f"entry_bytes length {len(item)} != entry_size {esz}")
+        pos = cnt if index is None else index
+        if not (0 <= pos <= cnt):
+            raise IndexError(f"insert index {pos} out of range 0..{cnt}")
+
+        buf = bytearray(payload)
+        if fr == "header":
+            max_leq = int.from_bytes(buf[off + 4:off + 6], "big")
+            if max_leq and cnt + 1 > max_leq:
+                raise ValueError(f"list {list_id} is full ({cnt}/{max_leq})")
+            buf[off + 6:off + 8] = (cnt + 1).to_bytes(2, "big")
+            ins_at = off + LIST_HEADER + pos * esz
+        elif fr == "header6":
+            if max_entries is not None and cnt + 1 > max_entries:
+                raise ValueError(f"list {list_id} is full ({cnt}/{max_entries})")
+            buf[off + 4:off + 6] = (cnt + 1).to_bytes(2, "big")
+            ins_at = off + 6 + pos * esz
+        else:  # counted
+            cnt_row = next((r for r in dec["fields"] if r.get("count_for") == list_id), None)
+            if cnt_row is None or "bit" not in cnt_row:
+                raise ValueError(f"missing count_for field for counted list {list_id}")
+            set_bits(buf, cnt_row["bit"], cnt_row["bits"], cnt + 1)
+            ins_at = off + pos * esz
+        buf[ins_at:ins_at] = item
+        return bytes(buf)
+
+    def remove_list_entry(self, tag: Any, payload: bytes, list_id: int, index: int) -> bytes:
+        """Remove entry `index` from a `header`, `header6`, or `counted` list field."""
+        dec, row = self._locate_list(tag, payload, list_id)
+        fr = row.get("framing")
+        esz = int(row.get("entry_size") or 0)
+        cnt = int(row.get("count") or 0)
+        off = int(row["offset"])
+        if fr not in ("header", "header6", "counted") or esz <= 0:
+            raise ValueError(f"list {list_id} framing {fr!r} does not support resizing")
+        if not (0 <= index < cnt):
+            raise IndexError(f"remove index {index} out of range 0..{cnt - 1}")
+
+        buf = bytearray(payload)
+        if fr == "header":
+            buf[off + 6:off + 8] = (cnt - 1).to_bytes(2, "big")
+            del_at = off + LIST_HEADER + index * esz
+        elif fr == "header6":
+            buf[off + 4:off + 6] = (cnt - 1).to_bytes(2, "big")
+            del_at = off + 6 + index * esz
+        else:  # counted
+            cnt_row = next((r for r in dec["fields"] if r.get("count_for") == list_id), None)
+            if cnt_row is None or "bit" not in cnt_row:
+                raise ValueError(f"missing count_for field for counted list {list_id}")
+            set_bits(buf, cnt_row["bit"], cnt_row["bits"], cnt - 1)
+            del_at = off + index * esz
+        del buf[del_at:del_at + esz]
         return bytes(buf)
 
 

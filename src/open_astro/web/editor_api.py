@@ -115,6 +115,11 @@ def _enrich(sch, tag: int, rows, locked: bool) -> None:
             lbl = _option_label(info, r["value"])
             if lbl is not None:
                 r["option_label"] = lbl
+        sc = sch.scaling_info(tag, r["id"])
+        if sc:
+            r["scaling"] = {k: sc[k] for k in ("rule", "formula", "factor", "divisor", "offset",
+                                               "min", "step", "sentinel_label", "sentinel_stored",
+                                               "zero_maps_to", "clamp", "note") if k in sc}
 
 
 # ------------------------------------------------------------------- endpoints
@@ -171,6 +176,7 @@ class Edit(BaseModel):
     field: int
     path: List[int] = Field(default_factory=list)
     value: Any
+    display: bool = False
 
 
 class ApplyRequest(BaseModel):
@@ -252,9 +258,15 @@ def editor_apply(req: ApplyRequest) -> Dict[str, Any]:
             raise ApiError(f"field {e.field} at {e.path} not in block 0x{t:04x}")
         if "value" not in row or row.get("missing") or row.get("count_for"):
             raise ApiError(f"field {e.field} is not editable (derived or missing)")
-        _validate(sch.value_info(t, e.field), row, e.value)
+        val = e.value
+        if e.display and "bit" in row:
+            try:
+                val = sch.to_stored(t, e.field, val)
+            except ValueError as exc:
+                raise ApiError(str(exc))
+        _validate(sch.value_info(t, e.field), row, val)
         try:
-            new_payload = sch.set_field(t, cur, e.field, e.value, tuple(e.path))
+            new_payload = sch.set_field(t, cur, e.field, val, tuple(e.path))
         except (ValueError, KeyError) as exc:
             raise ApiError(str(exc))
         payloads[key] = new_payload

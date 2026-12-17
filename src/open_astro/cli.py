@@ -840,11 +840,11 @@ def cmd_buttons(args):
         print(f"[+] Button configuration for {args.input}:")
         short_tokens = patcher.current_tokens("short")
         long_tokens = patcher.current_tokens("long")
-        print("\n  Short Press (0x0016):")
+        print("\n  Conventional Physical Buttons (0x0020):")
         for slug, (idx, desc) in BUTTON_POSITIONS.items():
             if idx < len(short_tokens):
                 print(f"    {slug:<14} ({desc}): {function_label(short_tokens[idx])}")
-        print("\n  Long Press (0x0017):")
+        print("\n  Trunking Physical Buttons (0x0022):")
         for slug, (idx, desc) in BUTTON_POSITIONS.items():
             if idx < len(long_tokens):
                 print(f"    {slug:<14} ({desc}): {function_label(long_tokens[idx])}")
@@ -872,7 +872,7 @@ def cmd_buttons(args):
     new_short = patcher.current_tokens("short")
     new_long = patcher.current_tokens("long")
 
-    press_label = "Long Press (0x0017)" if args.long else "Short Press (0x0016)"
+    press_label = "Trunking (0x0022)" if args.long else "Conventional (0x0020)"
     print(f"[+] Modified button assignments ({press_label}):")
     changed = False
     for slug, (idx, desc) in BUTTON_POSITIONS.items():
@@ -1419,6 +1419,8 @@ def _blk_print(sch, tag, rows, show_all, indent=0):
                 opts = info.get("options", [])
                 if 0 <= r["value"] < len(opts):
                     val += f" ({opts[r['value']]})"
+            elif "display" in r and r["display"] != r["value"]:
+                val += f" [shown: {r['display']}]"
         print(f"{pad}{r['id']:>6} {r.get('name')} = {val}  <{_blk_typestr(info)}>")
 
 
@@ -1515,6 +1517,14 @@ def cmd_set_field(args):
     raw = args.value
     if "bytes" in row:
         new = raw
+    elif getattr(args, "display", False):
+        try:
+            s_raw = raw.strip()
+            val_in = float(s_raw) if "." in s_raw else (int(s_raw, 0) if s_raw.lstrip("-").isdigit() or s_raw.lower().startswith("0x") else s_raw)
+            new = sch.to_stored(tag, row["id"], val_in)
+        except ValueError as e:
+            print(f"[-] cannot convert display value {raw!r}: {e}")
+            sys.exit(1)
     else:
         opts = info.get("options") if info.get("type") == "list" else None
         new = None
@@ -1835,6 +1845,7 @@ def main():
     p_setf.add_argument("-o", "--output", required=True, help="Output .cpg (must differ from input)")
     p_setf.add_argument("--instance", type=lambda x: int(x, 0), default=None)
     p_setf.add_argument("--path", default=None, help="List path, e.g. 11513,0 (list id, entry index, ...)")
+    p_setf.add_argument("--display", action="store_true", help="Interpret value as CPS display value (converted via range_scaling.json)")
     p_setf.add_argument("--family", choices=["portable", "mobile"], default="portable")
     p_setf.set_defaults(func=cmd_set_field)
 

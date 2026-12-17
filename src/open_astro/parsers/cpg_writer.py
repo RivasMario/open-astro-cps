@@ -170,11 +170,12 @@ class CpgWriter:
         sname = self._tag_map.get((tag, inst))
         return bytes(self.streams[sname][6:-2]) if sname else None
 
-    def set_block_payload(self, tag: int, inst: int, payload: bytes, family: str = "portable") -> None:
-        """Replace one block's payload (same length) and fix its CRC + Strm_0 entry.
+    def set_block_payload(self, tag: int, inst: int, payload: bytes, family: str = "portable",
+                          allow_resize: bool = False) -> None:
+        """Replace one block's payload and fix its header length, CRC, and Strm_0 entry.
 
-        Used by the schema-driven editor. Refuses any block the schema places in
-        partition 0x82 (RF alignment soft-pots; see AGENTS.md safety boundary)."""
+        By default refuses length changes unless `allow_resize=True`. Strictly refuses
+        any block in partition 0x82 (RF alignment soft-pots; see AGENTS.md safety boundary)."""
         from open_astro.schema import schema
         blk = schema(family).block(tag)
         if blk is not None and str(blk.partition).lower() == "0x82":
@@ -184,8 +185,13 @@ class CpgWriter:
             raise KeyError(f"block 0x{tag:04x} instance {inst} not in this file")
         dec = self.streams[sname]
         if len(payload) != len(dec) - 8:
-            raise ValueError(f"payload length {len(payload)} != {len(dec) - 8}; resizing not supported")
-        dec[6:-2] = payload
+            if not allow_resize:
+                raise ValueError(f"payload length {len(payload)} != {len(dec) - 8}; resizing not supported")
+            self.streams[sname] = bytearray(
+                bytes(dec[:4]) + struct.pack(">H", len(payload) + 2) + bytes(payload) + b"\x00\x00"
+            )
+        else:
+            dec[6:-2] = payload
         self._recompute_stream_crc(sname)
 
     def get_strm0_directory(self) -> List[Dict[str, int]]:
@@ -446,6 +452,37 @@ class CpgWriter:
         remain 100% compliant with Motorola CPS.
         """
         import olefile
+
+        needs_rebuild = False
+        ole_in = olefile.OleFileIO(self.template_path)
+        try:
+            if self.header_raw and ole_in.exists(HEADER_STREAM):
+                if len(self.header_raw) != ole_in.get_size(HEADER_STREAM):
+                    needs_rebuild = True
+            for sname, dec_bytes in self.streams.items():
+                sp = f"DataStg/{sname}"
+                if not ole_in.exists(sp) or len(dec_bytes) != ole_in.get_size(sp):
+                    needs_rebuild = True
+                    break
+            if needs_rebuild:
+                root_streams: Dict[str, bytes] = {}
+                storages: Dict[str, Dict[str, bytes]] = {}
+                for entry in ole_in.listdir(streams=True, storages=False):
+                    raw = ole_in.openstream(entry).read()
+                    if len(entry) == 1:
+                        root_streams[entry[0]] = raw
+                    elif len(entry) == 2:
+                        storages.setdefault(entry[0], {})[entry[1]] = raw
+                if self.header_raw:
+                    root_streams[HEADER_STREAM] = bytes(self.header_raw)
+                ds = storages.setdefault("DataStg", {})
+                for sname, dec_bytes in self.streams.items():
+                    ds[sname] = rc4(self.key, bytes(dec_bytes))
+                from .cfbf_writer import write_cfbf
+                write_cfbf(output_path, root_streams, storages)
+                return
+        finally:
+            ole_in.close()
 
         shutil.copyfile(self.template_path, output_path)
         ole_out = olefile.OleFileIO(output_path, write_mode=True)

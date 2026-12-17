@@ -142,3 +142,44 @@ def test_fleet_values_fit_recovered_rules():
                             bad.append((os.path.basename(fp), btag, fid_s, stored, shown, rng))
     assert checked > 2400
     assert bad == []
+
+
+def test_schema_to_display_and_to_stored_roundtrip():
+    """Verify open_astro.schema.Schema loads range_scaling.json and round-trips display <-> stored."""
+    from open_astro.schema import eval_to_display, eval_to_stored, schema
+
+    sch = schema("portable")
+    assert sch.to_display(0x0fe6, 11288, 21) == 525
+    assert sch.to_stored(0x0fe6, 11288, 525) == 21
+    with pytest.raises(ValueError):
+        sch.to_stored(0x0fe6, 11288, 510)  # not a multiple of 25
+
+    assert sch.to_display(0x000a, 9295, 130) == -26
+    assert sch.to_stored(0x000a, 9295, -26) == 130
+    assert sch.to_stored(0x000a, 9295, 25) == 125
+
+    # Sentinel string round-trip
+    assert eval_to_display({"rule": "scale_mul_zero_sentinel", "factor": 25, "sentinel_stored": 0, "sentinel_label": "Infinite"}, 0) == "Infinite"
+    assert eval_to_stored({"rule": "scale_mul_zero_sentinel", "factor": 25, "sentinel_stored": 0, "sentinel_label": "Infinite"}, "infinite") == 0
+    assert eval_to_stored({"rule": "scale_mul_zero_sentinel", "factor": 25, "sentinel_stored": 0, "sentinel_label": "Infinite"}, 250) == 10
+
+    # neg_minus_12 & signed_int8 & offset_mul & offset_add & scale_div & logical_index
+    assert eval_to_stored({"rule": "neg_minus_12"}, -12) == 24
+    assert eval_to_stored({"rule": "signed_int8"}, -32) == 224
+    assert eval_to_stored({"rule": "offset_mul", "add_before_mul": 1, "factor": 25}, 75) == 2
+    assert eval_to_stored({"rule": "offset_add", "offset": 1}, 5) == 4
+    assert eval_to_stored({"rule": "scale_div", "divisor": 10}, 12.5) == 125
+    assert eval_to_stored({"rule": "logical_index_zero_sentinel", "min": 0.0, "step": 0.5, "sentinel_stored": 0, "sentinel_label": "Disabled"}, "Disabled") == 0
+    assert eval_to_stored({"rule": "logical_index_zero_sentinel", "min": 0.0, "step": 0.5, "sentinel_stored": 0, "sentinel_label": "Disabled"}, 1.5) == 3
+
+    # set_field(..., display=True) on a real backup block (0x0fe6)
+    from open_astro.parsers.cpg_parser import CpgParser
+    p = os.path.join(ROOT, "backups", "205CFR2930.cpg")
+    if os.path.exists(p):
+        objs = [o for o in CpgParser(p).objects() if o["tag"] == 0x0fe6]
+        if objs:
+            pl = objs[0]["payload"]
+            patched = sch.set_field(0x0fe6, pl, 11288, 750, display=True)
+            dec = sch.decode(0x0fe6, patched)
+            row = next(r for r in dec["fields"] if r["id"] == 11288)
+            assert row["value"] == 30 and row["display"] == 750
