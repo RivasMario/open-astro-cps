@@ -52,8 +52,8 @@ def bit_start(f: Dict[str, Any]) -> int:
 
 
 def str_len(f: Dict[str, Any]) -> int:
-    """Bytes a string field occupies: a5 characters of char_type bits each."""
-    return f.get("a5", 0) * max(1, f.get("char_type", 8) // 8)
+    """Bytes a string field occupies: a5 characters of char_type bits each (4-bit BCD, 8-bit ASCII, 16-bit)."""
+    return (f.get("a5", 0) * f.get("char_type", 8) + 7) // 8
 
 
 def field_bytes(f: Dict[str, Any]) -> int:
@@ -166,20 +166,24 @@ class Schema:
         if not size:
             return {"entries": [], "framing": "unknown entry size"}
         rest = len(buf) - off
-        # (a) header framing: [u16][u16 entry_size][u16 max][u16 count]
+        # (a) Non-Distributed ILS header framing: [u16 listType=0][u16 ledSz][u16 maxLeq][u16 leq]
+        #     ledSz may exceed the layout's scalar extent when a union branch carries larger entries (0x0fd1).
         if rest >= LIST_HEADER:
+            ltype = int.from_bytes(buf[off:off + 2], "big")
             esz = int.from_bytes(buf[off + 2:off + 4], "big")
             cnt = int.from_bytes(buf[off + 6:off + 8], "big")
-            if esz == size and LIST_HEADER + cnt * size <= rest:
-                ents = [self._decode_layout(blk, el, buf, off + LIST_HEADER + i * size, problems,
+            if ltype == 0 and esz >= size and LIST_HEADER + cnt * esz == rest:
+                ents = [self._decode_layout(blk, el, buf, off + LIST_HEADER + i * esz, problems,
                                             path + (f["id"], i)) for i in range(cnt)]
-                return {"framing": "header", "entry_size": size, "count": cnt,
+                return {"framing": "header", "entry_size": esz, "count": cnt,
                         "max": int.from_bytes(buf[off + 4:off + 6], "big"), "entries": ents}
-        # (b) 6-byte header [u16][u16][u16 count], then count entries filling the payload.
-        #     Entry size is measured (payload / count); it may exceed the schema's extent
-        #     when an entry has trailing bytes no field covers (0x0fd4: 11 vs 5).
+        # (b) Distributed ILS listlet 6-byte header: [u32 nextLink][u16 lleq], then lleq entries.
+        #     Entry size (ledSz) lives in the paired 12-byte ILS Header Block and may exceed
+        #     a single union branch's scalar extent (0x0fd4: 11 vs 5).
         if rest >= 6:
             cnt = int.from_bytes(buf[off + 4:off + 6], "big")
+            if cnt == 0 and rest == 6:
+                return {"framing": "header6", "entry_size": size, "count": 0, "entries": []}
             if cnt and (rest - 6) % cnt == 0 and (rest - 6) // cnt >= size:
                 esz = (rest - 6) // cnt
                 ents = [self._decode_layout(blk, el, buf, off + 6 + i * esz, problems,

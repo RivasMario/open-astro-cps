@@ -41,8 +41,30 @@ def test_fleet_decodes(path):
         if d["known"]:
             known += 1
             problems += bool(d["problems"])
-    # problems = lists whose framing is not recognised (kept as raw bytes)
-    assert known >= 110 and problems / known < 0.05
+    # All 4 fleet backups decode with zero unframed/unknown list problems.
+    assert known >= 110 and problems == 0
+
+
+def test_previously_unframed_lists_decode():
+    """Regression: 4-bit BCD strings (0x0fb2/0x0fcf/0x0fee/0x0fea/0x0057/0x0fbf)
+    and union-padded Non-Dist ILS (0x0fd1) decode cleanly without falling back to
+    unknown or corrupt fill framing."""
+    S = schema()
+    seen = {}
+    for p in FLEET:
+        for o in objects(p):
+            tag = f"0x{o['tag']:04x}"
+            if tag in ("0x0fb2", "0x0fcf", "0x0fd1", "0x0fee", "0x0fea", "0x0057", "0x0fbf"):
+                d = S.decode(o["tag"], o["payload"])
+                assert d["problems"] == [], (p, tag, d["problems"])
+                lst = next(r for r in d["fields"] if r["kind"] == "list")
+                assert lst["framing"] in ("header", "header6"), (tag, lst["framing"])
+                seen[tag] = (lst["framing"], lst["entry_size"], lst["count"])
+    assert seen["0x0fb2"][:2] == ("header6", 4)
+    assert seen["0x0fcf"][:2] == ("header6", 18)
+    assert seen["0x0fd1"][:2] == ("header", 9)
+    assert seen["0x0fee"][:2] == ("header6", 3)
+    assert seen["0x0057"][:2] == ("header", 4)
 
 
 @pytest.mark.parametrize("path", FLEET)
