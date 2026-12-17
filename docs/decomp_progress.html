@@ -127,6 +127,35 @@ td.r,th.r{text-align:right}
 .lcd-key .old{font-size:9px;color:#ef8080;text-decoration:line-through;display:block}
 @media(max-width:600px){.lcd{grid-template-columns:repeat(4,1fr)}}
 
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.85rem;margin:.9rem 0}
+.ring-card{background:var(--panel);border:1px solid var(--rule);padding:.9rem .95rem;display:flex;align-items:center;gap:.85rem}
+.ring-svg{width:74px;height:74px;flex-shrink:0;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--panel-2);stroke-width:8}
+.ring-fg{fill:none;stroke:var(--done);stroke-width:8;stroke-linecap:butt}
+.ring-fg.acc{stroke:var(--accent)}.ring-fg.next{stroke:var(--next)}.ring-fg.part{stroke:var(--part)}
+.ring-meta{min-width:0}
+.ring-pct{font-family:var(--f-d);font-size:1.65rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.ring-lbl{font-size:12px;font-weight:600;color:var(--ink);margin-top:.15rem}
+.ring-sub{font-family:var(--f-m);font-size:10.5px;color:var(--muted);margin-top:.12rem;line-height:1.3}
+
+.bmap-row{display:grid;grid-template-columns:165px 1fr 115px;gap:.65rem;align-items:center;margin:.42rem 0}
+.bmap-row.tot{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--rule)}
+.bmap-lbl{font-family:var(--f-m);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmap-stat{font-family:var(--f-m);font-size:10.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.bmap-bar{display:flex;height:16px;border:1px solid var(--rule);background:var(--panel-2);overflow:hidden}
+@media(max-width:640px){.bmap-row{grid-template-columns:1fr;gap:.2rem}.bmap-stat{text-align:left}}
+
+.hash-box{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.85rem 0}
+@media(max-width:760px){.hash-box{grid-template-columns:1fr}}
+.hash-card{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--done);padding:.8rem 1rem}
+.hash-card.info{border-left-color:var(--next)}
+.hash-card h3{font-family:var(--f-d);font-size:1.1rem;margin:0 0 .3rem}
+.hash-card p{font-size:12.5px;margin:.2rem 0;color:var(--muted)}
+.hash-card b{color:var(--ink)}
+.mono-wrap{font-family:var(--f-m);font-size:10.5px;line-height:1.5;color:var(--muted)}
+.tag-list{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
+.tag-pill{font-family:var(--f-m);font-size:10.5px;background:var(--panel-2);border:1px solid var(--rule-soft);padding:.12rem .38rem;color:var(--ink)}
+
 code{font-family:var(--f-m);font-size:.86em;background:var(--panel-2);padding:.05em .28em;border:1px solid var(--rule-soft)}
 a{color:var(--accent);text-underline-offset:2px}
 footer{margin-top:2.6rem;border-top:2px solid var(--ink);padding-top:.85rem;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
@@ -194,6 +223,145 @@ body.show-mobile span.fam-m{display:inline}
     <div class="k">pytest + Rust tests passed</div>
     <div class="d">+19 subtests · 0 failures</div>
   </div>
+</div>
+
+<!-- ROAD TO 100% & HASH PARITY -->
+<h2>Road to 100% &amp; Original Hash <span class="c">exact remaining delta</span></h2>
+<p class="sub">Every remaining gap separating current coverage from <b>100.0% named, 100.0% typed, 100.0% byte-mapped, and bit-exact hash parity</b> across all 4 fleet codeplug backups.</p>
+
+<!-- circumference of r=31 is 2*pi*31 = 194.78 -->
+<div class="rings">
+  <div class="ring-card">
+    <svg class="ring-svg" viewBox="0 0 76 76"><circle class="ring-bg" cx="38" cy="38" r="31"/><circle class="ring-fg" cx="38" cy="38" r="31" stroke-dasharray="194.78 194.78" stroke-dashoffset="0"/></svg>
+    <div class="ring-meta">
+      <div class="ring-pct" style="color:var(--done)">100.0%</div>
+      <div class="ring-lbl">Fleet Objects Known</div>
+      <div class="ring-sub">869 / 869 blocks<br>0 unknown tags</div>
+    </div>
+  </div>
+  <div class="ring-card">
+    <svg class="ring-svg" viewBox="0 0 76 76"><circle class="ring-bg" cx="38" cy="38" r="31"/><circle class="ring-fg" cx="38" cy="38" r="31" stroke-dasharray="194.78 194.78" stroke-dashoffset="0.47"/></svg>
+    <div class="ring-meta">
+      <div class="ring-pct" style="color:var(--done)">99.76%</div>
+      <div class="ring-lbl">Fields Named</div>
+      <div class="ring-sub"><span class="fam-p">2,528 / 2,534 (<b>6 left</b>)<br>no RT_STRING in PE</span><span class="fam-m">2,965 / 2,972 (<b>7 left</b>)<br>no RT_STRING in PE</span></div>
+    </div>
+  </div>
+  <div class="ring-card">
+    <svg class="ring-svg" viewBox="0 0 76 76"><circle class="ring-bg" cx="38" cy="38" r="31"/><circle class="ring-fg next" cx="38" cy="38" r="31" stroke-dasharray="194.78 194.78" stroke-dashoffset="1.75"/></svg>
+    <div class="ring-meta">
+      <div class="ring-pct" style="color:var(--next)"><span class="fam-p">99.1%</span><span class="fam-m">99.3%</span></div>
+      <div class="ring-lbl">UI-Linked Typed</div>
+      <div class="ring-sub"><span class="fam-p">2,335 / 2,356 (<b>21 left</b>)<br>all in 0x0fe6 HPD</span><span class="fam-m">2,761 / 2,781 (<b>20 left</b>)<br>all in 0x0021/23 btns</span></div>
+    </div>
+  </div>
+  <div class="ring-card">
+    <svg class="ring-svg" viewBox="0 0 76 76"><circle class="ring-bg" cx="38" cy="38" r="31"/><circle class="ring-fg acc" cx="38" cy="38" r="31" stroke-dasharray="194.78 194.78" stroke-dashoffset="2.57"/></svg>
+    <div class="ring-meta">
+      <div class="ring-pct" style="color:var(--accent)">98.68%</div>
+      <div class="ring-lbl">Payload Bytes Mapped</div>
+      <div class="ring-sub">44,929 / 45,532 B<br>544 B 0x00 · <b>59 B non-0</b></div>
+    </div>
+  </div>
+  <div class="ring-card">
+    <svg class="ring-svg" viewBox="0 0 76 76"><circle class="ring-bg" cx="38" cy="38" r="31"/><circle class="ring-fg" cx="38" cy="38" r="31" stroke-dasharray="194.78 194.78" stroke-dashoffset="0"/></svg>
+    <div class="ring-meta">
+      <div class="ring-pct" style="color:var(--done)">100.0%</div>
+      <div class="ring-lbl">In-Place .cpg Hash</div>
+      <div class="ring-sub">4 / 4 SHA-256 exact<br>877 / 877 rebuild streams</div>
+    </div>
+  </div>
+</div>
+
+<div class="hash-box">
+  <div class="hash-card">
+    <h3>1. Codeplug (<code>.cpg</code>) Hash — OpenAstro's Target</h3>
+    <p><b>In-place write:</b> <b>4 / 4</b> fleet backups match the original SHA-256 <b>byte-for-byte</b>. <b>Full CFBF rebuild (<code>write_cfbf</code>):</b> <b>877 / 877</b> OLE streams (100%) and all 4 total file byte sizes match identically; outer container SHA-256 differs only in OLE directory order, timestamps, red-black tree pointers, and sector allocation order.</p>
+  </div>
+  <div class="hash-card info">
+    <h3>2. <code>PatPort.exe</code> Binary Hash — Not In Scope</h3>
+    <p>Unlike <code>decomp-kit</code> (matching-binary C++ decomp for games), <b>OpenAstro CPS is a clean-room toolkit</b> — we do not recompile Motorola's ~20 MB MSVC6 <code>PatPort.exe</code> to match its PE hash. We extract exact schemas, rules, and formats from it so our own codeplugs &amp; RCMP wire frames match real hardware.</p>
+  </div>
+</div>
+
+<!-- FLEET BYTE-MAP -->
+<div class="stack-wrap">
+  <div style="font-family:var(--f-d);font-size:1.1rem;font-weight:600;margin-bottom:.35rem">Fleet Codeplug Payload Byte Map (45,532 B across 869 objects)</div>
+  <div class="bmap-row">
+    <span class="bmap-lbl">205CFR2930.cpg</span>
+    <div class="bmap-bar">
+      <div style="width:79.80%;background:var(--done)" title="Scalar fields: 4,958 B (79.8%)"></div>
+      <div style="width:13.26%;background:var(--teal)" title="ILS/cfg headers: 824 B (13.3%)"></div>
+      <div style="width:4.89%;background:var(--next)" title="Ext-discr unions: 304 B (4.9%)"></div>
+      <div style="width:1.79%;background:var(--slate)" title="0x00 struct padding: 111 B (1.8%)"></div>
+      <div style="width:0.26%;background:var(--stop)" title="Non-zero unmapped: 16 B (0.26%)"></div>
+    </div>
+    <span class="bmap-stat">97.96% · 16 B</span>
+  </div>
+  <div class="bmap-row">
+    <span class="bmap-lbl">205CMB2249_ADP.cpg</span>
+    <div class="bmap-bar">
+      <div style="width:79.68%;background:var(--done)" title="Scalar fields: 4,658 B (79.7%)"></div>
+      <div style="width:14.95%;background:var(--teal)" title="ILS/cfg headers: 874 B (15.0%)"></div>
+      <div style="width:3.30%;background:var(--next)" title="Ext-discr unions: 193 B (3.3%)"></div>
+      <div style="width:1.80%;background:var(--slate)" title="0x00 struct padding: 105 B (1.8%)"></div>
+      <div style="width:0.27%;background:var(--stop)" title="Non-zero unmapped: 16 B (0.27%)"></div>
+    </div>
+    <span class="bmap-stat">97.93% · 16 B</span>
+  </div>
+  <div class="bmap-row">
+    <span class="bmap-lbl">407CHT0214.cpg</span>
+    <div class="bmap-bar">
+      <div style="width:65.84%;background:var(--done)" title="Scalar fields: 4,376 B (65.8%)"></div>
+      <div style="width:9.96%;background:var(--teal)" title="ILS/cfg headers: 662 B (10.0%)"></div>
+      <div style="width:22.78%;background:var(--next)" title="Ext-discr unions: 1,514 B (22.8%)"></div>
+      <div style="width:1.22%;background:var(--slate)" title="0x00 struct padding: 81 B (1.2%)"></div>
+      <div style="width:0.20%;background:var(--stop)" title="Non-zero unmapped: 13 B (0.20%)"></div>
+    </div>
+    <span class="bmap-stat">98.59% · 13 B</span>
+  </div>
+  <div class="bmap-row">
+    <span class="bmap-lbl">721CLZ0655.cpg</span>
+    <div class="bmap-bar">
+      <div style="width:60.71%;background:var(--done)" title="Scalar fields: 16,288 B (60.7%)"></div>
+      <div style="width:10.68%;background:var(--teal)" title="ILS/cfg headers: 2,864 B (10.7%)"></div>
+      <div style="width:27.64%;background:var(--next)" title="Ext-discr unions: 7,414 B (27.6%)"></div>
+      <div style="width:0.92%;background:var(--slate)" title="0x00 struct padding: 247 B (0.9%)"></div>
+      <div style="width:0.05%;background:var(--stop)" title="Non-zero unmapped: 14 B (0.05%)"></div>
+    </div>
+    <span class="bmap-stat">99.03% · 14 B</span>
+  </div>
+  <div class="bmap-row tot">
+    <span class="bmap-lbl"><b>TOTAL (4 radios)</b></span>
+    <div class="bmap-bar" style="height:20px">
+      <div style="width:66.50%;background:var(--done)" title="Scalar fields: 30,280 B"></div>
+      <div style="width:11.47%;background:var(--teal)" title="ILS/cfg headers: 5,224 B"></div>
+      <div style="width:20.70%;background:var(--next)" title="Ext-discr unions: 9,425 B"></div>
+      <div style="width:1.19%;background:var(--slate)" title="0x00 struct padding: 544 B"></div>
+      <div style="width:0.13%;background:var(--stop)" title="Non-zero unmapped: 59 B"></div>
+    </div>
+    <span class="bmap-stat"><b>98.68%</b> · 59 B</span>
+  </div>
+  <div class="legend">
+    <span class="leg-item"><i class="swatch" style="background:var(--done)"></i>scalar fields: 30,280 B (66.5%)</span>
+    <span class="leg-item"><i class="swatch" style="background:var(--teal)"></i>ILS/cfg headers: 5,224 B (11.5%)</span>
+    <span class="leg-item"><i class="swatch" style="background:var(--next)"></i>ext-discr unions: 9,425 B (20.7%)</span>
+    <span class="leg-item"><i class="swatch" style="background:var(--slate)"></i>0x00 padding: 544 B (1.2%)</span>
+    <span class="leg-item"><i class="swatch" style="background:var(--stop)"></i>non-zero gap: 59 B (0.13% — 0x0048 strings + 0x1005 tail)</span>
+  </div>
+</div>
+
+<!-- HASH PARITY TABLE -->
+<div class="scroll">
+<table>
+<thead><tr><th>Fleet Backup</th><th class="r">Size</th><th class="r">Streams</th><th>Original SHA-256</th><th>In-Place Write</th><th>CFBF Rebuild (Streams)</th><th>CFBF Outer Hash</th></tr></thead>
+<tbody>
+  <tr><td class="m">205CFR2930.cpg</td><td class="m r">36,864 B</td><td class="m r">148</td><td class="m">0f7f0a3fe185cdbd</td><td><span class="chip done">exact match</span></td><td class="m delta">148 / 148 exact</td><td><span class="chip next">metadata only</span></td></tr>
+  <tr><td class="m">205CMB2249_ADP.cpg</td><td class="m r">37,376 B</td><td class="m r">154</td><td class="m">709a128bb1551377</td><td><span class="chip done">exact match</span></td><td class="m delta">154 / 154 exact</td><td><span class="chip next">metadata only</span></td></tr>
+  <tr><td class="m">407CHT0214.cpg</td><td class="m r">30,720 B</td><td class="m r">112</td><td class="m">3110d2eed5c2817a</td><td><span class="chip done">exact match</span></td><td class="m delta">112 / 112 exact</td><td><span class="chip next">metadata only</span></td></tr>
+  <tr><td class="m">721CLZ0655.cpg</td><td class="m r">117,760 B</td><td class="m r">463</td><td class="m">62f47ae2a0a91eb0</td><td><span class="chip done">exact match</span></td><td class="m delta">463 / 463 exact</td><td><span class="chip next">metadata only</span></td></tr>
+</tbody>
+</table>
 </div>
 
 <!-- PROGRESS METERS -->
@@ -494,7 +662,61 @@ body.show-mobile span.fam-m{display:inline}
 </div>
 
 <!-- REMAINING WORK -->
-<h2>What's Left <span class="c">all offline work done · bench capture only</span></h2>
+<h2>Exact Gaps to Hit 100% <span class="c">itemized every single missing ID</span></h2>
+<div class="two-col">
+  <div class="panel">
+    <h3>Unnamed Fields: 6 P / 7 M (99.76% → 100%)</h3>
+    <p>Motorola omitted these IDs from the PE <code>RT_STRING</code> table; we can assign clean fallback names in <code>name_fields.py</code>:</p>
+    <div class="scroll" style="margin-top:.4rem">
+    <table>
+    <thead><tr><th>Block</th><th>ID</th><th>Pos / Width</th><th>Known Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="m">0x003c</td><td class="m">15117</td><td class="m">lay4 +0 (1b)</td><td>Adj Site OBT Chan Disable Site2 Tx2</td></tr>
+      <tr><td class="m">0x003c</td><td class="m">15118</td><td class="m">lay6 +0 (1b)</td><td>Adj Site OBT Chan Disable Site3 Tx3</td></tr>
+      <tr><td class="m">0x003c</td><td class="m">15119</td><td class="m">lay8 +0 (1b)</td><td>Adj Site OBT Chan Disable Site4 Tx4</td></tr>
+      <tr><td class="m">0x0fbf</td><td class="m">10009</td><td class="m">lay0 +0 (32b)</td><td>ASK Serial Number (high 32 bits)</td></tr>
+      <tr><td class="m">0x0fbf</td><td class="m">10010</td><td class="m">lay0 +4 (32b)</td><td>ASK Serial Number (low 32 bits)</td></tr>
+      <tr><td class="m">0x1005</td><td class="m">8356</td><td class="m">lay0 +5 b2 (1b)</td><td>Partition 0x81 feature flag bit</td></tr>
+      <tr class="fam-m"><td class="m">0x0043</td><td class="m">14526</td><td class="m">lay1 +8 (list)</td><td>Mobile control-head list container</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p style="margin-top:.5rem"><b>Zero-field blocks:</b> 17 P / 14 M — <b>100%</b> are pure 12-byte Distributed ILS Header Blocks (<code>non_hdr = 0</code>).</p>
+    <p><b>Hidden unlinked (59 P):</b> <b>32 / 59</b> are <code>kind == "union"</code> container headers (only <b>27</b> actual unlinked <code>num</code> fields).</p>
+  </div>
+
+  <div class="panel">
+    <h3>Untyped Slots &amp; 1 Name-Rule Ref</h3>
+    <div class="fam-p">
+      <p><b>All 21 untyped portable fields</b> live in ONE union branch — <code>0x0fe6</code> branch #3 (<b>HPD</b> / High Performance Data), plus the <b>1</b> name-rule ref (<code>0x0fe6:13658</code>, slot 18912):</p>
+      <div class="tag-list">
+        <span class="tag-pill">13656 Handover Type</span><span class="tag-pill">13657 Multi-Site</span><span class="tag-pill">13659 HPD RFSS ID</span><span class="tag-pill">13660 Connect Timeout</span><span class="tag-pill">13661 Fade Timer</span><span class="tag-pill">13662 Max Retries</span><span class="tag-pill">13663 Max Pkt Size</span><span class="tag-pill">13664 Data Retx</span><span class="tag-pill">13665 Ctrl Retx</span><span class="tag-pill">13666 Ctrl Resp TO</span><span class="tag-pill">13667 Data Resp TO</span><span class="tag-pill">13668 Ctrl Window</span><span class="tag-pill">13669 Data Window</span><span class="tag-pill">13670 User Rx TO</span><span class="tag-pill">13671 Flow Ctrl TO</span><span class="tag-pill">13672 Max Ctrl Pkt</span><span class="tag-pill">13674 HPD Site ID</span><span class="tag-pill">13675 Site Switch TO</span><span class="tag-pill">13792 HPD Sys ID</span><span class="tag-pill">13794 HPD Unit ID</span><span class="tag-pill">13797 HPD WACN ID</span>
+      </div>
+    </div>
+    <div class="fam-m">
+      <p><b>All 20 untyped mobile fields</b> are runtime-populated control-head buttons in <code>0x0021</code> (10) &amp; <code>0x0023</code> (10):</p>
+      <div class="tag-list">
+        <span class="tag-pill">4023 Btn 1</span><span class="tag-pill">4034 Btn 2</span><span class="tag-pill">4041 Btn 3</span><span class="tag-pill">4044 Btn 6</span><span class="tag-pill">4045 Btn 7</span><span class="tag-pill">4046 Btn 8</span><span class="tag-pill">4047 Btn 9</span><span class="tag-pill">4024 Btn 10</span><span class="tag-pill">11942/43 Kpd Mic Data</span><span class="tag-pill">11944/45 CH Data</span>
+      </div>
+    </div>
+    <p style="margin-top:.65rem"><b>Non-zero byte gap (59 B / 45,532 B):</b></p>
+    <ul>
+      <li><code>0x0048</code> (<b>ID Disp List Vector</b>): 3 dynamic-length prefix strings (<code>"ID: "</code>, <code>"EM: "</code>, <code>"CA: "</code>) sized by header field <code>Num Of Prefix Chars</code> (<code>num_chars=0</code> statically).</li>
+      <li><code>0x1005</code> bytes <code>33..41</code>: trailing reserved partition <code>0x81</code> flashcode/option bytes past <code>Q667/Q445</code>.</li>
+      <li><code>9,425 B</code> of external-discriminator unions (<code>0x0fe6</code>, <code>0x0ffd</code>, <code>0x003c</code>, <code>0x0ffb</code>): all branch layouts are recovered; need codeplug-level discriminator lookup in <code>Schema.decode()</code> to auto-expand.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:.85rem">
+  <h3>19 Unresolved Constraint Formulas (98.9% → 100%, identical set in P &amp; M)</h3>
+  <p>Registered dynamically at runtime (not static <code>obj.Set()</code>) — all 19 names are known:</p>
+  <div class="tag-list">
+    <span class="tag-pill">conUpdateMaxListRecords</span><span class="tag-pill">conSetFactoryOverrideConstraintDependencies</span><span class="tag-pill">conIsMinFreqLessThanMax</span><span class="tag-pill">conIsMaxFreqGreaterThanMin</span><span class="tag-pill">conUpdateADPKeyIDVal</span><span class="tag-pill">conAllSecSwSlotsUsed</span><span class="tag-pill">conUpdateCKRNumValIfSecTypeIsADP</span><span class="tag-pill">conXLICPresentIsEnabled</span><span class="tag-pill">conSwKeyEntryForEachSwSlot</span><span class="tag-pill">conIfADPThenSetNumOfSecMultiKeyRecsTo8</span><span class="tag-pill">conAllSecHwSlotsUsed</span><span class="tag-pill">conVerifyTypeIICallListIdLength</span><span class="tag-pill">conGetNumCallListIdChars</span><span class="tag-pill">conUpdateMaxPrefSitesRecords</span><span class="tag-pill">conVerifyCallListIdLength</span><span class="tag-pill">conSubstituteNoneForZero</span><span class="tag-pill">conSetTrkSysPathAliasMaxChars</span><span class="tag-pill">conTrkSysSiteAliasIsAppAndHasDisplay</span><span class="tag-pill">conInvalidIfGreaterThn8AndSysTypeIsII</span>
+  </div>
+</div>
+
+<h2>What's Left <span class="c">polish to 100.0% + bench capture</span></h2>
 <div class="scroll">
 <table>
 <thead><tr><th>Item</th><th>Kind</th><th>Detail</th></tr></thead>
@@ -503,6 +725,8 @@ body.show-mobile span.fam-m{display:inline}
   <tr><td><b>Fix button editor target &amp; tokens</b></td><td><span class="chip done">done</span></td><td>Updated <code>button_edit.py</code> &amp; Rust <code>button_table.rs</code> to <code>0x0020/0x0022</code> stride-2 <code>[BCO_id, token]</code> with <code>schema/feature_tokens.json</code> (<code>4d653d1</code>).</td></tr>
   <tr><td><b>Variable-length list add/remove</b></td><td><span class="chip done">done</span></td><td>Added pure-Python CFBF v3 rebuilder + <code>add_list_entry</code>/<code>remove_list_entry</code> + <code>CpgWriter(allow_resize=True)</code> (<code>a36dfa1</code>).</td></tr>
   <tr><td><b>Upgrade <code>patport_field_emu.py</code></b></td><td><span class="chip done">done</span></td><td>Hooked <code>GetNumCfgBytes()</code> (0/6/8/12) + initialized <code>GetUnionMap()</code> CMap; recovered +428 P / +454 M fields &amp; full union branches (<code>c55bdae</code>).</td></tr>
+  <tr><td><b>Close last 0.24%–1.3% to 100.0%</b></td><td><span class="chip next">polish</span></td><td>Add 6/7 fallback field names, hook <code>0x0fe6</code> HPD + mobile <code>0x0021/23</code> button types, reclassify 32 union containers out of hidden, decode <code>0x0048</code> dynamic strings, add cross-block union discriminator pass, and map the 19 runtime formulas.</td></tr>
+  <tr><td><b>Outer CFBF rebuild hash parity</b></td><td><span class="chip next">polish</span></td><td>Optional: preserve original OLE directory order, timestamps, red-black tree pointers, and sector order in <code>cfbf_writer.py</code> so even full rebuilds match the outer <code>.cpg</code> SHA-256 (streams already match 877/877).</td></tr>
   <tr><td><b>Live <code>0x0107</code> wire capture</b></td><td><span class="chip part">bench</span></td><td>Capture one live CPS <code>0x81</code> write over PPP/RCMP to confirm <code>UnlockSecurity</code> wire bytes + flip <code>WIRE_PROFILE_CONFIRMED = True</code>.</td></tr>
   <tr><td><b>OTA ADP &amp; physical Scan press</b></td><td><span class="chip part">bench</span></td><td>Verify DSD-FME decrypt with user test key + confirm linked scan list on <code>205CFR2930</code>.</td></tr>
 </tbody>
