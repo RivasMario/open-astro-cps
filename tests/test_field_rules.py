@@ -13,8 +13,12 @@ BY = {r["name"]: r for r in FR["rules"]}
 
 def test_counts():
     s = FR["stats"]
-    assert s["formulas"] == 1791 and s["attached to a field"] == 330 and s["field -> field"] == 130
-    assert FRM["stats"]["attached to a field"] == 335
+    assert s["formulas"] == 1791 and s["attached to a field"] == 883
+    assert s["field -> field"] == 336 and s["field -> field (transitive)"] == 582
+    assert s["attached to option item"] == 65
+    assert s["category:range_bound"] == 5 and s["category:unresolved"] == 19
+    assert FRM["stats"]["attached to a field"] == 885
+    assert FRM["stats"]["field -> field (transitive)"] == 571
 
 
 @pytest.mark.parametrize("name,prop,target,depends", [
@@ -31,7 +35,5 @@ def test_known_rules(name, prop, target, depends):
 def test_enabled_formulas_are_named_like_it():
     # the property naming is from the formulas' own names; check it holds broadly
     en = [r["name"] for r in FR["rules"] if "enabled" in r["property"]]
-    hits = sum(1 for n in en if any(w in n.lower() for w in ("enab", "applic", "avail", "app", "exist", "equip", "is")))
-    # 436 of 504 match these words; the other 68 are still conditions
-    # ("...GatingConstraint", "...Allowed", "...NotNone")
-    assert len(en) == 504 and hits == 436
+    hits = sum(1 for n in en if n and any(w in n.lower() for w in ("enab", "applic", "avail", "app", "exist", "equip", "is")))
+    assert len(en) == 550 and hits == 476

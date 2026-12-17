@@ -13,14 +13,17 @@ NAME = {(k, str(f["id"])): f.get("name") for k, b in BF.items() for f in b["fiel
 
 
 def test_coverage():
-    # 1,116 via page bindings and label ids, + 78 as table columns (column's 2nd arg = slot)
-    assert UL["stats"]["placed"] == 1194 and UL["stats"]["with sheet"] == 993
-    assert ULM["stats"]["placed"] == 1266
+    # Exact UI bindings (ConnectCtrl + CudTblDlg::ConnectDbField + udSetCtrlRepSlot), 0 heuristics.
+    assert UL["stats"]["placed"] == 1213 and UL["stats"]["with page caption"] == 1213
+    assert UL["stats"]["with sheet"] == 1124
+    assert ULM["stats"]["placed"] == 1294 and ULM["stats"]["with page caption"] == 1294
 
 
-def test_table_columns_have_no_guessed_page():
-    cols = [h for b in UL["fields"].values() for hs in b.values() for h in hs if h.get("via") == "column slot"]
-    assert cols and all(h["page"] is None and h["sheet"] is None for h in cols)
+def test_no_bogus_column_slot_or_label_id_heuristics():
+    # All placements come from exact binary bindings (every entry has a resolved page caption).
+    vias = {h.get("via") for b in UL["fields"].values() for hs in b.values() for h in hs}
+    assert "column slot" not in vias and "label id" not in vias
+    assert vias <= {"ConnectCtrl", "ConnectDbField", "udSetCtrlRepSlot"}
 
 
 def test_tree_order():
@@ -43,19 +46,12 @@ def test_known_placements(block, fid, sheet, page):
     assert any(h["sheet"] == sheet and h["page"] == page for h in hits)
 
 
-def test_label_id_placements_match_field_names():
-    # A field's id is its label's string id, so a control placed via its label id
-    # must show exactly the field's name.
-    n = 0
-    for k, b in UL["fields"].items():
-        for fid, hits in b.items():
-            for h in hits:
-                if h.get("via") == "label id" and h.get("label"):
-                    n += 1
-                    assert h["label"] == NAME[(k, fid)], (k, fid)
-    assert n >= 590
+def test_menu_items_placed_in_display_and_menu():
+    # 0x0016:4313 and 0x0017:10283 are LCD softkey menu items, newly linked via UdcIshXchgInfoList.
+    assert any(h["sheet"] == "Display & Menu" and h["page"] == "Menu Items" for h in UL["fields"]["0x0016"]["4313"])
+    assert any(h["sheet"] == "Display & Menu" and h["page"] == "Menu Items" for h in UL["fields"]["0x0017"]["10283"])
 
 
 def test_pages_have_captions():
     caps = [p["page"] for p in UL["pages"].values()]
-    assert len(caps) == 182 and sum(1 for c in caps if c) >= 170
+    assert len(caps) == 241 and sum(1 for c in caps if c) == 210
