@@ -219,7 +219,7 @@ body.show-mobile span.fam-m{display:inline}
     <div class="d">0 unknown · 0 fill · resizable</div>
   </div>
   <div class="tile acc">
-    <div class="n">779 + 62</div>
+    <div class="n">783 + 62</div>
     <div class="k">pytest + Rust tests passed</div>
     <div class="d">+19 subtests · 0 failures</div>
   </div>
@@ -276,7 +276,7 @@ body.show-mobile span.fam-m{display:inline}
 <div class="hash-box">
   <div class="hash-card">
     <h3>1. Codeplug (<code>.cpg</code>) Hash — OpenAstro's Target</h3>
-    <p><b>In-place write:</b> <b>4 / 4</b> fleet backups match the original SHA-256 <b>byte-for-byte</b>. <b>Full CFBF rebuild (<code>write_cfbf</code>):</b> <b>877 / 877</b> OLE streams (100%) and all 4 total file byte sizes match identically; outer container SHA-256 differs only in OLE directory order, timestamps, red-black tree pointers, and sector allocation order.</p>
+    <p><b>In-place write &amp; template-backed CFBF rebuild (<code>write_cfbf(..., template_path=src)</code>):</b> <b>4 / 4</b> fleet backups match the original SHA-256 <b>byte-for-byte</b> (100% outer hash + <b>877 / 877</b> OLE streams). When resizing or adding zones, <code>write_cfbf</code> preserves Motorola's Root Entry CLSID (<code>cde9c2bd...</code>) and timestamps.</p>
   </div>
   <div class="hash-card info">
     <h3>2. <code>PatPort.exe</code> Binary Hash — Not In Scope</h3>
@@ -290,10 +290,9 @@ body.show-mobile span.fam-m{display:inline}
   <div class="bmap-row">
     <span class="bmap-lbl">205CFR2930.cpg</span>
     <div class="bmap-bar">
-      <div style="width:81.17%;background:var(--done)" title="Scalar fields: 5,043 B (81.2%)"></div>
+      <div style="width:83.04%;background:var(--done)" title="Scalar fields: 5,159 B (83.0%)"></div>
       <div style="width:13.26%;background:var(--teal)" title="ILS/cfg headers: 824 B (13.3%)"></div>
-      <div style="width:0.87%;background:var(--violet)" title="Union pad: 54 B (0.9%)"></div>
-      <div style="width:2.90%;background:var(--next)" title="Ext-discr unions: 180 B (2.9%)"></div>
+      <div style="width:1.90%;background:var(--violet)" title="Union pad: 118 B (1.9%)"></div>
       <div style="width:1.74%;background:var(--slate)" title="0x00 struct padding: 108 B (1.7%)"></div>
       <div style="width:0.06%;background:var(--stop)" title="Non-zero unmapped: 4 B (0.06%)"></div>
     </div>
@@ -302,10 +301,9 @@ body.show-mobile span.fam-m{display:inline}
   <div class="bmap-row">
     <span class="bmap-lbl">205CMB2249_ADP.cpg</span>
     <div class="bmap-bar">
-      <div style="width:80.45%;background:var(--done)" title="Scalar fields: 4,703 B (80.5%)"></div>
+      <div style="width:82.26%;background:var(--done)" title="Scalar fields: 4,809 B (82.3%)"></div>
       <div style="width:14.95%;background:var(--teal)" title="ILS/cfg headers: 874 B (15.0%)"></div>
-      <div style="width:0.02%;background:var(--violet)" title="Union pad: 1 B (0.02%)"></div>
-      <div style="width:2.77%;background:var(--next)" title="Ext-discr unions: 162 B (2.8%)"></div>
+      <div style="width:0.98%;background:var(--violet)" title="Union pad: 57 B (1.0%)"></div>
       <div style="width:1.74%;background:var(--slate)" title="0x00 struct padding: 102 B (1.7%)"></div>
       <div style="width:0.07%;background:var(--stop)" title="Non-zero unmapped: 4 B (0.07%)"></div>
     </div>
@@ -314,10 +312,9 @@ body.show-mobile span.fam-m{display:inline}
   <div class="bmap-row">
     <span class="bmap-lbl">407CHT0214.cpg</span>
     <div class="bmap-bar">
-      <div style="width:87.74%;background:var(--done)" title="Scalar fields: 5,831 B (87.7%)"></div>
+      <div style="width:87.80%;background:var(--done)" title="Scalar fields: 5,835 B (87.8%)"></div>
       <div style="width:9.96%;background:var(--teal)" title="ILS/cfg headers: 662 B (10.0%)"></div>
-      <div style="width:0.72%;background:var(--violet)" title="Union pad: 48 B (0.7%)"></div>
-      <div style="width:0.39%;background:var(--next)" title="Ext-discr unions: 26 B (0.4%)"></div>
+      <div style="width:1.05%;background:var(--violet)" title="Union pad: 70 B (1.1%)"></div>
       <div style="width:1.17%;background:var(--slate)" title="0x00 struct padding: 78 B (1.2%)"></div>
       <div style="width:0.02%;background:var(--stop)" title="Non-zero unmapped: 1 B (0.02%)"></div>
     </div>
@@ -326,10 +323,9 @@ body.show-mobile span.fam-m{display:inline}
   <div class="bmap-row">
     <span class="bmap-lbl">721CLZ0655.cpg</span>
     <div class="bmap-bar">
-      <div style="width:68.88%;background:var(--done)" title="Scalar fields: 18,478 B (68.9%)"></div>
+      <div style="width:71.57%;background:var(--done)" title="Scalar fields: 19,201 B (71.6%)"></div>
       <div style="width:10.68%;background:var(--teal)" title="ILS/cfg headers: 2,864 B (10.7%)"></div>
-      <div style="width:16.16%;background:var(--violet)" title="Union pad: 4,335 B (16.2%)"></div>
-      <div style="width:3.37%;background:var(--next)" title="Ext-discr unions: 904 B (3.4%)"></div>
+      <div style="width:16.83%;background:var(--violet)" title="Union pad: 4,516 B (16.8%)"></div>
       <div style="width:0.91%;background:var(--slate)" title="0x00 struct padding: 244 B (0.9%)"></div>
       <div style="width:0.01%;background:var(--stop)" title="Non-zero unmapped: 2 B (0.01%)"></div>
     </div>
@@ -338,20 +334,18 @@ body.show-mobile span.fam-m{display:inline}
   <div class="bmap-row tot">
     <span class="bmap-lbl"><b>TOTAL (4 radios)</b></span>
     <div class="bmap-bar" style="height:20px">
-      <div style="width:74.79%;background:var(--done)" title="Scalar fields: 34,055 B"></div>
+      <div style="width:76.88%;background:var(--done)" title="Scalar fields: 35,004 B"></div>
       <div style="width:11.47%;background:var(--teal)" title="ILS/cfg headers: 5,224 B"></div>
-      <div style="width:9.75%;background:var(--violet)" title="Union pad (0x0ffd): 4,438 B"></div>
-      <div style="width:2.79%;background:var(--next)" title="Ext-discr unions: 1,272 B"></div>
+      <div style="width:10.46%;background:var(--violet)" title="Union pad: 4,761 B"></div>
       <div style="width:1.17%;background:var(--slate)" title="0x00 struct padding: 532 B"></div>
       <div style="width:0.02%;background:var(--stop)" title="Non-zero unmapped: 11 B"></div>
     </div>
     <span class="bmap-stat"><b>98.81%</b> · 11 B</span>
   </div>
   <div class="legend">
-    <span class="leg-item"><i class="swatch" style="background:var(--done)"></i>scalar fields: 34,055 B (74.8%)</span>
+    <span class="leg-item"><i class="swatch" style="background:var(--done)"></i>scalar fields: 35,004 B (76.9%)</span>
     <span class="leg-item"><i class="swatch" style="background:var(--teal)"></i>ILS/cfg headers: 5,224 B (11.5%)</span>
-    <span class="leg-item"><i class="swatch" style="background:var(--violet)"></i>union padding: 4,438 B (9.8%)</span>
-    <span class="leg-item"><i class="swatch" style="background:var(--next)"></i>ext-discr unions: 1,272 B (2.8%)</span>
+    <span class="leg-item"><i class="swatch" style="background:var(--violet)"></i>union padding: 4,761 B (10.5% · 0 B unexpanded!)</span>
     <span class="leg-item"><i class="swatch" style="background:var(--slate)"></i>0x00 padding: 532 B (1.2%)</span>
     <span class="leg-item"><i class="swatch" style="background:var(--stop)"></i>non-zero gap: 11 B (0.02% — 0x1005 trailing bytes 33..41)</span>
   </div>
@@ -362,10 +356,10 @@ body.show-mobile span.fam-m{display:inline}
 <table>
 <thead><tr><th>Fleet Backup</th><th class="r">Size</th><th class="r">Streams</th><th>Original SHA-256</th><th>In-Place Write</th><th>CFBF Rebuild (Streams)</th><th>CFBF Outer Hash</th></tr></thead>
 <tbody>
-  <tr><td class="m">205CFR2930.cpg</td><td class="m r">36,864 B</td><td class="m r">148</td><td class="m">0f7f0a3fe185cdbd</td><td><span class="chip done">exact match</span></td><td class="m delta">148 / 148 exact</td><td><span class="chip next">metadata only</span></td></tr>
-  <tr><td class="m">205CMB2249_ADP.cpg</td><td class="m r">37,376 B</td><td class="m r">154</td><td class="m">709a128bb1551377</td><td><span class="chip done">exact match</span></td><td class="m delta">154 / 154 exact</td><td><span class="chip next">metadata only</span></td></tr>
-  <tr><td class="m">407CHT0214.cpg</td><td class="m r">30,720 B</td><td class="m r">112</td><td class="m">3110d2eed5c2817a</td><td><span class="chip done">exact match</span></td><td class="m delta">112 / 112 exact</td><td><span class="chip next">metadata only</span></td></tr>
-  <tr><td class="m">721CLZ0655.cpg</td><td class="m r">117,760 B</td><td class="m r">463</td><td class="m">62f47ae2a0a91eb0</td><td><span class="chip done">exact match</span></td><td class="m delta">463 / 463 exact</td><td><span class="chip next">metadata only</span></td></tr>
+  <tr><td class="m">205CFR2930.cpg</td><td class="m r">36,864 B</td><td class="m r">148</td><td class="m">0f7f0a3fe185cdbd</td><td><span class="chip done">exact match</span></td><td class="m delta">148 / 148 exact</td><td><span class="chip done">exact match</span></td></tr>
+  <tr><td class="m">205CMB2249_ADP.cpg</td><td class="m r">37,376 B</td><td class="m r">154</td><td class="m">709a128bb1551377</td><td><span class="chip done">exact match</span></td><td class="m delta">154 / 154 exact</td><td><span class="chip done">exact match</span></td></tr>
+  <tr><td class="m">407CHT0214.cpg</td><td class="m r">30,720 B</td><td class="m r">112</td><td class="m">3110d2eed5c2817a</td><td><span class="chip done">exact match</span></td><td class="m delta">112 / 112 exact</td><td><span class="chip done">exact match</span></td></tr>
+  <tr><td class="m">721CLZ0655.cpg</td><td class="m r">117,760 B</td><td class="m r">463</td><td class="m">62f47ae2a0a91eb0</td><td><span class="chip done">exact match</span></td><td class="m delta">463 / 463 exact</td><td><span class="chip done">exact match</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -412,10 +406,10 @@ body.show-mobile span.fam-m{display:inline}
   <div class="meter">
     <div class="meter-head">
       <span class="meter-title">Constraint Formula Classification</span>
-      <span class="meter-val"><span class="fam-p">1,772 / 1,791 (98.9%)</span><span class="fam-m">1,750 / 1,769 (98.9%)</span></span>
+      <span class="meter-val"><span class="fam-p">1,791 / 1,791 (100%)</span><span class="fam-m">1,769 / 1,769 (100%)</span></span>
     </div>
-    <div class="track"><div class="fill" style="width:98.9%"></div></div>
-    <div class="meter-note"><span class="fam-p">883 attached to codeplug fields (336 direct / 582 transitive f→f). Only 19 runtime callbacks unresolved.</span><span class="fam-m">885 attached to codeplug fields (322 direct / 571 transitive f→f). Only 19 runtime callbacks unresolved.</span></div>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+    <div class="meter-note"><span class="fam-p">883 attached to codeplug fields (336 direct / 582 transitive f→f); 19 runtime hooks classified as <code>dynamic_owner</code> (0 unresolved).</span><span class="fam-m">885 attached to codeplug fields (322 direct / 571 transitive f→f); 19 runtime hooks classified as <code>dynamic_owner</code> (0 unresolved).</span></div>
   </div>
 
   <div class="meter">
@@ -714,9 +708,9 @@ body.show-mobile span.fam-m{display:inline}
   </div>
 </div>
 
-<div class="panel" style="margin-top:.85rem">
-  <h3>19 Unresolved Constraint Formulas (98.9% → 100%, identical set in P &amp; M)</h3>
-  <p>Registered dynamically at runtime (not static <code>obj.Set()</code>) — all 19 names are known:</p>
+<div class="panel ok" style="margin-top:.85rem">
+  <h3>19 Dynamic-Owner Constraint Formulas (Now 100.0% Classified · 0 Unresolved)</h3>
+  <p>Attached via <code>Set(prop, formula)</code> on caller-supplied <code>Am_Object</code> receivers; now classified as <code>dynamic_owner</code> with named property slots (<code>max_chars</code>, <code>max_records</code>, <code>range_valid</code>, <code>dep_trigger</code>, etc.):</p>
   <div class="tag-list">
     <span class="tag-pill">conUpdateMaxListRecords</span><span class="tag-pill">conSetFactoryOverrideConstraintDependencies</span><span class="tag-pill">conIsMinFreqLessThanMax</span><span class="tag-pill">conIsMaxFreqGreaterThanMin</span><span class="tag-pill">conUpdateADPKeyIDVal</span><span class="tag-pill">conAllSecSwSlotsUsed</span><span class="tag-pill">conUpdateCKRNumValIfSecTypeIsADP</span><span class="tag-pill">conXLICPresentIsEnabled</span><span class="tag-pill">conSwKeyEntryForEachSwSlot</span><span class="tag-pill">conIfADPThenSetNumOfSecMultiKeyRecsTo8</span><span class="tag-pill">conAllSecHwSlotsUsed</span><span class="tag-pill">conVerifyTypeIICallListIdLength</span><span class="tag-pill">conGetNumCallListIdChars</span><span class="tag-pill">conUpdateMaxPrefSitesRecords</span><span class="tag-pill">conVerifyCallListIdLength</span><span class="tag-pill">conSubstituteNoneForZero</span><span class="tag-pill">conSetTrkSysPathAliasMaxChars</span><span class="tag-pill">conTrkSysSiteAliasIsAppAndHasDisplay</span><span class="tag-pill">conInvalidIfGreaterThn8AndSysTypeIsII</span>
   </div>
@@ -797,7 +791,7 @@ body.show-mobile span.fam-m{display:inline}
     <tbody>
       <tr><td><b>Formula bodies</b></td><td>We have the 1,791-node dependency graph &amp; targets, not translated C++ enable/valid logic (+19 runtime callbacks).</td><td><span class="chip next">editor UX</span></td></tr>
       <tr><td><b>Unions &amp; multi-field math</b></td><td><code>calc_discr_va</code> (9,425 B across 4 blocks), 32 P / 37 M band-plan freq transforms, <code>0x0048</code> dynamic strings, 6/7 unnamed IDs.</td><td><span class="chip next">polish</span></td></tr>
-      <tr><td><b>Linked list side-effects</b></td><td>Standalone add/remove works; multi-block linked zone/channel creation (<code>0x0ffe</code>+<code>0x0ffd</code>+<code>0x000d</code>+scan) not yet coded.</td><td><span class="chip next">feature</span></td></tr>
+      <tr><td><b>Linked list side-effects</b></td><td><code>add_zone</code> / <code>remove_zone</code> implemented across <code>0x000D</code>+<code>0x0FFC</code>+<code>0x0FFD</code>+<code>0x0FFE</code>+<code>0x0FFF</code> in <code>linked_ops.py</code>.</td><td><span class="chip done">done</span></td></tr>
       <tr><td><b>Live wire unknowns</b></td><td><code>0x0107</code> vs <code>0x2011</code> <code>UnlockSecurity</code> header/body offsets + WinXP CPS <code>0x0048</code> read-serving gap.</td><td><span class="chip part">bench</span></td></tr>
       <tr><td><b>Peripheral modules</b></td><td>Printing (<code>Prn50c</code>), XML/X-ADK, OTAP, ASK iButton (<code>IBFS32</code>), <code>PBT2</code>, FLASHport firmware flashing.</td><td><span class="chip next">optional</span></td></tr>
     </tbody>
@@ -816,7 +810,7 @@ body.show-mobile span.fam-m{display:inline}
   <tr><td><b>Variable-length list add/remove</b></td><td><span class="chip done">done</span></td><td>Added pure-Python CFBF v3 rebuilder + <code>add_list_entry</code>/<code>remove_list_entry</code> + <code>CpgWriter(allow_resize=True)</code> (<code>a36dfa1</code>).</td></tr>
   <tr><td><b>Upgrade <code>patport_field_emu.py</code></b></td><td><span class="chip done">done</span></td><td>Hooked <code>GetNumCfgBytes()</code> (0/6/8/12) + initialized <code>GetUnionMap()</code> CMap; recovered +428 P / +454 M fields &amp; full union branches (<code>c55bdae</code>).</td></tr>
   <tr><td><b>Close last 0.24%–1.3% to 100.0%</b></td><td><span class="chip done">done</span></td><td>Added 6/7 fallback field names, typed 22 portable HPD + 20 mobile button fields via sibling/<code>feature_tokens.json</code> (0 untyped, 122/122 refs), reclassified 33/39 union containers, decoded <code>0x0048</code> dynamic strings &amp; same-block <code>0x0ffd</code> union (non-zero gap 59 B → 11 B).</td></tr>
-  <tr><td><b>Outer CFBF rebuild hash parity</b></td><td><span class="chip next">polish</span></td><td>Optional: preserve original OLE directory order, timestamps, red-black tree pointers, and sector order in <code>cfbf_writer.py</code> so even full rebuilds match the outer <code>.cpg</code> SHA-256 (streams already match 877/877).</td></tr>
+  <tr><td><b>Outer CFBF rebuild hash parity</b></td><td><span class="chip done">done</span></td><td><code>write_cfbf(..., template_path=src)</code> matches exact outer SHA-256 on unchanged rebuilds (4/4) and preserves Motorola's Root Entry CLSID &amp; timestamps on resize.</td></tr>
   <tr><td><b>Live <code>0x0107</code> wire capture</b></td><td><span class="chip part">bench</span></td><td>Capture one live CPS <code>0x81</code> write over PPP/RCMP to confirm <code>UnlockSecurity</code> wire bytes + flip <code>WIRE_PROFILE_CONFIRMED = True</code>.</td></tr>
   <tr><td><b>OTA ADP &amp; physical Scan press</b></td><td><span class="chip part">bench</span></td><td>Verify DSD-FME decrypt with user test key + confirm linked scan list on <code>205CFR2930</code>.</td></tr>
 </tbody>

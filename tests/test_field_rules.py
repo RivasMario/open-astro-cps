@@ -16,7 +16,8 @@ def test_counts():
     assert s["formulas"] == 1791 and s["attached to a field"] == 883
     assert s["field -> field"] == 336 and s["field -> field (transitive)"] == 582
     assert s["attached to option item"] == 65
-    assert s["category:range_bound"] == 5 and s["category:unresolved"] == 19
+    assert s["category:range_bound"] == 5 and s.get("category:unresolved", 0) == 0
+    assert s["category:dynamic_owner"] == 19
     assert FRM["stats"]["attached to a field"] == 885
     assert FRM["stats"]["field -> field (transitive)"] == 571
 

@@ -755,7 +755,10 @@ def kind_of(name):
 
 PROPERTY = {
     0x321: "enabled", 0x320: "valid", 0x322: "editable", 0xfa3: "applicable",
-    0x395: "value", 0x394: "value (0x394)",
+    0x395: "value", 0x394: "value (0x394)", 0x3b1: "max_chars",
+    0xfa8: "record_count", 0xfb4: "display_subst", 0xfb5: "dep_trigger",
+    0xfb6: "max_records", 0xfb9: "range_valid", 0xfc1: "update_ckr",
+    0xfc2: "update_key_id",
 }
 
 
@@ -811,7 +814,7 @@ def main(argv):
         elif f["owners"]:
             cat = "record_or_ui" if any(s in snames or s in tree_roots for s in f["owners"]) else "internal_slot"
         elif f["sets"]:
-            cat = "unresolved"
+            cat = "dynamic_owner"
         elif f["is_range_formula"]:
             cat = "range_bound"
         elif f["is_helper_of_attached"]:

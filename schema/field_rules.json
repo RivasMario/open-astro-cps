@@ -15,26 +15,26 @@
   "category:internal_slot": 11,
   "attached to option item": 65,
   "category:field_option": 65,
-  "category:unresolved": 19,
+  "category:dynamic_owner": 19,
   "category:range_bound": 5,
   "property:enabled": 495,
   "property:valid": 104,
   "property:value (0x394)": 23,
-  "property:0xfb9": 16,
+  "property:range_valid": 16,
   "property:value": 85,
   "property:0xfa7": 14,
-  "property:0xfb4": 15,
+  "property:display_subst": 15,
   "property:applicable": 49,
   "property:editable": 52,
   "property:0xfbb": 6,
   "property:0xfc5": 2,
   "property:0xfc4": 1,
-  "property:0xfb5": 31,
+  "property:dep_trigger": 31,
   "property:0xfc0": 13,
   "property:0x385": 3,
   "property:0xfbc": 1,
   "property:0xfa9": 2,
-  "property:0x3b1": 5,
+  "property:max_chars": 5,
   "property:0x38d": 1,
   "property:0x38c": 1,
   "property:0xfbe": 3,
@@ -400,7 +400,7 @@
    "category": "record_or_ui",
    "fn": "0x448298",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -492,7 +492,7 @@
    "category": "record_or_ui",
    "fn": "0x449b5d",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -809,7 +809,7 @@
    "category": "field",
    "fn": "0x44a541",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -1170,7 +1170,7 @@
    "category": "record_or_ui",
    "fn": "0x4462d0",
    "property": [
-    "0xfa8"
+    "record_count"
    ],
    "property_slots": [
     4008
@@ -1200,7 +1200,7 @@
    "category": "record_or_ui",
    "fn": "0x446125",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -1625,7 +1625,7 @@
    "category": "field",
    "fn": "0x447aa8",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -2364,7 +2364,7 @@
    "category": "field",
    "fn": "0x449d56",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -2572,7 +2572,7 @@
    "category": "field",
    "fn": "0x448491",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -2706,7 +2706,7 @@
    "category": "record_or_ui",
    "fn": "0x448c81",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -8344,8 +8344,8 @@
    "category": "field",
    "fn": "0x639b5f",
    "property": [
-    "0xfb5",
-    "0xfb9"
+    "dep_trigger",
+    "range_valid"
    ],
    "property_slots": [
     4021,
@@ -9191,7 +9191,7 @@
    "category": "field",
    "fn": "0x63de23",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -9330,7 +9330,7 @@
    "category": "field",
    "fn": "0x63e0f4",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -13454,7 +13454,7 @@
    "category": "field",
    "fn": "0x6597ca",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -15099,7 +15099,7 @@
    "category": "field",
    "fn": "0x768b77",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -15236,10 +15236,10 @@
   {
    "name": "conUpdateMaxListRecords",
    "kind": "range",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0x758ba5",
    "property": [
-    "0xfb6"
+    "max_records"
    ],
    "property_slots": [
     4022
@@ -15710,7 +15710,7 @@
    "category": "field",
    "fn": "0x76896a",
    "property": [
-    "0xfb5",
+    "dep_trigger",
     "0xfc0"
    ],
    "property_slots": [
@@ -15777,7 +15777,7 @@
    "category": "field",
    "fn": "0x77746a",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -16312,7 +16312,7 @@
    "category": "record_or_ui",
    "fn": "0x75d2b1",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -16875,7 +16875,7 @@
    "category": "record_or_ui",
    "fn": "0x75d5d4",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -17372,7 +17372,7 @@
    "category": "field",
    "fn": "0x76a32f",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -18061,7 +18061,7 @@
    "category": "record_or_ui",
    "fn": "0x77c47b",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -18383,7 +18383,7 @@
    "category": "field",
    "fn": "0x76a6a3",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -18889,7 +18889,7 @@
    "category": "field",
    "fn": "0x7835e6",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -18984,7 +18984,7 @@
    "category": "field",
    "fn": "0x768db7",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -19388,7 +19388,7 @@
    "category": "record_or_ui",
    "fn": "0x75dc40",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -19428,7 +19428,7 @@
    "category": "record_or_ui",
    "fn": "0x75a9d3",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -20135,8 +20135,8 @@
    "fn": "0x771f82",
    "property": [
     "0xfa7",
-    "0xfb5",
-    "0xfb9",
+    "dep_trigger",
+    "range_valid",
     "0xfbc"
    ],
    "property_slots": [
@@ -20907,7 +20907,7 @@
    "category": "field",
    "fn": "0x767de6",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -21035,7 +21035,7 @@
    "category": "field",
    "fn": "0x767c48",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -21288,7 +21288,7 @@
    "category": "record_or_ui",
    "fn": "0x75d8f7",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -21689,7 +21689,7 @@
    "category": "field",
    "fn": "0x774aab",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -21916,7 +21916,7 @@
    "category": "field",
    "fn": "0x786968",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -22019,7 +22019,7 @@
    "category": "field",
    "fn": "0x7746f1",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -22071,7 +22071,7 @@
    "category": "field",
    "fn": "0x774e9e",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -22214,7 +22214,7 @@
    "category": "field",
    "fn": "0x782743",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -22551,7 +22551,7 @@
    "category": "field",
    "fn": "0x7691be",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -22577,7 +22577,7 @@
    "category": "field",
    "fn": "0x7692e5",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -22700,7 +22700,7 @@
    "category": "field",
    "fn": "0x77f386",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -23287,7 +23287,7 @@
    "category": "record_or_ui",
    "fn": "0x758fe1",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -23665,7 +23665,7 @@
    "category": "field",
    "fn": "0x7690ba",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -24265,7 +24265,7 @@
    "category": "field",
    "fn": "0x836c47",
    "property": [
-    "0x3b1"
+    "max_chars"
    ],
    "property_slots": [
     945
@@ -24452,7 +24452,7 @@
    "category": "record_or_ui",
    "fn": "0x834ef7",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -24528,7 +24528,7 @@
    "category": "field",
    "fn": "0x8343d9",
    "property": [
-    "0x3b1"
+    "max_chars"
    ],
    "property_slots": [
     945
@@ -24587,7 +24587,7 @@
    "category": "field",
    "fn": "0x834fd4",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -24766,7 +24766,7 @@
    "category": "record_or_ui",
    "fn": "0x8352c2",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -24790,7 +24790,7 @@
    "category": "field",
    "fn": "0x834790",
    "property": [
-    "0x3b1"
+    "max_chars"
    ],
    "property_slots": [
     945
@@ -24816,7 +24816,7 @@
    "category": "field",
    "fn": "0x8346a4",
    "property": [
-    "0x3b1"
+    "max_chars"
    ],
    "property_slots": [
     945
@@ -25128,7 +25128,7 @@
    "category": "field",
    "fn": "0x83539f",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -25607,7 +25607,7 @@
    "category": "record_or_ui",
    "fn": "0x876fc5",
    "property": [
-    "0xfa8"
+    "record_count"
    ],
    "property_slots": [
     4008
@@ -25818,10 +25818,10 @@
   {
    "name": "conSetFactoryOverrideConstraintDependencies",
    "kind": "other",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0x8f5795",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -25840,10 +25840,10 @@
   {
    "name": "conIsMinFreqLessThanMax",
    "kind": "range",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0x8f5d0c",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -25876,10 +25876,10 @@
   {
    "name": "conIsMaxFreqGreaterThanMin",
    "kind": "range",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0x8f5aac",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -25915,7 +25915,7 @@
    "category": "record_or_ui",
    "fn": "0x8f6ae5",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -25949,7 +25949,7 @@
    "category": "record_or_ui",
    "fn": "0x8feb05",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -25983,7 +25983,7 @@
    "category": "record_or_ui",
    "fn": "0x906b35",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -26013,7 +26013,7 @@
    "category": "record_or_ui",
    "fn": "0x90ea15",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -26047,7 +26047,7 @@
    "category": "record_or_ui",
    "fn": "0x916a35",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -26097,7 +26097,7 @@
    "category": "field",
    "fn": "0x98b525",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -26147,7 +26147,7 @@
    "category": "record_or_ui",
    "fn": "0x98b64c",
    "property": [
-    "0xfa8"
+    "record_count"
    ],
    "property_slots": [
     4008
@@ -30740,7 +30740,7 @@
    "category": "field",
    "fn": "0xa073db",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -33628,7 +33628,7 @@
    "category": "record_or_ui",
    "fn": "0xb6a725",
    "property": [
-    "0xfa8"
+    "record_count"
    ],
    "property_slots": [
     4008
@@ -35523,7 +35523,7 @@
    "category": "field",
    "fn": "0xba2875",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -35760,7 +35760,7 @@
    "category": "record_or_ui",
    "fn": "0xb9f157",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -35831,7 +35831,7 @@
    "category": "record_or_ui",
    "fn": "0xb9fbfe",
    "property": [
-    "0xfb6"
+    "max_records"
    ],
    "property_slots": [
     4022
@@ -36004,7 +36004,7 @@
    "category": "record_or_ui",
    "fn": "0xba06bd",
    "property": [
-    "0xfb6"
+    "max_records"
    ],
    "property_slots": [
     4022
@@ -36306,7 +36306,7 @@
    "property": [
     "enabled",
     "editable",
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     801,
@@ -36429,7 +36429,7 @@
    "category": "record_or_ui",
    "fn": "0xba24b9",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -36457,7 +36457,7 @@
    "category": "record_or_ui",
    "fn": "0xba08bd",
    "property": [
-    "0xfb6"
+    "max_records"
    ],
    "property_slots": [
     4022
@@ -36599,7 +36599,7 @@
    "category": "record_or_ui",
    "fn": "0xb9fd4b",
    "property": [
-    "0xfb6"
+    "max_records"
    ],
    "property_slots": [
     4022
@@ -37127,7 +37127,7 @@
    "category": "field",
    "fn": "0xbd545d",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -37511,7 +37511,7 @@
    "category": "field",
    "fn": "0xbcfff1",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -38602,7 +38602,7 @@
    "category": "field",
    "fn": "0xbd6d94",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -38946,7 +38946,7 @@
    "category": "field",
    "fn": "0xbcf7d1",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -39270,7 +39270,7 @@
    "fn": "0xbce5f5",
    "property": [
     "value",
-    "0x3b1"
+    "max_chars"
    ],
    "property_slots": [
     917,
@@ -40011,7 +40011,7 @@
    "category": "field",
    "fn": "0xbcf987",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -41796,7 +41796,7 @@
    "category": "record_or_ui",
    "fn": "0xd2fe5c",
    "property": [
-    "0xfa8"
+    "record_count"
    ],
    "property_slots": [
     4008
@@ -41990,7 +41990,7 @@
    "category": "field",
    "fn": "0xd31113",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -42149,7 +42149,7 @@
    "category": "field",
    "fn": "0xdb091e",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -42256,10 +42256,10 @@
   {
    "name": "conUpdateADPKeyIDVal",
    "kind": "other",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xdb5183",
    "property": [
-    "0xfc2"
+    "update_key_id"
    ],
    "property_slots": [
     4034
@@ -42351,10 +42351,10 @@
   {
    "name": "conAllSecSwSlotsUsed",
    "kind": "other",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xdaf4c5",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -42419,10 +42419,10 @@
   {
    "name": "conUpdateCKRNumValIfSecTypeIsADP",
    "kind": "other",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xdb2088",
    "property": [
-    "0xfc1"
+    "update_ckr"
    ],
    "property_slots": [
     4033
@@ -42627,7 +42627,7 @@
   {
    "name": "conXLICPresentIsEnabled",
    "kind": "enabled",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xdac2c5",
    "property": [
     "enabled"
@@ -42725,7 +42725,7 @@
    "fn": "0xdb037e",
    "property": [
     "value",
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     917,
@@ -42989,10 +42989,10 @@
   {
    "name": "conSwKeyEntryForEachSwSlot",
    "kind": "other",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xdb0441",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -43048,7 +43048,7 @@
    "category": "field",
    "fn": "0xdb2cae",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -43073,10 +43073,10 @@
   {
    "name": "conIfADPThenSetNumOfSecMultiKeyRecsTo8",
    "kind": "other",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xdb222a",
    "property": [
-    "0xfa8"
+    "record_count"
    ],
    "property_slots": [
     4008
@@ -43100,10 +43100,10 @@
   {
    "name": "conAllSecHwSlotsUsed",
    "kind": "other",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xdaec02",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -43136,7 +43136,7 @@
    "category": "field",
    "fn": "0xdb4a24",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -43368,7 +43368,7 @@
    "category": "field",
    "fn": "0xdb54f1",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -43997,7 +43997,7 @@
   {
    "name": "conVerifyTypeIICallListIdLength",
    "kind": "list",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xf07eee",
    "property": [
     "valid"
@@ -44151,10 +44151,10 @@
   {
    "name": "conGetNumCallListIdChars",
    "kind": "list",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xf08872",
    "property": [
-    "0x3b1"
+    "max_chars"
    ],
    "property_slots": [
     945
@@ -44219,10 +44219,10 @@
   {
    "name": "conUpdateMaxPrefSitesRecords",
    "kind": "range",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xf0691b",
    "property": [
-    "0xfb6"
+    "max_records"
    ],
    "property_slots": [
     4022
@@ -44706,7 +44706,7 @@
   {
    "name": "conVerifyCallListIdLength",
    "kind": "list",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xf07c90",
    "property": [
     "valid"
@@ -45529,7 +45529,7 @@
    "category": "record_or_ui",
    "fn": "0xf08ec8",
    "property": [
-    "0xfa8"
+    "record_count"
    ],
    "property_slots": [
     4008
@@ -45657,7 +45657,7 @@
    "category": "record_or_ui",
    "fn": "0xf08c8f",
    "property": [
-    "0xfa8"
+    "record_count"
    ],
    "property_slots": [
     4008
@@ -45776,7 +45776,7 @@
    "category": "record_or_ui",
    "fn": "0xf2062d",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -46121,7 +46121,7 @@
    "category": "field",
    "fn": "0xf1337f",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -46737,7 +46737,7 @@
    "category": "field",
    "fn": "0xf18d29",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -46829,7 +46829,7 @@
    "category": "field",
    "fn": "0xf211bc",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -46939,7 +46939,7 @@
    "category": "field",
    "fn": "0xf12a70",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -47056,7 +47056,7 @@
    "category": "record_or_ui",
    "fn": "0xf1d8ce",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -47361,7 +47361,7 @@
    "category": "field",
    "fn": "0xf12d32",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -47436,10 +47436,10 @@
   {
    "name": "conSubstituteNoneForZero",
    "kind": "other",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xf185b0",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -47946,7 +47946,7 @@
    "category": "field",
    "fn": "0xf193d3",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -49846,7 +49846,7 @@
    "category": "record_or_ui",
    "fn": "0xf1b4f1",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -49920,7 +49920,7 @@
    "category": "field",
    "fn": "0xf21311",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -50554,7 +50554,7 @@
    "category": "field",
    "fn": "0xf11675",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -50929,7 +50929,7 @@
    "category": "field",
    "fn": "0x1009d4e",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -52363,7 +52363,7 @@
    "category": "record_or_ui",
    "fn": "0x100d611",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -52737,7 +52737,7 @@
    "category": "field",
    "fn": "0x1009ec8",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -52815,7 +52815,7 @@
    "category": "field",
    "fn": "0x100af85",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -52903,7 +52903,7 @@
    "category": "record_or_ui",
    "fn": "0x10110ed",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -53841,7 +53841,7 @@
    "category": "field",
    "fn": "0x100ffa7",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -54104,7 +54104,7 @@
    "category": "field",
    "fn": "0x10112e6",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -54359,10 +54359,10 @@
   {
    "name": "conSetTrkSysPathAliasMaxChars",
    "kind": "range",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0xffd8e6",
    "property": [
-    "0x3b1"
+    "max_chars"
    ],
    "property_slots": [
     945
@@ -55105,7 +55105,7 @@
    "category": "record_or_ui",
    "fn": "0x1011da3",
    "property": [
-    "0xfb9"
+    "range_valid"
    ],
    "property_slots": [
     4025
@@ -55469,7 +55469,7 @@
    "category": "field",
    "fn": "0x1009f82",
    "property": [
-    "0xfb5"
+    "dep_trigger"
    ],
    "property_slots": [
     4021
@@ -55845,7 +55845,7 @@
    "category": "field",
    "fn": "0x10108eb",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -55961,7 +55961,7 @@
   {
    "name": "conTrkSysSiteAliasIsAppAndHasDisplay",
    "kind": "other",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0x100732e",
    "property": [
     "enabled"
@@ -56751,7 +56751,7 @@
    "category": "field",
    "fn": "0x100d80a",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020
@@ -57005,7 +57005,7 @@
   {
    "name": "conInvalidIfGreaterThn8AndSysTypeIsII",
    "kind": "other",
-   "category": "unresolved",
+   "category": "dynamic_owner",
    "fn": "0x100cccd",
    "property": [
     "valid"
@@ -57476,7 +57476,7 @@
    "category": "field",
    "fn": "0x11e9da9",
    "property": [
-    "0xfb4"
+    "display_subst"
    ],
    "property_slots": [
     4020

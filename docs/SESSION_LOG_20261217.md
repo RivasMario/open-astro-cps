@@ -101,6 +101,12 @@ Completed all 4 offline follow-up tasks from §1–§6:
    - Added `--sibling` cross-family typing + `feature_tokens.json` fallback in `tools/build_field_values.py`: typed all 22 portable `0x0fe6` HPD fields (correcting `13658` from name-rule `ref` to `bool`) and all 20 mobile `0x0021`/`0x0023` control-head button fields → **`2,356/2,356` P & `2,781/2,781` M UI-linked typed (`100.0%`, `0` untyped)**, **`122/122` refs measured (`0` name-rule guesses, both families)**, **`382/382` P & `420/420` M range scaling rules (`0` missing, `0` unknown)**.
    - Added dynamic-length `0x0048` (`ID Disp List Vector`) prefix string decoding via sibling `4858` (`"ID: "`, `"EM: "`, `"CA: "`, marking `count_for=4859`) and same-block `0x0ffd` union `11556` auto-selection via sibling `11501` (`0x0FE4` Trunking → `11554`, `0x0FFB` Conventional → `11555`, marking `discriminates=11556`). Fleet non-zero unmapped bytes dropped from `59 B` → **`11 B` out of `45,532 B` (`0.02%`)**, and unexpanded cross-block unions dropped from `9,425 B` → **`1,272 B`**.
 
+6. **Offline Boundary Closure (cross-block unions, 100% formula classification, linked zone ops, CFBF template parity):**
+   - Added `Schema.build_context()` and `Schema.decode_cpg()` covering all 13 cross-block/same-block union discriminator families (`0x0fe6`, `0x0fe1`, `0x0fe2`, `0x0fe3`, `0x0fe4`, `0x0fd3`, `0x0fd5`, `0x0fe5`, `0x0fe0`, `0x0fe7`, `0x0ff1`, `0x0ff3`, `0x0ffb`, `0x0fcd`, `0x003c`, `0x003d`), plus `step is None` guard in `eval_to_display()` for `logical_index` (e.g. `Maximum Slot Size`). **0 unselected unions** across all 4 fleet backups (`ext_union`: `1,272 B → 0 B`, `scalar`: `35,004 B`).
+   - Named 8 constraint property slots (`max_chars`, `record_count`, `display_subst`, `dep_trigger`, `max_records`, `range_valid`, `update_ckr`, `update_key_id`) and classified the 19 runtime-receiver formulas as `dynamic_owner` in `tools/field_rules.py` → **`1,791/1,791` P & `1,769/1,769` M (`100.0%`, `0` unresolved)**.
+   - Added `CpgWriter.add_block()` / `remove_block()` (refusing `0x82`), stream-removal rebuild detection, and `src/open_astro/schema/linked_ops.py` (`add_zone` / `remove_zone` coordinating `0x000D`, `0x0FFC`, `0x0FFD`, `0x0FFE`, `0x0FFF` with listlet chain walking and instance compaction).
+   - Added `template_path` support in `write_cfbf()`: **4/4 exact outer `.cpg` SHA-256 parity** on unchanged rebuilds, and Root Entry CLSID + timestamp preservation on resized rebuilds. Pinned by `tests/test_linked_ops_and_unions.py`.
+
 ---
 
 ## 8. Verification

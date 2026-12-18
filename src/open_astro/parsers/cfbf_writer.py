@@ -8,6 +8,7 @@ ASTRO 25 codeplug).
 from __future__ import annotations
 
 import math
+import shutil
 import struct
 from typing import Dict, List, Optional, Tuple
 
@@ -55,8 +56,20 @@ def _build_bst(indices: List[int], names: Dict[int, str],
     return build(ordered)
 
 
-def _pack_dir_entry(name: str, obj_type: int, left_id: int, right_id: int,
-                    child_id: int, start_sect: int, size: int) -> bytes:
+def _pack_dir_entry(
+    name: str,
+    obj_type: int,
+    left_id: int,
+    right_id: int,
+    child_id: int,
+    start_sect: int,
+    size: int,
+    clsid: bytes = b"\x00" * 16,
+    state_bits: int = 0,
+    ctime: int = 0,
+    mtime: int = 0,
+    color: int = 1,
+) -> bytes:
     raw_name = (name + "\x00").encode("utf-16-le")
     if len(raw_name) > 64:
         raise ValueError(f"CFBF entry name too long: {name!r}")
@@ -66,26 +79,76 @@ def _pack_dir_entry(name: str, obj_type: int, left_id: int, right_id: int,
         name_field,
         len(raw_name),
         obj_type,
-        1,  # color = BLACK
+        color,
         left_id,
         right_id,
         child_id,
-        b"\x00" * 16,  # CLSID
-        0,             # state bits
-        0,             # creation time
-        0,             # modified time
+        clsid,
+        state_bits,
+        ctime,
+        mtime,
         start_sect,
         size & 0xFFFFFFFF,
         0,             # upper 32 bits (unused in v3)
     )
 
 
+def _read_template_meta(template_path: str) -> Dict[Tuple[str, ...], Tuple[bytes, int, int, int]]:
+    """Read (clsid, state_bits, ctime, mtime) for Root Entry and storages from a CFBF v3 file."""
+    meta: Dict[Tuple[str, ...], Tuple[bytes, int, int, int]] = {}
+    try:
+        raw = open(template_path, "rb").read()
+        if len(raw) < SECTOR_SIZE * 2 or raw[:8] != b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+            return meta
+        dir_start = struct.unpack_from("<I", raw, 48)[0]
+        # Read first directory sector (Root Entry + top-level entries like DataStg)
+        base = (dir_start + 1) * SECTOR_SIZE
+        for i in range(min(16, (len(raw) - base) // 128)):
+            e = struct.unpack_from("<64sHBBIII16sIQQIII", raw, base + i * 128)
+            if e[2] not in (STGTY_ROOT, STGTY_STORAGE):
+                continue
+            nm = e[0][:max(0, e[1] - 2)].decode("utf-16-le", errors="ignore")
+            meta[(nm,)] = (e[7], e[8], e[9], e[10])
+    except OSError:
+        pass
+    return meta
+
+
 def write_cfbf(
     output_path: str,
     root_streams: Dict[str, bytes],
     storages: Dict[str, Dict[str, bytes]],
+    template_path: Optional[str] = None,
 ) -> None:
-    """Write a compliant MS-CFB v3 file with given root streams and nested storages."""
+    """Write a compliant MS-CFB v3 file with given root streams and nested storages.
+
+    When `template_path` is supplied:
+      * If the exact stream set and sizes match the template, the template container is copied
+        and stream bytes are updated in place (preserving the exact outer CFBF SHA-256 hash).
+      * Otherwise, Root Entry / storage CLSIDs, state bits, and timestamps are preserved.
+    """
+    if template_path:
+        try:
+            import olefile
+            with olefile.OleFileIO(template_path) as ole:
+                existing = {
+                    tuple(p): ole.get_size(p)
+                    for p in ole.listdir(streams=True, storages=False)
+                }
+            wanted: Dict[Tuple[str, ...], bytes] = {(k,): v for k, v in root_streams.items()}
+            for stg, smap in storages.items():
+                for k, v in smap.items():
+                    wanted[(stg, k)] = v
+            if {k: len(v) for k, v in wanted.items()} == existing:
+                shutil.copyfile(template_path, output_path)
+                with olefile.OleFileIO(output_path, write_mode=True) as ole_out:
+                    for path_t, data in wanted.items():
+                        ole_out.write_stream(list(path_t), data)
+                return
+        except OSError:
+            pass
+
+    tmpl_meta = _read_template_meta(template_path) if template_path else {}
     fat: List[int] = []
     minifat: List[int] = []
     sectors: List[bytes] = []
@@ -178,8 +241,10 @@ def write_cfbf(
     # Write directory sectors (4 entries of 128 bytes per 512-byte sector)
     dir_raw = bytearray()
     for eid in range(next_id):
+        clsid, sbits, ctime, mtime = tmpl_meta.get((names[eid],), (b"\x00" * 16, 0, 0, 0))
         dir_raw.extend(_pack_dir_entry(
-            names[eid], types[eid], left[eid], right[eid], children[eid], starts[eid], sizes[eid]
+            names[eid], types[eid], left[eid], right[eid], children[eid], starts[eid], sizes[eid],
+            clsid=clsid, state_bits=sbits, ctime=ctime, mtime=mtime,
         ))
     dir_padded = _pad(bytes(dir_raw), SECTOR_SIZE)
     dir_start = alloc_regular(dir_padded)

@@ -194,6 +194,58 @@ class CpgWriter:
             dec[6:-2] = payload
         self._recompute_stream_crc(sname)
 
+    def add_block(
+        self,
+        tag: int,
+        inst: int,
+        payload: bytes,
+        partition: int = 0x80,
+        family: str = "portable",
+    ) -> str:
+        """Add a new ISH block stream and register it in `DataStg/Strm_0` (before its 2B trailer)."""
+        from open_astro.schema import schema
+        if partition == 0x82:
+            raise PermissionError("writes to partition 0x82 are refused")
+        blk = schema(family).block(tag)
+        if blk is not None and str(blk.partition).lower() == "0x82":
+            raise PermissionError(f"block 0x{tag:04x} is in partition 0x82; writes are refused")
+        if (tag, inst) in self._tag_map:
+            raise ValueError(f"block 0x{tag:04x} instance {inst} already exists")
+        used_ids = {int(k.split("_")[1]) for k in self.streams if k.startswith("Strm_")}
+        new_id = max(used_ids, default=0) + 1
+        sname = f"Strm_{new_id}"
+        crc = crc16_ccitt(payload)
+        self.streams[sname] = bytearray(
+            struct.pack(">HHH", tag, inst, len(payload) + 2) + bytes(payload) + struct.pack(">H", crc)
+        )
+        self._tag_map[(tag, inst)] = sname
+        if "Strm_0" in self.streams:
+            s0 = self.streams["Strm_0"]
+            usable = len(s0) - (len(s0) % STRM0_REC_LEN)
+            rec = struct.pack(">HHHHH", tag, inst, partition, crc, new_id)
+            s0[usable:usable] = rec
+        return sname
+
+    def remove_block(self, tag: int, inst: int, family: str = "portable") -> None:
+        """Remove an existing ISH block stream and its `DataStg/Strm_0` directory entry."""
+        from open_astro.schema import schema
+        blk = schema(family).block(tag)
+        if blk is not None and str(blk.partition).lower() == "0x82":
+            raise PermissionError(f"block 0x{tag:04x} is in partition 0x82; writes are refused")
+        sname = self._tag_map.pop((tag, inst), None)
+        if sname is None:
+            raise KeyError(f"block 0x{tag:04x} instance {inst} not in this file")
+        del self.streams[sname]
+        if "Strm_0" in self.streams and sname.startswith("Strm_"):
+            stream_id = int(sname.split("_")[1])
+            s0 = self.streams["Strm_0"]
+            usable = len(s0) - (len(s0) % STRM0_REC_LEN)
+            for off in range(0, usable, STRM0_REC_LEN):
+                r_tag, r_inst, _fl, _crc, r_id = struct.unpack(">HHHHH", s0[off:off + STRM0_REC_LEN])
+                if r_id == stream_id or (r_tag == tag and r_inst == inst):
+                    del s0[off:off + STRM0_REC_LEN]
+                    break
+
     def get_strm0_directory(self) -> List[Dict[str, int]]:
         """
         Return the parsed 10-byte directory records from `DataStg/Strm_0`.
@@ -459,15 +511,24 @@ class CpgWriter:
             if self.header_raw and ole_in.exists(HEADER_STREAM):
                 if len(self.header_raw) != ole_in.get_size(HEADER_STREAM):
                     needs_rebuild = True
-            for sname, dec_bytes in self.streams.items():
-                sp = f"DataStg/{sname}"
-                if not ole_in.exists(sp) or len(dec_bytes) != ole_in.get_size(sp):
-                    needs_rebuild = True
-                    break
+            existing_strm = {
+                e[1] for e in ole_in.listdir(streams=True, storages=False)
+                if len(e) == 2 and e[0] == "DataStg" and e[1].startswith("Strm_")
+            }
+            if existing_strm != set(self.streams.keys()):
+                needs_rebuild = True
+            if not needs_rebuild:
+                for sname, dec_bytes in self.streams.items():
+                    sp = f"DataStg/{sname}"
+                    if len(dec_bytes) != ole_in.get_size(sp):
+                        needs_rebuild = True
+                        break
             if needs_rebuild:
                 root_streams: Dict[str, bytes] = {}
                 storages: Dict[str, Dict[str, bytes]] = {}
                 for entry in ole_in.listdir(streams=True, storages=False):
+                    if len(entry) == 2 and entry[0] == "DataStg" and entry[1].startswith("Strm_"):
+                        continue
                     raw = ole_in.openstream(entry).read()
                     if len(entry) == 1:
                         root_streams[entry[0]] = raw
@@ -479,7 +540,7 @@ class CpgWriter:
                 for sname, dec_bytes in self.streams.items():
                     ds[sname] = rc4(self.key, bytes(dec_bytes))
                 from .cfbf_writer import write_cfbf
-                write_cfbf(output_path, root_streams, storages)
+                write_cfbf(output_path, root_streams, storages, template_path=self.template_path)
                 return
         finally:
             ole_in.close()

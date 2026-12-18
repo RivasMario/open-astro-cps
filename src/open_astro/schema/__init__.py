@@ -90,11 +90,13 @@ def eval_to_display(rule_info: Dict[str, Any], stored: int) -> Any:
     if r == "offset_add":
         return stored + rule_info["offset"]
     if r == "logical_index":
-        return round(rule_info["min"] + stored * rule_info["step"], 6)
+        step = rule_info.get("step")
+        return stored if step is None else round(rule_info["min"] + stored * step, 6)
     if r == "logical_index_zero_sentinel":
         if stored == rule_info["sentinel_stored"]:
             return rule_info["sentinel_label"]
-        return round(rule_info["min"] + stored * rule_info["step"], 6)
+        step = rule_info.get("step")
+        return stored if step is None else round(rule_info["min"] + stored * step, 6)
     if r == "as_shown_sentinel":
         if stored == rule_info["sentinel_stored"]:
             return rule_info["sentinel_label"]
@@ -278,16 +280,72 @@ class Schema:
         return [r for r in self.rules.get("rules", []) if fid in r.get("target_fields", [])]
 
     # ---------------------------------------------------------------- decode
-    def decode(self, tag: Any, payload: bytes) -> Dict[str, Any]:
+    def decode(
+        self,
+        tag: Any,
+        payload: bytes,
+        context: Optional[Dict[Any, Any]] = None,
+        instance: int = 0,
+    ) -> Dict[str, Any]:
         blk = self.block(tag)
         if blk is None:
             return {"tag": self.key(tag), "known": False, "length": len(payload)}
         out = {"tag": blk.tag, "known": True, "length": len(payload), "problems": []}
-        out["fields"] = self._decode_layout(blk, blk.root, payload, 0, out["problems"], path=())
+        out["fields"] = self._decode_layout(
+            blk, blk.root, payload, 0, out["problems"], path=(), context=context, instance=instance
+        )
         return out
 
-    def _decode_layout(self, blk: Block, layout: int, buf: bytes, base: int,
-                       problems: List[str], path: Tuple) -> List[Dict[str, Any]]:
+    def build_context(self, objects: List[Dict[str, Any]]) -> Dict[Any, int]:
+        """Extract discriminator field values from a full list of decoded/raw `.cpg` objects
+        so cross-block unions (0x0fe6, 0x0fe1, 0x0fd3, 0x003c, 0x0ffb, etc.) auto-select."""
+        discr_tags = {"0x1004", "0x1005", "0x003e", "0x0fe7", "0x0fe4", "0x0fe2", "0x0ffb", "0x0fd5"}
+        ctx: Dict[Any, int] = {}
+
+        def _collect(tag_k: str, inst: int, rows: List[Dict[str, Any]]) -> None:
+            for r in rows:
+                if "value" in r and isinstance(r["value"], int):
+                    ctx[(f"{tag_k}:{inst}", r["id"])] = r["value"]
+                    ctx.setdefault((tag_k, r["id"]), r["value"])
+                if r["kind"] == "union" and r.get("fields"):
+                    _collect(tag_k, inst, r["fields"])
+                elif r["kind"] == "list":
+                    for ent in r.get("entries", []):
+                        _collect(tag_k, inst, ent)
+
+        # Pass 1: independent / same-block discriminator blocks; Pass 2: 0x0fd5 (depends on 0x1004)
+        for pass_tags in (discr_tags - {"0x0fd5"}, {"0x0fd5"}):
+            for o in objects:
+                if not o.get("crc_ok", True):
+                    continue
+                tk = self.key(o["tag"])
+                if tk in pass_tags:
+                    inst = int(o.get("instance", 0))
+                    dec = self.decode(o["tag"], o["payload"], context=ctx if ctx else None, instance=inst)
+                    _collect(tk, inst, dec.get("fields", []))
+        return ctx
+
+    def decode_cpg(self, objects: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Decode all objects of a codeplug with a shared cross-block union discriminator context."""
+        ctx = self.build_context(objects)
+        out = []
+        for o in objects:
+            dec = self.decode(o["tag"], o["payload"], context=ctx, instance=int(o.get("instance", 0)))
+            dec["instance"] = int(o.get("instance", 0))
+            out.append(dec)
+        return out
+
+    def _decode_layout(
+        self,
+        blk: Block,
+        layout: int,
+        buf: bytes,
+        base: int,
+        problems: List[str],
+        path: Tuple,
+        context: Optional[Dict[Any, Any]] = None,
+        instance: int = 0,
+    ) -> List[Dict[str, Any]]:
         rows: List[Dict[str, Any]] = []
         fields = sorted(blk.layouts.get(layout, []), key=lambda f: (f["byte_off"], f.get("ordinal", 0)))
         dyn_str_off: Optional[int] = None
@@ -327,14 +385,108 @@ class Schema:
                 else:
                     row["missing"] = True
             elif f["kind"] == "list":
-                row.update(self._decode_list(blk, f, fields, rows, buf, off, problems, path))
+                row.update(self._decode_list(blk, f, fields, rows, buf, off, problems, path, context, instance))
             elif f["kind"] == "union":
-                row.update(self._decode_union(blk, f, rows, buf, off, problems, path))
+                row.update(self._decode_union(blk, f, rows, buf, off, problems, path, context, instance))
             rows.append(row)
         return rows
 
-    def _decode_union(self, blk: Block, f: Dict[str, Any], siblings: List[Dict[str, Any]],
-                      buf: bytes, off: int, problems: List[str], path: Tuple) -> Dict[str, Any]:
+    @staticmethod
+    def _ctx_get(context: Optional[Dict[Any, Any]], tag: str, fid: int, instance: int = 0) -> Optional[int]:
+        if not context:
+            return None
+        v = context.get((f"{tag}:{instance}", fid))
+        return context.get((tag, fid)) if v is None else v
+
+    def _resolve_cross_union(
+        self,
+        blk: Block,
+        f: Dict[str, Any],
+        siblings: List[Dict[str, Any]],
+        context: Optional[Dict[Any, Any]],
+        instance: int,
+    ) -> Optional[int]:
+        """Resolve the union option key for the 13 cross-block / same-block discriminator families."""
+        t, fid = blk.tag, f["id"]
+        cg = lambda tag, field_id: self._ctx_get(context, tag, field_id, instance)
+        sib = lambda field_id: next((r.get("value") for r in siblings if r["id"] == field_id), None)
+
+        # Same-block 0x0fe2:10545 (Emergency Protocol Type 10613)
+        if t == "0x0fe2" and fid == 10545:
+            pt_row = next((r for r in siblings if r["id"] == 10613), None)
+            v = pt_row.get("value") if pt_row else cg("0x0fe2", 10613)
+            if v is not None:
+                if pt_row is not None:
+                    pt_row["discriminates"] = fid
+                return 10543 if v == 0 else (11650 if v in (1, 2, 3) else 10546)
+
+        if not context:
+            return None
+
+        band = cg("0x1004", 5832)
+        is_800 = band in (0, 1) if band is not None else None
+        sys_type = cg("0x0fe7", 11053)
+        is_apco = sys_type == 2 if sys_type is not None else None
+
+        if t == "0x0fe1" and fid == 11665:
+            v = cg("0x0fe2", 10613)
+            return (11666 if v == 1 else 11667) if v is not None else None
+        if t in ("0x0fe3", "0x0fe4") and fid == 10724:
+            v = sib(10617)
+            if v is None:
+                v = cg("0x0fe4", 10617)
+            return (10723 if v in (0, 1) else 10854) if v is not None else None
+        if t == "0x0fd5" and fid == 10558 and is_800 is not None:
+            return 10552 if is_800 else 10554
+        if t == "0x0fe6" and fid == 11264 and sys_type is not None:
+            return {0: 11028, 1: 11028, 2: 11265, 3: 13655}.get(sys_type)
+        if t == "0x0fd3" and fid == 11694 and is_800 is not None:
+            fs = cg("0x0fd5", 10605)
+            if fs is None:
+                fs = cg("0x0fd5", 10610)
+            reband = bool(cg("0x003e", 14212))
+            if fs == 0:
+                return 10546
+            if is_800:
+                return 11772 if reband else 11709
+            return {1: 10529, 2: 10528}.get(fs, 11709)
+        if t == "0x0ff1" and fid == 9630:
+            v = cg("0x1005", 8324)
+            return (9628 if v == 1 else 9629) if v is not None else None
+        if t == "0x0fe5" and fid == 13598 and is_800 is not None:
+            if is_800:
+                return 13401 if is_apco else 11399
+            return 13402 if is_apco else 13403
+        if t == "0x0fe0" and fid == 13591:
+            v96 = cg("0x1005", 8417)
+            vmm = cg("0x1005", 8438)
+            if v96 is not None or vmm is not None or is_800 is not None:
+                return 13592 if (v96 or vmm or (is_800 is False)) else 13593
+        if t in ("0x0fe7", "0x0ff3", "0x0ffb") and fid == 14033:
+            v = cg("0x1005", 8325)
+            return (14034 if v else 14035) if v is not None else None
+        if t in ("0x003c", "0x003d") and is_800 is not None:
+            return 11399 if is_800 else 13403
+        if t == "0x0ffb" and fid == 4727:
+            v = cg("0x1005", 8331)
+            return (4725 if v else 4726) if v is not None else None
+        if t == "0x0fcd" and fid == 4582:
+            v = cg("0x0ffb", 4623)
+            return {0: 2015, 1: 4603, 2: 2015, 3: 4747, 4: 4756}.get(v) if v is not None else None
+        return None
+
+    def _decode_union(
+        self,
+        blk: Block,
+        f: Dict[str, Any],
+        siblings: List[Dict[str, Any]],
+        buf: bytes,
+        off: int,
+        problems: List[str],
+        path: Tuple,
+        context: Optional[Dict[Any, Any]] = None,
+        instance: int = 0,
+    ) -> Dict[str, Any]:
         opts = f.get("union_options") or []
         out: Dict[str, Any] = {
             "union_options": [
@@ -372,14 +524,20 @@ class Schema:
             if want_key is not None:
                 pt_row["discriminates"] = f["id"]
                 chosen = next((o for o in opts if o.get("key") == want_key), None)
+        # (c) Cross-block & 0x0fe2 same-block discriminators (when context is provided or 0x0fe2).
+        if chosen is None:
+            want_key = self._resolve_cross_union(blk, f, siblings, context, instance)
+            if want_key is not None:
+                chosen = next((o for o in opts if o.get("key") == want_key), None)
         if chosen is not None and chosen.get("layout") is not None:
             out["selected"] = chosen["key"]
             out["fields"] = self._decode_layout(
-                blk, chosen["layout"], buf, off, problems, path + (f["id"], chosen["key"])
+                blk, chosen["layout"], buf, off, problems, path + (f["id"], chosen["key"]),
+                context=context, instance=instance,
             )
         return out
 
-    def _decode_list(self, blk, f, siblings, rows, buf, off, problems, path):
+    def _decode_list(self, blk, f, siblings, rows, buf, off, problems, path, context=None, instance=0):
         el = f.get("entry_layout")
         size = blk.extent(el) if el is not None else 0
         if not size:
@@ -397,7 +555,7 @@ class Schema:
             cnt = int.from_bytes(buf[hdr_off + 6:hdr_off + 8], "big")
             if ltype == 0 and esz >= size and LIST_HEADER + cnt * esz == rest:
                 ents = [self._decode_layout(blk, el, buf, hdr_off + LIST_HEADER + i * esz, problems,
-                                            path + (f["id"], i)) for i in range(cnt)]
+                                            path + (f["id"], i), context, instance) for i in range(cnt)]
                 return {**extra, "framing": "header", "entry_size": esz, "count": cnt,
                         "max": int.from_bytes(buf[hdr_off + 4:hdr_off + 6], "big"), "entries": ents}
         # (b) Distributed ILS listlet 6-byte header: [u32 nextLink][u16 lleq], then lleq entries.
@@ -408,7 +566,7 @@ class Schema:
             if cnt and (rest - 6) % cnt == 0 and (rest - 6) // cnt >= size:
                 esz = (rest - 6) // cnt
                 ents = [self._decode_layout(blk, el, buf, hdr_off + 6 + i * esz, problems,
-                                            path + (f["id"], i)) for i in range(cnt)]
+                                            path + (f["id"], i), context, instance) for i in range(cnt)]
                 return {**extra, "framing": "header6", "entry_size": esz, "count": cnt, "entries": ents}
         # (c) count from a preceding sibling named like a quantity
         cnt, r = None, None
@@ -418,13 +576,13 @@ class Schema:
                 break
         if cnt is not None and cnt * size <= len(buf) - off:
             r["count_for"] = f["id"]          # this field sets the list's length: derived, not free input
-            ents = [self._decode_layout(blk, el, buf, off + i * size, problems, path + (f["id"], i))
+            ents = [self._decode_layout(blk, el, buf, off + i * size, problems, path + (f["id"], i), context, instance)
                     for i in range(cnt)]
             return {"framing": "counted", "entry_size": size, "count": cnt, "entries": ents}
         # (d) fill the rest of the payload with whole entries
         tail = len(buf) - off
         if tail >= 0 and tail % size == 0:
-            ents = [self._decode_layout(blk, el, buf, off + i * size, problems, path + (f["id"], i))
+            ents = [self._decode_layout(blk, el, buf, off + i * size, problems, path + (f["id"], i), context, instance)
                     for i in range(tail // size)]
             return {"framing": "fill", "entry_size": size, "count": tail // size, "entries": ents}
         problems.append(f"list {f['id']}: {rest} bytes left, entry size {size}")
