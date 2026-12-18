@@ -22128,6 +22128,2160 @@
     11203
    ],
    "size_bytes": 2400
+  },
+  "conTrkSysChanIdEnAndApplicable": {
+   "summary": "Checks if the Trunking System is valid and the Channel ID Number is applicable based on system settings.",
+   "expr": "slot(18693) & slot(18698) & field(11268)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18693,
+     "role": "trunking_system"
+    },
+    {
+     "slot": 18698,
+     "role": "trunking_system"
+    },
+    {
+     "slot": 11268,
+     "role": "channel_id_number"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e4784",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    11268
+   ],
+   "size_bytes": 2400
+  },
+  "conUpdateTrkSysFNEResponseTimer": {
+   "summary": "Sets the FNE Response Timer based on Trunking System configuration and Radio Information.",
+   "expr": "field(13866) = slot(5000) && slot(11000)",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 5000,
+     "role": "Radio Information"
+    },
+    {
+     "slot": 11000,
+     "role": "Trunking Configuration"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10ee25e",
+   "category": "field",
+   "property": [
+    "0xfc0"
+   ],
+   "target_fields": [
+    13866
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkClrSecIsSecure": {
+   "summary": "Checks if the Trunking System is enabled and sets constraints on related secure packet data fields.",
+   "expr": "slot(18994) == 1",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18994,
+     "role": "enabled"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10eb6b3",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13846,
+    13847,
+    13848,
+    13849,
+    13850,
+    13851,
+    13856,
+    13857,
+    13858,
+    13859,
+    13862
+   ],
+   "size_bytes": 2400
+  },
+  "conBypassAddrValid": {
+   "summary": "Checks if the address fields are within a valid range based on trunking system settings.",
+   "expr": "slot(4021) && (field(13856) >= 0 && field(13856) <= field(21803)) && (field(13857) >= 0 && field(13857) <= field(21804)) && (field(13858) >= 0 && field(13858) <= field(21805)) && (field(13859) >= 0 && field(13859) <= field(21806))",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 4021,
+     "role": "enable"
+    },
+    {
+     "slot": 21803,
+     "role": "max_address"
+    },
+    {
+     "slot": 21804,
+     "role": "max_address"
+    },
+    {
+     "slot": 21805,
+     "role": "max_address"
+    },
+    {
+     "slot": 21806,
+     "role": "max_address"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10eaaef",
+   "category": "field",
+   "property": [
+    "range_valid"
+   ],
+   "target_fields": [
+    13856,
+    13857,
+    13858,
+    13859
+   ],
+   "size_bytes": 2400
+  },
+  "conIsBaseFreqValid": {
+   "summary": "Checks if the base frequency is valid based on trunking system settings.",
+   "expr": "slot(18610) & slot(18611) & slot(18613) & slot(18608) & slot(18994) & slot(18998) & slot(18999) & slot(21800) & slot(21801) & slot(18997)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18610,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18611,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18613,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18608,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18994,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18998,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18999,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 21800,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 21801,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18997,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e7efc",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    11255,
+    11256,
+    11257,
+    11258,
+    11306,
+    13406
+   ],
+   "size_bytes": 326
+  },
+  "conCheckChannelBandwidthValidity": {
+   "summary": "Validates that the channel bandwidth, transmit offset, and channel spacing are consistent with the base frequency and trunking system settings.",
+   "expr": "slot(18697) && field(11255) && field(11256) && field(11257) && field(11258) && field(13406) && field(11306)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18697,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 916,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e3d9c",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    11255,
+    11256,
+    11257,
+    11258,
+    11306,
+    13406
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkSysTypeIsApco": {
+   "summary": "This formula creates a list of strings for the 'conTrkSysTypeIsApco' property, likely to display system type options in the UI.",
+   "expr": "None",
+   "returns": "other",
+   "inputs": [],
+   "confidence": "low",
+   "fn": "0x10dce8e",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11173,
+    11174,
+    11175,
+    11182,
+    11184,
+    11186,
+    11187,
+    11188,
+    11189,
+    11206,
+    11207,
+    11229,
+    11250,
+    13422
+   ],
+   "size_bytes": 2400
+  },
+  "conEncGateWayAddrValid": {
+   "summary": "Checks if the encrypted gateway IP address is valid based on trunking system settings.",
+   "expr": "slot(917) && field(13848) && field(13849) && field(13850) && field(13851)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 917,
+     "role": "control"
+    },
+    {
+     "slot": 18998,
+     "role": "trunking"
+    },
+    {
+     "slot": 18999,
+     "role": "trunking"
+    },
+    {
+     "slot": 21800,
+     "role": "trunking"
+    },
+    {
+     "slot": 21801,
+     "role": "trunking"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10ec305",
+   "category": "field",
+   "property": [
+    "range_valid"
+   ],
+   "target_fields": [
+    13848,
+    13849,
+    13850,
+    13851
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkSysHpdHomeSysIdValid": {
+   "summary": "Validates if the HPD Home System ID is valid by checking against the Trunking System and other related fields.",
+   "expr": "field(13792) == field(18402) && field(13792) == field(906) && field(13792) == field(917)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 906,
+     "role": "read"
+    },
+    {
+     "slot": 917,
+     "role": "read"
+    },
+    {
+     "slot": 18402,
+     "role": "read"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10df4e1",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    13792
+   ],
+   "size_bytes": 2400
+  },
+  "conMsuAuthValid": {
+   "summary": "Sets the MC Authentication Type field to valid based on multiple constraints and slot values.",
+   "expr": "field(13806) = Set_Single_Constraint_Mode(field(18553), field(18554), field(18555), field(18556), field(18549), field(18550), field(18551), field(18548), field(18541), field(18542), field(18548), field(18542), field(18548), field(18542))",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 18553,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18554,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18555,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18556,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18549,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18550,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18551,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18548,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18541,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18542,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e9332",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    13806
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkSysShuffBandPlanApplicable": {
+   "summary": "This formula sets the 'enabled' property of the Shuffled Band Plan field based on the Trunking System slots' values.",
+   "expr": "field(13725) = Set(1, 0x394, slot(18736), slot(18739), slot(18737), slot(18740), slot(18735), slot(18734), slot(18995), slot(18863), slot(18778), slot(18780))",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 18736,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18739,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18737,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18740,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18735,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18734,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18995,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18863,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18778,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18780,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e8150",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13725
+   ],
+   "size_bytes": 1198
+  },
+  "conTrkSysApcoSiteSystemIDIsApp": {
+   "summary": "Sets up inheritance rules and value lists for the Trunking System based on enabled status and system ID.",
+   "expr": "field(13833) && slot(18489) && slot(18490) && slot(18491)",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 801,
+     "role": "read"
+    },
+    {
+     "slot": 917,
+     "role": "read"
+    },
+    {
+     "slot": 18981,
+     "role": "read"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e0844",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13833
+   ],
+   "size_bytes": 2400
+  },
+  "conSetClrTypeIIDynAdjSiteVar": {
+   "summary": "Sets dynamic adjustment site variables for channel ranges and bandsplit configurations based on predefined offsets and ranges.",
+   "expr": "field(10940) + field(10941) + field(10942) + field(11046) + field(11047) + field(11048) + field(11049) + field(11050) + field(11051) + field(11134) + field(11135) + field(11136) + field(11137) + field(11138) + field(11139) + field(11140) + field(11141) + field(11142) + field(11143) + field(11144) + field(11145) + field(11146) + field(11147) + field(11148) + field(11149) + field(11150) + field(11151) + field(11152) + field(11153) + field(11154) + field(11155) + field(11156) + field(11157)",
+   "returns": "int",
+   "inputs": [
+    {
+     "slot": 916,
+     "role": "read"
+    },
+    {
+     "slot": 917,
+     "role": "read"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e65e6",
+   "category": "field",
+   "property": [
+    "0xfc0"
+   ],
+   "target_fields": [
+    10940,
+    10941,
+    10942,
+    10946,
+    10947,
+    10948,
+    11046,
+    11047,
+    11048,
+    11049,
+    11050,
+    11051,
+    11134,
+    11135,
+    11136,
+    11137,
+    11138,
+    11139,
+    11140,
+    11141,
+    11142,
+    11143,
+    11144,
+    11145,
+    11146,
+    11147,
+    11148,
+    11149,
+    11150,
+    11151,
+    11152,
+    11153,
+    11154,
+    11155,
+    11156,
+    11157
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkInCallRstTypeIsNotManual": {
+   "summary": "Checks if the auto reset time is not set to manual mode in trunking system.",
+   "expr": "slot(18973) != 13815",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18973,
+     "role": "read"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10e8cba",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13815
+   ],
+   "size_bytes": 495
+  },
+  "conTrkSysHomeWacnIdSpinAdjust": {
+   "summary": "Adjusts the Home WACN ID based on Trunking System values.",
+   "expr": "field(11207) = slot(906) + slot(917) * field(18554) + field(18555) + field(18933) + field(18981)",
+   "returns": "int",
+   "inputs": [
+    {
+     "slot": 906,
+     "role": "adjustment"
+    },
+    {
+     "slot": 917,
+     "role": "multiplier"
+    },
+    {
+     "slot": 18554,
+     "role": "trunking system"
+    },
+    {
+     "slot": 18555,
+     "role": "trunking system"
+    },
+    {
+     "slot": 18933,
+     "role": "trunking system"
+    },
+    {
+     "slot": 18981,
+     "role": "trunking system"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10db8b9",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    11207,
+    13797
+   ],
+   "size_bytes": 176
+  },
+  "conTrkSysIdInSystemKeysList": {
+   "summary": "Checks if the Trunking System ID is present in the System Keys list.",
+   "expr": "slot(18541) in field(10920) or slot(18553) in field(10920) or slot(18555) in field(10920) or slot(18934) in field(10920)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18541,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18553,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18555,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18934,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10d695e",
+   "category": "field",
+   "property": [
+    "editable",
+    "value"
+   ],
+   "target_fields": [
+    10920,
+    10966,
+    10967,
+    10968,
+    11017,
+    11030,
+    11031,
+    11097,
+    11230,
+    11269,
+    11393,
+    11394,
+    11395,
+    13651,
+    13652,
+    13653,
+    13813
+   ],
+   "size_bytes": 2400
+  },
+  "conFollowOurRecSetApplicableFlagAndIdentifierEn": {
+   "summary": "Checks if the Follow Our Rec Set flag is applicable based on trunking system configuration and identifier settings.",
+   "expr": "slot(18698) && field(13406)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18698,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 13406,
+     "role": "Identifier Enable"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10d67f3",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11255,
+    11256,
+    11257,
+    11258,
+    11306,
+    13406
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkSysApcoSiteAliasIsApp": {
+   "summary": "Sets up inheritance rules and value lists for Trunking System fields related to Site Alias Num.",
+   "expr": "field(11163)",
+   "returns": "void",
+   "inputs": [],
+   "confidence": "low",
+   "fn": "0x10e0f9f",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11163
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkSysTypeIsApcoAndMDFSmartZoneEnAndOmniLinkEn": {
+   "summary": "This formula checks if the Trunking System is set to APCO and MDF Smart Zone is enabled, and OmniLink is enabled, then sets the Intra-WACN Roaming field accordingly.",
+   "expr": "field(13826) = (slot(18545) == 'APCO' && slot(18546) && slot(18547))",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 18545,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18546,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18547,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e9f3e",
+   "category": "field",
+   "property": [
+    "0xfc0"
+   ],
+   "target_fields": [
+    13826
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkSysChanBandWidFCCRules": {
+   "summary": "Checks if the channel number is greater than or equal to 0xff (255) to determine validity.",
+   "expr": "ch >= 0xff",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 916,
+     "role": "channel"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10ee450",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    11038
+   ],
+   "size_bytes": 2400
+  },
+  "conHPDTrkSysUntIdSpinAdjust": {
+   "summary": "Validates and computes the HPD Unit ID based on Trunking System data and spin adjustments.",
+   "expr": "field(13794) = slot(18938) + spin_adjustment(slot(906), slot(917))",
+   "returns": "int",
+   "inputs": [
+    {
+     "slot": 906,
+     "role": "spin_adjustment"
+    },
+    {
+     "slot": 917,
+     "role": "spin_adjustment"
+    },
+    {
+     "slot": 18938,
+     "role": "trunking_system"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10db5c4",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    13794
+   ],
+   "size_bytes": 754
+  },
+  "conMdfAPCOTrkCapableAndTrkSysIsTypeII": {
+   "summary": "Checks if the APCO TrkCapable flag is set and the TrkSys is Type II, enabling the RFSS Response Time field.",
+   "expr": "slot(11288) && slot(11289) && slot(11290)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 11288,
+     "role": "enabled"
+    },
+    {
+     "slot": 11289,
+     "role": "APCO TrkCapable"
+    },
+    {
+     "slot": 11290,
+     "role": "TrkSys Type II"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10dea53",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11288
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkSysTypeIsNotTypeIIAndTrkARSIsEnabled": {
+   "summary": "Checks if the Trunking System is not Type II and Automatic Registration Server (ARS) is enabled.",
+   "expr": "slot(18947) != 2 && field(13626) == 1",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18947,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 13626,
+     "role": "ARS Retry Timer"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e732f",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13626,
+    13677,
+    13678,
+    13679,
+    13680
+   ],
+   "size_bytes": 494
+  },
+  "conMdfAPCOPacketDataIsEnAndTrkSysIsPdsEnAndApplicable": {
+   "summary": "Checks if the Trunking System is enabled and the Packet Data Registration Version is applicable.",
+   "expr": "slot(18541) && slot(18542) && field(13827)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18541,
+     "role": "enabled"
+    },
+    {
+     "slot": 18542,
+     "role": "enabled"
+    },
+    {
+     "slot": 13827,
+     "role": "applicable"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e96e4",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13654,
+    13818,
+    13827
+   ],
+   "size_bytes": 2400
+  },
+  "conAmssSelectionDynConstraint": {
+   "summary": "This formula creates a dynamic constraint for the Trunking Coverage Type field by generating a list of options with specific values and inheritance rules.",
+   "expr": "field(11030)",
+   "returns": "void",
+   "inputs": [],
+   "confidence": "high",
+   "fn": "0x10dd9d5",
+   "category": "field_option",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11030
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkHomeRasSysIdInSystemKeysListOrWacnRoamingAppAndEnAndWacnKeysExist": {
+   "summary": "Checks if the Home WACN ID is present in the System Keys list or if WACN roaming app and keys exist.",
+   "expr": "slot(13100) && (slot(18555) || slot(18934) || slot(18981))",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 13100,
+     "role": "System Keys Report"
+    },
+    {
+     "slot": 18555,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18934,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18981,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e297e",
+   "category": "field",
+   "property": [
+    "editable"
+   ],
+   "target_fields": [
+    11207
+   ],
+   "size_bytes": 2400
+  },
+  "conMdfTelIsTxCapAndTrkSysIsTypeII": {
+   "summary": "Checks if the transmit capability is enabled and the tracking system is type II.",
+   "expr": "slot(11052).enabled",
+   "returns": "bool",
+   "inputs": [],
+   "confidence": "low",
+   "fn": "0x10e4a1e",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11052
+   ],
+   "size_bytes": 2400
+  },
+  "conDACOperModeIsControlledAccessAndApplicable": {
+   "summary": "Checks if the Trunking System is controlled access and applicable, setting the enabled property accordingly.",
+   "expr": "field(18981) && field(18543) && field(18544) && field(18545) && field(18546) && field(18547) && field(18606) && field(18607) && field(18608) && field(18610)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 801,
+     "role": "read"
+    },
+    {
+     "slot": 916,
+     "role": "read"
+    },
+    {
+     "slot": 18985,
+     "role": "read"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e9c02",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13832
+   ],
+   "size_bytes": 2400
+  },
+  "conFollowOurRecSetApplicableFlag": {
+   "summary": "Checks if the follow our receive recommendation flag is applicable based on frequency and channel settings.",
+   "expr": "slot(801) != 0",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 801,
+     "role": "input"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10d46d7",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    10966,
+    10967,
+    10968,
+    11255,
+    11256,
+    11257,
+    11258,
+    11268,
+    11269,
+    11306,
+    11393,
+    11394,
+    11395,
+    11397,
+    13406,
+    13636,
+    13637,
+    13638,
+    13639,
+    13640,
+    13641,
+    13651,
+    13652,
+    13653
+   ],
+   "size_bytes": 1673
+  },
+  "conCorrectRecRefForSystem": {
+   "summary": "Checks if the Trunking System field is valid for the given Channel ID Number.",
+   "expr": "field(11268) == slot(18693)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18693,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 918,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e44d3",
+   "category": "field",
+   "property": [
+    "0xfa7"
+   ],
+   "target_fields": [
+    11268
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkSysTypeIsNotTypeII": {
+   "summary": "Checks if the Trunking System is not of Type II by comparing multiple related fields.",
+   "expr": "slot(18944) != 2 || slot(18945) != 2 || slot(18946) != 2 || slot(18881) != 2 || slot(18878) != 2 || slot(18607) != 2 || slot(18610) != 2 || slot(18611) != 2 || slot(18613) != 2 || slot(18608) != 2 || slot(18994) != 2 || slot(18998) != 2 || slot(18999) != 2 || slot(21800) != 2 || slot(21801) != 2 || slot(18997) != 2",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18944,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18945,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18946,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18881,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18878,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18607,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18610,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18611,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18613,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18608,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18994,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18998,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18999,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 21800,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 21801,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18997,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10e7e3d",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13676
+   ],
+   "size_bytes": 517
+  },
+  "conSetApcoChanIdTransmitOffsetForBandSelection": {
+   "summary": "Sets the transmit offset for a channel based on trunking system configuration.",
+   "expr": "slot(18696) || slot(18697)",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 18696,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18697,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e3a27",
+   "category": "field",
+   "property": [
+    "dep_trigger"
+   ],
+   "target_fields": [
+    11255,
+    11256,
+    11257,
+    11258,
+    11306,
+    13406
+   ],
+   "size_bytes": 2400
+  },
+  "conSlotSizeIsApplicableAndNotNoneOrReserved": {
+   "summary": "Checks if the slot size is applicable, not none, and not reserved.",
+   "expr": "slot(801) != 0 && slot(801) != 1 && slot(916) != 0",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 801,
+     "role": "applicable"
+    },
+    {
+     "slot": 916,
+     "role": "reserved"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e9d69",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    13832
+   ],
+   "size_bytes": 2400
+  },
+  "conBandSelIs800MhzAndTrkSysIsNotTypeApco": {
+   "summary": "Checks if the channel is set to 800 MHz and the tracking system is not of type APCO.",
+   "expr": "field(11170) == 800 && field(10954) != 1",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 10920,
+     "role": "field"
+    },
+    {
+     "slot": 10954,
+     "role": "field"
+    },
+    {
+     "slot": 11170,
+     "role": "field"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10de74b",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    10920,
+    10954,
+    11170
+   ],
+   "size_bytes": 2400
+  },
+  "conTrunkingSystemIsNotApcoAndNotHPD": {
+   "summary": "Checks if the Trunking System is neither APCO nor HPD.",
+   "expr": "field(11020) != 1 && field(11031) != 1 && field(13813) != 1",
+   "returns": "bool",
+   "inputs": [],
+   "confidence": "low",
+   "fn": "0x10e70a2",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11020,
+    11031,
+    13813
+   ],
+   "size_bytes": 1147
+  },
+  "conSetTrkClrSecStrappingApp": {
+   "summary": "Sets the 'enabled' property of the Packet Data Secure/Clear Strapping field based on the Trunking System slots.",
+   "expr": "field(13845) = slot(18983) && slot(18984)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18983,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18984,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10eb36c",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13845
+   ],
+   "size_bytes": 2400
+  },
+  "conApcoPaktDataEnabledAndTrkSysTypeIsAstro25AndPDSEnabled": {
+   "summary": "Checks if APCO Pakt data is enabled, the tracking system is Astro 25, and PDS is enabled.",
+   "expr": "slot(18745) == 1 && field(13822) == 1",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18745,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 13822,
+     "role": "Text Messaging Service"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e8dc7",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13822
+   ],
+   "size_bytes": 226
+  },
+  "conSetTrkRadInhValue": {
+   "summary": "Sets the value of the Radio Inhibit field based on a predefined list of values from the Trunking System slots.",
+   "expr": "field(11229) = [0xa9, 0xa8, 0xa7, 0xa6, 0xa5, 0xa4, 0xa3, 0xa2, 0x159, 0x21f1, 0x484e, 0x484d, 0x47e8, 0x4808, 0x4815, 0x495a, 0x491d, 0x4905, 0x4996, 0x4a28, 0x4a2c, 0x552f, 0x484e, 0x484d, 0x47e8, 0x4808, 0x4815, 0x495a, 0x491d, 0x4905, 0x4996, 0x4a28, 0x4a2c, 0x552f]",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 917,
+     "role": "value"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e69d7",
+   "category": "field",
+   "property": [
+    "value"
+   ],
+   "target_fields": [
+    11229
+   ],
+   "size_bytes": 2400
+  },
+  "conUpdateEncGateWayIPAddrFromOctet": {
+   "summary": "Sets the encrypted gateway IP address fields based on the Trunking System slot values.",
+   "expr": "field(13848) = slot(18467), field(13849) = slot(18470), field(13850) = slot(18967), field(13851) = slot(18975)",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 18467,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18470,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18967,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18975,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10eb90a",
+   "category": "field",
+   "property": [
+    "display_subst"
+   ],
+   "target_fields": [
+    13848,
+    13849,
+    13850,
+    13851
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkSysSiteAliasIsAppAndHasDisplay": {
+   "summary": "Checks if the Trunking System Site Alias is applicable and has a display.",
+   "expr": "slot(12) && slot(13)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 12,
+     "role": "applicable"
+    },
+    {
+     "slot": 13,
+     "role": "has_display"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e0d8f",
+   "category": "dynamic_owner",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [],
+   "size_bytes": 2400
+  },
+  "conTrkSysIdInSystemKeysListAndBandSelectionIsNot800": {
+   "summary": "Checks if the Trunking System ID is present in the system keys list and the band selection is not 800 MHz.",
+   "expr": "slot(18868) in field(13406) and field(11255) != 800",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18868,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 11255,
+     "role": "Channel Bandwidth (kHz)"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10d66e8",
+   "category": "field",
+   "property": [
+    "editable"
+   ],
+   "target_fields": [
+    11255,
+    11256,
+    11257,
+    11258,
+    11268,
+    11306,
+    13406
+   ],
+   "size_bytes": 2400
+  },
+  "conBroadcastAppAndEnable": {
+   "summary": "Enables the Broadcast Data L2ID field if the Trunking Configuration is enabled.",
+   "expr": "slot(11000) != 0",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 11000,
+     "role": "Trunking Configuration"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10eaf26",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13841
+   ],
+   "size_bytes": 2400
+  },
+  "conTrunkingSystemIsTypeII": {
+   "summary": "Checks if the trunking system is of type II by referencing an internal flag.",
+   "expr": "slot(944) == 0x19e5594",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 944,
+     "role": "flag"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10d5c3b",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    10917,
+    11017,
+    11029,
+    13821
+   ],
+   "size_bytes": 32
+  },
+  "conTrkSysDynRegrIsEnabledAndApplicable": {
+   "summary": "Checks if dynamic regrouping is enabled and applicable based on trunking system settings.",
+   "expr": "slot(18528) && field(10916) && field(11108) && field(11109)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18528,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 10916,
+     "role": "Enable Dynamic Regrp"
+    },
+    {
+     "slot": 11108,
+     "role": "Channel"
+    },
+    {
+     "slot": 11109,
+     "role": "Zone"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10d4e63",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    10916,
+    11108,
+    11109
+   ],
+   "size_bytes": 40
+  },
+  "conSetHPDFreqMinValuefor800": {
+   "summary": "Ensures the minimum frequency value for 800 MHz is set based on the model definition.",
+   "expr": "slot(4100) == 800",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 4100,
+     "role": "Model Definition"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e834e",
+   "category": "field",
+   "property": [
+    "dep_trigger"
+   ],
+   "target_fields": [
+    13651,
+    13652
+   ],
+   "size_bytes": 688
+  },
+  "conTrkSysDefRcmAddrSpinAdjust": {
+   "summary": "This formula adjusts the default RCM address based on the Trunking System configuration.",
+   "expr": "slot(18846) + slot(906) + slot(917)",
+   "returns": "int",
+   "inputs": [
+    {
+     "slot": 18846,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 906,
+     "role": "?"
+    },
+    {
+     "slot": 917,
+     "role": "?"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10db2cf",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    11173
+   ],
+   "size_bytes": 36
+  },
+  "conOBTTxFreqBasedOnRx": {
+   "summary": "Sets the transmit frequency based on the trunking system and non-receiver wrapper for zone channel.",
+   "expr": "field(11394) = slot(18843) + slot(18844) + slot(18853)",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 18843,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18844,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18853,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e5db5",
+   "category": "field",
+   "property": [
+    "value",
+    "0xfbe"
+   ],
+   "target_fields": [
+    11394
+   ],
+   "size_bytes": 2400
+  },
+  "conMcAuthValid": {
+   "summary": "Sets the valid property of the MSU Authentication Type field based on predefined constraints and values from related Trunking System slots.",
+   "expr": "field(13807) = 1",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 18484,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18483,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18482,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18553,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18554,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18555,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18549,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18550,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18551,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18548,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18541,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18542,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e921d",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    13807
+   ],
+   "size_bytes": 2400
+  },
+  "conMdfAPCOTrunkingAndTypeAstro25": {
+   "summary": "Sets multiple boolean and integer fields related to trunking system configuration based on the enabled property.",
+   "expr": "field(11299) = 0x01",
+   "returns": "void",
+   "inputs": [],
+   "confidence": "high",
+   "fn": "0x10e2e92",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11299
+   ],
+   "size_bytes": 2400
+  },
+  "conIsTrkSysPdsEnAndApplicable": {
+   "summary": "Checks if the Trunking System is enabled and applicable for the DAC Operational Mode and ASTRO 25 Data Group ID fields.",
+   "expr": "slot(18745) && field(13831) && field(13836)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 18745,
+     "role": "read"
+    },
+    {
+     "slot": 13831,
+     "role": "read"
+    },
+    {
+     "slot": 13836,
+     "role": "read"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10e9a87",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13831,
+    13836
+   ],
+   "size_bytes": 2400
+  },
+  "conBandSelectAndTrkSysIsNotTypeApco": {
+   "summary": "Checks if the trunking repeater offset is enabled when the band select and tracking system is not of type APCO.",
+   "expr": "field(11113) & (slot(10) != 1)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 10,
+     "role": "band select and tracking system type"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10de34f",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11113
+   ],
+   "size_bytes": 2400
+  },
+  "conMdfOtapAndMdfAPCOPacketDataIsEnAndTrkSysIsPdsEnAndApplicable": {
+   "summary": "The formula checks if OTAP Enable is enabled and Trunking System is enabled, and if the packet data is applicable.",
+   "expr": "slot(13817) && slot(18541) && field(13817) == 1",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 13817,
+     "role": "enabled"
+    },
+    {
+     "slot": 18541,
+     "role": "enabled"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e9802",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    13817
+   ],
+   "size_bytes": 2400
+  },
+  "conUpdateTrkARSAddrFromOctet": {
+   "summary": "Sets the Automatic Registration Server Address Trunking Octets based on Trunking System configuration values.",
+   "expr": "field(13677) = slot(18878), field(13678) = slot(18943), field(13679) = slot(18944), field(13680) = slot(18945)",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 18878,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18943,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18944,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18945,
+     "role": "Trunking System"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e7652",
+   "category": "field",
+   "property": [
+    "display_subst"
+   ],
+   "target_fields": [
+    13677,
+    13678,
+    13679,
+    13680
+   ],
+   "size_bytes": 2400
+  },
+  "conMdfRemoteMonRadioH43AndTrkSysTypeIIAndTrkRemoteMonTrace": {
+   "summary": "Checks if the remote monitoring trace is enabled for both H43 and TrkSysType II.",
+   "expr": "field(11169) & field(11345)",
+   "returns": "int",
+   "inputs": [],
+   "confidence": "medium",
+   "fn": "0x10de227",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11169,
+    11345
+   ],
+   "size_bytes": 2400
+  },
+  "conSystemIdAliasIsApp": {
+   "summary": "Sets up a list of strings for the Trunking System Alias field with inheritance rules.",
+   "expr": "field(10921)",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 10921,
+     "role": "field"
+    }
+   ],
+   "confidence": "high",
+   "fn": "0x10dd751",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    10921
+   ],
+   "size_bytes": 2400
+  },
+  "conFrameSyncNidBerThresholdAstro51": {
+   "summary": "This formula appears to be a placeholder or stub, as it does not perform any meaningful computation or check.",
+   "expr": null,
+   "returns": "void",
+   "inputs": [],
+   "confidence": "low",
+   "fn": "0x10deb75",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11183,
+    11191,
+    11303,
+    11304
+   ],
+   "size_bytes": 2400
+  },
+  "conInvalidIfGreaterThn8AndSysTypeIsII": {
+   "summary": "Checks if a slot value is greater than 8 and the system type is II, then invalidates the field.",
+   "expr": "slot(917) > 8 && field(18510) == 'II'",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 917,
+     "role": "read"
+    },
+    {
+     "slot": 18510,
+     "role": "read"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e6888",
+   "category": "dynamic_owner",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [],
+   "size_bytes": 2400
+  },
+  "conIsRadioModelMillenniumAndZnChanAssignChanPersTypeCnv": {
+   "summary": "This formula checks if the radio model is 'Millennium' and the channel assignment type is 'Persistent' for a specific channel frequency.",
+   "expr": "slot(11567) == 'Millennium' and slot(11567) == 'Persistent'",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 11567,
+     "role": "field"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x12f15ce",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11567
+   ],
+   "size_bytes": 512
+  },
+  "conUpdateChanTblPersNumRecRef": {
+   "summary": "The formula computes a numeric value based on low-level memory operations involving read slots 11200 and 16200, likely related to personality data manipulation.",
+   "expr": "slot(11200) + slot(16200)",
+   "returns": "int",
+   "inputs": [
+    {
+     "slot": 11200,
+     "role": "Trunking Personality"
+    },
+    {
+     "slot": 16200,
+     "role": "Conventional Personality"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x12eda9b",
+   "category": "field",
+   "property": [
+    "0xfa7"
+   ],
+   "target_fields": [
+    11515
+   ],
+   "size_bytes": 512
+  },
+  "conUpdateTlkgrpRecRefForZnChanAssign": {
+   "summary": "Computes a reference for a talkgroup record based on zone channel assignments and personality settings.",
+   "expr": "field(11521) = (slot(7503) + slot(7504) + slot(11207) + slot(11212) + slot(11279)) & 0xff",
+   "returns": "int",
+   "inputs": [
+    {
+     "slot": 7503,
+     "role": "Zone Channel Assignment"
+    },
+    {
+     "slot": 7504,
+     "role": "Zone Channel Assignment"
+    },
+    {
+     "slot": 11207,
+     "role": "Trunking Personality"
+    },
+    {
+     "slot": 11212,
+     "role": "Trunking Personality"
+    },
+    {
+     "slot": 11279,
+     "role": "Trunking Personality"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x12ee902",
+   "category": "field",
+   "property": [
+    "0xfa7"
+   ],
+   "target_fields": [
+    11521
+   ],
+   "size_bytes": 512
+  },
+  "conIsZnChanAssignChanPersTypeCnv": {
+   "summary": "This formula appears to perform bitwise operations on various memory locations, likely manipulating flags or status bits for channel assignment settings.",
+   "expr": null,
+   "returns": "other",
+   "inputs": [],
+   "confidence": "low",
+   "fn": "0x12ed6f6",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11531,
+    11545
+   ],
+   "size_bytes": 512
+  },
+  "conIsNetworkIDValid": {
+   "summary": "Checks if the Direct Network ID and Tx Network ID are valid by comparing them against internal constants and memory values.",
+   "expr": "field(11528) == 0x9a01229e && field(11529) == 0x9e520122",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 901,
+     "role": "read"
+    },
+    {
+     "slot": 917,
+     "role": "read"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x12f190f",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    11528,
+    11529
+   ],
+   "size_bytes": 512
+  },
+  "conIsZnChanAssignChanPersTypeTrkAndRadioModelNotHPD": {
+   "summary": "Checks if the channel assignment type is persistent and the radio model is not HPD.",
+   "expr": "slot(11521) & 0x80000000",
+   "returns": "int",
+   "inputs": [],
+   "confidence": "low",
+   "fn": "0x12ed5d8",
+   "category": "field",
+   "property": [
+    "enabled"
+   ],
+   "target_fields": [
+    11521
+   ],
+   "size_bytes": 512
+  },
+  "conUpdateNumModesUsed": {
+   "summary": "The formula calculates the number of modes used by summing values from zone channel assignments and non-rec wrapper fields.",
+   "expr": "slot(7500) + slot(7501) + slot(7518)",
+   "returns": "int",
+   "inputs": [
+    {
+     "slot": 7500,
+     "role": "Zone Channel Assignment"
+    },
+    {
+     "slot": 7501,
+     "role": "Zone Channel Assignment"
+    },
+    {
+     "slot": 7518,
+     "role": "Non Rec Wrapper for Zone - Chan"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x12ed1f5",
+   "category": "field",
+   "property": [
+    "value"
+   ],
+   "target_fields": [
+    14311
+   ],
+   "size_bytes": 512
+  },
+  "conTxFreqBasedOnRx": {
+   "summary": "Computes the transmit frequency based on zone channel assignments and non-recurring wrapper data.",
+   "expr": "field(11532) = slot(7539) + slot(7540) + slot(7563) + slot(7518)",
+   "returns": "int",
+   "inputs": [
+    {
+     "slot": 7518,
+     "role": "Non Rec Wrapper for Zone - Chan"
+    },
+    {
+     "slot": 7539,
+     "role": "Zone Channel Assignment"
+    },
+    {
+     "slot": 7540,
+     "role": "Zone Channel Assignment"
+    },
+    {
+     "slot": 7563,
+     "role": "Zone Channel Assignment"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x12f1280",
+   "category": "field",
+   "property": [
+    "value",
+    "0xfbe"
+   ],
+   "target_fields": [
+    11532
+   ],
+   "size_bytes": 512
+  },
+  "conUpdateTrkSysDynRgrp": {
+   "summary": "Checks if the trunking system and personality settings are valid for the zone channel assignment.",
+   "expr": "field(11280) & field(18529) & field(18530) & field(7501) & field(7502) & field(7503) & field(7508)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 11280,
+     "role": "Trunking Personality"
+    },
+    {
+     "slot": 18529,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 18530,
+     "role": "Trunking System"
+    },
+    {
+     "slot": 7501,
+     "role": "Zone Channel Assignment"
+    },
+    {
+     "slot": 7502,
+     "role": "Zone Channel Assignment"
+    },
+    {
+     "slot": 7503,
+     "role": "Zone Channel Assignment"
+    },
+    {
+     "slot": 7508,
+     "role": "Zone Channel Assignment"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x12ef463",
+   "category": "field",
+   "property": [
+    "0x1d5f"
+   ],
+   "target_fields": [
+    11521
+   ],
+   "size_bytes": 512
+  },
+  "conTrkHomeRasSysIdInSystemKeysList": {
+   "summary": "Checks if the Unit ID Decimal, RFSS ID, HPD Unit ID, or HPD Home WACN ID is present in the System Keys Report list of Trunking System entries.",
+   "expr": "field(11250) in slot(13100) or field(11287) in slot(13100) or field(13794) in slot(13100) or field(13797) in slot(13100)",
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 13100,
+     "role": "read"
+    },
+    {
+     "slot": 18550,
+     "role": "read"
+    },
+    {
+     "slot": 18551,
+     "role": "read"
+    },
+    {
+     "slot": 18552,
+     "role": "read"
+    },
+    {
+     "slot": 18553,
+     "role": "read"
+    },
+    {
+     "slot": 18554,
+     "role": "read"
+    },
+    {
+     "slot": 18555,
+     "role": "read"
+    },
+    {
+     "slot": 18556,
+     "role": "read"
+    },
+    {
+     "slot": 18557,
+     "role": "read"
+    },
+    {
+     "slot": 18558,
+     "role": "read"
+    },
+    {
+     "slot": 18559,
+     "role": "read"
+    },
+    {
+     "slot": 18560,
+     "role": "read"
+    },
+    {
+     "slot": 18561,
+     "role": "read"
+    },
+    {
+     "slot": 18562,
+     "role": "read"
+    },
+    {
+     "slot": 18563,
+     "role": "read"
+    },
+    {
+     "slot": 18564,
+     "role": "read"
+    },
+    {
+     "slot": 18747,
+     "role": "read"
+    },
+    {
+     "slot": 18748,
+     "role": "read"
+    },
+    {
+     "slot": 18749,
+     "role": "read"
+    },
+    {
+     "slot": 18750,
+     "role": "read"
+    },
+    {
+     "slot": 18861,
+     "role": "read"
+    },
+    {
+     "slot": 18862,
+     "role": "read"
+    },
+    {
+     "slot": 18934,
+     "role": "read"
+    },
+    {
+     "slot": 18981,
+     "role": "read"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x10e269d",
+   "category": "field",
+   "property": [
+    "editable"
+   ],
+   "target_fields": [
+    11250,
+    11287,
+    13794,
+    13797
+   ],
+   "size_bytes": 2400
   }
  }
 }
