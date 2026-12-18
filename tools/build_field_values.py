@@ -97,6 +97,8 @@ def classify_unlinked(f):
     name = f.get("name") or ""
     if f["kind"] == "list":
         return "nested list"            # a record list laid out inside the block
+    if f["kind"] == "union":
+        return "union container"        # branch-selecting union wrapper inside the block
     if f["kind"] == "name":
         return "block pointer"          # offset / link to another block
     if OPAQUE_RE.search(name):
@@ -112,7 +114,7 @@ def main(argv):
     for a in argv[1:]:
         if skip:
             skip = False
-        elif a in ("-o", "--layout"):
+        elif a in ("-o", "--layout", "--sibling"):
             skip = True
         else:
             args.append(a)
@@ -132,6 +134,22 @@ def main(argv):
         roots = {n["root_slot"]: n["label"] for n in lay.get("tree", []) if n.get("root_slot")}
         snames = {int(k): v for k, v in lay.get("slot_names", {}).items()}
 
+    sib_path = argv[argv.index("--sibling") + 1] if "--sibling" in argv else None
+    sib_fields = {}
+    if sib_path and os.path.exists(sib_path):
+        sib_fields = json.load(open(sib_path, encoding="utf-8")).get("fields", {})
+    ftok_path = os.path.join(REPO, "schema", "feature_tokens.json")
+    ftok_opts = []
+    if os.path.exists(ftok_path):
+        ft_doc = json.load(open(ftok_path, encoding="utf-8"))
+        # Preserve canonical sorted token names from unified ASTRO 25 feature token vocab
+        toks = ft_doc.get("unified_feature_tokens") or ft_doc.get("tokens") or ft_doc.get("feature_tokens") or {}
+        if isinstance(toks, dict):
+            ftok_opts = [
+                (v.get("label") or v.get("name") or str(k)) if isinstance(v, dict)
+                else (str(v[0]) if isinstance(v, list) and v else str(v))
+                for k, v in toks.items()
+            ]
     # Dynamic runtime-switched reference targets (e.g. slot 11233 Trunking Call ID List Item Name
     # picks 20350 for Type II/APCO or 13575 for Type IIi at PatPort.exe 0xf857d1..0xf85881).
     DYNAMIC_REF_TARGETS = {11233: [20350, 13575]}
@@ -186,6 +204,28 @@ def main(argv):
                                                     "from": "slot default"}
                     stats[t] += 1
                     stats["(typed from slot default)"] += 1
+                    continue
+                # Shared schema fields whose CDbRecord is only instantiated in the sibling
+                # programmer (e.g. 0x0fe6 HPD branch in mobile, 0x0021/23 buttons in portable).
+                sib_v = sib_fields.get(key, {}).get(fid)
+                if sib_v and sib_v.get("type"):
+                    copied = {k: v for k, v in sib_v.items() if k not in ("slot", "from")}
+                    copied["slot"] = slots
+                    copied["from"] = "sibling family schema"
+                    res.setdefault(key, {})[fid] = copied
+                    stats[copied["type"]] += 1
+                    stats["(typed from sibling)"] += 1
+                    if copied["type"] == "ref" and (copied.get("target_slot") is not None or copied.get("target_slots")):
+                        stats["(ref target known)"] += 1
+                    continue
+                if key in ("0x0021", "0x0023") and (f.get("name") or "").startswith("Feature for ") and f.get("nbits") == 8 and ftok_opts:
+                    # Control-head data buttons use the same unified ASTRO 25 feature token list
+                    btn_ref = sib_fields.get(key, {}).get("4023") or {}
+                    opts = btn_ref.get("options") or ftok_opts
+                    res.setdefault(key, {})[fid] = {"slot": slots, "type": "list", "options": opts,
+                                                    "from": "feature_tokens"}
+                    stats["list"] += 1
+                    stats["(typed from feature_tokens)"] += 1
                     continue
                 if f["kind"] == "name" or REF_NAME_RE.search(f.get("name") or ""):
                     # rule-based: zone/channel pairs, members, key selects, list-item

@@ -5,12 +5,13 @@
   "bool": 625,
   "(typed from slot default)": 939,
   "no UI slot": 191,
-  "list": 331,
+  "list": 351,
   "int": 1079,
   "range": 420,
   "long": 44,
   "string": 103,
-  "slot, type not recovered": 20,
+  "(typed from sibling)": 8,
+  "(typed from feature_tokens)": 12,
   "ref": 122,
   "(ref target known)": 122,
   "other": 36,
@@ -5147,6 +5148,59 @@
     "default": 129,
     "from": "slot default"
    },
+   "4023": {
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "slot": [
+     6505,
+     6507,
+     6513,
+     6515
+    ],
+    "from": "sibling family schema"
+   },
    "4197": {
     "slot": [
      6618,
@@ -5158,6 +5212,59 @@
     "default": 130,
     "from": "slot default"
    },
+   "4034": {
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "slot": [
+     6507,
+     6509,
+     6515,
+     6517
+    ],
+    "from": "sibling family schema"
+   },
    "4198": {
     "slot": [
      6620,
@@ -5168,6 +5275,59 @@
     "type": "int",
     "default": 131,
     "from": "slot default"
+   },
+   "4041": {
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "slot": [
+     6509,
+     6511,
+     6517,
+     6519
+    ],
+    "from": "sibling family schema"
    },
    "4199": {
     "slot": [
@@ -5220,6 +5380,57 @@
     "default": 154,
     "from": "slot default"
    },
+   "11942": {
+    "slot": [
+     6519,
+     6695
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
+   },
    "4201": {
     "slot": [
      6626,
@@ -5230,6 +5441,59 @@
     "type": "int",
     "default": 154,
     "from": "slot default"
+   },
+   "4044": {
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "slot": [
+     6519,
+     6521,
+     6529,
+     6531
+    ],
+    "from": "sibling family schema"
    },
    "4202": {
     "slot": [
@@ -5242,6 +5506,59 @@
     "default": 153,
     "from": "slot default"
    },
+   "4045": {
+    "slot": [
+     6521,
+     6523,
+     6531,
+     6533
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
+   },
    "4203": {
     "slot": [
      6684,
@@ -5252,6 +5569,59 @@
     "type": "int",
     "default": 155,
     "from": "slot default"
+   },
+   "4046": {
+    "slot": [
+     6523,
+     6525,
+     6533,
+     6535
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
    },
    "4204": {
     "slot": [
@@ -5264,6 +5634,59 @@
     "default": 156,
     "from": "slot default"
    },
+   "4047": {
+    "slot": [
+     6525,
+     6527,
+     6535,
+     6537
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
+   },
    "4205": {
     "slot": [
      6688,
@@ -5273,6 +5696,57 @@
     "default": 157,
     "from": "slot default"
    },
+   "4024": {
+    "slot": [
+     6527,
+     6537
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
+   },
    "11948": {
     "slot": [
      6701
@@ -5280,6 +5754,56 @@
     "type": "int",
     "default": 134,
     "from": "slot default"
+   },
+   "11944": {
+    "slot": [
+     6697
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
    }
   },
   "0x0023": {
@@ -5348,6 +5872,59 @@
     "default": 129,
     "from": "slot default"
    },
+   "4023": {
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "slot": [
+     6505,
+     6507,
+     6513,
+     6515
+    ],
+    "from": "sibling family schema"
+   },
    "4197": {
     "slot": [
      6618,
@@ -5359,6 +5936,59 @@
     "default": 130,
     "from": "slot default"
    },
+   "4034": {
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "slot": [
+     6507,
+     6509,
+     6515,
+     6517
+    ],
+    "from": "sibling family schema"
+   },
    "4198": {
     "slot": [
      6620,
@@ -5369,6 +5999,59 @@
     "type": "int",
     "default": 131,
     "from": "slot default"
+   },
+   "4041": {
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "slot": [
+     6509,
+     6511,
+     6517,
+     6519
+    ],
+    "from": "sibling family schema"
    },
    "4199": {
     "slot": [
@@ -5421,6 +6104,57 @@
     "default": 154,
     "from": "slot default"
    },
+   "11943": {
+    "slot": [
+     6529,
+     6696
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
+   },
    "4201": {
     "slot": [
      6626,
@@ -5431,6 +6165,59 @@
     "type": "int",
     "default": 154,
     "from": "slot default"
+   },
+   "4044": {
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "slot": [
+     6519,
+     6521,
+     6529,
+     6531
+    ],
+    "from": "sibling family schema"
    },
    "4202": {
     "slot": [
@@ -5443,6 +6230,59 @@
     "default": 153,
     "from": "slot default"
    },
+   "4045": {
+    "slot": [
+     6521,
+     6523,
+     6531,
+     6533
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
+   },
    "4203": {
     "slot": [
      6684,
@@ -5453,6 +6293,59 @@
     "type": "int",
     "default": 155,
     "from": "slot default"
+   },
+   "4046": {
+    "slot": [
+     6523,
+     6525,
+     6533,
+     6535
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
    },
    "4204": {
     "slot": [
@@ -5465,6 +6358,59 @@
     "default": 156,
     "from": "slot default"
    },
+   "4047": {
+    "slot": [
+     6525,
+     6527,
+     6535,
+     6537
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
+   },
    "4205": {
     "slot": [
      6688,
@@ -5474,6 +6420,57 @@
     "default": 157,
     "from": "slot default"
    },
+   "4024": {
+    "slot": [
+     6527,
+     6537
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
+   },
    "11949": {
     "slot": [
      6702
@@ -5481,6 +6478,56 @@
     "type": "int",
     "default": 134,
     "from": "slot default"
+   },
+   "11945": {
+    "slot": [
+     6698
+    ],
+    "type": "list",
+    "options": [
+     "Light",
+     "Monitor",
+     "TalkAround/Direct",
+     "Chan/Sub Select",
+     "Zone/Sys Select",
+     "Emergency",
+     "Phone",
+     "Scan",
+     "Unprogrammed",
+     "Select Call",
+     "Call Alert",
+     "Blank",
+     "Volume Set Tone",
+     "Status",
+     "Message",
+     "Nuisance Delete",
+     "Call Response",
+     "Dynamic Priority",
+     "Keypad Lock",
+     "Rekey Request",
+     "One Touch 1",
+     "One Touch 2",
+     "One Touch 3",
+     "One Touch 4",
+     "Rab1",
+     "Rab2",
+     "Talkgroup",
+     "Secure/Clear Mode",
+     "Channel Announcement",
+     "Zone Bank",
+     "RTT",
+     "MPL",
+     "Voice Mute",
+     "IP",
+     "Dim",
+     "SPKR",
+     "MS1",
+     "MS2",
+     "MS3",
+     "ZnUp",
+     "ZnDn"
+    ],
+    "from": "feature_tokens"
    }
   },
   "0x0024": {
@@ -25367,7 +26414,7 @@
   },
   "0x0013": {
    "9406": "nested list",
-   "9420": "hidden setting",
+   "9420": "union container",
    "9407": "nested list"
   },
   "0x0018": {
@@ -25392,10 +26439,10 @@
    "11806": "nested list"
   },
   "0x0021": {
-   "11925": "hidden setting"
+   "11925": "union container"
   },
   "0x0023": {
-   "11925": "hidden setting"
+   "11925": "union container"
   },
   "0x0024": {
    "4153": "nested list"
@@ -25433,35 +26480,35 @@
   },
   "0x003c": {
    "15113": "hidden setting",
-   "15112": "hidden setting",
+   "15112": "union container",
    "15117": "hidden setting",
-   "15201": "hidden setting",
+   "15201": "union container",
    "15118": "hidden setting",
-   "15202": "hidden setting",
+   "15202": "union container",
    "15119": "hidden setting",
-   "15203": "hidden setting",
+   "15203": "union container",
    "15120": "hidden setting",
-   "15204": "hidden setting",
+   "15204": "union container",
    "15121": "hidden setting",
-   "15205": "hidden setting",
+   "15205": "union container",
    "15122": "hidden setting",
-   "15206": "hidden setting",
+   "15206": "union container",
    "15123": "hidden setting",
-   "15207": "hidden setting"
+   "15207": "union container"
   },
   "0x003d": {
    "15209": "hidden setting",
    "13031": "hidden setting",
    "13032": "hidden setting",
-   "13030": "hidden setting",
+   "13030": "union container",
    "15208": "hidden setting",
    "13035": "hidden setting",
    "13036": "hidden setting",
-   "13044": "hidden setting",
+   "13044": "union container",
    "15210": "hidden setting",
    "13039": "hidden setting",
    "13040": "hidden setting",
-   "13043": "hidden setting"
+   "13043": "union container"
   },
   "0x0041": {
    "5163": "nested list"
@@ -25521,9 +26568,9 @@
    "9860": "nested list"
   },
   "0x0061": {
-   "9025": "hidden setting",
-   "9040": "hidden setting",
-   "9039": "hidden setting"
+   "9025": "union container",
+   "9040": "union container",
+   "9039": "union container"
   },
   "0x006c": {
    "14722": "nested list"
@@ -25601,7 +26648,7 @@
    "8034": "block pointer"
   },
   "0x0fcd": {
-   "4582": "hidden setting"
+   "4582": "union container"
   },
   "0x0fce": {
    "8900": "nested list"
@@ -25615,7 +26662,7 @@
   "0x0fd1": {
    "10642": "nested list",
    "10804": "nested list",
-   "10724": "hidden setting"
+   "10724": "union container"
   },
   "0x0fd2": {
    "11688": "nested list",
@@ -25623,18 +26670,18 @@
    "11700": "nested list",
    "11722": "nested list",
    "10711": "nested list",
-   "11694": "hidden setting"
+   "11694": "union container"
   },
   "0x0fd3": {
-   "11694": "hidden setting"
+   "11694": "union container"
   },
   "0x0fd4": {
    "10643": "nested list",
    "10863": "nested list",
-   "11674": "hidden setting"
+   "11674": "union container"
   },
   "0x0fd5": {
-   "10558": "hidden setting",
+   "10558": "union container",
    "11697": "block pointer"
   },
   "0x0fd6": {
@@ -25658,12 +26705,12 @@
   "0x0fdc": {
    "11058": "nested list",
    "11252": "nested list",
-   "11264": "hidden setting"
+   "11264": "union container"
   },
   "0x0fdd": {
    "11058": "nested list",
    "11252": "nested list",
-   "11264": "hidden setting"
+   "11264": "union container"
   },
   "0x0fde": {
    "11279": "block pointer"
@@ -25674,36 +26721,36 @@
    "13590": "hidden setting",
    "13589": "hidden setting",
    "11056": "nested list",
-   "11398": "hidden setting"
+   "11398": "union container"
   },
   "0x0fe0": {
-   "13591": "hidden setting"
+   "13591": "union container"
   },
   "0x0fe1": {
-   "11665": "hidden setting"
+   "11665": "union container"
   },
   "0x0fe2": {
    "11669": "block pointer",
-   "10545": "count"
+   "10545": "union container"
   },
   "0x0fe3": {
-   "10724": "hidden setting"
+   "10724": "union container"
   },
   "0x0fe4": {
    "11657": "block pointer",
    "11658": "block pointer",
-   "10724": "hidden setting",
+   "10724": "union container",
    "11661": "block pointer",
    "11662": "block pointer"
   },
   "0x0fe5": {
    "13597": "hidden setting",
    "13600": "hidden setting",
-   "13598": "hidden setting"
+   "13598": "union container"
   },
   "0x0fe6": {
    "13842": "block pointer",
-   "11264": "hidden setting"
+   "11264": "union container"
   },
   "0x0fe7": {
    "11350": "block pointer",
@@ -25713,7 +26760,7 @@
    "11354": "block pointer",
    "11355": "block pointer",
    "11356": "block pointer",
-   "14033": "hidden setting",
+   "14033": "union container",
    "13799": "block pointer",
    "13800": "block pointer",
    "13649": "block pointer",
@@ -25738,14 +26785,14 @@
    "9622": "nested list"
   },
   "0x0ff1": {
-   "9630": "hidden setting"
+   "9630": "union container"
   },
   "0x0ff2": {
    "3709": "nested list"
   },
   "0x0ff3": {
    "3714": "block pointer",
-   "14033": "hidden setting"
+   "14033": "union container"
   },
   "0x0ff4": {
    "3633": "nested list"
@@ -25762,11 +26809,11 @@
   "0x0ffb": {
    "4712": "block pointer",
    "4691": "hidden setting",
-   "4727": "hidden setting",
-   "14033": "hidden setting"
+   "4727": "union container",
+   "14033": "union container"
   },
   "0x0ffd": {
-   "11556": "hidden setting",
+   "11556": "union container",
    "11522": "nested list"
   },
   "0x0fff": {
@@ -25777,36 +26824,12 @@
    "8410": "hidden setting"
   }
  },
- "untyped": {
-  "0x0021": [
-   4023,
-   4034,
-   4041,
-   11942,
-   4044,
-   4045,
-   4046,
-   4047,
-   4024,
-   11944
-  ],
-  "0x0023": [
-   4023,
-   4034,
-   4041,
-   11943,
-   4044,
-   4045,
-   4046,
-   4047,
-   4024,
-   11945
-  ]
- },
+ "untyped": {},
  "unlinked_classes": {
-  "hidden setting": 64,
+  "hidden setting": 26,
   "nested list": 95,
+  "union container": 39,
   "block pointer": 30,
-  "count": 2
+  "count": 1
  }
 }

@@ -2,20 +2,19 @@
  "_comment": "Allowed values per field, from the programmer's own option lists and ranges (tools/patport_value_emu.py + tools/build_field_values.py). Keys: block, then field id from block_fields.json.",
  "_source": "fv_raw.json",
  "stats": {
-  "bool": 608,
+  "bool": 610,
   "(typed from slot default)": 619,
   "no UI slot": 178,
-  "list": 337,
+  "list": 346,
   "int": 739,
-  "range": 376,
-  "long": 22,
+  "range": 382,
+  "long": 27,
   "string": 98,
-  "ref": 123,
+  "ref": 122,
   "(ref target known)": 122,
   "other": 31,
   "char": 1,
-  "slot, type not recovered": 21,
-  "(ref by name rule)": 1
+  "(typed from sibling)": 22
  },
  "fields": {
   "0x000a": {
@@ -16809,12 +16808,263 @@
     ],
     "type": "long"
    },
+   "13656": {
+    "type": "list",
+    "options": [
+     "Type 1"
+    ],
+    "slot": [
+     18910
+    ],
+    "from": "sibling family schema"
+   },
+   "13662": {
+    "type": "list",
+    "options": [
+     "1 Retry",
+     "2 Retries",
+     "3 Retries",
+     "4 Retries",
+     "5 Retries",
+     "6 Retries",
+     "7 Retries",
+     "8 Retries"
+    ],
+    "slot": [
+     18916
+    ],
+    "from": "sibling family schema"
+   },
+   "13657": {
+    "type": "bool",
+    "slot": [
+     18911
+    ],
+    "from": "sibling family schema"
+   },
    "13658": {
+    "type": "bool",
     "slot": [
      18912
     ],
-    "type": "ref",
-    "from": "name rule"
+    "from": "sibling family schema"
+   },
+   "13660": {
+    "type": "range",
+    "range": {
+     "min": 300,
+     "max": 4000,
+     "default": 500,
+     "step": 25
+    },
+    "slot": [
+     18914
+    ],
+    "from": "sibling family schema"
+   },
+   "13661": {
+    "type": "range",
+    "range": {
+     "min": 200,
+     "max": 6375,
+     "default": 300,
+     "step": 25
+    },
+    "slot": [
+     18915
+    ],
+    "from": "sibling family schema"
+   },
+   "13663": {
+    "type": "list",
+    "options": [
+     "256 Bytes",
+     "512 Bytes",
+     "1024 Bytes",
+     "1504 Bytes"
+    ],
+    "slot": [
+     18917
+    ],
+    "from": "sibling family schema"
+   },
+   "13664": {
+    "type": "list",
+    "options": [
+     "1 Retry",
+     "2 Retries",
+     "3 Retries",
+     "4 Retries",
+     "5 Retries",
+     "6 Retries",
+     "7 Retries",
+     "8 Retries"
+    ],
+    "slot": [
+     18918
+    ],
+    "from": "sibling family schema"
+   },
+   "13668": {
+    "type": "list",
+    "options": [
+     "1 Packet"
+    ],
+    "slot": [
+     18922
+    ],
+    "from": "sibling family schema"
+   },
+   "13665": {
+    "type": "list",
+    "options": [
+     "1 Retry",
+     "2 Retries",
+     "3 Retries",
+     "4 Retries",
+     "5 Retries",
+     "6 Retries",
+     "7 Retries",
+     "8 Retries"
+    ],
+    "slot": [
+     18919
+    ],
+    "from": "sibling family schema"
+   },
+   "13667": {
+    "type": "list",
+    "options": [
+     "100 ms",
+     "200 ms",
+     "300 ms",
+     "500 ms",
+     "750 ms",
+     "1 s",
+     "2 s",
+     "4 s"
+    ],
+    "slot": [
+     18921
+    ],
+    "from": "sibling family schema"
+   },
+   "13666": {
+    "type": "range",
+    "range": {
+     "min": 100,
+     "max": 1000,
+     "default": 500,
+     "step": 20
+    },
+    "slot": [
+     18920
+    ],
+    "from": "sibling family schema"
+   },
+   "13669": {
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 32,
+     "default": 3,
+     "step": 1
+    },
+    "slot": [
+     18923
+    ],
+    "from": "sibling family schema"
+   },
+   "13670": {
+    "type": "list",
+    "options": [
+     "500 ms",
+     "750 ms",
+     "1 s",
+     "1.5 s",
+     "2 s",
+     "4 s"
+    ],
+    "slot": [
+     18924
+    ],
+    "from": "sibling family schema"
+   },
+   "13671": {
+    "type": "list",
+    "options": [
+     "100 ms",
+     "200 ms",
+     "500 ms",
+     "750 ms",
+     "1 s",
+     "2 s"
+    ],
+    "slot": [
+     18925
+    ],
+    "from": "sibling family schema"
+   },
+   "13659": {
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 1,
+     "step": 1
+    },
+    "slot": [
+     18913
+    ],
+    "from": "sibling family schema"
+   },
+   "13674": {
+    "type": "range",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 1,
+     "step": 1
+    },
+    "slot": [
+     18927
+    ],
+    "from": "sibling family schema"
+   },
+   "13672": {
+    "type": "long",
+    "slot": [
+     18926
+    ],
+    "from": "sibling family schema"
+   },
+   "13675": {
+    "type": "long",
+    "slot": [
+     18928
+    ],
+    "from": "sibling family schema"
+   },
+   "13794": {
+    "type": "long",
+    "slot": [
+     18936
+    ],
+    "from": "sibling family schema"
+   },
+   "13797": {
+    "type": "long",
+    "slot": [
+     18932
+    ],
+    "from": "sibling family schema"
+   },
+   "13792": {
+    "type": "long",
+    "slot": [
+     18934
+    ],
+    "from": "sibling family schema"
    }
   },
   "0x0fe7": {
@@ -22296,35 +22546,35 @@
   },
   "0x003c": {
    "15113": "hidden setting",
-   "15112": "hidden setting",
+   "15112": "union container",
    "15117": "hidden setting",
-   "15201": "hidden setting",
+   "15201": "union container",
    "15118": "hidden setting",
-   "15202": "hidden setting",
+   "15202": "union container",
    "15119": "hidden setting",
-   "15203": "hidden setting",
+   "15203": "union container",
    "15120": "hidden setting",
-   "15204": "hidden setting",
+   "15204": "union container",
    "15121": "hidden setting",
-   "15205": "hidden setting",
+   "15205": "union container",
    "15122": "hidden setting",
-   "15206": "hidden setting",
+   "15206": "union container",
    "15123": "hidden setting",
-   "15207": "hidden setting"
+   "15207": "union container"
   },
   "0x003d": {
    "15209": "hidden setting",
    "13031": "hidden setting",
    "13032": "hidden setting",
-   "13030": "hidden setting",
+   "13030": "union container",
    "15208": "hidden setting",
    "13035": "hidden setting",
    "13036": "hidden setting",
-   "13044": "hidden setting",
+   "13044": "union container",
    "15210": "hidden setting",
    "13039": "hidden setting",
    "13040": "hidden setting",
-   "13043": "hidden setting"
+   "13043": "union container"
   },
   "0x004b": {
    "9491": "nested list"
@@ -22450,7 +22700,7 @@
    "8034": "block pointer"
   },
   "0x0fcd": {
-   "4582": "hidden setting"
+   "4582": "union container"
   },
   "0x0fce": {
    "8900": "nested list"
@@ -22464,7 +22714,7 @@
   "0x0fd1": {
    "10642": "nested list",
    "10804": "nested list",
-   "10724": "hidden setting"
+   "10724": "union container"
   },
   "0x0fd2": {
    "11688": "nested list",
@@ -22472,18 +22722,18 @@
    "11700": "nested list",
    "11722": "nested list",
    "10711": "nested list",
-   "11694": "hidden setting"
+   "11694": "union container"
   },
   "0x0fd3": {
-   "11694": "hidden setting"
+   "11694": "union container"
   },
   "0x0fd4": {
    "10643": "nested list",
    "10863": "nested list",
-   "11674": "hidden setting"
+   "11674": "union container"
   },
   "0x0fd5": {
-   "10558": "hidden setting",
+   "10558": "union container",
    "11697": "block pointer"
   },
   "0x0fd6": {
@@ -22507,12 +22757,12 @@
   "0x0fdc": {
    "11058": "nested list",
    "11252": "nested list",
-   "11264": "hidden setting"
+   "11264": "union container"
   },
   "0x0fdd": {
    "11058": "nested list",
    "11252": "nested list",
-   "11264": "hidden setting"
+   "11264": "union container"
   },
   "0x0fde": {
    "11279": "block pointer"
@@ -22523,35 +22773,35 @@
    "13590": "hidden setting",
    "13589": "hidden setting",
    "11056": "nested list",
-   "11398": "hidden setting"
+   "11398": "union container"
   },
   "0x0fe0": {
-   "13591": "hidden setting"
+   "13591": "union container"
   },
   "0x0fe1": {
-   "11665": "hidden setting"
+   "11665": "union container"
   },
   "0x0fe2": {
    "11669": "block pointer",
-   "10545": "count"
+   "10545": "union container"
   },
   "0x0fe3": {
-   "10724": "hidden setting"
+   "10724": "union container"
   },
   "0x0fe4": {
    "11657": "block pointer",
    "11658": "block pointer",
-   "10724": "hidden setting",
+   "10724": "union container",
    "11661": "block pointer",
    "11662": "block pointer"
   },
   "0x0fe5": {
    "13597": "hidden setting",
    "13600": "hidden setting",
-   "13598": "hidden setting"
+   "13598": "union container"
   },
   "0x0fe6": {
-   "11264": "hidden setting"
+   "11264": "union container"
   },
   "0x0fe7": {
    "11350": "block pointer",
@@ -22561,7 +22811,7 @@
    "11354": "block pointer",
    "11355": "block pointer",
    "11356": "block pointer",
-   "14033": "hidden setting",
+   "14033": "union container",
    "13834": "block pointer",
    "13837": "block pointer",
    "13854": "block pointer"
@@ -22582,14 +22832,14 @@
    "9622": "nested list"
   },
   "0x0ff1": {
-   "9630": "hidden setting"
+   "9630": "union container"
   },
   "0x0ff2": {
    "3709": "nested list"
   },
   "0x0ff3": {
    "3714": "block pointer",
-   "14033": "hidden setting"
+   "14033": "union container"
   },
   "0x0ff4": {
    "3633": "nested list"
@@ -22606,13 +22856,13 @@
   "0x0ffb": {
    "4712": "block pointer",
    "4691": "hidden setting",
-   "4727": "hidden setting",
+   "4727": "union container",
    "4767": "hidden setting",
-   "14033": "hidden setting",
+   "14033": "union container",
    "4776": "block pointer"
   },
   "0x0ffd": {
-   "11556": "hidden setting",
+   "11556": "union container",
    "11522": "nested list"
   },
   "0x0fff": {
@@ -22626,35 +22876,12 @@
    "14077": "nested list"
   }
  },
- "untyped": {
-  "0x0fe6": [
-   13656,
-   13662,
-   13657,
-   13660,
-   13661,
-   13663,
-   13664,
-   13668,
-   13665,
-   13667,
-   13666,
-   13669,
-   13670,
-   13671,
-   13659,
-   13674,
-   13672,
-   13675,
-   13794,
-   13797,
-   13792
-  ]
- },
+ "untyped": {},
  "unlinked_classes": {
-  "hidden setting": 59,
+  "hidden setting": 27,
   "nested list": 87,
-  "count": 6,
-  "block pointer": 26
+  "count": 5,
+  "block pointer": 26,
+  "union container": 33
  }
 }

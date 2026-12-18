@@ -101,10 +101,10 @@ def test_extraction_is_order_independent():
 def test_field_names():
     """Field id == the programmer's string resource id for its label."""
     named = sum(1 for b in BLOCKS.values() for f in b["fields"] if f.get("name"))
-    assert named == 2528
+    assert named == 2534
     byname = {(f["byte_off"], f["msb"]): f["name"] for f in BLOCKS["0x0ffb"]["fields"] if f.get("top")}
     assert byname[(5, 7)] == "Receive Only Personality"
     assert byname[(10, 6)] == "Battery Saver"
     assert BLOCKS["0x0ffd"]["fields"][0]["name"] == "Personality Type"
     mnamed = sum(1 for b in MOBILE["blocks"].values() for f in b["fields"] if f.get("name"))
-    assert mnamed == 2965
+    assert mnamed == 2972

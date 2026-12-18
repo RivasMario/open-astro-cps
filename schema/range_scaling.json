@@ -2,15 +2,15 @@
  "_comment": "Stored <-> display scaling rules for every range field, recovered statically from CudcIshDbCgXchg::Add / UdcIshXchgInfoList::Add transforms and verified against udcIsh10c.dll + Rdb50c.dll (tools/range_scaling.py).",
  "_source": "PatPort.exe",
  "stats": {
-  "total": 376,
+  "total": 382,
   "missing": 0,
   "by_rule": {
-   "scale_mul": 52,
-   "as_shown": 178,
+   "scale_mul": 55,
+   "as_shown": 180,
    "scale_mul_zero_sentinel": 12,
    "scale_mul_zero_default": 12,
    "multi_field_transform": 32,
-   "offset_mul": 3,
+   "offset_mul": 4,
    "as_shown_sentinel": 28,
    "lookup_table": 1,
    "neg_minus_12": 8,
@@ -7368,6 +7368,101 @@
     "user_val": null,
     "rule": "as_shown",
     "formula": "shown = stored"
+   },
+   "13660": {
+    "name": "Connect Timeout Length",
+    "range": {
+     "min": 300,
+     "max": 4000,
+     "default": 500,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "13661": {
+    "name": "Fade Timer",
+    "range": {
+     "min": 200,
+     "max": 6375,
+     "default": 300,
+     "step": 25
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 25,
+    "rule": "scale_mul",
+    "factor": 25,
+    "formula": "shown = stored * 25"
+   },
+   "13666": {
+    "name": "Control Packet Wait for Response Timeout Length",
+    "range": {
+     "min": 100,
+     "max": 1000,
+     "default": 500,
+     "step": 20
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactor",
+    "pack": "packFactor",
+    "user_val": 20,
+    "rule": "scale_mul",
+    "factor": 20,
+    "formula": "shown = stored * 20"
+   },
+   "13669": {
+    "name": "Preferred Window Size for Data Packets",
+    "range": {
+     "min": 1,
+     "max": 32,
+     "default": 3,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackFactorPlusOne",
+    "pack": "packFactorMinusOne",
+    "user_val": 1,
+    "rule": "offset_mul",
+    "add_before_mul": 1,
+    "factor": 1,
+    "formula": "shown = (stored + 1) * 1"
+   },
+   "13659": {
+    "name": "HPD Home RFSS ID",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "xform_1_1",
+    "unpack": "unpackStdCpValue",
+    "pack": "packMinIfObjInvalidAndInApplicable",
+    "user_val": 0,
+    "rule": "as_shown",
+    "formula": "shown = stored"
+   },
+   "13674": {
+    "name": "HPD Home Site ID",
+    "range": {
+     "min": 1,
+     "max": 254,
+     "default": 1,
+     "step": 1
+    },
+    "exchange": "straight",
+    "unpack": null,
+    "pack": null,
+    "user_val": null,
+    "rule": "as_shown",
+    "formula": "shown = stored"
    }
   },
   "0x0fe7": {
@@ -8566,7 +8661,13 @@
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
     "rule": "as_shown",
-    "formula": "shown = stored"
+    "formula": "shown = stored",
+    "samples": [
+     [
+      659,
+      659
+     ]
+    ]
    },
    "11530": {
     "name": "Rx Network ID",
@@ -8581,7 +8682,13 @@
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
     "rule": "as_shown",
-    "formula": "shown = stored"
+    "formula": "shown = stored",
+    "samples": [
+     [
+      659,
+      659
+     ]
+    ]
    },
    "11528": {
     "name": "Direct Network ID",
@@ -8596,7 +8703,13 @@
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
     "rule": "as_shown",
-    "formula": "shown = stored"
+    "formula": "shown = stored",
+    "samples": [
+     [
+      659,
+      659
+     ]
+    ]
    },
    "11568": {
     "name": "Sector ID",
@@ -8611,7 +8724,13 @@
     "pack": null,
     "user_val": null,
     "rule": "as_shown",
-    "formula": "shown = stored"
+    "formula": "shown = stored",
+    "samples": [
+     [
+      0,
+      0
+     ]
+    ]
    }
   },
   "0x1005": {

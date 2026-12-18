@@ -26,17 +26,17 @@ def typed(stats):
 
 def test_coverage():
     s = FV["stats"]
-    assert typed(s) == 2335                       # every UI-linked field (incl. CList + UdcIshXchgInfoList + union branches)
-    assert s["list"] == 337 and s["range"] == 376 and s["ref"] == 123
-    assert s.get("(ref by name rule)", 0) == 1    # 0x0fe6:13658 in newly recovered union branch #3
+    assert typed(s) == 2356                       # 100% of UI-linked fields typed (incl. 22 sibling HPD)
+    assert s["list"] == 346 and s["range"] == 382 and s["ref"] == 122
+    assert s.get("(ref by name rule)", 0) == 0    # all 122 refs measured (0x0fe6:13658 is bool)
     assert typed(s) + s["no UI slot"] + s.get("slot, type not recovered", 0) == 2534
 
 
 def test_mobile_coverage():
     s = FVM["stats"]
-    assert typed(s) == 2761
+    assert typed(s) == 2781
     assert s["ref"] == 122 and s["(ref target known)"] == 122
-    assert typed(s) + s["no UI slot"] + s["slot, type not recovered"] == 2972
+    assert typed(s) + s["no UI slot"] + s.get("slot, type not recovered", 0) == 2972
 
 
 def test_portable_vs_mobile_values():
@@ -146,8 +146,8 @@ def test_receive_only_personality_is_bool():
 
 def test_unlinked_classes():
     # Remaining fields with no UI slot after CList + UdcIshXchgInfoList recovery.
-    assert FV["unlinked_classes"] == {"hidden setting": 59, "nested list": 87, "block pointer": 26,
-                                      "count": 6}
+    assert FV["unlinked_classes"] == {"hidden setting": 27, "nested list": 87, "block pointer": 26,
+                                      "union container": 33, "count": 5}
     u = FV["unlinked"]
     assert u["0x0018"]["9097"] == "count"            # List Entry Quantity
     assert u["0x000d"]["11513"] == "nested list"     # Zone Chan Text
@@ -162,4 +162,4 @@ def test_reference_targets():
     assert FV["fields"]["0x002e"]["3639"]["target"] == "Zone Channel Assignment"   # OTAC Zone 1
     assert FV["fields"]["0x0fe4"]["11660"]["target_slots"] == [20350, 13575]       # Trunking Call ID List
     s = FV["stats"]
-    assert s["ref"] == 123 and s["(ref target known)"] == 122
+    assert s["ref"] == 122 and s["(ref target known)"] == 122

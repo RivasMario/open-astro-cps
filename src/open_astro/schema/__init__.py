@@ -290,6 +290,7 @@ class Schema:
                        problems: List[str], path: Tuple) -> List[Dict[str, Any]]:
         rows: List[Dict[str, Any]] = []
         fields = sorted(blk.layouts.get(layout, []), key=lambda f: (f["byte_off"], f.get("ordinal", 0)))
+        dyn_str_off: Optional[int] = None
         for f in fields:
             off = base + f["byte_off"]
             row = {"id": f["id"], "name": f.get("name"), "kind": f["kind"], "offset": off,
@@ -307,6 +308,19 @@ class Schema:
                     row["missing"] = True
             elif f["kind"] in ("str", "char"):
                 ln = str_len(f)
+                # Dynamic-length prefix strings (e.g. 0x0048 ID Disp List Vector: Prefix ID/EM/CA
+                # have static num_chars=0; width comes from preceding sibling Num Of Prefix Chars 4858).
+                if ln == 0 and blk.tag == "0x0048":
+                    pref_row = next((r for r in rows if r["id"] == 4858 and isinstance(r.get("value"), int)), None)
+                    pref = pref_row["value"] if pref_row else 0
+                    if pref > 0:
+                        pref_row["count_for"] = 4859
+                        if dyn_str_off is None:
+                            dyn_str_off = off
+                        off = dyn_str_off
+                        row["offset"] = off
+                        ln = pref
+                        dyn_str_off += pref
                 raw = buf[off:off + ln]
                 if len(raw) == ln and ln:
                     row.update(bytes=ln, value=raw.split(b"\0")[0].decode("latin1"), raw=raw.hex())
@@ -315,12 +329,12 @@ class Schema:
             elif f["kind"] == "list":
                 row.update(self._decode_list(blk, f, fields, rows, buf, off, problems, path))
             elif f["kind"] == "union":
-                row.update(self._decode_union(blk, f, buf, off, problems, path))
+                row.update(self._decode_union(blk, f, rows, buf, off, problems, path))
             rows.append(row)
         return rows
 
-    def _decode_union(self, blk: Block, f: Dict[str, Any], buf: bytes, off: int,
-                      problems: List[str], path: Tuple) -> Dict[str, Any]:
+    def _decode_union(self, blk: Block, f: Dict[str, Any], siblings: List[Dict[str, Any]],
+                      buf: bytes, off: int, problems: List[str], path: Tuple) -> Dict[str, Any]:
         opts = f.get("union_options") or []
         out: Dict[str, Any] = {
             "union_options": [
@@ -328,8 +342,8 @@ class Schema:
                 for o in opts
             ]
         }
-        # For top-level ILS unions (e.g. 0x0fd1, 0x0fd4), match the branch whose list entry size
-        # equals ledSz (from the 8B Non-Dist header or implied by the 6B Dist listlet count).
+        chosen = None
+        # (a) Top-level ILS unions (e.g. 0x0fd1, 0x0fd4): match branch whose list entry size equals ledSz.
         if blk.is_ils and blk.num_cfg_bytes in (6, 8) and off == blk.num_cfg_bytes:
             target_esz: Optional[int] = None
             if blk.num_cfg_bytes == 8 and len(buf) >= 8:
@@ -340,7 +354,6 @@ class Schema:
                 cnt = int.from_bytes(buf[4:6], "big")
                 if cnt and (len(buf) - 6) % cnt == 0:
                     target_esz = (len(buf) - 6) // cnt
-            chosen = None
             if target_esz is not None:
                 for o in opts:
                     ol = o.get("layout")
@@ -350,11 +363,20 @@ class Schema:
                         if el is not None and blk.extent(el) == target_esz:
                             chosen = o
                             break
-            if chosen is not None and chosen.get("layout") is not None:
-                out["selected"] = chosen["key"]
-                out["fields"] = self._decode_layout(
-                    blk, chosen["layout"], buf, off, problems, path + (f["id"], chosen["key"])
-                )
+        # (b) Same-block discriminator: 0x0ffd Zone Channel Assignment (11501 Personality Type:
+        #     0x0FE4 = Trunking -> key 11554, 0x0FFB = Conventional -> key 11555).
+        if chosen is None and blk.tag == "0x0ffd" and f["id"] == 11556:
+            pt_row = next((r for r in siblings if r["id"] == 11501), None)
+            ptype = pt_row.get("value") if pt_row else None
+            want_key = 11554 if ptype == 0x0FE4 else (11555 if ptype == 0x0FFB else None)
+            if want_key is not None:
+                pt_row["discriminates"] = f["id"]
+                chosen = next((o for o in opts if o.get("key") == want_key), None)
+        if chosen is not None and chosen.get("layout") is not None:
+            out["selected"] = chosen["key"]
+            out["fields"] = self._decode_layout(
+                blk, chosen["layout"], buf, off, problems, path + (f["id"], chosen["key"])
+            )
         return out
 
     def _decode_list(self, blk, f, siblings, rows, buf, off, problems, path):

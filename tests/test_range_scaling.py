@@ -19,7 +19,7 @@ FVM = json.load(open(os.path.join(ROOT, "schema", "field_values_mobile.json"), e
 
 def test_complete_portable_coverage():
     assert RS["stats"]["missing"] == 0
-    assert RS["stats"]["total"] == 376
+    assert RS["stats"]["total"] == 382
     assert RS["stats"]["by_rule"].get("unknown", 0) == 0
     expected = {
         (tag, fid)

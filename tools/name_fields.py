@@ -36,27 +36,50 @@ def string_table(path):
     return out
 
 
+# Field IDs omitted from Motorola's PE RT_STRING resource table (6 portable, 7 mobile).
+# Marked with name_source="fallback" so they are never confused with RT_STRING labels.
+FALLBACK_NAMES = {
+    8356: "Option Flag (Byte 5 Bit 2)",
+    10009: "Advanced Key Serial Number (High 32-bit)",
+    10010: "Advanced Key Serial Number (Low 32-bit)",
+    14526: "Mobile Control Head Feature List",
+    15117: "Trk Cfg Dyn Adj site OBT Chan Disable for Site2 Tx2",
+    15118: "Trk Cfg Dyn Adj site OBT Chan Disable for Site3 Tx3",
+    15119: "Trk Cfg Dyn Adj site OBT Chan Disable for Site4 Tx4",
+}
+
+
 def main(argv):
     if len(argv) != 3:
         print(__doc__)
         return 2
     names = string_table(argv[1])
     doc = json.load(open(argv[2], encoding="utf-8"))
-    named = total = 0
+    named = fallback = total = 0
     missing = set()
     for blk in doc["blocks"].values():
         for f in blk["fields"]:
             total += 1
             if f["id"] in names:
                 f["name"] = names[f["id"]]
+                f.pop("name_source", None)
                 named += 1
+            elif f["id"] in FALLBACK_NAMES:
+                f["name"] = FALLBACK_NAMES[f["id"]]
+                f["name_source"] = "fallback"
+                named += 1
+                fallback += 1
             else:
                 f.pop("name", None)
+                f.pop("name_source", None)
                 missing.add(f["id"])
-    doc["names_from"] = "RT_STRING resource with the same id as the field (tools/name_fields.py)"
+    doc["names_from"] = (
+        "RT_STRING resource with the same id as the field (tools/name_fields.py); "
+        f"{fallback} IDs omitted from RT_STRING use documented FALLBACK_NAMES (name_source='fallback')."
+    )
     with open(argv[2], "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1)
-    print(f"[+] named {named}/{total} fields; unnamed ids: {sorted(missing)}")
+    print(f"[+] named {named}/{total} fields ({fallback} fallback); unnamed ids: {sorted(missing)}")
     return 0
 
 

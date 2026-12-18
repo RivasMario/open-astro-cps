@@ -95,6 +95,12 @@ Completed all 4 offline follow-up tasks from §1–§6:
      - `ui_layout`: **1,440** P / **1,528** M placed (**100%** with page caption).
      - Fleet list decoding: **425/425** (`182 header`, `228 header6`, `15 counted`, `0 unknown`, `0 fill`, `0 problems`).
 
+5. **100% Schema Tail Closure (`tools/name_fields.py`, `tools/build_field_values.py`, `src/open_astro/schema/__init__.py`):**
+   - Added `FALLBACK_NAMES` (tagged `name_source='fallback'`) for the 6 portable / 7 mobile IDs omitted from PE `RT_STRING` → **`2,534/2,534` P & `2,972/2,972` M named (`100.0%`)**.
+   - Reclassified `kind == "union"` wrappers as `"union container"` (`33` P / `39` M), leaving `27` P / `26` M actual unlinked `num` fields.
+   - Added `--sibling` cross-family typing + `feature_tokens.json` fallback in `tools/build_field_values.py`: typed all 22 portable `0x0fe6` HPD fields (correcting `13658` from name-rule `ref` to `bool`) and all 20 mobile `0x0021`/`0x0023` control-head button fields → **`2,356/2,356` P & `2,781/2,781` M UI-linked typed (`100.0%`, `0` untyped)**, **`122/122` refs measured (`0` name-rule guesses, both families)**, **`382/382` P & `420/420` M range scaling rules (`0` missing, `0` unknown)**.
+   - Added dynamic-length `0x0048` (`ID Disp List Vector`) prefix string decoding via sibling `4858` (`"ID: "`, `"EM: "`, `"CA: "`, marking `count_for=4859`) and same-block `0x0ffd` union `11556` auto-selection via sibling `11501` (`0x0FE4` Trunking → `11554`, `0x0FFB` Conventional → `11555`, marking `discriminates=11556`). Fleet non-zero unmapped bytes dropped from `59 B` → **`11 B` out of `45,532 B` (`0.02%`)**, and unexpanded cross-block unions dropped from `9,425 B` → **`1,272 B`**.
+
 ---
 
 ## 8. Verification

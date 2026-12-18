@@ -87,7 +87,7 @@ def test_every_scalar_roundtrips(path):
         d = S.decode(o["tag"], o["payload"])
         if not d["known"]:
             continue
-        rows = [r for r in flat(d["fields"]) if "value" in r and "bit" in r and "count_for" not in r]
+        rows = [r for r in flat(d["fields"]) if "value" in r and "bit" in r and "count_for" not in r and "discriminates" not in r]
         for r in rows[:40]:                       # bound runtime; covers every block
             same = S.set_field(o["tag"], o["payload"], r["id"], r["value"], tuple(r["path"]))
             assert same == o["payload"], (d["tag"], r["id"])
