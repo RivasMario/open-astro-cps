@@ -50,6 +50,12 @@ def rc4(key: bytes, data: bytes) -> bytes:
     return bytes(out)
 
 
+def strm0_checksum(data: bytes) -> int:
+    """Strm_0 directory checksum: big-endian `(sum(data) - 0x5555) & 0xFFFF`.
+    Recovered from `fhAdk10c.dll` `CFhAdkIshArchHandler::CalcDirStrmChecksum` (`0x10008220`)."""
+    return (sum(data) - 0x5555) & 0xFFFF
+
+
 def crc16_ccitt(data: bytes, init: int = 0x0000) -> int:
     """CRC-16-CCITT, poly 0x1021 (cgIsh10c.dll @0x100077AA)."""
     crc = init
@@ -202,8 +208,8 @@ class CpgParser:
 
             <item_id:u16> <instance:u16> <partition:u16> <stream_crc:u16> <stream:u16>
 
-        followed by a 2-byte trailer (not a plain CRC-16 of the records; meaning
-        unverified). `stream` is the N in DataStg/Strm_N; `partition` is the RCMP
+        followed by a 2-byte big-endian checksum `(sum(records) - 0x5555) & 0xFFFF`
+        (`CFhAdkIshArchHandler::CalcDirStrmChecksum`, `fhAdk10c.dll @ 0x10008220`). `stream` is the N in DataStg/Strm_N; `partition` is the RCMP
         partition the object lives in (0x80 / 0x81 / 0x85) -- so the .cpg itself
         says where each object is written, no capture needed.
         """

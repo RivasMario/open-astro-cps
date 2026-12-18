@@ -107,6 +107,10 @@ Completed all 4 offline follow-up tasks from §1–§6:
    - Added `CpgWriter.add_block()` / `remove_block()` (refusing `0x82`), stream-removal rebuild detection, and `src/open_astro/schema/linked_ops.py` (`add_zone` / `remove_zone` coordinating `0x000D`, `0x0FFC`, `0x0FFD`, `0x0FFE`, `0x0FFF` with listlet chain walking and instance compaction).
    - Added `template_path` support in `write_cfbf()`: **4/4 exact outer `.cpg` SHA-256 parity** on unchanged rebuilds, and Root Entry CLSID + timestamp preservation on resized rebuilds. Pinned by `tests/test_linked_ops_and_unions.py`.
 
+7. **Peripheral DLL Audit & `Strm_0` Checksum Solved (`docs/findings/peripheral_dlls.md`, `cpg_parser.py`, `cpg_writer.py`):**
+   - Catalogued all 83 unique PE binaries in `depot_tree` (metadata-only on security/entitlement modules). Corrected earlier assumptions: `pip50c.dll` (208 KB) is CMU Amulet's core `Am_Object`/`Am_Constraint` runtime (1,147 exports), `ruiX50c`/`udcXAdk10c`/`udcDrXAdk10c` are File/Port picker dialogs + `udcDrXAdkGetUUIDFromDevice`, `PBT2.dll` (244 KB) is `MultiIntPbt4.Pbt4` (`.pbt` build format paired with `CFhAdkPbtHandler`), and `RemoteProtocols01.dll` (80 KB) implements legacy `RemSBEP`/`RemESBEP`/`RemSB9600`.
+   - **Critical catch in `fhAdk10c.dll`:** `CFhAdkIshArchHandler::CalcDirStrmChecksum` (`0x10008220`) computes `Strm_0`'s 2-byte big-endian trailer as `(sum(records) - 0x5555) & 0xFFFF` (verified **4/4** exact on all fleet backups). Wired `strm0_checksum()` into `cpg_parser.py` and `CpgWriter._recompute_strm0_checksum()` on every `_update_strm0_entry`, `add_block`, and `remove_block`.
+
 ---
 
 ## 8. Verification

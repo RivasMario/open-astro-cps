@@ -42,6 +42,7 @@ from .cpg_parser import (
     derive_rc4_key,
     parse_header,
     rc4,
+    strm0_checksum,
 )
 
 TAG_IDENTITY = 0x1004      # Strm_2: serial & model number record
@@ -145,10 +146,19 @@ class CpgWriter:
 
         return new_crc
 
+    def _recompute_strm0_checksum(self) -> None:
+        """Recompute and write the trailing 2-byte `CalcDirStrmChecksum` on `DataStg/Strm_0`."""
+        s0 = self.streams.get("Strm_0")
+        if s0 is None:
+            return
+        usable = len(s0) - (len(s0) % STRM0_REC_LEN)
+        if len(s0) - usable == 2:
+            s0[usable : usable + 2] = struct.pack(">H", strm0_checksum(bytes(s0[:usable])))
+
     def _update_strm0_entry(self, stream_id: int, tag: int, inst: int, new_crc: int) -> None:
         """
         Update the 10-byte record `[tag, inst, flags, stream_crc, stream_id]`
-        in `Strm_0` corresponding to `stream_id`.
+        in `Strm_0` corresponding to `stream_id` and refresh its 2-byte checksum.
         """
         s0 = self.streams["Strm_0"]
         usable_len = len(s0) - (len(s0) % STRM0_REC_LEN)
@@ -158,12 +168,14 @@ class CpgWriter:
             )
             if r_id == stream_id and r_tag == tag and r_inst == inst:
                 s0[off + 6 : off + 8] = struct.pack(">H", new_crc)
+                self._recompute_strm0_checksum()
                 return
         # Fallback: match by stream_id alone
         for off in range(0, usable_len, STRM0_REC_LEN):
             r_id = struct.unpack(">H", s0[off + 8 : off + 10])[0]
             if r_id == stream_id:
                 s0[off + 6 : off + 8] = struct.pack(">H", new_crc)
+                self._recompute_strm0_checksum()
                 return
 
     def get_block_payload(self, tag: int, inst: int = 0) -> Optional[bytes]:
@@ -224,6 +236,7 @@ class CpgWriter:
             usable = len(s0) - (len(s0) % STRM0_REC_LEN)
             rec = struct.pack(">HHHHH", tag, inst, partition, crc, new_id)
             s0[usable:usable] = rec
+            self._recompute_strm0_checksum()
         return sname
 
     def remove_block(self, tag: int, inst: int, family: str = "portable") -> None:
@@ -244,6 +257,7 @@ class CpgWriter:
                 r_tag, r_inst, _fl, _crc, r_id = struct.unpack(">HHHHH", s0[off:off + STRM0_REC_LEN])
                 if r_id == stream_id or (r_tag == tag and r_inst == inst):
                     del s0[off:off + STRM0_REC_LEN]
+                    self._recompute_strm0_checksum()
                     break
 
     def get_strm0_directory(self) -> List[Dict[str, int]]:

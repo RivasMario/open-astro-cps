@@ -118,3 +118,10 @@ def test_linked_add_and_remove_zone_roundtrip(tmp_path):
     assert names2 == ["Z1", "Z3"]
     assert sorted(o["instance"] for o in objs2 if o["tag"] == 0x0FFC) == [0, 1]
     assert sorted(o["instance"] for o in objs2 if o["tag"] == 0x0FFE) == [0, 1]
+
+    # Verify Strm_0 trailing checksum matches CalcDirStrmChecksum after both add and remove
+    from open_astro.parsers.cpg_parser import strm0_checksum
+    for path in (CPG, p1, p2):
+        s0 = bytes(CpgWriter(path).streams["Strm_0"])
+        assert len(s0) % 10 == 2
+        assert struct.unpack(">H", s0[-2:])[0] == strm0_checksum(s0[:-2])

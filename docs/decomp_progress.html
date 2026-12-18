@@ -773,10 +773,10 @@ body.show-mobile span.fam-m{display:inline}
     <table>
     <thead><tr><th>Layer</th><th>Key DLLs</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td><b>Schema &amp; File</b></td><td class="m">cgIsh10c (200K), fhAdk10c (88K), udcIsh10c (240K), UdcDrIsh10c (84K)</td><td><span class="chip done">done</span></td></tr>
-      <tr><td><b>UI / DB / Rules</b></td><td class="m">Rud50c (656K), Rui50c (536K), Rdb50c (176K), pip50c (208K)</td><td><span class="chip done">99%</span></td></tr>
-      <tr><td><b>RCMP / Radio IO</b></td><td class="m">NextGen10 (240K), ByteData10 (128K), RadioCustStack10 (120K), PatComm10 (48K), PortManager10 (60K)</td><td><span class="chip part">wire*</span></td></tr>
-      <tr><td><b>Peripherals</b></td><td class="m">PBT2 (244K), Prn50c (188K), EncatenComponent (136K), IBFS32 (134K), OtapRWCDTimer (24K), *XAdk*</td><td><span class="chip next">low pri</span></td></tr>
+      <tr><td><b>Schema &amp; File</b></td><td class="m">cgIsh10c (200K), fhAdk10c (88K), udcIsh10c (240K), UdcDrIsh10c (84K), adkGen10c (24K)</td><td><span class="chip done">done</span></td></tr>
+      <tr><td><b>UI / DB / Rules</b></td><td class="m">Rud50c (656K), Rui50c (536K), pip50c (208K, Amulet core), Rdb50c (176K)</td><td><span class="chip done">100%</span></td></tr>
+      <tr><td><b>RCMP / Radio IO</b></td><td class="m">NextGen10 (240K), ByteData10 (128K), RadioCustStack10 (120K), RemoteProtocols01 (80K), PatComm10 (48K), PortManager10 (60K)</td><td><span class="chip part">wire*</span></td></tr>
+      <tr><td><b>Peripherals</b></td><td class="m">PBT2 (244K, .pbt), Prn50c (188K), Macro (64K), ruiX/udcX/udcDrX (file/port dlgs), OtapRWCDTimer (24K)</td><td><span class="chip done">mapped</span></td></tr>
     </tbody>
     </table>
     </div>
@@ -793,7 +793,7 @@ body.show-mobile span.fam-m{display:inline}
       <tr><td><b>Unions &amp; multi-field math</b></td><td><code>calc_discr_va</code> (9,425 B across 4 blocks), 32 P / 37 M band-plan freq transforms, <code>0x0048</code> dynamic strings, 6/7 unnamed IDs.</td><td><span class="chip next">polish</span></td></tr>
       <tr><td><b>Linked list side-effects</b></td><td><code>add_zone</code> / <code>remove_zone</code> implemented across <code>0x000D</code>+<code>0x0FFC</code>+<code>0x0FFD</code>+<code>0x0FFE</code>+<code>0x0FFF</code> in <code>linked_ops.py</code>.</td><td><span class="chip done">done</span></td></tr>
       <tr><td><b>Live wire unknowns</b></td><td><code>0x0107</code> vs <code>0x2011</code> <code>UnlockSecurity</code> header/body offsets + WinXP CPS <code>0x0048</code> read-serving gap.</td><td><span class="chip part">bench</span></td></tr>
-      <tr><td><b>Peripheral modules</b></td><td>Printing (<code>Prn50c</code>), XML/X-ADK, OTAP, ASK iButton (<code>IBFS32</code>), <code>PBT2</code>, FLASHport firmware flashing.</td><td><span class="chip next">optional</span></td></tr>
+      <tr><td><b>Peripheral modules</b></td><td>All 83 installer binaries catalogued (<a href="findings/peripheral_dlls.md">peripheral_dlls.md</a>). Bonus catch: <code>fhAdk10c</code> <code>CalcDirStrmChecksum</code> solved <code>Strm_0</code>'s 2B trailer <code>(sum - 0x5555) &amp; 0xFFFF</code> (4/4 exact).</td><td><span class="chip done">mapped</span></td></tr>
     </tbody>
     </table>
     </div>
