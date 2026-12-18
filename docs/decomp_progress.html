@@ -156,6 +156,18 @@ td.r,th.r{text-align:right}
 .tag-list{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
 .tag-pill{font-family:var(--f-m);font-size:10.5px;background:var(--panel-2);border:1px solid var(--rule-soft);padding:.12rem .38rem;color:var(--ink)}
 
+.cmp-wrap{background:var(--panel);border:1px solid var(--rule);padding:.9rem 1.05rem;margin-top:.8rem}
+.cmp-head{display:grid;grid-template-columns:195px 1fr 1fr;gap:.8rem;font-family:var(--f-m);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding-bottom:.4rem;border-bottom:1px solid var(--rule);margin-bottom:.25rem}
+.cmp-row{display:grid;grid-template-columns:195px 1fr 1fr;gap:.8rem;align-items:center;padding:.36rem 0;border-bottom:1px solid var(--rule-soft)}
+.cmp-row:last-child{border-bottom:none}
+.cmp-lbl{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.2}
+.cmp-lbl small{display:block;font-weight:400;font-size:10.5px;color:var(--muted)}
+.cmp-cell{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+.cmp-top{display:flex;justify-content:space-between;align-items:center;gap:.4rem;font-family:var(--f-m);font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cmp-bar{height:8px;background:var(--panel-2);border:1px solid var(--rule-soft);overflow:hidden}
+.cmp-bar > span{display:block;height:100%}
+@media(max-width:760px){.cmp-head{display:none}.cmp-row{grid-template-columns:1fr;gap:.35rem;padding:.55rem 0}}
+
 code{font-family:var(--f-m);font-size:.86em;background:var(--panel-2);padding:.05em .28em;border:1px solid var(--rule-soft)}
 a{color:var(--accent);text-underline-offset:2px}
 footer{margin-top:2.6rem;border-top:2px solid var(--ink);padding-top:.85rem;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
@@ -367,6 +379,98 @@ body.show-mobile span.fam-m{display:inline}
 </table>
 </div>
 <p style="font-size:11.5px;color:var(--muted);margin-top:.35rem">*Mobile blank verification uses public factory-default XTL 1500/2500/5000 <code>.cpg</code> files from <code>github.com/AstroP25/blankcp</code> stored in gitignored <code>scratch/mobile_blank/</code> (29/38 mobile-only blocks verified, 0 too-long extents, 3/3 <code>Strm_0</code> checksums exact; 4 R20-era tags <code>0x0075/0x0f9f/0x0fa0/0x0fa1</code> absent from R15 <code>PatMobDepot.exe</code>).</p>
+
+<!-- PORTABLE VS MOBILE SIDE-BY-SIDE MATRIX -->
+<h2>Portable vs. Mobile — Full Understood Status <span class="c">side-by-side · static + live</span></h2>
+<p class="sub">Direct comparison of everything recovered, understood, and verified for <b>Portable (<code>PatPort.exe</code> R20, XTS 2500 / PRC-153)</b> vs. <b>Mobile (<code>PatMobDepot.exe</code> R15, XTL 1500 / 2500 / 5000)</b> — showing both schema extraction and hardware/behavioral depth.</p>
+
+<div class="cmp-wrap">
+  <div class="cmp-head">
+    <span>Dimension</span>
+    <span>Portable (R20 · XTS)</span>
+    <span>Mobile (R15 · XTL)</span>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Block Builders<small>0 errors · 0 bit overlaps</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>169 / 169 (100%)</span><span class="chip done">done</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>191 / 191 (100%*)</span><span class="chip done">done</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Fields Named<small>RT_STRING + fallback</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>2,534 / 2,534 (6 fallback)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>2,972 / 2,972 (7 fallback)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">UI-Linked Fields Typed<small>0 untyped remaining</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>2,356 / 2,356 (0 untyped)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>2,781 / 2,781 (0 untyped)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Reference Targets<small>0 name-rule guesses</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>122 / 122</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>122 / 122</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Range Scaling Rules<small>single-field + classified multi</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>382 / 382 (32 multi)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>420 / 420 (37 multi)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Formula Classification<small>targets + dep graph</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>1,791 / 1,791 (883 on fields)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>1,769 / 1,769 (885 on fields)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Exact UI Placements<small>100% captioned · 0 heuristics</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>1,440 fields · 241 pages</span><span class="chip done">exact</span></div><div class="cmp-bar"><span style="width:100%;background:var(--teal)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>1,528 fields · 263 pages</span><span class="chip done">exact</span></div><div class="cmp-bar"><span style="width:100%;background:var(--teal)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Union Discriminators<small>auto-selected via decode_cpg</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>0 unselected (4 radios)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>0 unselected (3 blank XTLs)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Real .cpg Verification<small>CRC + Strm_0 + SHA-256</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>4 / 4 live fleet (869 objs)</span><span class="chip done">verified</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>3 / 3 blank XTL (29/38 unique)</span><span class="chip next">blank only</span></div><div class="cmp-bar"><span style="width:76%;background:var(--next)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Multi-Field Freq Math<small>re-implemented in Python</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>350 / 382 (32 stubbed)</span><span class="chip part">91.6%</span></div><div class="cmp-bar"><span style="width:91.6%;background:var(--accent)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>383 / 420 (37 stubbed)</span><span class="chip part">91.2%</span></div><div class="cmp-bar"><span style="width:91.2%;background:var(--accent)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Formula C++ Bodies<small>live grey-out / validation</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>graph only (not translated)</span><span class="chip next">optional</span></div><div class="cmp-bar"><span style="width:12%;background:var(--slate)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>graph only (not translated)</span><span class="chip next">optional</span></div><div class="cmp-bar"><span style="width:12%;background:var(--slate)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Live Partition 0x80 I/O<small>read / write codeplug</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>read + write working</span><span class="chip done">verified</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>needs XTL + HKN6184</span><span class="chip stop">no radio</span></div><div class="cmp-bar"><span style="width:0%;background:var(--stop)"></span></div></div>
+  </div>
+
+  <div class="cmp-row">
+    <div class="cmp-lbl">Live Partition 0x81 / Wire<small>0x0107 + 0x0048 replay</small></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>2 pcaps left on PC</span><span class="chip part">bench</span></div><div class="cmp-bar"><span style="width:65%;background:var(--part)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>needs XTL + R20 CPS</span><span class="chip stop">no radio</span></div><div class="cmp-bar"><span style="width:20%;background:var(--stop)"></span></div></div>
+  </div>
+</div>
+
+<p style="font-size:11.5px;color:var(--muted);margin-top:.35rem">*Mobile schema is extracted from R15 <code>PatMobDepot.exe</code>; 4 R20-era tags (<code>0x0075/0x0f9f/0x0fa0/0x0fa1</code>) are already mapped in Portable R20. Programming cables are not interchangeable: Portable uses <code>RKN4105</code> (side port); Mobile uses <code>HKN6184</code> (front GCAI USB) or <code>HKN6160</code> (rear J2 serial).</p>
 
 <!-- PROGRESS METERS -->
 <h2>Coverage Meters <span class="c">exact measured ratios</span></h2>
