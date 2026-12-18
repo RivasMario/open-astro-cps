@@ -125,3 +125,42 @@ def test_linked_add_and_remove_zone_roundtrip(tmp_path):
         s0 = bytes(CpgWriter(path).streams["Strm_0"])
         assert len(s0) % 10 == 2
         assert struct.unpack(">H", s0[-2:])[0] == strm0_checksum(s0[:-2])
+
+
+def test_mobile_blank_codeplugs_if_present(tmp_path):
+    """Optional offline check against AstroP25/blankcp XTL 1500/2500/5000 blank .cpg files."""
+    mdir = os.path.join(ROOT, "scratch", "mobile_blank")
+    mfiles = ["XTL5000_M20KTS9PW1AN.cpg", "XTL2500_M21URM9PW1AN.cpg", "XTL1500_M28KSS9PW1AN.cpg"]
+    if not all(os.path.exists(os.path.join(mdir, f)) for f in mfiles):
+        pytest.skip("scratch/mobile_blank blank XTL codeplugs not present")
+    from open_astro.parsers.cpg_parser import strm0_checksum
+    sch = schema("mobile")
+    for fn in mfiles:
+        fp = os.path.join(mdir, fn)
+        cp = CpgParser(fp)
+        cp.parse()
+        objs = cp.objects()
+        assert all(o["crc_ok"] for o in objs), fn
+        w = CpgWriter(fp)
+        s0 = bytes(w.streams["Strm_0"])
+        assert struct.unpack(">H", s0[-2:])[0] == strm0_checksum(s0[:-2]), fn
+        out = str(tmp_path / fn)
+        w.write(out)
+        assert hashlib.sha256(open(out, "rb").read()).hexdigest() == hashlib.sha256(open(fp, "rb").read()).hexdigest()
+        unsel = []
+        for dec in sch.decode_cpg(objs):
+            if not dec["known"]:
+                continue
+            assert dec["problems"] == [], (fn, dec["tag"], dec["problems"])
+            def walk(rows):
+                for r in rows:
+                    if r["kind"] == "union":
+                        if "selected" not in r:
+                            unsel.append((dec["tag"], r["id"]))
+                        elif r.get("fields"):
+                            walk(r["fields"])
+                    elif r["kind"] == "list":
+                        for e in r.get("entries", []):
+                            walk(e)
+            walk(dec.get("fields", []))
+        assert unsel == [], (fn, unsel)

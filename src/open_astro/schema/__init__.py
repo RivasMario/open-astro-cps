@@ -299,7 +299,7 @@ class Schema:
     def build_context(self, objects: List[Dict[str, Any]]) -> Dict[Any, int]:
         """Extract discriminator field values from a full list of decoded/raw `.cpg` objects
         so cross-block unions (0x0fe6, 0x0fe1, 0x0fd3, 0x003c, 0x0ffb, etc.) auto-select."""
-        discr_tags = {"0x1004", "0x1005", "0x003e", "0x0fe7", "0x0fe4", "0x0fe2", "0x0ffb", "0x0fd5"}
+        discr_tags = {"0x000a", "0x1004", "0x1005", "0x003e", "0x0fe7", "0x0fe4", "0x0fe2", "0x0ffb", "0x0fd5"}
         ctx: Dict[Any, int] = {}
 
         def _collect(tag_k: str, inst: int, rows: List[Dict[str, Any]]) -> None:
@@ -420,6 +420,15 @@ class Schema:
                     pt_row["discriminates"] = fid
                 return 10543 if v == 0 else (11650 if v in (1, 2, 3) else 10546)
 
+        # Same-block 0x0013:9420 (mobile VRS Mode Steering 9364)
+        if t == "0x0013" and fid == 9420:
+            ms_row = next((r for r in siblings if r["id"] == 9364), None)
+            v = ms_row.get("value") if ms_row else cg("0x0013", 9364)
+            if v is not None:
+                if ms_row is not None:
+                    ms_row["discriminates"] = fid
+                return 9421 if v == 0 else 9422
+
         if not context:
             return None
 
@@ -470,6 +479,11 @@ class Schema:
         if t == "0x0ffb" and fid == 4727:
             v = cg("0x1005", 8331)
             return (4725 if v else 4726) if v is not None else None
+        if t in ("0x0021", "0x0023") and fid == 11925:
+            v = cg("0x000a", 25542)
+            return (11926 if v else 11927) if v is not None else None
+        if t == "0x0fdd" and fid == 11264 and sys_type is not None:
+            return 11028 if sys_type in (0, 1) else 11265
         if t == "0x0fcd" and fid == 4582:
             v = cg("0x0ffb", 4623)
             return {0: 2015, 1: 4603, 2: 2015, 3: 4747, 4: 4756}.get(v) if v is not None else None
@@ -507,14 +521,21 @@ class Schema:
                 if cnt and (len(buf) - 6) % cnt == 0:
                     target_esz = (len(buf) - 6) // cnt
             if target_esz is not None:
+                best_le: Optional[Tuple[int, Dict[str, Any]]] = None
                 for o in opts:
                     ol = o.get("layout")
                     sub = blk.layouts.get(ol, []) if ol is not None else []
                     if len(sub) == 1 and sub[0]["kind"] == "list":
                         el = sub[0].get("entry_layout")
-                        if el is not None and blk.extent(el) == target_esz:
-                            chosen = o
-                            break
+                        if el is not None:
+                            ext = blk.extent(el)
+                            if ext == target_esz:
+                                chosen = o
+                                break
+                            if ext < target_esz and (best_le is None or ext > best_le[0]):
+                                best_le = (ext, o)
+                if chosen is None and best_le is not None:
+                    chosen = best_le[1]
         # (b) Same-block discriminator: 0x0ffd Zone Channel Assignment (11501 Personality Type:
         #     0x0FE4 = Trunking -> key 11554, 0x0FFB = Conventional -> key 11555).
         if chosen is None and blk.tag == "0x0ffd" and f["id"] == 11556:
