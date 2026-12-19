@@ -453,8 +453,8 @@ body.show-mobile span.fam-m{display:inline}
 
   <div class="cmp-row">
     <div class="cmp-lbl">Formula C++ Bodies<small>live grey-out / validation</small></div>
-    <div class="cmp-cell"><div class="cmp-top"><span>graph only (not translated)</span><span class="chip next">optional</span></div><div class="cmp-bar"><span style="width:12%;background:var(--slate)"></span></div></div>
-    <div class="cmp-cell"><div class="cmp-top"><span>graph only (not translated)</span><span class="chip next">optional</span></div><div class="cmp-bar"><span style="width:12%;background:var(--slate)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>907 / 907 translated (qwen3-hl)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>909 / 909 translated (qwen3-hl)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
   </div>
 
   <div class="cmp-row">
@@ -518,6 +518,15 @@ body.show-mobile span.fam-m{display:inline}
     </div>
     <div class="track"><div class="fill" style="width:100%"></div></div>
     <div class="meter-note"><span class="fam-p">883 attached to codeplug fields (336 direct / 582 transitive f→f); 19 runtime hooks classified as <code>dynamic_owner</code> (0 unresolved).</span><span class="fam-m">885 attached to codeplug fields (322 direct / 571 transitive f→f); 19 runtime hooks classified as <code>dynamic_owner</code> (0 unresolved).</span></div>
+  </div>
+
+  <div class="meter">
+    <div class="meter-head">
+      <span class="meter-title">Constraint Formula Translation</span>
+      <span class="meter-val"><span class="fam-p">907 / 907 (100%)</span><span class="fam-m">909 / 909 (100%)</span></span>
+    </div>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+    <div class="meter-note"><span class="fam-p">Local <code>qwen3-hl</code> 8B ($0): 586 high / 320 medium / 1 low confidence; 1 manual write-up (FPP enable/delete).</span><span class="fam-m">Local <code>qwen3-hl</code> 8B ($0) against <code>PatMobDepot.exe</code>: 682 high / 217 medium / 7 low; 3 truncated to summary.</span></div>
   </div>
 
   <div class="meter">
@@ -897,7 +906,7 @@ body.show-mobile span.fam-m{display:inline}
     <table>
     <thead><tr><th>Pocket</th><th>Scope</th><th>Priority</th></tr></thead>
     <tbody>
-      <tr><td><b>Formula bodies</b></td><td>We have the 1,791-node dependency graph &amp; targets, not translated C++ enable/valid logic (+19 runtime callbacks).</td><td><span class="chip next">editor UX</span></td></tr>
+      <tr><td><b>Formula bodies</b></td><td>Translated via local <code>qwen3-hl</code> (8B): <code>schema/formula_logic.json</code> 907 / 907 portable (PatPort.exe) + <code>schema/formula_logic_mobile.json</code> 909 / 909 mobile (PatMobDepot.exe), 0 errors. Summaries + inputs are Ghidra-grade; <code>expr</code> is a hint.</td><td><span class="chip done">done</span></td></tr>
       <tr><td><b>Unions &amp; multi-field math</b></td><td><code>calc_discr_va</code> (9,425 B across 4 blocks), 32 P / 37 M band-plan freq transforms, <code>0x0048</code> dynamic strings, 6/7 unnamed IDs.</td><td><span class="chip next">polish</span></td></tr>
       <tr><td><b>Linked list side-effects</b></td><td><code>add_zone</code> / <code>remove_zone</code> implemented across <code>0x000D</code>+<code>0x0FFC</code>+<code>0x0FFD</code>+<code>0x0FFE</code>+<code>0x0FFF</code> in <code>linked_ops.py</code>.</td><td><span class="chip done">done</span></td></tr>
       <tr><td><b>Live wire unknowns</b></td><td><code>0x0107</code> vs <code>0x2011</code> <code>UnlockSecurity</code> header/body offsets + WinXP CPS <code>0x0048</code> read-serving gap.</td><td><span class="chip part">bench</span></td></tr>
@@ -927,7 +936,7 @@ body.show-mobile span.fam-m{display:inline}
 
 <footer>
   <span>OpenAstro CPS · <a href="SESSION_LOG_20261217.md">SESSION_LOG_20261217</a> · <a href="NEXT_AGENT_HANDOFF.md">NEXT_AGENT_HANDOFF</a> · <a href="findings/list_framing.md">list_framing</a> · <a href="findings/controls_and_tokens.md">controls_and_tokens</a></span>
-  <span>Updated 2026-12-17 · <a href="where_we_are.html">where_we_are</a> · <a href="decode_status_report.html">decode</a> · <a href="feature_coverage_report.html">features</a></span>
+  <span>Updated 2026-12-18 · <a href="where_we_are.html">where_we_are</a> · <a href="decode_status_report.html">decode</a> · <a href="feature_coverage_report.html">features</a></span>
 </footer>
 
 </div>

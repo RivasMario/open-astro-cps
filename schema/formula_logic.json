@@ -25155,6 +25155,265 @@
     14050
    ],
    "size_bytes": 388
+  },
+  "conSetToFirstRecIfInvalidAndInapplicable": {
+   "summary": "Sets the first valid record if the current value is invalid and inapplicable.",
+   "expr": "slot(801) && slot(916) && slot(7518) && slot(10400) && slot(10600) && slot(12700) && slot(16200) && slot(18000) && slot(21300)",
+   "returns": "void",
+   "inputs": [
+    {
+     "slot": 801,
+     "role": "read"
+    },
+    {
+     "slot": 916,
+     "role": "read"
+    },
+    {
+     "slot": 7518,
+     "role": "read"
+    },
+    {
+     "slot": 10400,
+     "role": "read"
+    },
+    {
+     "slot": 10600,
+     "role": "read"
+    },
+    {
+     "slot": 12700,
+     "role": "read"
+    },
+    {
+     "slot": 16200,
+     "role": "read"
+    },
+    {
+     "slot": 18000,
+     "role": "read"
+    },
+    {
+     "slot": 21300,
+     "role": "read"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x771f82",
+   "category": "field",
+   "property": [
+    "0xfa7",
+    "dep_trigger",
+    "range_valid",
+    "0xfbc"
+   ],
+   "target_fields": [
+    3502,
+    3505,
+    3549,
+    3639,
+    3640,
+    3641,
+    3642,
+    3643,
+    3644,
+    3645,
+    3646,
+    3647,
+    3648,
+    3649,
+    3650,
+    3651,
+    3652,
+    3653,
+    3654,
+    3674,
+    3677,
+    3725,
+    4525,
+    4590,
+    4604,
+    4610,
+    4612,
+    4614,
+    4616,
+    4622,
+    4690,
+    4697,
+    4724,
+    8048,
+    8054,
+    8055,
+    8056,
+    9720,
+    9736,
+    10607,
+    10767,
+    10770,
+    10772,
+    10775,
+    10780,
+    10783,
+    10858,
+    10865,
+    10879,
+    11176,
+    11268,
+    11332,
+    11333,
+    11334,
+    11335,
+    11336,
+    11337,
+    11338,
+    11679,
+    11765,
+    11771,
+    11774,
+    11777,
+    13846,
+    14023,
+    14418,
+    14419,
+    14420,
+    14429,
+    14430,
+    14757,
+    14795
+   ],
+   "size_bytes": 2400
+  },
+  "conTrkPerAnnGrpSpinAdjust": {
+   "summary": "Adjusts the announcement group based on sibling and constraint values.",
+   "expr": "field(10679) = slot(917) + slot(906) * 0xff",
+   "returns": "int",
+   "inputs": [
+    {
+     "slot": 906,
+     "role": "value"
+    },
+    {
+     "slot": 917,
+     "role": "offset"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0xf1dc7d",
+   "category": "field",
+   "property": [
+    "valid"
+   ],
+   "target_fields": [
+    10679
+   ],
+   "size_bytes": 630
+  },
+  "conUpdateChanTblPersNumRecRef": {
+   "summary": "Computes the number of records for a personality channel table based on zone channel assignments and conventional/trunking personality settings.",
+   "expr": "field(11515) = (slot(7500) + slot(16200) + slot(11200))",
+   "returns": "int",
+   "inputs": [
+    {
+     "slot": 7500,
+     "role": "Zone Channel Assignment"
+    },
+    {
+     "slot": 16200,
+     "role": "Conventional Personality"
+    },
+    {
+     "slot": 11200,
+     "role": "Trunking Personality"
+    }
+   ],
+   "confidence": "medium",
+   "fn": "0x11e2f4b",
+   "category": "field",
+   "property": [
+    "0xfa7"
+   ],
+   "target_fields": [
+    11515
+   ],
+   "size_bytes": 2400
+  },
+  "conCreateDeleteFppChannelsAndPersonalities": {
+   "summary": "FPP Enable (11588) constraint callback. If FPP software option 4281 is off, returns the current value unchanged. On enable: pads Zone Channel Assignment (7501) to 16 records, inserts Conventional Personality records for the FPP block, and sets sibling 7512 to 1. On disable while 16 FPP channels exist: shows the 'delete 16 FPP channels and personalities' confirmation; if confirmed (IDYES=6) sets sibling 7512 to 0, clears all references to the selected record across ASTRO/MDC/Scan/Trunking system records, and deletes the 16 FPP records; if cancelled, forces the field back to 1. Returns the original field value.",
+   "expr": null,
+   "returns": "bool",
+   "inputs": [
+    {
+     "slot": 4100,
+     "role": "Model Definition (parent)"
+    },
+    {
+     "slot": 4280,
+     "role": "Software Options (FPP option A)"
+    },
+    {
+     "slot": 4281,
+     "role": "Software Options (FPP option B, gate)"
+    },
+    {
+     "slot": 16200,
+     "role": "Conventional Personality record set"
+    },
+    {
+     "slot": 7500,
+     "role": "Zone Channel Assignment wrapper"
+    },
+    {
+     "slot": 7501,
+     "role": "Zone Channel Assignment record set (16 FPP slots)"
+    },
+    {
+     "slot": 7503,
+     "role": "Zone Channel Assignment record part"
+    },
+    {
+     "slot": 7512,
+     "role": "Zone Channel Assignment sibling flag"
+    },
+    {
+     "slot": 7518,
+     "role": "Non Rec Wrapper for Zone - Chan"
+    },
+    {
+     "slot": 7861,
+     "role": "Zone Channel Assignment record part (selected)"
+    },
+    {
+     "slot": 18000,
+     "role": "ASTRO System record set"
+    },
+    {
+     "slot": 8000,
+     "role": "Scan List refs"
+    },
+    {
+     "slot": 10400,
+     "role": "MDC System refs"
+    },
+    {
+     "slot": 11200,
+     "role": "Trunking Personality refs"
+    },
+    {
+     "slot": 18088,
+     "role": "ASTRO Configuration refs"
+    }
+   ],
+   "confidence": "high",
+   "manual": true,
+   "fn": "0x11e9da9",
+   "category": "field",
+   "property": [
+    "display_subst"
+   ],
+   "target_fields": [
+    11588
+   ],
+   "size_bytes": 12206
   }
  }
 }

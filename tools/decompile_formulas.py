@@ -71,7 +71,8 @@ Given the annotated disassembly of ONE `Am_Formula` callback and its known metad
 - "returns": "bool" | "int" | "float" | "string" | "void" | "other".
 - "inputs": list of {"slot": int, "role": str} actually read by the function.
 - "confidence": "high" | "medium" | "low".
-Do NOT include markdown fences, commentary, or raw assembly in the output."""
+Do NOT include markdown fences, commentary, or raw assembly in the output.
+Keep "expr" short (at most ~15 tokens); if the logic is too complex to express compactly, set "expr" to null. Never repeat a sub-expression."""
 
 
 class Disassembler:
@@ -146,17 +147,21 @@ def _repair_json(content: str) -> str:
     return content
 
 
-def call_chat_api(base_url: str, api_key: str, model: str, user_prompt: str, timeout: int = 180) -> Dict[str, Any]:
+def call_chat_api(base_url: str, api_key: str, model: str, user_prompt: str, timeout: int = 180,
+                  num_ctx: Optional[int] = None, max_tokens: int = 700) -> Dict[str, Any]:
     url = base_url.rstrip("/") + "/chat/completions"
-    payload = {
+    payload: Dict[str, Any] = {
         "model": model,
         "temperature": 0.0,
+        "max_tokens": max_tokens,
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_prompt},
         ],
     }
+    if num_ctx:
+        payload["options"] = {"num_ctx": num_ctx}
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
@@ -174,7 +179,32 @@ def call_chat_api(base_url: str, api_key: str, model: str, user_prompt: str, tim
     try:
         return json.loads(content)
     except json.JSONDecodeError:
-        return json.loads(_repair_json(content))
+        try:
+            return json.loads(_repair_json(content))
+        except json.JSONDecodeError:
+            recovered = _truncated_json(content)
+            if recovered is not None:
+                return recovered
+            raise
+
+
+def _truncated_json(content: str) -> Optional[Dict[str, Any]]:
+    """Recover a usable object when max_tokens cut the response off mid-field.
+
+    Keeps whatever complete leading fields parsed (summary/returns/confidence) and
+    nulls the cut field instead of discarding the whole answer."""
+    out: Dict[str, Any] = {}
+    for key in ("summary", "returns", "confidence"):
+        m = re.search(rf'"{key}"\s*:\s*("(?:[^"\\]|\\.)*")', content)
+        if m:
+            try:
+                out[key] = json.loads(m.group(1))
+            except json.JSONDecodeError:
+                pass
+    out["expr"] = None
+    out["inputs"] = []
+    out["truncated"] = True
+    return out if "summary" in out else None
 
 
 def build_prompt(rule: Dict[str, Any], asm: str, slot_names: Dict[int, str], field_names: Dict[int, str]) -> str:
@@ -197,6 +227,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--fields", default=os.path.join(REPO, "schema", "block_fields.json"))
     ap.add_argument("--categories", default="field,field_option,dynamic_owner,range_bound")
     ap.add_argument("--max-bytes", type=int, default=2400)
+    ap.add_argument("--timeout", type=int, default=180, help="Per-call timeout (doubled for prompts > 6000 chars)")
+    ap.add_argument("--attempts", type=int, default=3, help="Attempts per formula")
+    ap.add_argument("--num-ctx", type=int, default=0, help="Pass options.num_ctx (e.g. 12288 for 14B on 10GB VRAM)")
     ap.add_argument("--limit", type=int, default=0, help="Stop after N formulas (0 = all)")
     ap.add_argument("--export-only", action="store_true", help="Write annotated JSONL dump without calling an LLM")
     ap.add_argument("--provider", choices=sorted(PROVIDERS), help="Preset OpenAI-compatible provider")
@@ -274,9 +307,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         va = int(rule["fn"], 16)
         sz, asm = dis.disasm_fn(va, max_bytes=args.max_bytes)
         prompt = build_prompt(rule, asm, slot_names, field_names)
-        for attempt in range(3):
+        timeout = args.timeout * 2 if len(prompt) > 6000 else args.timeout
+        for attempt in range(args.attempts):
             try:
-                parsed = call_chat_api(base_url, api_key, args.model, prompt)
+                parsed = call_chat_api(base_url, api_key, args.model, prompt, timeout=timeout,
+                                       num_ctx=args.num_ctx or None)
                 parsed["fn"] = rule["fn"]
                 parsed["category"] = rule["category"]
                 parsed["property"] = rule.get("property", [])
