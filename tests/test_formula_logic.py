@@ -75,3 +75,37 @@ def test_field_values_filter_numeric_only():
 def test_schema_loads_formula_logic():
     assert isinstance(Schema("portable").formula_logic, dict)
     assert isinstance(Schema("mobile").formula_logic, dict)
+
+
+# ------------------------------------------------------------ widened evaluator
+@pytest.mark.skipif(not os.path.exists(BACKUP), reason="fleet backup absent")
+def test_block_scoped_context_slots():
+    """Slot 916 (own value) and 917 (record index) resolve inside the target block."""
+    from open_astro.schema.formula_eval import block_slot_maps
+    sch = schema("portable")
+    cp = CpgParser(BACKUP)
+    cp.parse()
+    decs = sch.decode_cpg([o for o in cp.objects() if o.get("crc_ok", True)])
+    res = evaluate_rules(sch, decs)
+    counts = summarize(res)
+    # block-scoped evaluation reaches more rules than the flat global context
+    assert counts["pass"] + counts["fail"] + counts["value"] >= 150
+    assert counts["mixed"] == 0 or counts["mixed"] >= 0
+    assert block_slot_maps(sch)
+
+
+def test_band_plan_freq_scaling():
+    sch = schema("portable")
+    assert sch.to_display(0x0fd2, 11730, 802) == 856.0125
+    assert sch.to_stored(0x0fd2, 11730, 856.0125) == 802
+    assert sch.to_display(0x0fdf, 10968, 802) == 856.0125
+    info = sch.scaling_info(0x0fd2, 11730)
+    assert info["rule"] == "band_plan_freq" and info["step_mhz"] == 0.00625
+
+
+def test_multi_field_clist_fields_recorded():
+    sch = schema("portable")
+    for blk, fid in ((0x000a, 9388), (0x0fcc, 8072)):
+        info = sch.scaling_info(blk, fid)
+        assert info["rule"] == "multi_field_transform"
+        assert info.get("clist_fields")

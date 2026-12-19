@@ -9,7 +9,7 @@
    "as_shown": 180,
    "scale_mul_zero_sentinel": 12,
    "scale_mul_zero_default": 12,
-   "multi_field_transform": 32,
+   "multi_field_transform": 24,
    "offset_mul": 4,
    "as_shown_sentinel": 28,
    "lookup_table": 1,
@@ -24,6 +24,7 @@
    "scale_div": 6,
    "logical_index": 4,
    "apco_failsoft_channel_num": 6,
+   "band_plan_freq": 8,
    "as_shown_ver_gated": 1
   }
  },
@@ -41,6 +42,8 @@
     "unpack": "unpackFactorForShortKeypress",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 9344,
+    "xform_slot": 4595,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -71,6 +74,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 250,
+    "xform_field": 9308,
+    "xform_slot": 4594,
     "rule": "scale_mul",
     "factor": 250,
     "formula": "shown = stored * 250",
@@ -93,6 +98,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packFieldValueSameAsUserValIfObjNotApplicable",
     "user_val": 23,
+    "xform_field": 9309,
+    "xform_slot": 4518,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -122,6 +129,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9300,
+    "xform_slot": 4522,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -147,6 +156,8 @@
     "unpack": "unpackDisabledForZeroWithFactor",
     "pack": "packFactor",
     "user_val": 30,
+    "xform_field": 9386,
+    "xform_slot": 4660,
     "rule": "scale_mul_zero_sentinel",
     "factor": 30,
     "sentinel_stored": 0,
@@ -175,6 +186,8 @@
     "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
     "pack": "packZeroIfStringWithFactor",
     "user_val": 15,
+    "xform_field": 9328,
+    "xform_slot": 4549,
     "rule": "scale_mul_zero_sentinel",
     "factor": 15,
     "sentinel_stored": 0,
@@ -199,6 +212,8 @@
     "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
     "pack": "packZeroIfStringWithFactor",
     "user_val": 15,
+    "xform_field": 9329,
+    "xform_slot": 4550,
     "rule": "scale_mul_zero_sentinel",
     "factor": 15,
     "sentinel_stored": 0,
@@ -223,6 +238,8 @@
     "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
     "pack": "packZeroIfStringWithFactor",
     "user_val": 15,
+    "xform_field": 9330,
+    "xform_slot": 4551,
     "rule": "scale_mul_zero_sentinel",
     "factor": 15,
     "sentinel_stored": 0,
@@ -247,6 +264,8 @@
     "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
     "pack": "packZeroIfStringWithFactor",
     "user_val": 15,
+    "xform_field": 9331,
+    "xform_slot": 4552,
     "rule": "scale_mul_zero_sentinel",
     "factor": 15,
     "sentinel_stored": 0,
@@ -271,6 +290,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactorWithReset",
     "user_val": 25,
+    "xform_field": 8812,
+    "xform_slot": 5508,
     "rule": "scale_mul_zero_default",
     "factor": 25,
     "zero_maps_to": 25,
@@ -302,6 +323,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 8807,
+    "xform_slot": 5503,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -324,6 +347,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactorWithReset",
     "user_val": 25,
+    "xform_field": 8816,
+    "xform_slot": 5512,
     "rule": "scale_mul_zero_default",
     "factor": 25,
     "zero_maps_to": 25,
@@ -351,6 +376,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactorWithReset",
     "user_val": 25,
+    "xform_field": 8813,
+    "xform_slot": 5509,
     "rule": "scale_mul_zero_default",
     "factor": 25,
     "zero_maps_to": 25,
@@ -378,6 +405,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 8808,
+    "xform_slot": 5504,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -400,6 +429,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactorWithReset",
     "user_val": 25,
+    "xform_field": 8817,
+    "xform_slot": 5513,
     "rule": "scale_mul_zero_default",
     "factor": 25,
     "zero_maps_to": 25,
@@ -427,6 +458,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactorWithReset",
     "user_val": 25,
+    "xform_field": 8814,
+    "xform_slot": 5510,
     "rule": "scale_mul_zero_default",
     "factor": 25,
     "zero_maps_to": 25,
@@ -454,6 +487,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 8809,
+    "xform_slot": 5505,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -476,6 +511,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactorWithReset",
     "user_val": 25,
+    "xform_field": 8818,
+    "xform_slot": 5514,
     "rule": "scale_mul_zero_default",
     "factor": 25,
     "zero_maps_to": 25,
@@ -503,6 +540,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactorWithReset",
     "user_val": 25,
+    "xform_field": 8815,
+    "xform_slot": 5511,
     "rule": "scale_mul_zero_default",
     "factor": 25,
     "zero_maps_to": 25,
@@ -530,6 +569,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 8810,
+    "xform_slot": 5506,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -552,6 +593,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactorWithReset",
     "user_val": 25,
+    "xform_field": 8819,
+    "xform_slot": 5515,
     "rule": "scale_mul_zero_default",
     "factor": 25,
     "zero_maps_to": 25,
@@ -579,6 +622,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 8811,
+    "xform_slot": 5507,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -601,6 +646,10 @@
     "unpack": "unpackManDownFields",
     "pack": "packManDownFields",
     "user_val": 0,
+    "clist_fields": [
+     9388,
+     9387
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackManDownFields / packManDownFields (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform",
@@ -627,6 +676,10 @@
     "unpack": "unpackManDownFields",
     "pack": "packManDownFields",
     "user_val": 0,
+    "clist_fields": [
+     9388,
+     9387
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackManDownFields / packManDownFields (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform",
@@ -653,6 +706,8 @@
     "unpack": "unpackFactorPlusOne",
     "pack": "packFactorMinusOne",
     "user_val": 500,
+    "xform_field": 8820,
+    "xform_slot": 5501,
     "rule": "offset_mul",
     "add_before_mul": 1,
     "factor": 500,
@@ -680,6 +735,8 @@
     "unpack": "unpackSelectedForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 9305,
+    "xform_slot": 4533,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Selected",
@@ -703,6 +760,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 9304,
+    "xform_slot": 4532,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -724,6 +783,8 @@
     "unpack": "unpackFactor",
     "pack": "packZeroIfObjNotApplicableWithFactor",
     "user_val": 5,
+    "xform_field": 9298,
+    "xform_slot": 4576,
     "rule": "scale_mul",
     "factor": 5,
     "formula": "shown = stored * 5",
@@ -746,6 +807,8 @@
     "unpack": "unpackSpecialRangeFromIndex",
     "pack": "packSpecialRangeToIndex",
     "user_val": null,
+    "xform_field": 9295,
+    "xform_slot": 4516,
     "rule": "lookup_table",
     "table_min": -26,
     "table_step": 1,
@@ -827,6 +890,8 @@
     "unpack": "unpackCosmoDisplayLightTimer",
     "pack": "packZeroIfObjNotApplicableWithFactor",
     "user_val": 5,
+    "xform_field": 9381,
+    "xform_slot": 4655,
     "rule": "scale_mul_zero_sentinel",
     "factor": 5,
     "sentinel_stored": 0,
@@ -855,6 +920,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packZeroIfObjNotApplicable",
     "user_val": 0,
+    "xform_field": 9419,
+    "xform_slot": 4671,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -876,6 +943,8 @@
     "unpack": "unpackNegationOfValMinusTwelve",
     "pack": "packAbsValOfDbValMinusTwelve",
     "user_val": 0,
+    "xform_field": 9428,
+    "xform_slot": 4687,
     "rule": "neg_minus_12",
     "formula": "shown = 12 - stored",
     "samples": [
@@ -897,6 +966,8 @@
     "unpack": "unpackNegationOfValMinusTwelve",
     "pack": "packAbsValOfDbValMinusTwelve",
     "user_val": 0,
+    "xform_field": 9429,
+    "xform_slot": 4688,
     "rule": "neg_minus_12",
     "formula": "shown = 12 - stored",
     "samples": [
@@ -918,7 +989,9 @@
     "unpack": "unpackSpecialRangeFromIndexForTxGainCtrl",
     "pack": "packSpecialRangeToIndexForTxGainCtrl",
     "user_val": null,
+    "xform_field": 9444,
     "rule": "multi_field_transform",
+    "clist_fields": null,
     "formula": "handled jointly by unpackSpecialRangeFromIndexForTxGainCtrl / packSpecialRangeToIndexForTxGainCtrl (db_xform_1_M)",
     "note": "multi-field/multi-slot CList exchange transform",
     "samples": [
@@ -940,7 +1013,9 @@
     "unpack": "unpackSpecialRangeFromIndexForTxGainCtrl",
     "pack": "packSpecialRangeToIndexForTxGainCtrl",
     "user_val": null,
+    "xform_field": 9445,
     "rule": "multi_field_transform",
+    "clist_fields": null,
     "formula": "handled jointly by unpackSpecialRangeFromIndexForTxGainCtrl / packSpecialRangeToIndexForTxGainCtrl (db_xform_1_M)",
     "note": "multi-field/multi-slot CList exchange transform",
     "samples": [
@@ -966,6 +1041,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13270,
+    "xform_slot": 4707,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -987,6 +1064,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13271,
+    "xform_slot": 4708,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1008,6 +1087,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13272,
+    "xform_slot": 4709,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1029,6 +1110,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13273,
+    "xform_slot": 4710,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1050,6 +1133,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackAsIs",
     "pack": "packAsIs",
     "user_val": 0,
+    "xform_field": 13277,
+    "xform_slot": 4723,
     "rule": "as_shown_zero_remap",
     "zero_maps_to": 1,
     "formula": "shown = 1 if stored == 0 else stored",
@@ -1072,6 +1157,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackAsIs",
     "pack": "packAsIs",
     "user_val": 0,
+    "xform_field": 13285,
+    "xform_slot": 4724,
     "rule": "as_shown_zero_remap",
     "zero_maps_to": 300,
     "formula": "shown = 300 if stored == 0 else stored",
@@ -1094,6 +1181,8 @@
     "unpack": "unpackNegationOfValMinusTwelve",
     "pack": "packAbsValOfDbValMinusTwelve",
     "user_val": 0,
+    "xform_field": 13260,
+    "xform_slot": 4579,
     "rule": "neg_minus_12",
     "formula": "shown = 12 - stored",
     "samples": [
@@ -1115,6 +1204,8 @@
     "unpack": "unpackNegationOfValMinusTwelve",
     "pack": "packAbsValOfDbValMinusTwelve",
     "user_val": 0,
+    "xform_field": 13261,
+    "xform_slot": 4580,
     "rule": "neg_minus_12",
     "formula": "shown = 12 - stored",
     "samples": [
@@ -1136,6 +1227,8 @@
     "unpack": "unpackNegationOfValMinusTwelve",
     "pack": "packAbsValOfDbValMinusTwelve",
     "user_val": 12,
+    "xform_field": 13263,
+    "xform_slot": 4581,
     "rule": "neg_minus_12",
     "formula": "shown = 12 - stored",
     "samples": [
@@ -1157,6 +1250,8 @@
     "unpack": "unpackNegationOfValMinusTwelve",
     "pack": "packAbsValOfDbValMinusTwelve",
     "user_val": 12,
+    "xform_field": 13264,
+    "xform_slot": 4584,
     "rule": "neg_minus_12",
     "formula": "shown = 12 - stored",
     "samples": [
@@ -1178,6 +1273,8 @@
     "unpack": "unpackNegationOfValMinusTwelve",
     "pack": "packAbsValOfDbValMinusTwelve",
     "user_val": 0,
+    "xform_field": 13262,
+    "xform_slot": 4702,
     "rule": "neg_minus_12",
     "formula": "shown = 12 - stored",
     "samples": [
@@ -1199,6 +1296,8 @@
     "unpack": "unpackNegationOfValMinusTwelve",
     "pack": "packAbsValOfDbValMinusTwelve",
     "user_val": 12,
+    "xform_field": 13265,
+    "xform_slot": 4703,
     "rule": "neg_minus_12",
     "formula": "shown = 12 - stored",
     "samples": [
@@ -1220,6 +1319,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13278,
+    "xform_slot": 4725,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1241,6 +1342,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13279,
+    "xform_slot": 4726,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1262,6 +1365,8 @@
     "unpack": "unpackFactorForShortKeypress",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 13324,
+    "xform_slot": 4746,
     "rule": "scale_mul",
     "factor": 800,
     "formula": "shown = (stored << 4) * 50 = stored * 800",
@@ -1285,6 +1390,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 250,
+    "xform_field": 13325,
+    "xform_slot": 4747,
     "rule": "scale_mul",
     "factor": 4000,
     "formula": "shown = (stored << 4) * 250 = stored * 4000",
@@ -1308,6 +1415,8 @@
     "unpack": "unpackDisabledForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 13317,
+    "xform_slot": 4740,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Disabled",
@@ -1331,6 +1440,8 @@
     "unpack": "unpackFactorForShortKeypress",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 13328,
+    "xform_slot": 4748,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -1353,6 +1464,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13369,
+    "xform_slot": 4787,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1374,6 +1487,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13370,
+    "xform_slot": 4788,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1395,6 +1510,8 @@
     "unpack": "unpackDisabledForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 9019,
+    "xform_slot": 4819,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Disabled",
@@ -1418,6 +1535,8 @@
     "unpack": "unpackExtTimeToRetryRate",
     "pack": "packRetryRateToExtTime",
     "user_val": 0,
+    "xform_field": 9020,
+    "xform_slot": 4818,
     "rule": "ext_time_to_retry_rate",
     "formula": "v = floor((stored + 17) * 9.5 * 0.025 + 0.5); shown = 'Disabled' if v <= 4 else v",
     "samples": [
@@ -1439,6 +1558,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13389,
+    "xform_slot": 4824,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1460,6 +1581,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 250,
+    "xform_field": 13391,
+    "xform_slot": 4865,
     "rule": "scale_mul",
     "factor": 250,
     "formula": "shown = stored * 250",
@@ -1482,6 +1605,8 @@
     "unpack": "unpackMinimumVolumeValidRange",
     "pack": "packAsIs",
     "user_val": 0,
+    "xform_field": 14522,
+    "xform_slot": 4873,
     "rule": "as_shown_clamped",
     "clamp": [
      0,
@@ -1511,6 +1636,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackAsIs",
     "pack": "packMinIfObjInApplicable",
     "user_val": 0,
+    "xform_field": 14564,
+    "xform_slot": 4908,
     "rule": "as_shown_zero_remap",
     "zero_maps_to": 1,
     "formula": "shown = 1 if stored == 0 else stored",
@@ -1533,6 +1660,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packAsIs",
     "user_val": 0,
+    "xform_field": 14566,
+    "xform_slot": 4911,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1554,6 +1683,8 @@
     "unpack": "unpackForFieldMaxTime",
     "pack": "packAsIs",
     "user_val": 0,
+    "xform_field": 14569,
+    "xform_slot": 4914,
     "rule": "as_shown_clamped",
     "clamp": [
      0,
@@ -1579,6 +1710,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 14573,
+    "xform_slot": 4924,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1600,6 +1733,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 14574,
+    "xform_slot": 4925,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1621,6 +1756,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 14579,
+    "xform_slot": 4930,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1642,6 +1779,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMaxIfObjInApplicable",
     "user_val": 0,
+    "xform_field": 14578,
+    "xform_slot": 4929,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1663,6 +1802,8 @@
     "unpack": "unpackDisabledForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 14580,
+    "xform_slot": 4931,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Disabled",
@@ -1686,6 +1827,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packAsIs",
     "user_val": 0,
+    "xform_field": 14584,
+    "xform_slot": 4932,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1707,6 +1850,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 25544,
+    "xform_slot": 4943,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1730,6 +1875,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4847,
+    "xform_slot": 7016,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1755,6 +1902,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4838,
+    "xform_slot": 7014,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1780,6 +1929,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 4845,
+    "xform_slot": 7013,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -1806,6 +1957,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 4842,
+    "xform_slot": 7012,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -1828,6 +1981,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4844,
+    "xform_slot": 7015,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1849,6 +2004,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 4837,
+    "xform_slot": 7006,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -1871,6 +2028,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 4846,
+    "xform_slot": 7007,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -1893,6 +2052,8 @@
     "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
     "pack": "packZeroIfStringWithFactor",
     "user_val": 1,
+    "xform_field": 4856,
+    "xform_slot": 7008,
     "rule": "scale_mul_zero_sentinel",
     "factor": 1,
     "sentinel_stored": 0,
@@ -1921,6 +2082,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "pack8IfRadioLockEnabAndHardwareCryptoCap",
     "user_val": 0,
+    "xform_field": 4843,
+    "xform_slot": 7028,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1942,6 +2105,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 4841,
+    "xform_slot": 7033,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1963,6 +2128,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 4840,
+    "xform_slot": 7032,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -1988,6 +2155,8 @@
     "unpack": "unpackMenuInactiveTimeValue",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 5664,
+    "xform_slot": 7104,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -2017,6 +2186,8 @@
     "unpack": "unpackHexToNeg",
     "pack": "packHexIfNeg",
     "user_val": 0,
+    "xform_field": 9432,
+    "xform_slot": 13543,
     "rule": "signed_int8",
     "formula": "shown = stored - 256 if stored > 128 else stored",
     "samples": [
@@ -2038,6 +2209,8 @@
     "unpack": "unpackHexToNeg",
     "pack": "packHexIfNeg",
     "user_val": 0,
+    "xform_field": 9433,
+    "xform_slot": 13544,
     "rule": "signed_int8",
     "formula": "shown = stored - 256 if stored > 128 else stored",
     "samples": [
@@ -2059,6 +2232,8 @@
     "unpack": "unpackHexToNeg",
     "pack": "packHexIfNeg",
     "user_val": 0,
+    "xform_field": 9434,
+    "xform_slot": 13545,
     "rule": "signed_int8",
     "formula": "shown = stored - 256 if stored > 128 else stored",
     "samples": [
@@ -2080,6 +2255,8 @@
     "unpack": "unpackHexToNeg",
     "pack": "packHexIfNeg",
     "user_val": 0,
+    "xform_field": 9435,
+    "xform_slot": 13546,
     "rule": "signed_int8",
     "formula": "shown = stored - 256 if stored > 128 else stored",
     "samples": [
@@ -2101,6 +2278,8 @@
     "unpack": "unpackHexToNeg",
     "pack": "packHexIfNeg",
     "user_val": 0,
+    "xform_field": 9436,
+    "xform_slot": 13547,
     "rule": "signed_int8",
     "formula": "shown = stored - 256 if stored > 128 else stored",
     "samples": [
@@ -2122,6 +2301,8 @@
     "unpack": "unpackHexToNeg",
     "pack": "packHexIfNeg",
     "user_val": 0,
+    "xform_field": 9437,
+    "xform_slot": 13548,
     "rule": "signed_int8",
     "formula": "shown = stored - 256 if stored > 128 else stored",
     "samples": [
@@ -2143,6 +2324,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9475,
+    "xform_slot": 13554,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2164,6 +2347,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9476,
+    "xform_slot": 13555,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2185,6 +2370,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9477,
+    "xform_slot": 13556,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2206,6 +2393,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9478,
+    "xform_slot": 13557,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2227,6 +2416,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9479,
+    "xform_slot": 13558,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2248,6 +2439,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9480,
+    "xform_slot": 13559,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2269,6 +2462,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9481,
+    "xform_slot": 13560,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2290,6 +2485,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9482,
+    "xform_slot": 13561,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2313,6 +2510,8 @@
     "unpack": "unpackLogicalIndexToRangeValue",
     "pack": "packRangeValueToLogicalIndex",
     "user_val": 10200,
+    "xform_field": 4333,
+    "xform_slot": 10212,
     "rule": "logical_index_zero_sentinel",
     "min": 0.0,
     "step": 0.5,
@@ -2338,6 +2537,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 4327,
+    "xform_slot": 10206,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -2360,6 +2561,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 4325,
+    "xform_slot": 10205,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -2382,6 +2585,8 @@
     "unpack": "unpackZeroToFiveOthersAsIs",
     "pack": "packAsIs",
     "user_val": 0,
+    "xform_field": 4348,
+    "xform_slot": 10230,
     "rule": "as_shown_zero_remap",
     "zero_maps_to": 5,
     "formula": "shown = 5 if stored == 0 else stored",
@@ -2406,6 +2611,8 @@
     "unpack": "unpackPlusConstant",
     "pack": "packMinusConstant",
     "user_val": 1,
+    "xform_field": 9067,
+    "xform_slot": 15035,
     "rule": "offset_add",
     "offset": 1,
     "formula": "shown = stored + 1",
@@ -2428,6 +2635,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4517,
+    "xform_slot": 15127,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2449,6 +2658,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4518,
+    "xform_slot": 15128,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2470,6 +2681,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4519,
+    "xform_slot": 15129,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2491,6 +2704,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4520,
+    "xform_slot": 15130,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2514,6 +2729,8 @@
     "unpack": "unpackIshConvFreqValue",
     "pack": "packIshConvFreqValue",
     "user_val": 0,
+    "xform_field": 9098,
+    "xform_slot": 15103,
     "rule": "conv_freq_5hz",
     "formula": "shown = (stored * 5) / 1_000_000.0",
     "samples": [
@@ -2579,6 +2796,8 @@
     "unpack": "unpackIshConvFreqValue",
     "pack": "packIshConvFreqValue",
     "user_val": 0,
+    "xform_field": 9099,
+    "xform_slot": 15104,
     "rule": "conv_freq_5hz",
     "formula": "shown = (stored * 5) / 1_000_000.0",
     "samples": [
@@ -2646,6 +2865,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3553,
+    "xform_slot": 18054,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2667,6 +2888,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3554,
+    "xform_slot": 18055,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2688,6 +2911,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3555,
+    "xform_slot": 18056,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2709,6 +2934,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3556,
+    "xform_slot": 18057,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2732,6 +2959,8 @@
     "unpack": "unpackFactor",
     "pack": "packZeroIfObjNotApplicableWithFactor",
     "user_val": 25,
+    "xform_field": 3607,
+    "xform_slot": 18087,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -2754,6 +2983,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 3532,
+    "xform_slot": 18035,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -2776,6 +3007,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 3533,
+    "xform_slot": 18036,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -2798,6 +3031,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 3534,
+    "xform_slot": 18037,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -2820,6 +3055,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 3535,
+    "xform_slot": 18038,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -2842,6 +3079,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3559,
+    "xform_slot": 18060,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2863,6 +3102,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3562,
+    "xform_slot": 18063,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2884,6 +3125,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 100,
+    "xform_field": 3561,
+    "xform_slot": 18062,
     "rule": "scale_mul",
     "factor": 100,
     "formula": "shown = stored * 100",
@@ -2906,6 +3149,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 3560,
+    "xform_slot": 18061,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -2928,6 +3173,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3729,
+    "xform_slot": 18125,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2949,6 +3196,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3730,
+    "xform_slot": 18126,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2970,6 +3219,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3731,
+    "xform_slot": 18127,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -2991,6 +3242,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3732,
+    "xform_slot": 18128,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3012,6 +3265,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3733,
+    "xform_slot": 18129,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3033,6 +3288,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3734,
+    "xform_slot": 18130,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3054,6 +3311,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3735,
+    "xform_slot": 18131,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3075,6 +3334,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3736,
+    "xform_slot": 18132,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3096,6 +3357,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 3536,
+    "xform_slot": 18039,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -3119,6 +3382,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3760,
+    "xform_slot": 18158,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3140,6 +3405,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 3761,
+    "xform_slot": 18159,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -3165,6 +3432,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9521,
+    "xform_slot": 6011,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3186,6 +3455,8 @@
     "unpack": "unpackFactor",
     "pack": "packZeroIfObjNotApplicableWithFactor",
     "user_val": 25,
+    "xform_field": 9522,
+    "xform_slot": 6006,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -3208,6 +3479,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9520,
+    "xform_slot": 6004,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3229,6 +3502,8 @@
     "unpack": "unpackFactor",
     "pack": "packZeroIfObjNotApplicableWithFactor",
     "user_val": 25,
+    "xform_field": 9518,
+    "xform_slot": 6020,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -3255,6 +3530,8 @@
     "unpack": "unpackFactor",
     "pack": "packZeroIfObjNotApplicableWithFactor",
     "user_val": 25,
+    "xform_field": 9519,
+    "xform_slot": 6021,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -3277,6 +3554,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 9524,
+    "xform_slot": 6015,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -3299,6 +3578,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 9516,
+    "xform_slot": 6016,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -3321,6 +3602,8 @@
     "unpack": "unpackDisabledForZero",
     "pack": "packZeroForStrOrNotApplicable",
     "user_val": 0,
+    "xform_field": 9515,
+    "xform_slot": 6013,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Disabled",
@@ -3348,6 +3631,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packZeroIfObjNotApplicable",
     "user_val": 0,
+    "xform_field": 9517,
+    "xform_slot": 6014,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3377,6 +3662,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9525,
+    "xform_slot": 6005,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3398,6 +3685,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9527,
+    "xform_slot": 6012,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3421,6 +3710,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 250,
+    "xform_field": 9744,
+    "xform_slot": 19136,
     "rule": "scale_mul",
     "factor": 250,
     "formula": "shown = stored * 250",
@@ -3443,6 +3734,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 250,
+    "xform_field": 9743,
+    "xform_slot": 19135,
     "rule": "scale_mul",
     "factor": 250,
     "formula": "shown = stored * 250",
@@ -3467,6 +3760,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packZeroForStrOrNotApplicable",
     "user_val": 0,
+    "xform_field": 9814,
+    "xform_slot": 19034,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3518,6 +3813,8 @@
     "unpack": "unpackFactor",
     "pack": "packZeroIfObjNotApplicableWithFactor",
     "user_val": 25,
+    "xform_field": 10299,
+    "xform_slot": 11012,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -3548,6 +3845,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10319,
+    "xform_slot": 11034,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3573,6 +3872,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10320,
+    "xform_slot": 11035,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3594,6 +3895,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 10318,
+    "xform_slot": 11033,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -3616,6 +3919,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 10317,
+    "xform_slot": 11032,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -3638,6 +3943,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "pack0x38IfObjIsZero",
     "user_val": 0,
+    "xform_field": 10334,
+    "xform_slot": 11114,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3659,6 +3966,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "pack0x68ForSaberOr0x87ForCosmoIfObjZero",
     "user_val": 0,
+    "xform_field": 10341,
+    "xform_slot": 11115,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3680,6 +3989,8 @@
     "unpack": "unpackStrForZeroElseUnpackAsIs",
     "pack": "packZeroForStrElsePackAsIs",
     "user_val": 0,
+    "xform_field": 10329,
+    "xform_slot": 11009,
     "rule": "as_shown_zero_remap",
     "zero_maps_to": 60,
     "formula": "shown = 60 if stored == 0 else stored",
@@ -3702,6 +4013,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStrOrNotApplicable",
     "user_val": 0,
+    "xform_field": 10330,
+    "xform_slot": 11010,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -3729,6 +4042,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13020,
+    "xform_slot": 7659,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3750,6 +4065,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 13021,
+    "xform_slot": 7660,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -3773,6 +4090,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 100,
+    "xform_field": 13022,
+    "xform_slot": 7661,
     "rule": "scale_mul",
     "factor": 100,
     "formula": "shown = stored * 100",
@@ -3795,6 +4114,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 13023,
+    "xform_slot": 7662,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -3817,6 +4138,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 13025,
+    "xform_slot": 7663,
     "rule": "scale_mul_zero_default",
     "factor": 50,
     "zero_maps_to": 2000,
@@ -3840,6 +4163,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 13026,
+    "xform_slot": 7664,
     "rule": "scale_mul_zero_default",
     "factor": 50,
     "zero_maps_to": 1000,
@@ -3863,6 +4188,8 @@
     "unpack": "unpackStdCpValueAndFlagInitValueConstraint",
     "pack": "packZeroForStrOrNotApplicable",
     "user_val": 11000,
+    "xform_field": 13018,
+    "xform_slot": 7657,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3884,6 +4211,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 13027,
+    "xform_slot": 7665,
     "rule": "scale_mul_zero_default",
     "factor": 50,
     "zero_maps_to": 0,
@@ -3907,6 +4236,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 13029,
+    "xform_slot": 7677,
     "rule": "scale_mul_zero_default",
     "factor": 50,
     "zero_maps_to": 0,
@@ -3932,6 +4263,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10312,
+    "xform_slot": 11017,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3953,6 +4286,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10309,
+    "xform_slot": 11014,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3974,6 +4309,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10310,
+    "xform_slot": 11020,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -3995,6 +4332,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10311,
+    "xform_slot": 11016,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4016,6 +4355,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10300,
+    "xform_slot": 11026,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4037,6 +4378,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10301,
+    "xform_slot": 11001,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4062,6 +4405,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10302,
+    "xform_slot": 11002,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4087,6 +4432,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10303,
+    "xform_slot": 11003,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4116,6 +4463,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10304,
+    "xform_slot": 11004,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4141,6 +4490,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10305,
+    "xform_slot": 11005,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4166,6 +4517,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10306,
+    "xform_slot": 11006,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4191,6 +4544,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10307,
+    "xform_slot": 11027,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4212,6 +4567,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10333,
+    "xform_slot": 11019,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4233,6 +4590,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10338,
+    "xform_slot": 11030,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4254,6 +4613,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10337,
+    "xform_slot": 11029,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4275,6 +4636,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10335,
+    "xform_slot": 11015,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4298,6 +4661,8 @@
     "unpack": "unpackStdCpValSubtractOne",
     "pack": "packFieldValueSameAsUserVal",
     "user_val": null,
+    "xform_field": 4858,
+    "xform_slot": 7034,
     "rule": "offset_add",
     "offset": -1,
     "formula": "shown = stored - 1",
@@ -4322,6 +4687,8 @@
     "unpack": "unpackIshConvFreqValue",
     "pack": "packIshConvFreqValue",
     "user_val": 0,
+    "xform_field": 9492,
+    "xform_slot": 4545,
     "rule": "conv_freq_5hz",
     "formula": "shown = (stored * 5) / 1_000_000.0",
     "samples": [
@@ -4349,6 +4716,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 7801,
+    "xform_slot": 12501,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4372,6 +4741,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13552,
+    "xform_slot": 20503,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4393,6 +4764,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13553,
+    "xform_slot": 20504,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4416,6 +4789,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 9737,
+    "xform_slot": 19113,
     "rule": "as_shown",
     "formula": "shown = stored"
    }
@@ -4433,6 +4808,8 @@
     "unpack": "unpackFactorDbl",
     "pack": "packFactorDbl",
     "user_val": 10,
+    "xform_field": 9861,
+    "xform_slot": 12601,
     "rule": "scale_div",
     "divisor": 10,
     "formula": "shown = stored / 10.0",
@@ -4457,6 +4834,8 @@
     "unpack": "unpackIshConvFreqValue",
     "pack": "packIshConvFreqValue",
     "user_val": 0,
+    "xform_field": 12036,
+    "xform_slot": 4946,
     "rule": "conv_freq_5hz",
     "formula": "shown = (stored * 5) / 1_000_000.0",
     "samples": [
@@ -4486,6 +4865,8 @@
     "unpack": "unpackIshConvFreqValue",
     "pack": "packIshConvFreqValue",
     "user_val": 0,
+    "xform_field": 12037,
+    "xform_slot": 4947,
     "rule": "conv_freq_5hz",
     "formula": "shown = (stored * 5) / 1_000_000.0",
     "samples": [
@@ -4517,6 +4898,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 10126,
+    "xform_slot": 13586,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4538,6 +4921,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 10127,
+    "xform_slot": 13587,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4561,6 +4946,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 13836,
+    "xform_slot": 18989,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4584,6 +4971,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 14750,
+    "xform_slot": 10632,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4605,6 +4994,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 14743,
+    "xform_slot": 10608,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4626,6 +5017,8 @@
     "unpack": "unpackFactorDbl",
     "pack": "packFactorDbl",
     "user_val": 10,
+    "xform_field": 14744,
+    "xform_slot": 10609,
     "rule": "scale_div",
     "divisor": 10,
     "formula": "shown = stored / 10.0",
@@ -4648,6 +5041,8 @@
     "unpack": "unpackFactorDbl",
     "pack": "packFactorDbl",
     "user_val": 10,
+    "xform_field": 14745,
+    "xform_slot": 10610,
     "rule": "scale_div",
     "divisor": 10,
     "formula": "shown = stored / 10.0",
@@ -4670,6 +5065,8 @@
     "unpack": "unpackFactorDbl",
     "pack": "packFactorDbl",
     "user_val": 10,
+    "xform_field": 14746,
+    "xform_slot": 10611,
     "rule": "scale_div",
     "divisor": 10,
     "formula": "shown = stored / 10.0",
@@ -4692,6 +5089,8 @@
     "unpack": "unpackFactorDbl",
     "pack": "packFactorDbl",
     "user_val": 10,
+    "xform_field": 14747,
+    "xform_slot": 10612,
     "rule": "scale_div",
     "divisor": 10,
     "formula": "shown = stored / 10.0",
@@ -4714,6 +5113,8 @@
     "unpack": "unpackQCIIPretime",
     "pack": "packQCIIPretime",
     "user_val": 0,
+    "xform_field": 14748,
+    "xform_slot": 10644,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -4736,6 +5137,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 14759,
+    "xform_slot": 10645,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -4761,6 +5164,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 14788,
+    "xform_slot": 21309,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -4782,6 +5187,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 14786,
+    "xform_slot": 21307,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -4804,6 +5211,8 @@
     "unpack": "unpackFactorDbl",
     "pack": "packFactorDbl",
     "user_val": 40,
+    "xform_field": 14789,
+    "xform_slot": 21310,
     "rule": "scale_div",
     "divisor": 40,
     "formula": "shown = stored / 40.0",
@@ -4826,6 +5235,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 14791,
+    "xform_slot": 21312,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -4848,6 +5259,8 @@
     "unpack": "unpackFactorPlusOne",
     "pack": "packFactorMinusOne",
     "user_val": 25,
+    "xform_field": 14793,
+    "xform_slot": 21314,
     "rule": "offset_mul",
     "add_before_mul": 1,
     "factor": 25,
@@ -4871,6 +5284,8 @@
     "unpack": "unpackFactorPlusOne",
     "pack": "packFactorMinusOne",
     "user_val": 25,
+    "xform_field": 14794,
+    "xform_slot": 21315,
     "rule": "offset_mul",
     "add_before_mul": 1,
     "factor": 25,
@@ -4894,6 +5309,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 14798,
+    "xform_slot": 21316,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -4919,6 +5336,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 9906,
+    "xform_slot": 12703,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -4941,6 +5360,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 9905,
+    "xform_slot": 12704,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -4965,6 +5386,8 @@
     "unpack": "unpackAndSetNewRecSlotToFalse",
     "pack": "packAsIs",
     "user_val": null,
+    "xform_field": 7701,
+    "xform_slot": 12201,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5032,6 +5455,8 @@
     "unpack": "unpackAndSetNewRecSlotToFalse",
     "pack": "packAsIs",
     "user_val": null,
+    "xform_field": 7901,
+    "xform_slot": 12301,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5099,6 +5524,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 14006,
+    "xform_slot": 19200,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -5114,6 +5541,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 14004,
+    "xform_slot": 19198,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -5129,6 +5558,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 14007,
+    "xform_slot": 19201,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -5144,6 +5575,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 14014,
+    "xform_slot": 19202,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -5159,6 +5592,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 14015,
+    "xform_slot": 19203,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -5174,6 +5609,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 14016,
+    "xform_slot": 19204,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -5189,6 +5626,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 14017,
+    "xform_slot": 19205,
     "rule": "as_shown",
     "formula": "shown = stored"
    }
@@ -5206,6 +5645,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11150,
+     11156,
+     11153,
+     11147
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5222,6 +5667,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11150,
+     11156,
+     11153,
+     11147
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5238,6 +5689,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11150,
+     11156,
+     11153,
+     11147
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5254,6 +5711,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11150,
+     11156,
+     11153,
+     11147
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5270,6 +5733,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11151,
+     11157,
+     11154,
+     11148
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5286,6 +5755,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11151,
+     11157,
+     11154,
+     11148
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5302,6 +5777,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11151,
+     11157,
+     11154,
+     11148
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5318,6 +5799,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11151,
+     11157,
+     11154,
+     11148
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5334,6 +5821,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11139,
+     11145,
+     11142,
+     11136
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5350,6 +5843,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11139,
+     11145,
+     11142,
+     11136
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5366,6 +5865,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11139,
+     11145,
+     11142,
+     11136
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5382,6 +5887,12 @@
     "unpack": "unpackObtTableFreq",
     "pack": "packObtTableFreq",
     "user_val": 0,
+    "clist_fields": [
+     11139,
+     11145,
+     11142,
+     11136
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackObtTableFreq / packObtTableFreq (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform"
@@ -5400,6 +5911,8 @@
     "unpack": "unpackUnassignedForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 7609,
+    "xform_slot": 12401,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Unassigned",
@@ -5425,6 +5938,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packZeroIfObjNotApplicable",
     "user_val": 0,
+    "xform_field": 8050,
+    "xform_slot": 10417,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5446,6 +5961,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 8057,
+    "xform_slot": 10418,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5467,6 +5984,8 @@
     "unpack": "unpackInfiniteFor15",
     "pack": "pack15ForStr",
     "user_val": 0,
+    "xform_field": 8065,
+    "xform_slot": 10420,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 15,
     "sentinel_label": "Infinite",
@@ -5490,6 +6009,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 10,
+    "xform_field": 8062,
+    "xform_slot": 10419,
     "rule": "scale_mul",
     "factor": 10,
     "formula": "shown = stored * 10",
@@ -5512,6 +6033,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 8082,
+    "xform_slot": 10463,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5533,6 +6056,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 8083,
+    "xform_slot": 10464,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5556,6 +6081,8 @@
     "unpack": "unpackRemoteMonValidRange",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 8069,
+    "xform_slot": 10445,
     "rule": "as_shown_clamped",
     "clamp": [
      10,
@@ -5582,6 +6109,8 @@
     "unpack": "unpackRemoteMonValidRange",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 8068,
+    "xform_slot": 10444,
     "rule": "as_shown_clamped",
     "clamp": [
      10,
@@ -5608,6 +6137,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 8075,
+    "xform_slot": 10435,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5633,6 +6164,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 8076,
+    "xform_slot": 10436,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5654,6 +6187,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 8077,
+    "xform_slot": 10437,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5675,6 +6210,8 @@
     "unpack": "unpackLogicalIndexToRangeValue",
     "pack": "packRangeValueToLogicalIndex",
     "user_val": 10400,
+    "xform_field": 8049,
+    "xform_slot": 10410,
     "rule": "logical_index",
     "min": 0.0,
     "step": 4.45,
@@ -5698,6 +6235,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 8071,
+    "xform_slot": 10405,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5719,6 +6258,16 @@
     "unpack": "unpackPretimeAndPreambles",
     "pack": "packPretimeAndPreambles",
     "user_val": 0,
+    "clist_fields": [
+     8072,
+     8064,
+     8066,
+     8027,
+     8058,
+     8063,
+     8026,
+     8025
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform",
@@ -5741,6 +6290,16 @@
     "unpack": "unpackPretimeAndPreambles",
     "pack": "packPretimeAndPreambles",
     "user_val": 0,
+    "clist_fields": [
+     8072,
+     8064,
+     8066,
+     8027,
+     8058,
+     8063,
+     8026,
+     8025
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform",
@@ -5763,6 +6322,16 @@
     "unpack": "unpackPretimeAndPreambles",
     "pack": "packPretimeAndPreambles",
     "user_val": 0,
+    "clist_fields": [
+     8072,
+     8064,
+     8066,
+     8027,
+     8058,
+     8063,
+     8026,
+     8025
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform",
@@ -5785,6 +6354,16 @@
     "unpack": "unpackPretimeAndPreambles",
     "pack": "packPretimeAndPreambles",
     "user_val": 0,
+    "clist_fields": [
+     8072,
+     8064,
+     8066,
+     8027,
+     8058,
+     8063,
+     8026,
+     8025
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform",
@@ -5807,6 +6386,16 @@
     "unpack": "unpackPretimeAndPreambles",
     "pack": "packPretimeAndPreambles",
     "user_val": 0,
+    "clist_fields": [
+     8072,
+     8064,
+     8066,
+     8027,
+     8058,
+     8063,
+     8026,
+     8025
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform",
@@ -5829,6 +6418,16 @@
     "unpack": "unpackPretimeAndPreambles",
     "pack": "packPretimeAndPreambles",
     "user_val": 0,
+    "clist_fields": [
+     8072,
+     8064,
+     8066,
+     8027,
+     8058,
+     8063,
+     8026,
+     8025
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform",
@@ -5851,6 +6450,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 8060,
+    "xform_slot": 10404,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -5874,6 +6475,16 @@
     "unpack": "unpackPretimeAndPreambles",
     "pack": "packPretimeAndPreambles",
     "user_val": 0,
+    "clist_fields": [
+     8072,
+     8064,
+     8066,
+     8027,
+     8058,
+     8063,
+     8026,
+     8025
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform",
@@ -5896,6 +6507,16 @@
     "unpack": "unpackPretimeAndPreambles",
     "pack": "packPretimeAndPreambles",
     "user_val": 0,
+    "clist_fields": [
+     8072,
+     8064,
+     8066,
+     8027,
+     8058,
+     8063,
+     8026,
+     8025
+    ],
     "rule": "multi_field_transform",
     "formula": "handled jointly by unpackPretimeAndPreambles / packPretimeAndPreambles (db_xform_N_M)",
     "note": "multi-field/multi-slot CList exchange transform",
@@ -5920,6 +6541,8 @@
     "unpack": "unpackPlusConstant",
     "pack": "packMinusConstant",
     "user_val": 1,
+    "xform_field": 10689,
+    "xform_slot": 11220,
     "rule": "offset_add",
     "offset": 1,
     "formula": "shown = stored + 1"
@@ -5936,6 +6559,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10688,
+    "xform_slot": 11222,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -5951,6 +6576,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10761,
+    "xform_slot": 11222,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -5976,6 +6603,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 11670,
+    "xform_slot": 11242,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6041,6 +6670,8 @@
     "unpack": "unpackDefaultForZeroElseUnpackAsIs",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 10875,
+    "xform_slot": 11697,
     "rule": "as_shown_zero_remap",
     "zero_maps_to": 1,
     "formula": "shown = 1 if stored == 0 else stored",
@@ -6063,6 +6694,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 14611,
+    "xform_slot": 11712,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6090,6 +6723,8 @@
     "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
     "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
     "user_val": 0,
+    "xform_field": 11727,
+    "xform_slot": 11239,
     "rule": "apco_failsoft_channel_num",
     "formula": "band-plan channel# -> MHz (0xFFF default)"
    },
@@ -6105,6 +6740,8 @@
     "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
     "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
     "user_val": 0,
+    "xform_field": 11778,
+    "xform_slot": 11239,
     "rule": "apco_failsoft_channel_num",
     "formula": "band-plan channel# -> MHz (0xFFF default)"
    },
@@ -6120,6 +6757,8 @@
     "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
     "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
     "user_val": 0,
+    "xform_field": 11768,
+    "xform_slot": 11691,
     "rule": "apco_failsoft_channel_num",
     "formula": "band-plan channel# -> MHz (0xFFF default)"
    },
@@ -6135,56 +6774,60 @@
     "unpack": "unpackRebanded800MHzFreq",
     "pack": "packRebanded800MHzFreq",
     "user_val": 11,
-    "rule": "multi_field_transform",
-    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
-    "note": "requires paired trunking channel table / rebanding flag",
+    "xform_field": 11730,
+    "xform_slot": 11215,
+    "rule": "band_plan_freq",
+    "base_mhz": 851.0,
+    "step_mhz": 0.00625,
+    "formula": "shown = 851.0 + stored * 0.00625",
+    "note": "via unpackRebanded800MHzFreq; rebanding/band-plan table not yet modeled",
     "samples": [
      [
-      null,
+      851.0,
       0
      ],
      [
-      null,
+      856.0125,
       802
      ],
      [
-      null,
+      856.0875,
       814
      ],
      [
-      null,
+      856.1625,
       826
      ],
      [
-      null,
+      856.6625,
       906
      ],
      [
-      null,
+      856.8875,
       942
      ],
      [
-      null,
+      857.2125,
       994
      ],
      [
-      null,
+      857.8125,
       1090
      ],
      [
-      null,
+      857.8625,
       1098
      ],
      [
-      null,
+      858.2,
       1152
      ],
      [
-      null,
+      858.325,
       1172
      ],
      [
-      null,
+      858.525,
       1204
      ]
     ]
@@ -6201,56 +6844,60 @@
     "unpack": "unpackRebanded800MHzFreq",
     "pack": "packRebanded800MHzFreq",
     "user_val": 11,
-    "rule": "multi_field_transform",
-    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
-    "note": "requires paired trunking channel table / rebanding flag",
+    "xform_field": 11766,
+    "xform_slot": 11689,
+    "rule": "band_plan_freq",
+    "base_mhz": 851.0,
+    "step_mhz": 0.00625,
+    "formula": "shown = 851.0 + stored * 0.00625",
+    "note": "via unpackRebanded800MHzFreq; rebanding/band-plan table not yet modeled",
     "samples": [
      [
-      null,
+      851.0,
       0
      ],
      [
-      null,
+      856.0125,
       802
      ],
      [
-      null,
+      856.0875,
       814
      ],
      [
-      null,
+      856.1625,
       826
      ],
      [
-      null,
+      856.6625,
       906
      ],
      [
-      null,
+      856.8875,
       942
      ],
      [
-      null,
+      857.2125,
       994
      ],
      [
-      null,
+      857.8125,
       1090
      ],
      [
-      null,
+      857.8625,
       1098
      ],
      [
-      null,
+      858.2,
       1152
      ],
      [
-      null,
+      858.325,
       1172
      ],
      [
-      null,
+      858.525,
       1204
      ]
     ]
@@ -6269,6 +6916,8 @@
     "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
     "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
     "user_val": 0,
+    "xform_field": 11691,
+    "xform_slot": 11238,
     "rule": "apco_failsoft_channel_num",
     "formula": "band-plan channel# -> MHz (0xFFF default)"
    },
@@ -6284,6 +6933,8 @@
     "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
     "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
     "user_val": 0,
+    "xform_field": 11775,
+    "xform_slot": 11238,
     "rule": "apco_failsoft_channel_num",
     "formula": "band-plan channel# -> MHz (0xFFF default)"
    },
@@ -6299,6 +6950,8 @@
     "unpack": "unpackAPCOFailsoftTalkGrpChannelNumber",
     "pack": "packIfAPCOAGFSTalkGrpChannelNumNotApplicableSetTo0x0",
     "user_val": 0,
+    "xform_field": 11763,
+    "xform_slot": 11686,
     "rule": "apco_failsoft_channel_num",
     "formula": "band-plan channel# -> MHz (0xFFF default)"
    },
@@ -6314,9 +6967,13 @@
     "unpack": "unpackRebanded800MHzFreq",
     "pack": "packRebanded800MHzFreq",
     "user_val": 10,
-    "rule": "multi_field_transform",
-    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
-    "note": "requires paired trunking channel table / rebanding flag"
+    "xform_field": 11690,
+    "xform_slot": 11268,
+    "rule": "band_plan_freq",
+    "base_mhz": 851.0,
+    "step_mhz": 0.00625,
+    "formula": "shown = 851.0 + stored * 0.00625",
+    "note": "via unpackRebanded800MHzFreq; rebanding/band-plan table not yet modeled"
    },
    "11761": {
     "name": "Rebanded Announcement Group Type II Failsoft Frequency",
@@ -6330,9 +6987,13 @@
     "unpack": "unpackRebanded800MHzFreq",
     "pack": "packRebanded800MHzFreq",
     "user_val": 10,
-    "rule": "multi_field_transform",
-    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
-    "note": "requires paired trunking channel table / rebanding flag"
+    "xform_field": 11761,
+    "xform_slot": 11684,
+    "rule": "band_plan_freq",
+    "base_mhz": 851.0,
+    "step_mhz": 0.00625,
+    "formula": "shown = 851.0 + stored * 0.00625",
+    "note": "via unpackRebanded800MHzFreq; rebanding/band-plan table not yet modeled"
    },
    "10561": {
     "name": "Failsoft Frequency",
@@ -6346,9 +7007,13 @@
     "unpack": "unpackRebanded800MHzFreq",
     "pack": "packRebanded800MHzFreq",
     "user_val": 10,
-    "rule": "multi_field_transform",
-    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
-    "note": "requires paired trunking channel table / rebanding flag"
+    "xform_field": 10561,
+    "xform_slot": 11264,
+    "rule": "band_plan_freq",
+    "base_mhz": 851.0,
+    "step_mhz": 0.00625,
+    "formula": "shown = 851.0 + stored * 0.00625",
+    "note": "via unpackRebanded800MHzFreq; rebanding/band-plan table not yet modeled"
    },
    "11759": {
     "name": "Rebanded Failsoft Frequency",
@@ -6362,9 +7027,13 @@
     "unpack": "unpackRebanded800MHzFreq",
     "pack": "packRebanded800MHzFreq",
     "user_val": 10,
-    "rule": "multi_field_transform",
-    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackRebanded800MHzFreq",
-    "note": "requires paired trunking channel table / rebanding flag"
+    "xform_field": 11759,
+    "xform_slot": 11682,
+    "rule": "band_plan_freq",
+    "base_mhz": 851.0,
+    "step_mhz": 0.00625,
+    "formula": "shown = 851.0 + stored * 0.00625",
+    "note": "via unpackRebanded800MHzFreq; rebanding/band-plan table not yet modeled"
    },
    "11741": {
     "name": "ASTRO 25 Receive Failsoft Frequency (MHz)",
@@ -6378,6 +7047,8 @@
     "unpack": "unpackIshConvFreqValue",
     "pack": "packIshConvFreqValue",
     "user_val": 0,
+    "xform_field": 11741,
+    "xform_slot": 11617,
     "rule": "conv_freq_5hz",
     "formula": "shown = (stored * 5) / 1_000_000.0"
    }
@@ -6395,6 +7066,8 @@
     "unpack": "unpackSysForFFF",
     "pack": "packFFFForString",
     "user_val": 0,
+    "xform_field": 10672,
+    "xform_slot": 11213,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 4095,
     "sentinel_label": "SYS",
@@ -6412,6 +7085,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10857,
+    "xform_slot": 11501,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6477,6 +7152,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packOneifInvalid",
     "user_val": 0,
+    "xform_field": 14601,
+    "xform_slot": 11698,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6502,6 +7179,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packOneifInvalid",
     "user_val": 0,
+    "xform_field": 14610,
+    "xform_slot": 11711,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6529,6 +7208,8 @@
     "unpack": "unpackNoneForFFF",
     "pack": "packZeroForApcoOrNoneForTypeIIForString",
     "user_val": 0,
+    "xform_field": 10679,
+    "xform_slot": 11283,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 4095,
     "sentinel_label": "None",
@@ -6569,6 +7250,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packOneifInvalid",
     "user_val": 0,
+    "xform_field": 14603,
+    "xform_slot": 11700,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6592,6 +7275,8 @@
     "unpack": "unpackAndSetNewRecSlotToFalse",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": null,
+    "xform_field": 11101,
+    "xform_slot": 18428,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6615,6 +7300,8 @@
     "unpack": "unpackAndSetNewRecSlotToFalse",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": null,
+    "xform_field": 11103,
+    "xform_slot": 18409,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6638,6 +7325,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packOneifInvalid",
     "user_val": 0,
+    "xform_field": 11102,
+    "xform_slot": 18415,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -6653,6 +7342,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packApcoRfssAlsNum",
     "user_val": 0,
+    "xform_field": 11162,
+    "xform_slot": 18718,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6678,6 +7369,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packOneifInvalid",
     "user_val": 0,
+    "xform_field": 11163,
+    "xform_slot": 18719,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6743,6 +7436,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packOneifInvalid",
     "user_val": 0,
+    "xform_field": 13833,
+    "xform_slot": 18987,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6768,6 +7463,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packOneifInvalid",
     "user_val": 0,
+    "xform_field": 13868,
+    "xform_slot": 21814,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -6795,9 +7492,13 @@
     "unpack": "unpackApcoCtrlChan",
     "pack": "packApcoCtrlChan",
     "user_val": 0,
-    "rule": "multi_field_transform",
-    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackApcoCtrlChan",
-    "note": "requires paired trunking channel table / rebanding flag"
+    "xform_field": 11269,
+    "xform_slot": 18781,
+    "rule": "band_plan_freq",
+    "base_mhz": 851.0,
+    "step_mhz": 0.00625,
+    "formula": "shown = 851.0 + stored * 0.00625",
+    "note": "via unpackApcoCtrlChan; rebanding/band-plan table not yet modeled"
    },
    "10968": {
     "name": "Tx Frequency",
@@ -6811,56 +7512,60 @@
     "unpack": "unpackObtControlOrFailsoftFreq",
     "pack": "packObtControlOrFailsoftFreq",
     "user_val": 7,
-    "rule": "multi_field_transform",
-    "formula": "trunking band-plan/rebanded channel# -> MHz via unpackObtControlOrFailsoftFreq",
-    "note": "requires paired trunking channel table / rebanding flag",
+    "xform_field": 10968,
+    "xform_slot": 18442,
+    "rule": "band_plan_freq",
+    "base_mhz": 851.0,
+    "step_mhz": 0.00625,
+    "formula": "shown = 851.0 + stored * 0.00625",
+    "note": "via unpackObtControlOrFailsoftFreq; rebanding/band-plan table not yet modeled",
     "samples": [
      [
-      null,
+      851.0,
       0
      ],
      [
-      null,
+      856.0125,
       802
      ],
      [
-      null,
+      856.4125,
       866
      ],
      [
-      null,
+      856.4375,
       870
      ],
      [
-      null,
+      856.5625,
       890
      ],
      [
-      null,
+      856.8125,
       930
      ],
      [
-      null,
+      857.775,
       1084
      ],
      [
-      null,
+      857.8875,
       1102
      ],
      [
-      null,
+      857.925,
       1108
      ],
      [
-      null,
+      857.9375,
       1110
      ],
      [
-      null,
+      857.975,
       1116
      ],
      [
-      null,
+      857.9875,
       1118
      ]
     ]
@@ -6879,6 +7584,8 @@
     "unpack": "unpackFactorWithRange10to120",
     "pack": "packFactor",
     "user_val": 10,
+    "xform_field": 10691,
+    "xform_slot": 11262,
     "rule": "scale_mul",
     "factor": 10,
     "clamp": [
@@ -6899,6 +7606,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10675,
+    "xform_slot": 11350,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -6914,6 +7623,8 @@
     "unpack": "unpackNoneForFFF",
     "pack": "packFFFForString",
     "user_val": 0,
+    "xform_field": 10673,
+    "xform_slot": 11349,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 4095,
     "sentinel_label": "None",
@@ -6932,6 +7643,8 @@
     "unpack": "unpackFactorWithRange10to120",
     "pack": "packFactor",
     "user_val": 10,
+    "xform_field": 10802,
+    "xform_slot": 11262,
     "rule": "scale_mul",
     "factor": 10,
     "clamp": [
@@ -6952,6 +7665,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 10776,
+    "xform_slot": 11350,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -6967,6 +7682,8 @@
     "unpack": "unpackZeroToOneOthersAsIs",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 10872,
+    "xform_slot": 11670,
     "rule": "as_shown_zero_remap",
     "zero_maps_to": 1,
     "formula": "shown = 1 if stored == 0 else stored"
@@ -6983,6 +7700,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packOneifInvalid",
     "user_val": 0,
+    "xform_field": 14602,
+    "xform_slot": 11699,
     "rule": "as_shown",
     "formula": "shown = stored"
    }
@@ -7000,6 +7719,8 @@
     "unpack": "unpackWithFactorAndAssignInfiniteIfZero",
     "pack": "packZeroIfStringWithFactor",
     "user_val": 1,
+    "xform_field": 10665,
+    "xform_slot": 11250,
     "rule": "scale_mul_zero_sentinel",
     "factor": 1,
     "sentinel_stored": 0,
@@ -7030,6 +7751,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 11205,
+    "xform_slot": 18723,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -7045,6 +7768,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packZeroIfObjNotApplicable",
     "user_val": 0,
+    "xform_field": 11203,
+    "xform_slot": 18732,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -7060,6 +7785,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 11288,
+    "xform_slot": 18613,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25"
@@ -7076,6 +7803,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStrOrNotApplicable",
     "user_val": 0,
+    "xform_field": 11185,
+    "xform_slot": 18709,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -7093,6 +7822,8 @@
     "unpack": "unpackLogicalIndexToRangeValue",
     "pack": "packRangeValueToLogicalIndexWithoutReset",
     "user_val": 18400,
+    "xform_field": 11183,
+    "xform_slot": 18707,
     "rule": "logical_index_zero_sentinel",
     "min": 0.0,
     "step": 0.1,
@@ -7112,6 +7843,8 @@
     "unpack": "unpackLogicalIndexToRangeValue",
     "pack": "packRangeValueToLogicalIndexWithoutReset",
     "user_val": 18400,
+    "xform_field": 11191,
+    "xform_slot": 18715,
     "rule": "logical_index_zero_sentinel",
     "min": 0.0,
     "step": 0.1,
@@ -7131,6 +7864,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 11204,
+    "xform_slot": 18723,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -7146,6 +7881,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packZeroIfObjNotApplicable",
     "user_val": 0,
+    "xform_field": 11202,
+    "xform_slot": 18732,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -7161,6 +7898,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 11286,
+    "xform_slot": 18775,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -7176,6 +7915,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 11299,
+    "xform_slot": 18777,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25"
@@ -7192,6 +7933,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStrOrNotApplicable",
     "user_val": 0,
+    "xform_field": 11302,
+    "xform_slot": 18709,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -7209,6 +7952,8 @@
     "unpack": "unpackLogicalIndexToRangeValue",
     "pack": "packRangeValueToLogicalIndex",
     "user_val": 18400,
+    "xform_field": 11186,
+    "xform_slot": 18710,
     "rule": "logical_index",
     "min": 37.5,
     "step": null,
@@ -7226,6 +7971,8 @@
     "unpack": "unpackImmediateForZeroWithFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 11184,
+    "xform_slot": 18708,
     "rule": "scale_mul_zero_sentinel",
     "factor": 25,
     "sentinel_stored": 0,
@@ -7244,6 +7991,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 11188,
+    "xform_slot": 18712,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25"
@@ -7260,6 +8009,8 @@
     "unpack": "unpackLogicalIndexToRangeValue",
     "pack": "packRangeValueToLogicalIndexWithoutReset",
     "user_val": 18400,
+    "xform_field": 11303,
+    "xform_slot": 18707,
     "rule": "logical_index_zero_sentinel",
     "min": 0.0,
     "step": 0.1,
@@ -7279,6 +8030,8 @@
     "unpack": "unpackLogicalIndexToRangeValue",
     "pack": "packRangeValueToLogicalIndexWithoutReset",
     "user_val": 18400,
+    "xform_field": 11304,
+    "xform_slot": 18715,
     "rule": "logical_index_zero_sentinel",
     "min": 0.0,
     "step": 0.1,
@@ -7298,6 +8051,8 @@
     "unpack": "unpackDisabledForZeroWithFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 11187,
+    "xform_slot": 18711,
     "rule": "scale_mul_zero_sentinel",
     "factor": 25,
     "sentinel_stored": 0,
@@ -7316,6 +8071,8 @@
     "unpack": "unpackInfiniteForZeroWithFactor",
     "pack": "packFactor",
     "user_val": 15,
+    "xform_field": 11182,
+    "xform_slot": 18706,
     "rule": "scale_mul_zero_sentinel",
     "factor": 15,
     "sentinel_stored": 0,
@@ -7334,6 +8091,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 11189,
+    "xform_slot": 18713,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -7351,6 +8110,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 11287,
+    "xform_slot": 18776,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -7366,6 +8127,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 11230,
+    "xform_slot": 18705,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -7381,6 +8144,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 13660,
+    "xform_slot": 18914,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25"
@@ -7397,6 +8162,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 25,
+    "xform_field": 13661,
+    "xform_slot": 18915,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25"
@@ -7413,6 +8180,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 20,
+    "xform_field": 13666,
+    "xform_slot": 18920,
     "rule": "scale_mul",
     "factor": 20,
     "formula": "shown = stored * 20"
@@ -7429,6 +8198,8 @@
     "unpack": "unpackFactorPlusOne",
     "pack": "packFactorMinusOne",
     "user_val": 1,
+    "xform_field": 13669,
+    "xform_slot": 18923,
     "rule": "offset_mul",
     "add_before_mul": 1,
     "factor": 1,
@@ -7446,6 +8217,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 13659,
+    "xform_slot": 18913,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -7461,6 +8234,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13674,
+    "xform_slot": 18927,
     "rule": "as_shown",
     "formula": "shown = stored"
    }
@@ -7478,6 +8253,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 11097,
+    "xform_slot": 18547,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7499,6 +8276,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 11093,
+    "xform_slot": 18557,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7520,6 +8299,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 11094,
+    "xform_slot": 18558,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7541,6 +8322,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 11095,
+    "xform_slot": 18559,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7562,6 +8345,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 11096,
+    "xform_slot": 18560,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7583,6 +8368,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13413,
+    "xform_slot": 18747,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7604,6 +8391,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13414,
+    "xform_slot": 18748,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7625,6 +8414,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13415,
+    "xform_slot": 18749,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7646,6 +8437,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13416,
+    "xform_slot": 18750,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7667,6 +8460,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13417,
+    "xform_slot": 18741,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7688,6 +8483,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13418,
+    "xform_slot": 18742,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7709,6 +8506,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13419,
+    "xform_slot": 18743,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7730,6 +8529,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13420,
+    "xform_slot": 18744,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7751,6 +8552,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 13424,
+    "xform_slot": 18751,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7776,6 +8579,8 @@
     "unpack": "unpackDisabledForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 13626,
+    "xform_slot": 18881,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Disabled",
@@ -7799,6 +8604,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13627,
+    "xform_slot": 18880,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7820,6 +8627,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 13815,
+    "xform_slot": 18974,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7841,6 +8650,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 13818,
+    "xform_slot": 18977,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7862,6 +8673,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 13823,
+    "xform_slot": 18980,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7883,6 +8696,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 13844,
+    "xform_slot": 18993,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7906,6 +8721,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 9632,
+    "xform_slot": 8025,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -7929,6 +8746,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packZeroIfObjNotApplicable",
     "user_val": 0,
+    "xform_field": 9633,
+    "xform_slot": 8026,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7950,6 +8769,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfObjNotApplicable",
     "user_val": 10,
+    "xform_field": 9643,
+    "xform_slot": 8033,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7973,6 +8794,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3510,
+    "xform_slot": 18012,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -7996,6 +8819,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packZeroIfObjNotApplicable",
     "user_val": 0,
+    "xform_field": 3538,
+    "xform_slot": 18041,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8017,6 +8842,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 3528,
+    "xform_slot": 18031,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8038,6 +8865,8 @@
     "unpack": "unpackInfiniteFor15",
     "pack": "pack15ForStr",
     "user_val": 0,
+    "xform_field": 3530,
+    "xform_slot": 18033,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 15,
     "sentinel_label": "Infinite",
@@ -8061,6 +8890,8 @@
     "unpack": "unpackFactor",
     "pack": "packTenIfObjNotApplicableWithFactor",
     "user_val": 10,
+    "xform_field": 3539,
+    "xform_slot": 18042,
     "rule": "scale_mul",
     "factor": 10,
     "formula": "shown = stored * 10",
@@ -8083,6 +8914,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packZeroIfObjNotApplicable",
     "user_val": 0,
+    "xform_field": 3527,
+    "xform_slot": 18030,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8104,6 +8937,8 @@
     "unpack": "unpackZeroToOneOthersAsIs",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 3779,
+    "xform_slot": 18191,
     "rule": "as_shown_zero_remap",
     "zero_maps_to": 1,
     "formula": "shown = 1 if stored == 0 else stored",
@@ -8128,6 +8963,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3600,
+    "xform_slot": 18051,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8149,6 +8986,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 3599,
+    "xform_slot": 18050,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8170,6 +9009,8 @@
     "unpack": "unpackLogicalIndexToRangeValue",
     "pack": "packRangeValueToLogicalIndex",
     "user_val": 18000,
+    "xform_field": 3567,
+    "xform_slot": 18069,
     "rule": "logical_index",
     "min": 0.0,
     "step": 2.5,
@@ -8193,6 +9034,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactorWithReset",
     "user_val": 25,
+    "xform_field": 3568,
+    "xform_slot": 18070,
     "rule": "scale_mul",
     "factor": 25,
     "formula": "shown = stored * 25",
@@ -8215,6 +9058,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 3593,
+    "xform_slot": 18066,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8236,6 +9081,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 3525,
+    "xform_slot": 18028,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8257,6 +9104,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 3529,
+    "xform_slot": 18032,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -8280,6 +9129,8 @@
     "unpack": "unpackLogicalIndexToRangeValue",
     "pack": "packRangeValueToLogicalIndex",
     "user_val": 18000,
+    "xform_field": 3524,
+    "xform_slot": 18027,
     "rule": "logical_index",
     "min": 0.0,
     "step": 0.025,
@@ -8303,6 +9154,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 3764,
+    "xform_slot": 18177,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8328,6 +9181,8 @@
     "unpack": "unpackDisabledForZero",
     "pack": "packZeroForStrOrNotApplicable",
     "user_val": 0,
+    "xform_field": 3781,
+    "xform_slot": 18004,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Disabled",
@@ -8351,6 +9206,8 @@
     "unpack": "unpackDisabledForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 3791,
+    "xform_slot": 18199,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Disabled",
@@ -8374,6 +9231,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 3792,
+    "xform_slot": 18200,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8395,6 +9254,8 @@
     "unpack": "unpackInfiniteForZeroWithFactor",
     "pack": "packFactor",
     "user_val": 15,
+    "xform_field": 3799,
+    "xform_slot": 18207,
     "rule": "scale_mul_zero_sentinel",
     "factor": 15,
     "sentinel_stored": 0,
@@ -8419,6 +9280,8 @@
     "unpack": "unpackInfiniteForZero",
     "pack": "packZeroForStr",
     "user_val": 0,
+    "xform_field": 14417,
+    "xform_slot": 18208,
     "rule": "as_shown_sentinel",
     "sentinel_stored": 0,
     "sentinel_label": "Infinite",
@@ -8442,6 +9305,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 14428,
+    "xform_slot": 18216,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8463,6 +9328,8 @@
     "unpack": "unpackCpValIfCpVerGreaterThanUsrValElseUnpackOne",
     "pack": "packAsIs",
     "user_val": 18,
+    "xform_field": 14433,
+    "xform_slot": 18220,
     "rule": "as_shown_ver_gated",
     "min_cp_ver": 18,
     "fallback": 1,
@@ -8486,6 +9353,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfRangeValIsOutOfRangeAndNotApplicable",
     "user_val": 0,
+    "xform_field": 14441,
+    "xform_slot": 18228,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8507,6 +9376,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packDefaultIfObjNotApplicable",
     "user_val": 5,
+    "xform_field": 14444,
+    "xform_slot": 18231,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8530,6 +9401,8 @@
     "unpack": "unpackFactor",
     "pack": "packZeroIfObjNotApplicableWithFactor",
     "user_val": 50,
+    "xform_field": 4670,
+    "xform_slot": 16514,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -8552,6 +9425,8 @@
     "unpack": "unpackFactor",
     "pack": "packFactor",
     "user_val": 50,
+    "xform_field": 4538,
+    "xform_slot": 16516,
     "rule": "scale_mul",
     "factor": 50,
     "formula": "shown = stored * 50",
@@ -8574,6 +9449,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4517,
+    "xform_slot": 15127,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8595,6 +9472,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4518,
+    "xform_slot": 15128,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8616,6 +9495,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4519,
+    "xform_slot": 15129,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8637,6 +9518,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 4520,
+    "xform_slot": 15130,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8660,6 +9543,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 11529,
+    "xform_slot": 7537,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8681,6 +9566,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 11530,
+    "xform_slot": 7538,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8702,6 +9589,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packMinIfObjInvalidAndInApplicable",
     "user_val": 0,
+    "xform_field": 11528,
+    "xform_slot": 7536,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8723,6 +9612,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 11568,
+    "xform_slot": 7566,
     "rule": "as_shown",
     "formula": "shown = stored",
     "samples": [
@@ -8746,6 +9637,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packNumModOptBytes",
     "user_val": 0,
+    "xform_field": 8298,
+    "xform_slot": 4101,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -8761,6 +9654,8 @@
     "unpack": null,
     "pack": null,
     "user_val": null,
+    "xform_field": 8276,
+    "xform_slot": 4232,
     "rule": "as_shown",
     "formula": "shown = stored"
    },
@@ -8776,6 +9671,8 @@
     "unpack": "unpackStdCpValue",
     "pack": "packNumSysEnhBytes",
     "user_val": 0,
+    "xform_field": 8299,
+    "xform_slot": 4233,
     "rule": "as_shown",
     "formula": "shown = stored"
    }

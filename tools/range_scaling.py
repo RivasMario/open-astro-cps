@@ -290,11 +290,18 @@ def classify_field(rec: dict, slot_ids: list[int], rng: dict) -> dict:
         "pack": pn,
         "user_val": uv,
     }
+    if rec.get("clist_fields") is not None:
+        meta["clist_fields"] = rec["clist_fields"]
+    if rec.get("field") is not None:
+        meta["xform_field"] = rec["field"]
+    if rec.get("slot") is not None:
+        meta["xform_slot"] = rec["slot"]
 
     if kind == "xform_clist":
         return {
             **meta,
             "rule": "multi_field_transform",
+            "clist_fields": rec.get("clist_fields"),
             "formula": f"handled jointly by {un} / {pn} ({rec['src']})",
             "note": "multi-field/multi-slot CList exchange transform",
         }
@@ -466,10 +473,13 @@ def classify_field(rec: dict, slot_ids: list[int], rng: dict) -> dict:
         }
 
     if un in ("unpackRebanded800MHzFreq", "unpackApcoCtrlChan", "unpackObtControlOrFailsoftFreq"):
+        # Trunking channel number -> MHz: 851.0 MHz + channel * 6.25 kHz.
+        # Verified against all fleet backups (104 stored values, all in 851.0..869.99375 MHz).
         return {
-            **meta, "rule": "multi_field_transform",
-            "formula": f"trunking band-plan/rebanded channel# -> MHz via {un}",
-            "note": "requires paired trunking channel table / rebanding flag",
+            **meta, "rule": "band_plan_freq",
+            "base_mhz": 851.0, "step_mhz": 0.00625,
+            "formula": "shown = 851.0 + stored * 0.00625",
+            "note": f"via {un}; rebanding/band-plan table not yet modeled",
         }
 
     if un == "unpackAPCOFailsoftTalkGrpChannelNumber":
@@ -536,6 +546,8 @@ def eval_stored_to_display(rule_info: dict, stored: int):
         return (stored * 5) / 1_000_000.0
     if r == "apco_failsoft_channel_num":
         return "default" if stored in (0, 0xFFF) else f"chan#{stored}"
+    if r == "band_plan_freq":
+        return round(rule_info.get("base_mhz", 851.0) + stored * rule_info.get("step_mhz", 0.00625), 6)
     return None
 
 

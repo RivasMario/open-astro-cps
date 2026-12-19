@@ -124,6 +124,8 @@ def eval_to_display(rule_info: Dict[str, Any], stored: int) -> Any:
         return (stored * 5) / 1_000_000.0
     if r == "apco_failsoft_channel_num":
         return "default" if stored in (0, 0xFFF) else f"chan#{stored}"
+    if r == "band_plan_freq":
+        return round(rule_info.get("base_mhz", 851.0) + stored * rule_info.get("step_mhz", 0.00625), 6)
     return stored
 
 
@@ -185,6 +187,10 @@ def eval_to_stored(rule_info: Dict[str, Any], display: Any) -> int:
         return int(tbl[idx])
     if r == "conv_freq_5hz":
         return int(round(float(display) * 1_000_000.0 / 5.0))
+    if r == "band_plan_freq":
+        base = rule_info.get("base_mhz", 851.0)
+        step = rule_info.get("step_mhz", 0.00625)
+        return int(round((float(display) - base) / step))
     raise ValueError(f"scaling rule {r!r} cannot be inverted automatically")
 
 
