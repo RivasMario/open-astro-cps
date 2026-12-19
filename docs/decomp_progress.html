@@ -453,8 +453,8 @@ body.show-mobile span.fam-m{display:inline}
 
   <div class="cmp-row">
     <div class="cmp-lbl">Formula C++ Bodies<small>live grey-out / validation</small></div>
-    <div class="cmp-cell"><div class="cmp-top"><span>907 / 907 translated (qwen3-hl)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
-    <div class="cmp-cell"><div class="cmp-top"><span>909 / 909 translated (qwen3-hl)</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>907 / 907 translated · advisory eval</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
+    <div class="cmp-cell"><div class="cmp-top"><span>909 / 909 translated · advisory eval</span><span class="chip done">100%</span></div><div class="cmp-bar"><span style="width:100%;background:var(--done)"></span></div></div>
   </div>
 
   <div class="cmp-row">
@@ -901,16 +901,16 @@ body.show-mobile span.fam-m{display:inline}
   </div>
 
   <div class="panel">
-    <h3>5 Pockets Left to Know in the Original</h3>
+    <h3>What Is Still Open in the Original</h3>
     <div class="scroll" style="margin-top:.35rem">
     <table>
-    <thead><tr><th>Pocket</th><th>Scope</th><th>Priority</th></tr></thead>
+    <thead><tr><th>Area</th><th>Scope</th><th>Priority</th></tr></thead>
     <tbody>
-      <tr><td><b>Formula bodies</b></td><td>Translated via local <code>qwen3-hl</code> (8B): <code>schema/formula_logic.json</code> 907 / 907 portable (PatPort.exe) + <code>schema/formula_logic_mobile.json</code> 909 / 909 mobile (PatMobDepot.exe), 0 errors. Summaries + inputs are Ghidra-grade; <code>expr</code> is a hint.</td><td><span class="chip done">done</span></td></tr>
-      <tr><td><b>Unions &amp; multi-field math</b></td><td><code>calc_discr_va</code> (9,425 B across 4 blocks), 32 P / 37 M band-plan freq transforms, <code>0x0048</code> dynamic strings, 6/7 unnamed IDs.</td><td><span class="chip next">polish</span></td></tr>
-      <tr><td><b>Linked list side-effects</b></td><td><code>add_zone</code> / <code>remove_zone</code> implemented across <code>0x000D</code>+<code>0x0FFC</code>+<code>0x0FFD</code>+<code>0x0FFE</code>+<code>0x0FFF</code> in <code>linked_ops.py</code>.</td><td><span class="chip done">done</span></td></tr>
-      <tr><td><b>Live wire unknowns</b></td><td><code>0x0107</code> vs <code>0x2011</code> <code>UnlockSecurity</code> header/body offsets + WinXP CPS <code>0x0048</code> read-serving gap.</td><td><span class="chip part">bench</span></td></tr>
-      <tr><td><b>Peripheral modules</b></td><td>All 83 installer binaries catalogued (<a href="findings/peripheral_dlls.md">peripheral_dlls.md</a>). Bonus catch: <code>fhAdk10c</code> <code>CalcDirStrmChecksum</code> solved <code>Strm_0</code>'s 2B trailer <code>(sum - 0x5555) &amp; 0xFFFF</code> (4/4 exact).</td><td><span class="chip done">mapped</span></td></tr>
+      <tr><td><b>Formula bodies (evaluator)</b></td><td>Translated 907 P / 909 M (0 errors) and loaded in <code>formula_eval.py</code>. Evaluator is advisory and only covers the side-effect-free AST subset; 350 P / 425 P are unevaluable from codeplug data (context slots, object refs). To enforce more, widen the subset or trace the original context slots.</td><td><span class="chip part">partial</span></td></tr>
+      <tr><td><b>Multi-field range transforms</b></td><td>7 named CList transforms (Man Down, Tx Gain, APCO control, OBT table/failsoft, rebanded 800, pretime/preambles) are catalogued in <code>schema/range_scaling.json</code> as <code>multi_field_transform</code> but not yet ported to Python (32 P / 37 M fields show raw value).</td><td><span class="chip next">next</span></td></tr>
+      <tr><td><b>0x0107 wire capture</b></td><td><code>UnlockSecurity</code> header/body offsets still unconfirmed; <code>WIRE_PROFILE_CONFIRMED = False</code>. One live CPS <code>0x81</code> write pcap closes it. <code>0x0048</code> read-serving gap also needs WinXP CPS capture.</td><td><span class="chip part">bench</span></td></tr>
+      <tr><td><b>OTA ADP &amp; Scan press</b></td><td>DSD-FME decrypt with user test key + linked scan list on <code>205CFR2930</code>.</td><td><span class="chip part">bench</span></td></tr>
+      <tr><td><b>RemoteProtocols01 legacy</b></td><td>Legacy <code>RemSBEP</code>/<code>RemESBEP</code>/<code>RemSB9600</code> (80K DLL) mapped by export only; not needed for the ASTRO 25 path.</td><td><span class="chip done">mapped</span></td></tr>
     </tbody>
     </table>
     </div>
@@ -930,6 +930,8 @@ body.show-mobile span.fam-m{display:inline}
   <tr><td><b>Outer CFBF rebuild hash parity</b></td><td><span class="chip done">done</span></td><td><code>write_cfbf(..., template_path=src)</code> matches exact outer SHA-256 on unchanged rebuilds (4/4) and preserves Motorola's Root Entry CLSID &amp; timestamps on resize.</td></tr>
   <tr><td><b>Live <code>0x0107</code> wire capture</b></td><td><span class="chip part">bench</span></td><td>Capture one live CPS <code>0x81</code> write over PPP/RCMP to confirm <code>UnlockSecurity</code> wire bytes + flip <code>WIRE_PROFILE_CONFIRMED = True</code>.</td></tr>
   <tr><td><b>OTA ADP &amp; physical Scan press</b></td><td><span class="chip part">bench</span></td><td>Verify DSD-FME decrypt with user test key + confirm linked scan list on <code>205CFR2930</code>.</td></tr>
+  <tr><td><b>Port multi-field range transforms</b></td><td><span class="chip next">next</span></td><td>7 CList transforms in <code>schema/range_scaling*.json</code> (<code>unpackManDownFields</code>, <code>unpackSpecialRangeFromIndexForTxGainCtrl</code>, <code>unpackApcoCtrlChan</code>, <code>unpackObtTableFreq</code>, <code>unpackObtControlOrFailsoftFreq</code>, <code>unpackRebanded800MHzFreq</code>, <code>unpackPretimeAndPreambles</code>) — 32 P / 37 M fields currently show raw value.</td></tr>
+  <tr><td><b>Widen formula evaluator</b></td><td><span class="chip part">partial</span></td><td><code>formula_eval.py</code> evaluates 132 P (31 pass / 75 fail / 26 value on <code>205CFR2930.cpg</code>) and 200 M (55 / 108 / 37 on blank XTL2500); the rest need context slots (8/12/16, 917, record index) or object refs. Add context-slot resolution to raise coverage.</td></tr>
 </tbody>
 </table>
 </div>
