@@ -1452,6 +1452,37 @@ def cmd_block(args):
         print(f"[!] {pr}")
 
 
+def cmd_validate_cpg(args):
+    """Advisory pass: evaluate translated constraint formulas against a .cpg."""
+    from .schema import schema
+    from .schema.formula_eval import evaluate_rules, summarize
+    sch = schema(args.family)
+    try:
+        objs = [o for o in _blk_objects(args.input) if o.get("crc_ok", True)]
+    except Exception as e:
+        print(f"[-] {e}")
+        sys.exit(1)
+    decs = sch.decode_cpg(objs)
+    res = evaluate_rules(sch, decs)
+    counts = summarize(res)
+    if args.json:
+        print(json.dumps({"counts": counts, "results": res}, indent=2))
+        return
+    print(f"[+] {args.input}: {counts}")
+    want = args.show
+    for r in res:
+        if want != "all" and r["status"] != want:
+            continue
+        prop = ",".join(str(p) for p in r.get("property") or [])
+        print(f"  {r['status']:<11} {r['name']} [{prop}] targets={r.get('target_fields')}")
+        if r.get("summary"):
+            print(f"              {r['summary']}")
+        if r.get("detail"):
+            print(f"              ({r['detail']})")
+    if counts.get("fail"):
+        print("[!] Advisory only: expressions are LLM-translated hints; verify a fail against the real CPS.")
+
+
 def _blk_walk(rows):
     for r in rows:
         yield r
@@ -1848,6 +1879,14 @@ def main():
     p_setf.add_argument("--display", action="store_true", help="Interpret value as CPS display value (converted via range_scaling.json)")
     p_setf.add_argument("--family", choices=["portable", "mobile"], default="portable")
     p_setf.set_defaults(func=cmd_set_field)
+
+    p_val = subparsers.add_parser("validate-cpg", help="Advisory: evaluate translated constraint formulas against a .cpg")
+    p_val.add_argument("input", help="Path to the .cpg file")
+    p_val.add_argument("--family", choices=["portable", "mobile"], default="portable")
+    p_val.add_argument("--json", action="store_true", help="Output JSON")
+    p_val.add_argument("--show", choices=["fail", "pass", "value", "unevaluable", "skipped", "all"], default="fail",
+                       help="Which statuses to print (default: fail)")
+    p_val.set_defaults(func=cmd_validate_cpg)
 
     args = parser.parse_args()
     args.func(args)

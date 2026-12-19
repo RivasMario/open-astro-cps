@@ -222,6 +222,7 @@ class Schema:
         self.scaling = opt("range_scaling")
         self.layout = opt("ui_layout")
         self.rules = opt("field_rules")
+        self.formula_logic = opt("formula_logic")
         self.blocks: Dict[str, Block] = {}
         for key, b in self.fields_doc["blocks"].items():
             bl = (b.get("blk_layouts") or [{}])[0]

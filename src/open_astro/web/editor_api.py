@@ -220,6 +220,19 @@ def _validate(info: Dict[str, Any], row: Dict[str, Any], value: Any) -> None:
             raise ApiError(f"field {row['id']}: {value} not an option (0..{n - 1})")
 
 
+@router.get("/validate")
+def editor_validate(path: str, family: str = "portable", show: str = "fail") -> Dict[str, Any]:
+    """Advisory: evaluate translated constraint formulas against a .cpg."""
+    from ..schema.formula_eval import evaluate_rules, summarize
+    sch = _family(family)
+    src = _resolve_in_repo(path)
+    objs = [o for o in _objects(src) if o.get("crc_ok", True)]
+    res = evaluate_rules(sch, sch.decode_cpg(objs))
+    counts = summarize(res)
+    shown = res if show == "all" else [r for r in res if r["status"] == show]
+    return {"counts": counts, "results": shown, "advisory": True}
+
+
 @router.post("/apply")
 def editor_apply(req: ApplyRequest) -> Dict[str, Any]:
     from ..schema import _find
