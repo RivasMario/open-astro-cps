@@ -2,12 +2,27 @@
 
 > **Single Entry Point for AI Agents (Antigravity `agy`, Claude Code `claude`, Gemini CLI `gemini`, Hermes/Qwen).**  
 > Supersedes `AGENT_HANDOFF_AND_MISSION_BRIEF.md`.  
-> Last updated: **2026-12-17** | Branch: `master`
-> Newest work is the **2026-12-17** Full Schema & Decomp Completion section below, then **2026-12-15** Schema Editor, **2026-11-24** Home AI Pipeline, **2026-11-01** (Radio 4 flashed; Depot transport RE'd), and **2026-10-30** (winxp-rig).
+> Last updated: **2026-12-18** | Branch: `master`
+> Newest work is the **2026-12-18** Formula Translation & Evaluator section below, then **2026-12-17** Full Schema & Decomp Completion, **2026-12-15** Schema Editor, **2026-11-24** Home AI Pipeline, **2026-11-01** (Radio 4 flashed; Depot transport RE'd), and **2026-10-30** (winxp-rig).
 
 ---
 
-## 🚀 LATEST — 2026-12-17 (Antigravity, Gemini) — Full offline schema recovery, ILS/union emulator, range scaling, button editor & CFBF list resize complete
+## 🚀 LATEST — 2026-12-18 (Claude Code) — Constraint-formula translation, advisory evaluator, band-plan scaling
+
+Full detail: [`docs/SESSION_LOG_20261218.md`](SESSION_LOG_20261218.md) and [`docs/decomp_progress.html`](decomp_progress.html). **794 passed, 19 subtests passed** (`python -m pytest`).
+
+| Track | Result | Key Files |
+|---|---|---|
+| **Formula translation** | **907 P / 909 M** `Am_Formula` callbacks translated via local `qwen3-hl` 8B ($0), 0 errors; mobile rerun against `PatMobDepot.exe` (first pass wrongly used `PatPort.exe`) | `tools/decompile_formulas.py`, `schema/formula_logic[_mobile].json` |
+| **Formula evaluator** | Safe AST subset, block-scoped (slot 916 own value, 917 record index); `205CFR2930.cpg`: 35 pass / 93 fail / 36 value / 393 unevaluable; advisory only | `src/open_astro/schema/formula_eval.py`, `open-astro validate-cpg`, `GET /api/editor/validate` |
+| **Band-plan scaling** | Trunking channel# → MHz `851.0 + stored*0.00625` (`band_plan_freq`, 8 P / 7 M, 104 fleet values verified); CList entries record `clist_fields` | `tools/range_scaling.py`, `schema/range_scaling[_mobile].json`, `Schema.to_display/to_stored` |
+| **decomp-kit lesson** | `LESSONS.md` §17 + `LOCAL_AI.md` (serialize on NUM_PARALLEL=1, JSON repair, size timeouts) | decomp-kit `d3339ae` |
+
+**What's Left:** offline — 5 CList multi-field transforms (per-field math), evaluator coverage past 164/907 (object refs / context flags 8/12/16, 4100, 4500). Bench — live `0x0107` capture, `0x0048` read-serving capture, OTA ADP + Scan press.
+
+---
+
+## 🧩 2026-12-17 (Antigravity, Gemini) — Full offline schema recovery, ILS/union emulator, range scaling, button editor & CFBF list resize complete
 
 Full detail: [`docs/SESSION_LOG_20261217.md`](SESSION_LOG_20261217.md) and [`docs/decomp_progress.html`](decomp_progress.html). **779 passed, 19 subtests passed** (`python -m pytest`) + **62 passed** (`cargo test` in `rust/open_astro_cli`).
 
